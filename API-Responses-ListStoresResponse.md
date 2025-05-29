@@ -1,0 +1,68 @@
+
+
+## Namespace
+`OpenFGA\Responses`
+
+## Implements
+* [ListStoresResponseInterface](Responses-ListStoresResponseInterface)
+* [ResponseInterface](Responses-ResponseInterface)
+
+
+
+## Methods
+### fromResponse
+
+*<small>Implements Responses\ListStoresResponseInterface</small>*  
+
+```php
+public function fromResponse(Psr\Http\Message\ResponseInterface $response, Psr\Http\Message\RequestInterface $request, OpenFGA\Schema\SchemaValidator $validator): self
+```
+
+
+#### Parameters
+| Name | Type | Description |
+|------|------|-------------|
+| `$response` | Psr\Http\Message\ResponseInterface |  |
+| `$request` | Psr\Http\Message\RequestInterface |  |
+| `$validator` | [SchemaValidator](Schema-SchemaValidator) |  |
+
+#### Returns
+self
+
+### getContinuationToken
+
+
+```php
+public function getContinuationToken(): ?string
+```
+
+
+
+#### Returns
+?string
+
+### getStores
+
+
+```php
+public function getStores(): OpenFGA\Models\Collections\StoresInterface
+```
+
+
+
+#### Returns
+[StoresInterface](Models/Collections-StoresInterface)
+
+### schema
+
+*<small>Implements Responses\ListStoresResponseInterface</small>*  
+
+```php
+public function schema(): OpenFGA\Schema\SchemaInterface
+```
+
+
+
+#### Returns
+[SchemaInterface](Schema-SchemaInterface)
+

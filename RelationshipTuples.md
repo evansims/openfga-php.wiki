@@ -151,7 +151,7 @@ The `readTuples()` method retrieves relationship tuples that match a specified f
   - `Consistency::NONE` (Default): Offers the lowest latency. Reads may not reflect the absolute latest writes due to replication delays. Generally suitable for most cases.
   - `Consistency::SNAPSHOT`: Reads from a consistent snapshot of the data. This ensures that all results are from the same point in time, but that point might be slightly delayed from the absolute latest writes.
   - `Consistency::STRICT`: Ensures that reads reflect all committed writes up to the point the read was initiated. This offers the highest consistency but may incur higher latency.
-  - For detailed explanations of consistency levels, refer to the [official OpenFGA documentation on Read Consistency](consistency).
+  - For detailed explanations of consistency levels, refer to the [official OpenFGA documentation on Read Consistency](https://openfga.dev/docs/reference-consistency).
 - `store` (required `OpenFGA\Models\StoreId`): The store ID to use for this specific call.
 - `model` (required `OpenFGA\Models\AuthorizationModelId`): The authorization model ID to use for this specific call.
 

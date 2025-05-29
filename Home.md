@@ -1,6 +1,6 @@
 
 
-The OpenFGA PHP SDK provides a convenient way to interact with [OpenFGA](openfga.dev), a high-performance and flexible authorization/permission engine built on Google Zanzibar.
+The OpenFGA PHP SDK provides a convenient way to interact with [OpenFGA](https:/-openfga.dev), a high-performance and flexible authorization/permission engine built on Google Zanzibar.
 
 ## Quick Start
 
@@ -18,11 +18,11 @@ Get up and running with fine-grained authorization in your PHP application:
 
 Comprehensive documentation for all SDK classes and methods:
 
-- **[Client](Client)** - Main SDK client interface
-- **[Models]()** - Data structures and domain objects
-- **[Requests]()** - API request builders
-- **[Responses]()** - API response objects
-- **[Exceptions]()** - Error handling and exception types
+- **[Client](API-Client)** - Main SDK client interface
+- **[Models](API-Models-)** - Data structures and domain objects
+- **[Requests](API-Requests-)** - API request builders
+- **[Responses](API-Responses-)** - API response objects
+- **[Exceptions](API-Exceptions-)** - Error handling and exception types
 
 ## Features
 
@@ -68,7 +68,7 @@ $result->success(fn($response) => $response->getAllowed())
 
 ## Need Help?
 
-- 📖 **[OpenFGA Documentation](docs)** - Learn authorization concepts
-- 🐛 **[Report Issues](issues)** - Found a bug or need a feature?
-- 💬 **[Community Discord](8naAwQfWN6)** - Join the OpenFGA community
+- 📖 **[OpenFGA Documentation](https://openfga.dev-docs)** - Learn authorization concepts
+- 🐛 **[Report Issues](https://github.com/evansims/openfga-php-issues)** - Found a bug or need a feature?
+- 💬 **[Community Discord](https://discord.gg-8naAwQfWN6)** - Join the OpenFGA community
 

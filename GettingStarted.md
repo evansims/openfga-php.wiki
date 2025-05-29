@@ -12,13 +12,13 @@ Before you begin, ensure you have the following:
 - **PHP:** Version 8.3 or higher.
 - **Composer:** For managing PHP dependencies.
 - **OpenFGA Instance:**
-  - For local development, an OpenFGA server instance. [Docker](docker) is recommended.
-  - Alternatively, an [Auth0 FGA](fine-grained-authorization) account (managed service).
+  - For local development, an OpenFGA server instance. [Docker](https://openfga.dev/docs/getting-started/setup-openfga-docker) is recommended.
+  - Alternatively, an [Auth0 FGA](https://auth0.com-fine-grained-authorization) account (managed service).
 - **PSR Implementations:** Your project must include implementations for:
-  - [PSR-7 (HTTP Message Interfaces)](http-message-implementation)
-  - [PSR-17 (HTTP Factory Interfaces)](http-factory-implementation)
-  - [PSR-18 (HTTP Client Interfaces)](http-client-implementation)
-    (Refer to the main [README.md requirements section](README.md#requirements) for more details and installation examples, e.g., using Guzzle.)
+  - [PSR-7 (HTTP Message Interfaces)](https://packagist.org/providers/psr-http-message-implementation)
+  - [PSR-17 (HTTP Factory Interfaces)](https://packagist.org/providers/psr-http-factory-implementation)
+  - [PSR-18 (HTTP Client Interfaces)](https://packagist.org/providers/psr-http-client-implementation)
+    (Refer to the main [README.md requirements section](../..-README.md#requirements) for more details and installation examples, e.g., using Guzzle.)
 
 ## 1. Setting up OpenFGA
 
@@ -220,4 +220,4 @@ You should see output indicating the successful creation of the store, model, tu
 **Need more stores or complex scenarios?**
 - **[Stores](Stores)** - Multi-tenant and environment management
 
-For a complete overview and advanced patterns, see the main [README.md](README). Happy coding!
+For a complete overview and advanced patterns, see the main [README.md](../..-README). Happy coding!
