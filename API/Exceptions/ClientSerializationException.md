@@ -1,4 +1,3 @@
-# ClientSerializationException
 
 
 ## Namespace

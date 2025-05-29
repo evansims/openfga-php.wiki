@@ -1,4 +1,3 @@
-# ComputedInterface
 
 
 ## Namespace

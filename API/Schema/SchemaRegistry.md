@@ -1,4 +1,3 @@
-# SchemaRegistry
 
 
 ## Namespace

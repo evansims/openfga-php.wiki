@@ -1,4 +1,3 @@
-# CreateStoreRequestInterface
 
 
 ## Namespace

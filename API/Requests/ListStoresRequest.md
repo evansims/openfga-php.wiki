@@ -1,4 +1,3 @@
-# ListStoresRequest
 
 
 ## Namespace

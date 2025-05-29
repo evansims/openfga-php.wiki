@@ -1,4 +1,3 @@
-# ApiForbiddenException
 
 
 ## Namespace

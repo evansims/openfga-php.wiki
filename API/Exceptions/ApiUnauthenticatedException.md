@@ -1,4 +1,3 @@
-# ApiUnauthenticatedException
 
 
 ## Namespace

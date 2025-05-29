@@ -1,4 +1,3 @@
-# ConditionParametersInterface
 
 
 ## Namespace

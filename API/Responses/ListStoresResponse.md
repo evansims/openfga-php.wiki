@@ -1,4 +1,3 @@
-# ListStoresResponse
 
 
 ## Namespace

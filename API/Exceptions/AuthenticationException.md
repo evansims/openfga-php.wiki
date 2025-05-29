@@ -1,4 +1,3 @@
-# AuthenticationException
 
 
 ## Namespace

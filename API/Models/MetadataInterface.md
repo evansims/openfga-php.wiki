@@ -1,4 +1,3 @@
-# MetadataInterface
 
 
 ## Namespace

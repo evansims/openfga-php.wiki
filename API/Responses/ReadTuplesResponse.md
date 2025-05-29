@@ -1,4 +1,3 @@
-# ReadTuplesResponse
 
 
 ## Namespace

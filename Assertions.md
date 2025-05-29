@@ -1,4 +1,3 @@
-# Validating Your Model with Assertions
 
 In OpenFGA, **Assertions** are essentially **tests for your authorization model**. They allow you to define expected outcomes for specific access scenarios, ensuring your model behaves exactly as you intend. Think of them as a safety net that helps you build and maintain a robust authorization system with confidence.
 

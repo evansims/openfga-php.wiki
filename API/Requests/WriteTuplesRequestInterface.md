@@ -1,4 +1,3 @@
-# WriteTuplesRequestInterface
 
 
 ## Namespace

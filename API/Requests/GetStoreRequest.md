@@ -1,4 +1,3 @@
-# GetStoreRequest
 
 
 ## Namespace

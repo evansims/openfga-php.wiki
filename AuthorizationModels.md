@@ -1,4 +1,3 @@
-# Understanding Authorization Models in OpenFGA
 
 An **Authorization Model** is like the DNA of your permission system - it defines the rules about who can do what, without specifying individual permissions. Think of it as creating the grammar for a language before writing the sentences.
 

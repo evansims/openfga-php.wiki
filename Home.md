@@ -1,9 +1,4 @@
----
-title: OpenFGA PHP SDK Documentation
-description: Official PHP SDK for OpenFGA - Fine-grained authorization made simple
----
 
-# OpenFGA PHP SDK Documentation
 
 The OpenFGA PHP SDK provides a convenient way to interact with [OpenFGA](openfga.dev), a high-performance and flexible authorization/permission engine built on Google Zanzibar.
 
@@ -77,6 +72,3 @@ $result->success(fn($response) => $response->getAllowed())
 - 🐛 **[Report Issues](issues)** - Found a bug or need a feature?
 - 💬 **[Community Discord](8naAwQfWN6)** - Join the OpenFGA community
 
----
-
-*This SDK is community-maintained and not officially supported by OpenFGA.*

@@ -1,4 +1,3 @@
-# Managing Relationship Tuples in OpenFGA
 
 **Relationship Tuples** are the actual data that define permissions in OpenFGA. They are the facts that connect a `user` (or a group of users, known as a userset) to a specific `relation` on an `object`. Tuples bring your [Authorization Model](AuthorizationModels) to life by populating it with specific permission assignments.
 

@@ -1,4 +1,3 @@
-# ListObjectsResponseInterface
 
 
 ## Namespace

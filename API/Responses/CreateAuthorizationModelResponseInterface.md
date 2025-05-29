@@ -1,4 +1,3 @@
-# CreateAuthorizationModelResponseInterface
 
 
 ## Namespace

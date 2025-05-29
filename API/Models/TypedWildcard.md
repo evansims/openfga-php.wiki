@@ -1,4 +1,3 @@
-# TypedWildcard
 
 
 ## Namespace

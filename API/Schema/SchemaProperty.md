@@ -1,4 +1,3 @@
-# SchemaProperty
 
 
 ## Namespace

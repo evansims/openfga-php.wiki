@@ -1,4 +1,3 @@
-# TypedWildcardInterface
 
 
 ## Namespace

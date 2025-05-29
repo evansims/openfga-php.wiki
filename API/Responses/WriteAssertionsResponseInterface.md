@@ -1,4 +1,3 @@
-# WriteAssertionsResponseInterface
 
 
 ## Namespace

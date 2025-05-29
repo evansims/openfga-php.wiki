@@ -1,4 +1,3 @@
-# UserTypeFiltersInterface
 
 
 ## Namespace

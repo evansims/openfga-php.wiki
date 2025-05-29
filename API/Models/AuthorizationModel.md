@@ -1,4 +1,3 @@
-# AuthorizationModel
 
 
 ## Namespace

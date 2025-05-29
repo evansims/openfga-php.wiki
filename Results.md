@@ -1,4 +1,3 @@
-# Working with Results: Success and Failure
 
 The OpenFGA PHP SDK uses a **Result pattern** for operations that can either succeed or fail. Instead of throwing exceptions directly for many expected operational outcomes (like "not found" from the server, or invalid input that the server might reject), SDK methods that interact with the OpenFGA API typically return either:
 

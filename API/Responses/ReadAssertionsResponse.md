@@ -1,4 +1,3 @@
-# ReadAssertionsResponse
 
 
 ## Namespace

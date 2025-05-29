@@ -1,4 +1,3 @@
-# ReadAssertionsRequest
 
 
 ## Namespace

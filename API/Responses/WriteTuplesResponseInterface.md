@@ -1,4 +1,3 @@
-# WriteTuplesResponseInterface
 
 
 ## Namespace

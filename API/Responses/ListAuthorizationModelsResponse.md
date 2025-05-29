@@ -1,4 +1,3 @@
-# ListAuthorizationModelsResponse
 
 
 ## Namespace

@@ -1,4 +1,3 @@
-# DeleteStoreResponseInterface
 
 
 ## Namespace

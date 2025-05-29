@@ -1,4 +1,3 @@
-# ExpandResponseInterface
 
 
 ## Namespace

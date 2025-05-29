@@ -1,4 +1,3 @@
-# ListAuthorizationModelsRequestInterface
 
 
 ## Namespace

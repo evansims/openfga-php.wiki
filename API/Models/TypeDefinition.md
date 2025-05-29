@@ -1,4 +1,3 @@
-# TypeDefinition
 
 
 ## Namespace

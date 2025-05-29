@@ -1,4 +1,3 @@
-# ListStoresRequestInterface
 
 
 ## Namespace

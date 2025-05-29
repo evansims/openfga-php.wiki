@@ -1,4 +1,3 @@
-# Getting Started with the OpenFGA PHP SDK
 
 Welcome! This guide will get you up and running with fine-grained authorization in minutes. You'll learn how to install the SDK, connect to OpenFGA, and perform your first authorization check.
 
@@ -30,10 +29,8 @@ You need a running OpenFGA server to connect to.
 This is the quickest way to get an OpenFGA server running locally.
 
 ```bash
-# Pull the latest OpenFGA image
 docker pull openfga/openfga
 
-# Run the OpenFGA server
 docker run -d -p 8080:8080 --name openfga openfga/openfga run
 ```
 

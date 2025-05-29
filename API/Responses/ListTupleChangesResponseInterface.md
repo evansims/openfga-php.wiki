@@ -1,4 +1,3 @@
-# ListTupleChangesResponseInterface
 
 
 ## Namespace

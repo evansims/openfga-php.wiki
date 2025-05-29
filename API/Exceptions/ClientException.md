@@ -1,4 +1,3 @@
-# ClientException
 
 
 ## Namespace

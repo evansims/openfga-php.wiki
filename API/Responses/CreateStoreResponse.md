@@ -1,4 +1,3 @@
-# CreateStoreResponse
 
 
 ## Namespace

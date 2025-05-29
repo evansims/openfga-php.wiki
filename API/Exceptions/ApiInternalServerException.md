@@ -1,4 +1,3 @@
-# ApiInternalServerException
 
 
 ## Namespace

@@ -1,4 +1,3 @@
-# Managing Stores in OpenFGA
 
 Think of a **Store** as your own private universe for authorization rules. Just like how you might use separate databases for different projects, OpenFGA Stores let you completely isolate authorization systems from each other.
 

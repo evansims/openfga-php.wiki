@@ -1,4 +1,3 @@
-# NetworkException
 
 
 ## Namespace

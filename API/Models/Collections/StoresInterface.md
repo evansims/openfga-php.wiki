@@ -1,4 +1,3 @@
-# StoresInterface
 
 
 ## Namespace

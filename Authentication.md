@@ -1,4 +1,3 @@
-# Authenticating with OpenFGA
 
 To interact with an OpenFGA server, your application (via the PHP SDK) needs to authenticate itself, unless the server is configured to allow anonymous access (common in some local development setups). This SDK provides several methods to handle authentication.
 

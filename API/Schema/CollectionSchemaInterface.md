@@ -1,4 +1,3 @@
-# CollectionSchemaInterface
 
 
 ## Namespace

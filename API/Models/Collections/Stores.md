@@ -1,4 +1,3 @@
-# Stores
 
 
 ## Namespace

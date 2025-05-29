@@ -1,4 +1,3 @@
-# GetStoreResponseInterface
 
 
 ## Namespace

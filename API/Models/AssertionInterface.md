@@ -1,4 +1,3 @@
-# AssertionInterface
 
 
 ## Namespace

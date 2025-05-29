@@ -1,4 +1,3 @@
-# ReadTuplesRequestInterface
 
 
 ## Namespace

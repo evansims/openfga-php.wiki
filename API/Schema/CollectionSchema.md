@@ -1,4 +1,3 @@
-# CollectionSchema
 
 
 ## Namespace

@@ -1,4 +1,3 @@
-# ConfigurationException
 
 
 ## Namespace

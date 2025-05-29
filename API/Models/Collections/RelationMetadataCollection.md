@@ -1,4 +1,3 @@
-# RelationMetadataCollection
 
 
 ## Namespace

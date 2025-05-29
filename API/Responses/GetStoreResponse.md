@@ -1,4 +1,3 @@
-# GetStoreResponse
 
 
 ## Namespace

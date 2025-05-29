@@ -1,4 +1,3 @@
-# NodeInterface
 
 
 ## Namespace

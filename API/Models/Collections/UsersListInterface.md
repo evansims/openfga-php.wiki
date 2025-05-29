@@ -1,4 +1,3 @@
-# UsersListInterface
 
 
 ## Namespace

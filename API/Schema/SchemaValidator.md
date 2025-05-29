@@ -1,4 +1,3 @@
-# SchemaValidator
 
 
 ## Namespace

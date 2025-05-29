@@ -1,4 +1,3 @@
-# ReadAssertionsRequestInterface
 
 
 ## Namespace

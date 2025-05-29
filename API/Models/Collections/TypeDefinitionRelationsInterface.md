@@ -1,4 +1,3 @@
-# TypeDefinitionRelationsInterface
 
 
 ## Namespace

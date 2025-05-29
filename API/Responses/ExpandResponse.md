@@ -1,4 +1,3 @@
-# ExpandResponse
 
 
 ## Namespace

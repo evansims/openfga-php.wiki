@@ -1,4 +1,3 @@
-# ApiUnexpectedResponseException
 
 
 ## Namespace

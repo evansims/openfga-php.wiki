@@ -1,4 +1,3 @@
-# UserTypeFilters
 
 
 ## Namespace

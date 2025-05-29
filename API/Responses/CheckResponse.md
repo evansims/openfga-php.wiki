@@ -1,4 +1,3 @@
-# CheckResponse
 
 
 ## Namespace

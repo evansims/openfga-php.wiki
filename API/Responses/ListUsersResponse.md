@@ -1,4 +1,3 @@
-# ListUsersResponse
 
 
 ## Namespace

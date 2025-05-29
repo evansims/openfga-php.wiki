@@ -1,4 +1,3 @@
-# Performing Relationship Queries in OpenFGA
 
 Once you have an [Authorization Model](AuthorizationModels) in place and have populated it with [Relationship Tuples](RelationshipTuples), the next step is to ask OpenFGA about effective permissions. This is the moment where all your setup pays off - **querying the actual permissions**.
 

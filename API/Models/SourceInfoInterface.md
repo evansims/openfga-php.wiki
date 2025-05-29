@@ -1,4 +1,3 @@
-# SourceInfoInterface
 
 
 ## Namespace

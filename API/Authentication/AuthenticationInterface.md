@@ -1,4 +1,3 @@
-# AuthenticationInterface
 
 
 ## Namespace

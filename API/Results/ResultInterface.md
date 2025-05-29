@@ -1,4 +1,3 @@
-# ResultInterface
 
 
 ## Namespace

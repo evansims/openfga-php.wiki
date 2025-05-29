@@ -1,4 +1,3 @@
-# ConditionMetadataInterface
 
 
 ## Namespace

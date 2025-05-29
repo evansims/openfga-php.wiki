@@ -1,4 +1,3 @@
-# ApiEndpointException
 
 
 ## Namespace

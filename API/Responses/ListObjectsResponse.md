@@ -1,4 +1,3 @@
-# ListObjectsResponse
 
 
 ## Namespace
