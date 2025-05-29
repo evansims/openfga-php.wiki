@@ -1,0 +1,9 @@
+# ResponseInterface
+
+
+## Namespace
+`OpenFGA\Responses`
+
+
+
+

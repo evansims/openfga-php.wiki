@@ -1,0 +1,9 @@
+# SchemaRegistry
+
+
+## Namespace
+`OpenFGA\Schema`
+
+
+
+

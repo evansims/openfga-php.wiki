@@ -1,0 +1,91 @@
+# RelationReference
+
+
+## Namespace
+`OpenFGA\Models`
+
+## Implements
+* [RelationReferenceInterface](RelationReferenceInterface)
+* JsonSerializable
+* [ModelInterface](ModelInterface)
+
+## Constants
+| Name | Value | Description |
+|------|-------|-------------|
+| `OPENAPI_MODEL` | `&#039;RelationReference&#039;` |  |
+
+
+## Methods
+### getCondition
+
+
+```php
+public function getCondition(): ?string
+```
+
+
+
+#### Returns
+?string
+
+### getRelation
+
+
+```php
+public function getRelation(): ?string
+```
+
+
+
+#### Returns
+?string
+
+### getType
+
+
+```php
+public function getType(): string
+```
+
+
+
+#### Returns
+string
+
+### getWildcard
+
+
+```php
+public function getWildcard(): ?object
+```
+
+
+
+#### Returns
+?object
+
+### jsonSerialize
+
+
+```php
+public function jsonSerialize(): array
+```
+
+
+
+#### Returns
+array
+
+### schema
+
+*<small>Implements Models\RelationReferenceInterface</small>*  
+
+```php
+public function schema(): OpenFGA\Schema\SchemaInterface
+```
+
+
+
+#### Returns
+[SchemaInterface](SchemaInterface)
+

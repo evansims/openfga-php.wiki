@@ -1,0 +1,9 @@
+# SchemaProperty
+
+
+## Namespace
+`OpenFGA\Schema`
+
+
+
+

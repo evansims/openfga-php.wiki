@@ -1,0 +1,24 @@
+# ListObjectsResponseInterface
+
+
+## Namespace
+`OpenFGA\Responses`
+
+## Implements
+* [ResponseInterface](ResponseInterface)
+
+
+
+## Methods
+### getObjects
+
+
+```php
+public function getObjects(): array<int, string>
+```
+
+
+
+#### Returns
+array&lt;int, string&gt;
+
