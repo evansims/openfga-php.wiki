@@ -1,240 +1,160 @@
 
-Think of a **Store** as your own private universe for authorization rules. Just like how you might use separate databases for different projects, OpenFGA Stores let you completely isolate authorization systems from each other.
+Think of a store as your authorization workspace. It contains your permission rules, user relationships, and everything needed to answer "can this user do that?" Each store is completely isolated - perfect for separating environments, tenants, or applications.
 
-**🏗️ What's in a Store?**
-- Your authorization models (the rules about who can do what)
-- Relationship tuples (the actual permission assignments)  
-- Assertions (tests to verify your rules work correctly)
+Every OpenFGA operation happens within a store, making them the foundation of your authorization system.
 
-**🤔 Why Use Multiple Stores?**
+## What are stores?
 
-Perfect for organizing complex scenarios:
+A store holds three things:
+- **Authorization models** - your permission rules
+- **Relationship tuples** - who can do what 
+- **Assertions** - tests to verify everything works
 
-- **🌍 Multi-environment:** `myapp-dev`, `myapp-staging`, `myapp-production`
-- **🏢 Multi-tenant:** `customer-acme`, `customer-globex`, `customer-initech`
-- **📦 Multi-product:** `billing-service`, `user-management`, `content-platform`
-- **🔒 Security isolation:** Keep different systems completely separate
+Most apps start with one store and add more as they grow.
 
-**New to stores?** Start with just one for your application. You can always add more later as your needs grow.
+## Single application setup
 
-**Already managing multiple systems?** Skip to [Creating Stores](#creating-a-store) or [Store Organization Best Practices](#store-organization-best-practices).
-
-## Prerequisites
-
-These examples assume:
-
-1. You have initialized the SDK client as `$client`. If not, please refer to the [Getting Started guide](GettingStarted).
-2. You have included necessary `use` statements for response types and helper functions.
-3. The variable `$storeId` in the examples refers to the unique identifier of an OpenFGA store. You'll typically get this ID when you create a store or list existing ones.
-
-For robust error handling beyond the `unwrap()` helper shown in these examples, please see our guide on [Results and Error Handling](Results). All client methods return `Result` objects that can be `Success` or `Failure`.
+For a typical application, create one store per environment:
 
 ```php
-<?php
-
-// Make sure you have these or similar use statements at the top of your PHP file:
-require_once __DIR__ . '/vendor/autoload.php'; // If running examples standalone
-
 use OpenFGA\Client;
-use OpenFGA\Responses\{CreateStoreResponseInterface, GetStoreResponseInterface, ListStoresResponseInterface, DeleteStoreResponseInterface};
+use function OpenFGA\store;
 
-use function OpenFGA\Results\unwrap;
+$client = new Client(url: $_ENV['FGA_API_URL']);
 
-// Assuming $client is initialized as shown in GettingStarted.md
-// $client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
-?>
+// Create your production store
+$storeId = store($client, 'myapp-production'); // Save this!
+
+// Configure your client to use this store
+$client = $client->withStore(store: $storeId);
 ```
 
-## Creating a Store
+Store that ID in your environment configuration - you'll need it for every API call.
 
-Creating a store is like setting up a new database - you give it a meaningful name, and OpenFGA returns a unique ID that you'll use for all future operations.
+## Multi-tenant patterns
 
-**💡 Naming Tips:**
-- Use descriptive names: `acme-corp-production` not `store1`
-- Include environment: `myapp-staging` vs `myapp-production`  
-- Consider your organization: `billing-service` vs `user-portal`
-
-**⚠️ Important:** Save the store ID! You'll need it for creating models, writing tuples, and checking permissions.
+For SaaS applications, create a store per customer to ensure complete data isolation:
 
 ```php
-<?php
-// Example: Creating a new store
-try {
-    $newStoreName = 'My Application Store';
-    $store = unwrap($client->createStore(name: $newStoreName));
-
-    echo "Store created successfully!\n";
-    echo "Name: " . $store->getName() . "\n";
-    echo "ID: " . $store->getId() . "\n"; // <-- This ID is very important!
-
-    // You'll typically save this ID for later use.
-    $storeId = $store->getId();
-
-} catch (Throwable $e) {
-    echo "Error creating store: " . $e->getMessage() . "\n";
-}
-?>
-```
-
-## Listing Stores
-
-You can retrieve a list of all stores associated with your OpenFGA environment. This is useful for management purposes or if you need to find an existing store's ID.
-
-The `listStores()` method supports pagination through `pageSize` and `continuationToken` parameters. For simplicity, this example fetches the first page.
-
-```php
-<?php
-// Example: Listing stores
-try {
-    $storesResponse = unwrap($client->listStores(pageSize: 10)); // Get up to 10 stores
-
-    echo "Available Stores:\n";
-    if (empty($storesResponse->getStores())) {
-        echo "No stores found.\n";
-    } else {
-        foreach ($storesResponse->getStores() as $store) {
-            echo "- Name: " . $store->getName() . ", ID: " . $store->getId() . "\n";
-        }
+final readonly class TenantStoreManager
+{
+    public function __construct(private Client $client) {}
+    
+    public function createTenantStore(string $customerId): string
+    {
+        $store = $this->client
+            ->createStore(name: "customer-{$customerId}")
+            ->unwrap();
+            
+        return $store->getId();
     }
-
-    // For handling more stores than pageSize, you'd use $storesResponse->getContinuationToken()
-    // and pass it in the next call to listStores() via the `continuationToken` parameter.
-    // See API documentation for more on pagination.
-
-} catch (Throwable $e) {
-    echo "Error listing stores: " . $e->getMessage() . "\n";
-}
-?>
-```
-
-## Getting a Specific Store
-
-If you have a store's ID, you can fetch its details.
-
-```php
-<?php
-// Example: Getting a specific store (assuming $storeId is known)
-// $storeId = 'your_known_store_id'; // Replace with an actual store ID
-
-if (empty($storeId)) {
-    echo "Please set a \$storeId to run this example.\n";
-} else {
-    try {
-        $store = unwrap($client->getStore(store: $storeId));
-
-        echo "Store Details:\n";
-        echo "ID: " . $store->getId() . "\n";
-        echo "Name: " . $store->getName() . "\n";
-        echo "Created At: " . $store->getCreatedAt()->format('Y-m-d H:i:s') . "\n";
-        echo "Updated At: " . $store->getUpdatedAt()->format('Y-m-d H:i:s') . "\n";
-
-    } catch (Throwable $e) {
-        // This could be an OpenFGA\Errors\StoreNotFoundError for example
-        echo "Error getting store '{$storeId}': " . $e->getMessage() . "\n";
+    
+    public function getClientForTenant(string $customerId): Client
+    {
+        $storeId = $this->lookupStoreId($customerId);
+        return $this->client->withStore(store: $storeId);
     }
 }
-?>
+
+// Usage
+$manager = new TenantStoreManager($client);
+$storeId = $manager->createTenantStore('acme-corp');
 ```
 
-## Deleting a Store
+## Environment separation
 
-You can delete a store using its ID. This action is permanent and will remove the store along with all its authorization models, tuples, and assertions. **Use with caution!**
+Keep your environments completely isolated:
 
 ```php
-<?php
-// Example: Deleting a store (assuming $storeId is known and you want to delete it)
-// $storeIdToDelete = 'your_store_id_to_delete'; // Replace with an actual store ID
-
-// For safety, let's not run delete automatically in this example.
-// To actually run this, uncomment the lines and set $storeIdToDelete.
-/*
-if (empty($storeIdToDelete)) {
-    echo "Please set a \$storeIdToDelete to run the delete example.\n";
-} else {
-    try {
-        unwrap($client->deleteStore(store: $storeIdToDelete));
-        echo "Store '{$storeIdToDelete}' deleted successfully.\n";
-    } catch (Throwable $e) {
-        echo "Error deleting store '{$storeIdToDelete}': " . $e->getMessage() . "\n";
-    }
+enum Environment: string
+{
+    case Development = 'dev';
+    case Staging = 'staging'; 
+    case Production = 'prod';
 }
-*/
 
-echo "Delete store example is commented out for safety. Please review and uncomment to run.\n";
-?>
+function createEnvironmentStore(Environment $env, string $appName): string
+{
+    $client = new Client(url: $_ENV['FGA_API_URL']);
+    $store = $client->createStore(name: "{$appName}-{$env->value}")->unwrap();
+    
+    return $store->getId();
+}
+
+// Create stores for each environment
+$devStoreId = createEnvironmentStore(Environment::Development, 'myapp');
+$prodStoreId = createEnvironmentStore(Environment::Production, 'myapp');
 ```
 
-## Using a Specific Store for Operations
+## Store management
 
-Once you have a `storeId` (either from creating a new store or by listing/getting an existing one), you need to tell the OpenFGA client which store you intend to operate on for subsequent calls like managing authorization models, writing tuples, or performing checks.
-
-You can do this using the `Client::setStore(string $storeId)` method.
+Finding and managing existing stores:
 
 ```php
-<?php
-// Example: Setting the active store on the client
-// $storeId = 'your_active_store_id'; // Replace with your actual store ID
-
-if (empty($storeId)) {
-    echo "Please set a \$storeId to run this example.\n";
-} else {
-    try {
-        $client->setStore($storeId); // Crucial step!
-        echo "Client is now configured to use Store ID: {$storeId}\n";
-
-        // Now, any calls like $client->createAuthorizationModel(...) or $client->check(...)
-        // will be performed within the context of this store.
-        // You can also override this on a per-call basis if needed,
-        // but setting it on the client is often more convenient.
-
-    } catch (Throwable $e) { // Though setStore itself doesn't throw, operations using it might.
-        echo "Error in operations after setting store '{$storeId}': " . $e->getMessage() . "\n";
-    }
+// List all stores
+$stores = $client->listStores(pageSize: 20)->unwrap();
+foreach ($stores->getStores() as $store) {
+    echo "{$store->getName()}: {$store->getId()}\n";
 }
-?>
+
+// Get specific store details
+$store = $client->getStore(store: $storeId)->unwrap();
+echo "Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}\n";
+
+// Delete a store (careful - this is permanent!)
+$client->deleteStore(store: $oldStoreId)->unwrap();
 ```
 
-If you don't set a store ID on the client, you'll need to pass the `store` parameter in every relevant SDK method call. Setting it on the client simplifies your code if you're working primarily with one store at a time.
+For pagination with many stores:
 
-## Store Organization Best Practices
-
-**🎯 When to Use Multiple Stores**
-
-**Use separate stores for:**
-- **Different environments** (dev/staging/production) - keeps test data isolated
-- **Different tenants** in SaaS apps - complete data isolation 
-- **Different applications** that don't share permissions
-- **Compliance requirements** that mandate data separation
-
-**Use a single store for:**
-- **Different user roles** in the same app (use authorization models instead)
-- **Different features** in the same product (model them as different object types)
-- **Temporary testing** (just use different object IDs in your existing store)
-
-**🏗️ Naming Conventions**
-
-Structure your store names for easy management:
-
-```
-{product}-{environment}          → "billing-production"
-{customer}-{product}             → "acme-corp-platform"  
-{team}-{service}-{environment}   → "auth-team-iam-staging"
+```php
+$continuationToken = null;
+do {
+    $response = $client->listStores(
+        pageSize: 10,
+        continuationToken: $continuationToken
+    )->unwrap();
+    
+    foreach ($response->getStores() as $store) {
+        // Process each store
+    }
+    
+    $continuationToken = $response->getContinuationToken();
+} while ($continuationToken !== null);
 ```
 
-**💡 Pro Tips:**
-- **Start simple:** One store per environment is usually enough initially
-- **Document ownership:** Keep track of who manages each store
-- **Plan for growth:** Consider how your store strategy scales with your architecture
-- **Test store switching:** Make sure your app gracefully handles store configuration changes
+## Best practices
 
-## Next Steps
+**When to use multiple stores:**
+- Different environments (dev/staging/production)
+- Different customers in SaaS apps
+- Different applications with no shared permissions
+- Compliance requirements for data isolation
 
-With a Store created and selected, your next logical step is to define the rules of your authorization system within that Store. This is done by creating an **Authorization Model**.
+**When to use a single store:**
+- Different user roles (use authorization models instead)
+- Different features in the same app (use object types)
+- A/B testing (use different object IDs)
 
-- **[Define an Authorization Model](AuthorizationModels)**
+**Naming conventions:**
+```php
+// Good names
+'myapp-production'
+'customer-acme-corp'  
+'billing-service-staging'
 
-You can also explore other topics:
+// Avoid
+'store1'
+'test'
+'temp'
+```
 
-- [Managing Relationship Tuples](RelationshipTuples)
-- [Performing Queries (Checks, ListObjects, etc.)](Queries)
-- [Testing with Assertions](Assertions)
+**Pro tips:**
+- Start with one store per environment
+- Save store IDs in your configuration
+- Test your app works with store switching
+- Document which team owns each store
+
+## Next steps
+
+With your store ready, create an [Authorization Model](Models) to define your permission rules.

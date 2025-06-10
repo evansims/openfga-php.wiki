@@ -1,406 +1,953 @@
 
+OpenFGA Client implementation for relationship-based access control operations. This client provides a complete implementation of the OpenFGA API, supporting all core operations including store management, authorization model configuration, relationship tuple operations, and authorization checks. The client uses PSR-7, PSR-17 and PSR-18 HTTP standards and implements the Result pattern for error handling. The client supports multiple authentication methods including OAuth 2.0 Client Credentials flow and pre-shared key authentication, with automatic token management and retry capabilities for reliable operation.
 
 ## Namespace
+
 `OpenFGA`
 
+## Source
+
+[View source code](https://github.com/evansims/openfga-php/blob/main/src-Client.php)
+
 ## Implements
-* [ClientInterface](ClientInterface)
+
+* [`ClientInterface`](ClientInterface)
+
+## Related Classes
+
+* [ClientInterface](ClientInterface) (interface)
 
 ## Constants
-| Name | Value | Description |
-|------|-------|-------------|
-| `VERSION` | `&#039;1.0.0&#039;` | The version of the OpenFGA PHP SDK. |
 
+| Name      | Value   | Description                         |
+| --------- | ------- | ----------------------------------- |
+| `VERSION` | `1.2.0` | The version of the OpenFGA PHP SDK. |
 
 ## Methods
-### assertLastRequest
 
+### Authorization
 
-```php
-public function assertLastRequest(): Psr\Http\Message\RequestInterface
-```
-
-Retrieves the last HTTP request made by the client.
-
-
-#### Returns
-Psr\Http\Message\RequestInterface
- The last request
-
-### check
-
+#### batchCheck
 
 ```php
-public function check(OpenFGA\Models\StoreInterface|string $store, OpenFGA\Models\AuthorizationModelInterface|string $model, OpenFGA\Models\TupleKeyInterface $tupleKey, ?bool $trace = NULL, ?object $context = NULL, ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL, ?OpenFGA\Models\Enums\Consistency $consistency = NULL): OpenFGA\Results\ResultInterface
+public function batchCheck(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\AuthorizationModelInterface|string $model,
+    OpenFGA\Models\Collections\BatchCheckItemsInterface $checks,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
 ```
 
-Checks if a user has a specific relationship with an object.
+Performs multiple authorization checks in a single batch request. This method allows checking multiple user-object relationships simultaneously for better performance when multiple authorization decisions are needed. Each check in the batch has a correlation ID to map results back to the original requests. The batch check operation supports the same features as individual checks: contextual tuples, custom contexts, and detailed error information for each check.
+
+**Batch checking multiple permissions efficiently:**
+
+```php
+$checks = new BatchCheckItems([
+    new BatchCheckItem(
+        tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
+        correlationId: 'check-anne-viewer'
+    ),
+    new BatchCheckItem(
+        tupleKey: new TupleKey('user:bob', 'editor', 'document:budget'),
+        correlationId: 'check-bob-editor'
+    ),
+    new BatchCheckItem(
+        tupleKey: new TupleKey('user:charlie', 'owner', 'document:roadmap'),
+        correlationId: 'check-charlie-owner'
+    ),
+]);
+
+$result = $client->batchCheck(
+    store: 'store-id',
+    model: 'model-id',
+    checks: $checks
+);
+
+if ($result->success()) {
+    $responses = $result->value()->getResults();
+    foreach ($responses as $response) {
+        echo $response->getCorrelationId() . ': ' .
+             ($response->getAllowed() ? 'ALLOWED' : 'DENIED') . "\n";
+    }
+}
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L135)
 
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store to check against |
-| `$model` | [AuthorizationModelInterface](Models-AuthorizationModelInterface) | string | The authorization model to use |
-| `$tupleKey` | [TupleKeyInterface](Models-TupleKeyInterface) | The relationship to check |
-| `$trace` | ?bool | Whether to include a trace in the response |
-| `$context` | ?object | Additional context for the check |
-| `$contextualTuples` | ?[TupleKeysInterface](Models/Collections-TupleKeysInterface) | Additional tuples for contextual evaluation |
-| `schemaVersion` | OpenFGA\Models\Enums\SchemaVersion |  |
+
+| Name      | Type                                                                                   | Description                    |
+| --------- | -------------------------------------------------------------------------------------- | ------------------------------ |
+| `$store`  | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store to check against     |
+| `$model`  | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The authorization model to use |
+| `$checks` | [`BatchCheckItemsInterface`](Models/Collections-BatchCheckItemsInterface)           | The batch check items          |
 
 #### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the check request
 
-### createAuthorizationModel
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — The batch check results
 
+#### check
 
 ```php
-public function createAuthorizationModel(OpenFGA\Models\StoreInterface|string $store, OpenFGA\Models\Collections\TypeDefinitionsInterface $typeDefinitions, ?OpenFGA\Models\Collections\ConditionsInterface $conditions = NULL, OpenFGA\Models\Enums\SchemaVersion $schemaVersion = OpenFGA\Models\Enums\SchemaVersion::V1_1): OpenFGA\Results\ResultInterface
+public function check(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\AuthorizationModelInterface|string $model,
+    OpenFGA\Models\TupleKeyInterface $tupleKey,
+    ?bool $trace = NULL,
+    ?object $context = NULL,
+    ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL,
+    ?OpenFGA\Models\Enums\Consistency $consistency = NULL,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
 ```
 
-Creates a new authorization model with the given type definitions and conditions.
+Checks if a user has a specific relationship with an object. Performs an authorization check to determine if a user has a particular relationship with an object based on the configured authorization model. This is the core operation for making authorization decisions in OpenFGA.
 
-#### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store to create the model in |
-| `$typeDefinitions` | [TypeDefinitionsInterface](Models/Collections-TypeDefinitionsInterface) | The type definitions for the model |
-| `$conditions` | ?[ConditionsInterface](Models/Collections-ConditionsInterface) | The conditions for the model |
-| `name` | string |  |
-
-#### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the authorization model creation request
-
-### createStore
-
+**Basic permission check:**
 
 ```php
-public function createStore(string $name): OpenFGA\Results\ResultInterface
+$result = $client->check(
+    store: 'store-id',
+    model: 'model-id',
+    tupleKey: new TupleKey('user:anne', 'reader', 'document:budget')
+);
+
+if ($result->success()) {
+    $allowed = $result->value()->getAllowed();
+    if ($allowed) {
+        // User has permission
+    }
+}
+
 ```
 
-Creates a new store with the given name.
-
-#### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `store` | OpenFGA\Models\StoreInterface|string |  |
-
-#### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the store creation request
-
-### deleteStore
-
+**Check with contextual tuples:**
 
 ```php
-public function deleteStore(OpenFGA\Models\StoreInterface|string $store): OpenFGA\Results\ResultInterface
+$contextualTuples = new TupleKeys([
+    new TupleKey('user:anne', 'member', 'team:finance')
+]);
+
+$result = $client->check(
+    store: 'store-id',
+    model: 'model-id',
+    tupleKey: new TupleKey('user:anne', 'reader', 'document:budget'),
+    contextualTuples: $contextualTuples
+);
+
 ```
 
-Deletes a store.
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L157)
 
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `dsl` | string |  |
+
+| Name                | Type                                                                                   | Description                                 |
+| ------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store to check against                  |
+| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The authorization model to use              |
+| `$tupleKey`         | [`TupleKeyInterface`](Models-TupleKeyInterface)                                     | The relationship to check                   |
+| `$trace`            | `bool` &#124; `null`                                                                   | Whether to include a trace in the response  |
+| `$context`          | `object` &#124; `null`                                                                 | Additional context for the check            |
+| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
+| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
 
 #### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the store deletion request
 
-### dsl
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains CheckResponseInterface, Failure contains Throwable
 
-
-```php
-public function dsl(string $dsl): OpenFGA\Results\ResultInterface
-```
-
-Parses a DSL string and returns an AuthorizationModel.
-
-#### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `consistency` | ?OpenFGA\Models\Enums\Consistency |  |
-
-#### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the DSL transformation request
-
-### expand
-
+#### expand
 
 ```php
-public function expand(OpenFGA\Models\StoreInterface|string $store, OpenFGA\Models\TupleKeyInterface $tupleKey, ?OpenFGA\Models\AuthorizationModelInterface|string|null $model = NULL, ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL, ?OpenFGA\Models\Enums\Consistency $consistency = NULL): OpenFGA\Results\ResultInterface
+public function expand(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\TupleKeyInterface $tupleKey,
+    ?OpenFGA\Models\AuthorizationModelInterface|string|null $model = NULL,
+    ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL,
+    ?OpenFGA\Models\Enums\Consistency $consistency = NULL,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
 ```
 
 Expands a relationship tuple to show all users that have the relationship.
 
-#### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store containing the tuple |
-| `$tupleKey` | [TupleKeyInterface](Models-TupleKeyInterface) | The tuple to expand |
-| `$model` | ?[AuthorizationModelInterface](Models-AuthorizationModelInterface) | string | null | The authorization model to use |
-| `$contextualTuples` | ?[TupleKeysInterface](Models/Collections-TupleKeysInterface) | Additional tuples for contextual evaluation |
-| `model` | OpenFGA\Models\AuthorizationModelInterface|string |  |
-
-#### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the expansion request
-
-### getAuthorizationModel
-
-
-```php
-public function getAuthorizationModel(OpenFGA\Models\StoreInterface|string $store, OpenFGA\Models\AuthorizationModelInterface|string $model): OpenFGA\Results\ResultInterface
-```
-
-Retrieves an authorization model by ID.
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L288)
 
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store containing the model |
-| `store` | OpenFGA\Models\StoreInterface|string |  |
+
+| Name                | Type                                                                                                               | Description                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
+| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store containing the tuple              |
+| `$tupleKey`         | [`TupleKeyInterface`](Models-TupleKeyInterface)                                                                 | The tuple to expand                         |
+| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use              |
+| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation |
+| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                                         | Override the default consistency level      |
 
 #### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the authorization model retrieval request
 
-### getLastRequest
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ExpandResponseInterface, Failure contains Throwable
 
+### CRUD Operations
 
-```php
-public function getLastRequest(): ?Psr\Http\Message\RequestInterface
-```
-
-Retrieves the last HTTP request made by the client.
-
-
-#### Returns
-?Psr\Http\Message\RequestInterface
-
-### getLastResponse
-
+#### createAuthorizationModel
 
 ```php
-public function getLastResponse(): ?Psr\Http\Message\ResponseInterface
+public function createAuthorizationModel(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\Collections\TypeDefinitionsInterface $typeDefinitions,
+    ?OpenFGA\Models\Collections\ConditionsInterface $conditions = NULL,
+    OpenFGA\Models\Enums\SchemaVersion $schemaVersion = OpenFGA\Models\Enums\SchemaVersion::V1_1,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
 ```
 
-Retrieves the last HTTP response received by the client.
+Creates a new authorization model with the given type definitions and conditions. Authorization models define the permission structure for your application, including object types, relationships, and how permissions are computed. Models are immutable once created and identified by a unique ID.
 
-
-#### Returns
-?Psr\Http\Message\ResponseInterface
-
-### getStore
-
+**Creating a document authorization model with DSL (recommended):**
 
 ```php
-public function getStore(OpenFGA\Models\StoreInterface|string $store): OpenFGA\Results\ResultInterface
+// Using DSL is usually easier than manually building type definitions
+$dsl = '
+    model
+      schema 1.1
+
+    type user
+
+    type document
+      relations
+        define owner: [user]
+        define editor: [user] or owner
+        define viewer: [user] or editor
+';
+
+$authModel = $client->dsl($dsl)->unwrap();
+$result = $client->createAuthorizationModel(
+    store: 'store-id',
+    typeDefinitions: $authModel->getTypeDefinitions()
+);
+
+if ($result->success()) {
+    $modelId = $result->value()->getAuthorizationModelId();
+    echo "Created model: {$modelId}";
+}
+
 ```
 
-Retrieves store details by ID.
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L187)
 
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `pageSize` | ?int |  |
+
+| Name               | Type                                                                             | Description                              |
+| ------------------ | -------------------------------------------------------------------------------- | ---------------------------------------- |
+| `$store`           | [`StoreInterface`](Models-StoreInterface) &#124; `string`                     | The store to create the model in         |
+| `$typeDefinitions` | [`TypeDefinitionsInterface`](Models/Collections-TypeDefinitionsInterface)     | The type definitions for the model       |
+| `$conditions`      | [`ConditionsInterface`](Models/Collections-ConditionsInterface) &#124; `null` | The conditions for the model             |
+| `$schemaVersion`   | [`SchemaVersion`](Models/Enums-SchemaVersion)                                 | The schema version to use (default: 1.1) |
 
 #### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the store retrieval request
 
-### listAuthorizationModels
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains CreateAuthorizationModelResponseInterface, Failure contains Throwable
 
+#### createStore
 
 ```php
-public function listAuthorizationModels(OpenFGA\Models\StoreInterface|string $store, ?string $continuationToken = NULL, ?int $pageSize = NULL): OpenFGA\Results\ResultInterface
+public function createStore(string $name): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
 ```
 
-Lists authorization models in a store with pagination.
+Creates a new store with the given name. Stores provide data isolation for different applications or environments. Each store maintains its own authorization models, relationship tuples, and provides complete separation from other stores.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L211)
 
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store to list models from |
-| `$continuationToken` | ?string | Token for pagination |
-| `consistency` | ?OpenFGA\Models\Enums\Consistency |  |
+
+| Name    | Type     | Description                |
+| ------- | -------- | -------------------------- |
+| `$name` | `string` | The name for the new store |
 
 #### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the authorization model listing request
 
-### listObjects
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains CreateStoreResponseInterface, Failure contains Throwable
 
+#### deleteStore
 
 ```php
-public function listObjects(OpenFGA\Models\StoreInterface|string $store, OpenFGA\Models\AuthorizationModelInterface|string $model, string $type, string $relation, string $user, ?object $context = NULL, ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL, ?OpenFGA\Models\Enums\Consistency $consistency = NULL): OpenFGA\Results\ResultInterface
+public function deleteStore(
+    OpenFGA\Models\StoreInterface|string $store,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
 ```
 
-Lists objects that have a specific relationship with a user.
+Deletes a store.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L229)
 
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store to query |
-| `$model` | [AuthorizationModelInterface](Models-AuthorizationModelInterface) | string | The authorization model to use |
-| `$type` | string | The type of objects to list |
-| `$relation` | string | The relationship to check |
-| `$user` | string | The user to check relationships for |
-| `$context` | ?object | Additional context for evaluation |
-| `$contextualTuples` | ?[TupleKeysInterface](Models/Collections-TupleKeysInterface) | Additional tuples for contextual evaluation |
-| `pageSize` | ?int |  |
+
+| Name     | Type                                                         | Description         |
+| -------- | ------------------------------------------------------------ | ------------------- |
+| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to delete |
 
 #### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the object listing request
 
-### listStores
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains DeleteStoreResponseInterface, Failure contains Throwable
 
-
-```php
-public function listStores(?string $continuationToken = NULL, ?int $pageSize = NULL): OpenFGA\Results\ResultInterface
-```
-
-Lists all stores with pagination.
-
-#### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$continuationToken` | ?string | Token for pagination |
-| `startTime` | ?DateTimeImmutable |  |
-
-#### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the store listing request
-
-### listTupleChanges
-
+#### readAssertions
 
 ```php
-public function listTupleChanges(OpenFGA\Models\StoreInterface|string $store, ?string $continuationToken = NULL, ?int $pageSize = NULL, ?string $type = NULL, ?DateTimeImmutable $startTime = NULL): OpenFGA\Results\ResultInterface
-```
+public function readAssertions(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\AuthorizationModelInterface|string $model,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
 
-Lists changes to relationship tuples in a store.
-
-#### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store to list changes for |
-| `$continuationToken` | ?string | Token for pagination |
-| `$pageSize` | ?int |  |
-| `$type` | ?string | Filter changes by type |
-| `consistency` | ?OpenFGA\Models\Enums\Consistency |  |
-
-#### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the tuple change listing request
-
-### listUsers
-
-
-```php
-public function listUsers(OpenFGA\Models\StoreInterface|string $store, OpenFGA\Models\AuthorizationModelInterface|string $model, string $object, string $relation, OpenFGA\Models\Collections\UserTypeFiltersInterface $userFilters, ?object $context = NULL, ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL, ?OpenFGA\Models\Enums\Consistency $consistency = NULL): OpenFGA\Results\ResultInterface
-```
-
-Lists users that have a specific relationship with an object.
-
-#### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store to query |
-| `$model` | [AuthorizationModelInterface](Models-AuthorizationModelInterface) | string | The authorization model to use |
-| `$object` | string | The object to check relationships for |
-| `$relation` | string | The relationship to check |
-| `$userFilters` | [UserTypeFiltersInterface](Models/Collections-UserTypeFiltersInterface) | Filters for user types to include |
-| `$context` | ?object | Additional context for evaluation |
-| `$contextualTuples` | ?[TupleKeysInterface](Models/Collections-TupleKeysInterface) | Additional tuples for contextual evaluation |
-| `model` | OpenFGA\Models\AuthorizationModelInterface|string |  |
-
-#### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the user listing request
-
-### readAssertions
-
-
-```php
-public function readAssertions(OpenFGA\Models\StoreInterface|string $store, OpenFGA\Models\AuthorizationModelInterface|string $model): OpenFGA\Results\ResultInterface
 ```
 
 Retrieves assertions for an authorization model.
 
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L524)
+
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store containing the model |
-| `consistency` | ?OpenFGA\Models\Enums\Consistency |  |
+
+| Name     | Type                                                                                   | Description                     |
+| -------- | -------------------------------------------------------------------------------------- | ------------------------------- |
+| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store containing the model  |
+| `$model` | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model to get assertions for |
 
 #### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the assertions read request
 
-### readTuples
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ReadAssertionsResponseInterface, Failure contains Throwable
 
+#### readTuples
 
 ```php
-public function readTuples(OpenFGA\Models\StoreInterface|string $store, OpenFGA\Models\TupleKeyInterface $tupleKey, ?string $continuationToken = NULL, ?int $pageSize = NULL, ?OpenFGA\Models\Enums\Consistency $consistency = NULL): OpenFGA\Results\ResultInterface
+public function readTuples(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\TupleKeyInterface $tupleKey,
+    ?string $continuationToken = NULL,
+    ?int $pageSize = NULL,
+    ?OpenFGA\Models\Enums\Consistency $consistency = NULL,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
 ```
 
 Reads relationship tuples from a store with optional filtering and pagination.
 
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L546)
+
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store to read from |
-| `$tupleKey` | [TupleKeyInterface](Models-TupleKeyInterface) | Filter tuples by this key (return all if null) |
-| `$continuationToken` | ?string | Token for pagination |
-| `$pageSize` | ?int |  |
-| `assertions` | OpenFGA\Models\Collections\AssertionsInterface |  |
+
+| Name                 | Type                                                         | Description                                    |
+| -------------------- | ------------------------------------------------------------ | ---------------------------------------------- |
+| `$store`             | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to read from                         |
+| `$tupleKey`          | [`TupleKeyInterface`](Models-TupleKeyInterface)           | Filter tuples by this key (return all if null) |
+| `$continuationToken` | `string` &#124; `null`                                       | Token for pagination                           |
+| `$pageSize`          | `int` &#124; `null`                                          | Maximum number of tuples to return             |
+| `$consistency`       | [`Consistency`](Models/Enums-Consistency) &#124; `null`   | Override the default consistency level         |
 
 #### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the tuple read request
 
-### writeAssertions
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ReadTuplesResponseInterface, Failure contains Throwable
 
+#### writeAssertions
 
 ```php
-public function writeAssertions(OpenFGA\Models\StoreInterface|string $store, OpenFGA\Models\AuthorizationModelInterface|string $model, OpenFGA\Models\Collections\AssertionsInterface $assertions): OpenFGA\Results\ResultInterface
+public function writeAssertions(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\AuthorizationModelInterface|string $model,
+    OpenFGA\Models\Collections\AssertionsInterface $assertions,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
 ```
 
 Creates or updates assertions for an authorization model.
 
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L604)
+
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store containing the model |
-| `$model` | [AuthorizationModelInterface](Models-AuthorizationModelInterface) | string | The model to update assertions for |
-| `deletes` | ?OpenFGA\Models\Collections\TupleKeysInterface |  |
+
+| Name          | Type                                                                                   | Description                        |
+| ------------- | -------------------------------------------------------------------------------------- | ---------------------------------- |
+| `$store`      | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store containing the model     |
+| `$model`      | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model to update assertions for |
+| `$assertions` | [`AssertionsInterface`](Models/Collections-AssertionsInterface)                     | The assertions to upsert           |
 
 #### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the assertion write request
 
-### writeTuples
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains WriteAssertionsResponseInterface, Failure contains Throwable
 
+#### writeTuples
 
 ```php
-public function writeTuples(OpenFGA\Models\StoreInterface|string $store, OpenFGA\Models\AuthorizationModelInterface|string $model, ?OpenFGA\Models\Collections\TupleKeysInterface $writes = NULL, ?OpenFGA\Models\Collections\TupleKeysInterface $deletes = NULL): OpenFGA\Results\ResultInterface
+public function writeTuples(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\AuthorizationModelInterface|string $model,
+    ?OpenFGA\Models\Collections\TupleKeysInterface $writes = NULL,
+    ?OpenFGA\Models\Collections\TupleKeysInterface $deletes = NULL,
+    bool $transactional = true,
+    int $maxParallelRequests = 1,
+    int $maxTuplesPerChunk = 100,
+    int $maxRetries = 0,
+    float $retryDelaySeconds = 1.0,
+    bool $stopOnFirstError = false,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
 ```
 
-Writes or deletes relationship tuples in a store.
+Writes or deletes relationship tuples in a store. This method supports both transactional (all-or-nothing) and non-transactional (independent operations) modes. In transactional mode, all operations must succeed or the entire request fails. In non-transactional mode, operations are processed independently with detailed success/failure tracking.
+
+**Transactional write (all-or-nothing):**
+
+```php
+// Create relationships - all succeed or all fail together
+$writes = new TupleKeys([
+    new TupleKey('user:anne', 'owner', 'document:budget'),
+    new TupleKey('user:bob', 'viewer', 'document:budget'),
+    new TupleKey('user:charlie', 'editor', 'document:roadmap'),
+]);
+
+$result = $client->writeTuples(
+    store: 'store-id',
+    model: 'model-id',
+    writes: $writes
+);
+
+if ($result->success()) {
+    echo "Successfully wrote " . count($writes) . " relationships";
+}
+
+```
+
+**Non-transactional batch processing:**
+
+```php
+// Process large datasets with parallel execution and partial success handling
+$writes = new TupleKeys([
+    // ... hundreds or thousands of tuples
+]);
+
+$result = $client->writeTuples(
+    store: 'store-id',
+    model: 'model-id',
+    writes: $writes,
+    transactional: false,
+    maxParallelRequests: 5,
+    maxTuplesPerChunk: 50,
+    maxRetries: 2
+);
+
+$result->success(function($response) {
+    if ($response->isCompleteSuccess()) {
+        echo "All operations succeeded\n";
+    } elseif ($response->isPartialSuccess()) {
+        echo "Partial success: {$response->getSuccessfulChunks()}/{$response->getTotalChunks()} chunks\n";
+        foreach ($response->getErrors() as $error) {
+            echo "Error: " . $error->getMessage() . "\n";
+        }
+    }
+});
+
+```
+
+**Updating permissions by adding and removing tuples:**
+
+```php
+$writes = new TupleKeys([
+    new TupleKey('user:anne', 'editor', 'document:budget'), // Promote anne to editor
+]);
+
+$deletes = new TupleKeys([
+    new TupleKey('user:bob', 'viewer', 'document:budget'), // Remove bob's access
+]);
+
+$client->writeTuples(
+    store: 'store-id',
+    model: 'model-id',
+    writes: $writes,
+    deletes: $deletes
+);
+/
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L628)
 
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$store` | [StoreInterface](Models-StoreInterface) | string | The store to modify |
-| `$model` | [AuthorizationModelInterface](Models-AuthorizationModelInterface) | string | The authorization model to use |
-| `$writes` | ?[TupleKeysInterface](Models/Collections-TupleKeysInterface) | Tuples to write (create or update) |
-| `$deletes` | ?[TupleKeysInterface](Models/Collections-TupleKeysInterface) | Tuples to delete |
+
+| Name                   | Type                                                                                   | Description                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `$store`               | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store to modify                                              |
+| `$model`               | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The authorization model to use                                   |
+| `$writes`              | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Tuples to write (create or update)                               |
+| `$deletes`             | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Tuples to delete                                                 |
+| `$transactional`       | `bool`                                                                                 | Whether to use transactional mode (default: true)                |
+| `$maxParallelRequests` | `int`                                                                                  | Maximum concurrent requests (non-transactional only, default: 1) |
+| `$maxTuplesPerChunk`   | `int`                                                                                  | Maximum tuples per chunk (non-transactional only, default: 100)  |
+| `$maxRetries`          | `int`                                                                                  | Maximum retry attempts (non-transactional only, default: 0)      |
+| `$retryDelaySeconds`   | `float`                                                                                | Retry delay in seconds (non-transactional only, default: 1.0)    |
+| `$stopOnFirstError`    | `bool`                                                                                 | Stop on first error (non-transactional only, default: false)     |
 
 #### Returns
-[ResultInterface](Results-ResultInterface)
- The result of the tuple write request
 
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains WriteTuplesResponseInterface, Failure contains Throwable
+
+### List Operations
+
+#### getAuthorizationModel
+
+```php
+public function getAuthorizationModel(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\AuthorizationModelInterface|string $model,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
+```
+
+Retrieves an authorization model by ID.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L314)
+
+#### Parameters
+
+| Name     | Type                                                                                   | Description                    |
+| -------- | -------------------------------------------------------------------------------------- | ------------------------------ |
+| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store containing the model |
+| `$model` | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model to retrieve          |
+
+#### Returns
+
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains GetAuthorizationModelResponseInterface, Failure contains Throwable
+
+#### getLanguage
+
+```php
+public function getLanguage(): string
+
+```
+
+Get the configured language for i18n translations.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L335)
+
+#### Returns
+
+`string` — The configured language code
+
+#### getLastRequest
+
+```php
+public function getLastRequest(): ?Psr\Http\Message\RequestInterface
+
+```
+
+Retrieves the last HTTP request made by the client.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L346)
+
+#### Returns
+
+`Psr\Http\Message\RequestInterface` &#124; `null`
+
+#### getLastResponse
+
+```php
+public function getLastResponse(): ?Psr\Http\Message\ResponseInterface
+
+```
+
+Retrieves the last HTTP response received by the client.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L359)
+
+#### Returns
+
+`Psr\Http\Message\ResponseInterface` &#124; `null`
+
+#### getStore
+
+```php
+public function getStore(
+    OpenFGA\Models\StoreInterface|string $store,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
+```
+
+Retrieves store details by ID.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L372)
+
+#### Parameters
+
+| Name     | Type                                                         | Description           |
+| -------- | ------------------------------------------------------------ | --------------------- |
+| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to retrieve |
+
+#### Returns
+
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains GetStoreResponseInterface, Failure contains Throwable
+
+#### listAuthorizationModels
+
+```php
+public function listAuthorizationModels(
+    OpenFGA\Models\StoreInterface|string $store,
+    ?string $continuationToken = NULL,
+    ?int $pageSize = NULL,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
+```
+
+Lists authorization models in a store with pagination.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L391)
+
+#### Parameters
+
+| Name                 | Type                                                         | Description                        |
+| -------------------- | ------------------------------------------------------------ | ---------------------------------- |
+| `$store`             | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to list models from      |
+| `$continuationToken` | `string` &#124; `null`                                       | Token for pagination               |
+| `$pageSize`          | `int` &#124; `null`                                          | Maximum number of models to return |
+
+#### Returns
+
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListAuthorizationModelsResponseInterface, Failure contains Throwable
+
+#### listObjects
+
+```php
+public function listObjects(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\AuthorizationModelInterface|string $model,
+    string $type,
+    string $relation,
+    string $user,
+    ?object $context = NULL,
+    ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL,
+    ?OpenFGA\Models\Enums\Consistency $consistency = NULL,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
+```
+
+Lists objects that have a specific relationship with a user.
+
+**List all documents a user can view:**
+
+```php
+$result = $client->listObjects(
+    store: 'store-id',
+    model: 'model-id',
+    type: 'document',
+    relation: 'viewer',
+    user: 'user:anne'
+);
+
+if ($result->success()) {
+    $objects = $result->value()->getObjects();
+    echo "Anne can view " . count($objects) . " documents:\n";
+    foreach ($objects as $object) {
+        echo "- {$object}\n";
+    }
+}
+
+```
+
+**List objects with contextual evaluation:**
+
+```php
+// Check what documents anne can edit, considering her team membership
+$contextualTuples = new TupleKeys([
+    new TupleKey('user:anne', 'member', 'team:engineering')
+]);
+
+$result = $client->listObjects(
+    store: 'store-id',
+    model: 'model-id',
+    type: 'document',
+    relation: 'editor',
+    user: 'user:anne',
+    contextualTuples: $contextualTuples
+);
+/
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L413)
+
+#### Parameters
+
+| Name                | Type                                                                                   | Description                                 |
+| ------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store to query                          |
+| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The authorization model to use              |
+| `$type`             | `string`                                                                               | The type of objects to list                 |
+| `$relation`         | `string`                                                                               | The relationship to check                   |
+| `$user`             | `string`                                                                               | The user to check relationships for         |
+| `$context`          | `object` &#124; `null`                                                                 | Additional context for evaluation           |
+| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
+| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
+
+#### Returns
+
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListObjectsResponseInterface, Failure contains Throwable
+
+#### listStores
+
+```php
+public function listStores(
+    ?string $continuationToken = NULL,
+    ?int $pageSize = NULL,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
+```
+
+Lists all stores with pagination.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L445)
+
+#### Parameters
+
+| Name                 | Type                   | Description                        |
+| -------------------- | ---------------------- | ---------------------------------- |
+| `$continuationToken` | `string` &#124; `null` | Token for pagination               |
+| `$pageSize`          | `int` &#124; `null`    | Maximum number of stores to return |
+
+#### Returns
+
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListStoresResponseInterface, Failure contains Throwable
+
+#### listTupleChanges
+
+```php
+public function listTupleChanges(
+    OpenFGA\Models\StoreInterface|string $store,
+    ?string $continuationToken = NULL,
+    ?int $pageSize = NULL,
+    ?string $type = NULL,
+    ?DateTimeImmutable $startTime = NULL,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
+```
+
+Lists changes to relationship tuples in a store.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L466)
+
+#### Parameters
+
+| Name                 | Type                                                         | Description                                            |
+| -------------------- | ------------------------------------------------------------ | ------------------------------------------------------ |
+| `$store`             | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to list changes for                          |
+| `$continuationToken` | `string` &#124; `null`                                       | Token for pagination                                   |
+| `$pageSize`          | `int` &#124; `null`                                          | Maximum number of changes to return                    |
+| `$type`              | `string` &#124; `null`                                       | Filter changes by type                                 |
+| `$startTime`         | `DateTimeImmutable` &#124; `null`                            | Only include changes at or after this time (inclusive) |
+
+#### Returns
+
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListTupleChangesResponseInterface, Failure contains Throwable
+
+#### listUsers
+
+```php
+public function listUsers(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\AuthorizationModelInterface|string $model,
+    string $object,
+    string $relation,
+    OpenFGA\Models\Collections\UserTypeFiltersInterface $userFilters,
+    ?object $context = NULL,
+    ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL,
+    ?OpenFGA\Models\Enums\Consistency $consistency = NULL,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
+```
+
+Lists users that have a specific relationship with an object.
+
+**List all users who can view a document:**
+
+```php
+$userFilters = new UserTypeFilters([
+    new UserTypeFilter('user') // Only include direct users, not groups
+]);
+
+$result = $client->listUsers(
+    store: 'store-id',
+    model: 'model-id',
+    object: 'document:budget',
+    relation: 'viewer',
+    userFilters: $userFilters
+);
+
+if ($result->success()) {
+    $users = $result->value()->getUsers();
+    echo "Users who can view the budget document:\n";
+    foreach ($users as $user) {
+        echo "- {$user}\n";
+    }
+}
+
+```
+
+**Find both users and groups with access:**
+
+```php
+$userFilters = new UserTypeFilters([
+    new UserTypeFilter('user'),
+    new UserTypeFilter('group')
+]);
+
+$result = $client->listUsers(
+    store: 'store-id',
+    model: 'model-id',
+    object: 'document:sensitive',
+    relation: 'editor',
+    userFilters: $userFilters
+);
+/
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L492)
+
+#### Parameters
+
+| Name                | Type                                                                                   | Description                                 |
+| ------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store to query                          |
+| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The authorization model to use              |
+| `$object`           | `string`                                                                               | The object to check relationships for       |
+| `$relation`         | `string`                                                                               | The relationship to check                   |
+| `$userFilters`      | [`UserTypeFiltersInterface`](Models/Collections-UserTypeFiltersInterface)           | Filters for user types to include           |
+| `$context`          | `object` &#124; `null`                                                                 | Additional context for evaluation           |
+| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
+| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
+
+#### Returns
+
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListUsersResponseInterface, Failure contains Throwable
+
+#### streamedListObjects
+
+```php
+public function streamedListObjects(
+    OpenFGA\Models\StoreInterface|string $store,
+    OpenFGA\Models\AuthorizationModelInterface|string $model,
+    string $type,
+    string $relation,
+    string $user,
+    ?object $context = NULL,
+    ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL,
+    ?OpenFGA\Models\Enums\Consistency $consistency = NULL,
+): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
+```
+
+Streams objects that a user has a specific relationship with. Returns all objects of a given type that the specified user has a relationship with, using a streaming response for memory-efficient processing of large result sets. This is ideal for handling thousands of objects without loading them all into memory.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L572)
+
+#### Parameters
+
+| Name                | Type                                                                                   | Description                                 |
+| ------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store to query                          |
+| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The authorization model to use              |
+| `$type`             | `string`                                                                               | The object type to find                     |
+| `$relation`         | `string`                                                                               | The relationship to check                   |
+| `$user`             | `string`                                                                               | The user to check relationships for         |
+| `$context`          | `object` &#124; `null`                                                                 | Additional context for evaluation           |
+| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
+| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
+
+#### Returns
+
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains Generator&lt;StreamedListObjectsResponseInterface&gt;, Failure contains Throwable
+
+### Utility
+
+#### assertLastRequest
+
+```php
+public function assertLastRequest(): Psr\Http\Message\RequestInterface
+
+```
+
+Retrieves the last HTTP request made by the client.
+
+**Accessing the last request for debugging:**
+
+```php
+$result = $client->check(
+    store: 'store-id',
+    model: 'model-id',
+    tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget')
+);
+
+$lastRequest = $client->assertLastRequest();
+
+echo "Method: " . $lastRequest->getMethod();
+echo "URL: " . $lastRequest->getUri();
+echo "Headers: " . json_encode($lastRequest->getHeaders());
+/
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L117)
+
+#### Returns
+
+`Psr\Http\Message\RequestInterface` — The last request
+
+### Other
+
+#### dsl
+
+```php
+public function dsl(string $dsl): OpenFGA\Results\FailureInterface|OpenFGA\Results\SuccessInterface
+
+```
+
+Parses a DSL string and returns an AuthorizationModel. The Domain Specific Language (DSL) provides a human-readable way to define authorization models using intuitive syntax for relationships and permissions. This method converts DSL text into a structured authorization model object.
+
+**Parse a complete authorization model from DSL:**
+
+```php
+$dsl = '
+    model
+      schema 1.1
+
+    type user
+
+    type organization
+      relations
+        define member: [user]
+
+    type document
+      relations
+        define owner: [user]
+        define editor: [user, organization#member] or owner
+        define viewer: [user, organization#member] or editor
+';
+
+$result = $client->dsl($dsl);
+
+if ($result->success()) {
+    $authModel = $result->value();
+    echo "Parsed model with " . count($authModel->getTypeDefinitions()) . " types";
+}
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L248)
+
+#### Parameters
+
+| Name   | Type     | Description             |
+| ------ | -------- | ----------------------- |
+| `$dsl` | `string` | The DSL string to parse |
+
+#### Returns
+
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains AuthorizationModelInterface, Failure contains Throwable

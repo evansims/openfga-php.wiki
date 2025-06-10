@@ -1,31 +1,51 @@
 
+Response confirming successful deletion of a store. This response is returned when a store has been successfully deleted from the OpenFGA service. The response contains no additional data as the store has been permanently removed.
 
 ## Namespace
+
 `OpenFGA\Responses`
 
+## Source
+
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-DeleteStoreResponse.php)
+
 ## Implements
-* [DeleteStoreResponseInterface](Responses-DeleteStoreResponseInterface)
-* [ResponseInterface](Responses-ResponseInterface)
 
+* [`DeleteStoreResponseInterface`](DeleteStoreResponseInterface)
+* [`ResponseInterface`](ResponseInterface)
 
+## Related Classes
+
+* [DeleteStoreResponseInterface](Responses-DeleteStoreResponseInterface) (interface)
+* [DeleteStoreRequest](Requests-DeleteStoreRequest) (request)
 
 ## Methods
-### fromResponse
 
-*<small>Implements Responses\DeleteStoreResponseInterface</small>*  
+#### fromResponse
+
+*<small>Implements Responses\DeleteStoreResponseInterface</small>*
 
 ```php
-public function fromResponse(Psr\Http\Message\ResponseInterface $response, Psr\Http\Message\RequestInterface $request, OpenFGA\Schema\SchemaValidator $validator): self
+public function fromResponse(
+    HttpResponseInterface $response,
+    HttpRequestInterface $request,
+    SchemaValidator $validator,
+): static
+
 ```
 
+Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
 #### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$response` | Psr\Http\Message\ResponseInterface |  |
-| `$request` | Psr\Http\Message\RequestInterface |  |
-| `$validator` | [SchemaValidator](Schema-SchemaValidator) |  |
+
+| Name         | Type                    | Description                                               |
+| ------------ | ----------------------- | --------------------------------------------------------- |
+| `$response`  | `HttpResponseInterface` | The raw HTTP response from the OpenFGA API                |
+| `$request`   | `HttpRequestInterface`  | The original HTTP request that generated this response    |
+| `$validator` | `SchemaValidator`       | Schema validator for parsing and validating response data |
 
 #### Returns
-self
 
+`static` — The parsed and validated response instance containing the API response data

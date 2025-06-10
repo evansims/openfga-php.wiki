@@ -1,0 +1,22 @@
+
+[API Documentation](..-README) > Authentication
+
+Authentication providers and token management for OpenFGA API access.
+
+**Total Components:** 5
+
+## Interfaces
+
+| Name | Description |
+|------|-------------|
+| [`AccessTokenInterface`](.-AccessTokenInterface) | Represents an access token for OpenFGA API authentication. Access tokens are credentials used to ... |
+| [`AuthenticationInterface`](.-AuthenticationInterface) | Interface for OpenFGA authentication strategies. This interface defines the contract for differen... |
+
+## Classes
+
+| Name | Description |
+|------|-------------|
+| [`AccessToken`](.-AccessToken) | Immutable access token implementation for OpenFGA API authentication. This class represents an OA... |
+| [`ClientCredentialAuthentication`](.-ClientCredentialAuthentication) | OAuth 2.0 Client Credentials authentication strategy for OpenFGA client. This authentication stra... |
+| [`TokenAuthentication`](.-TokenAuthentication) | Token-based authentication strategy for OpenFGA client. This authentication strategy uses a pre-s... |
+

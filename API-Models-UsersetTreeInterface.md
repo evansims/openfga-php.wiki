@@ -1,36 +1,53 @@
 
+Defines a tree structure for representing complex userset operations. UsersetTree provides a hierarchical representation of authorization evaluation logic, where each node can contain unions, intersections, differences, computed usersets, or tuple-to-userset operations. This tree structure enables OpenFGA to represent and evaluate sophisticated authorization patterns efficiently. Use this interface when working with authorization evaluation trees returned by expand operations or when implementing custom authorization logic that needs to traverse userset structures.
 
 ## Namespace
+
 `OpenFGA\Models`
 
+## Source
+
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeInterface.php)
+
 ## Implements
-* [ModelInterface](Models-ModelInterface)
-* JsonSerializable
 
+* [`ModelInterface`](ModelInterface)
+* `JsonSerializable`
 
+## Related Classes
+
+* [UsersetTree](Models-UsersetTree) (implementation)
 
 ## Methods
-### getRoot
 
+### List Operations
 
-```php
-public function getRoot(): OpenFGA\Models\NodeInterface
-```
-
-
-
-#### Returns
-[NodeInterface](Models-NodeInterface)
-
-### jsonSerialize
-
+#### getRoot
 
 ```php
-public function jsonSerialize(): array
+public function getRoot(): NodeInterface
+
 ```
 
+Get the root node of the userset tree structure. This returns the top-level node that represents the entry point for userset expansion. The tree structure allows for complex authorization logic including unions, intersections, and difference operations.
 
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeInterface.php#L33)
 
 #### Returns
-array
 
+[`NodeInterface`](NodeInterface) — The root node of the userset tree
+
+### Other
+
+#### jsonSerialize
+
+```php
+public function jsonSerialize(): array<string, mixed>
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeInterface.php#L39)
+
+#### Returns
+
+`array&lt;`string`, `mixed`&gt;`

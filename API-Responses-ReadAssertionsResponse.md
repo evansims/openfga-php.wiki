@@ -1,68 +1,104 @@
 
+Response containing test assertions associated with an authorization model. This response provides access to test assertions that validate authorization model behavior. These assertions define expected outcomes for specific authorization scenarios and help ensure model correctness.
 
 ## Namespace
+
 `OpenFGA\Responses`
 
+## Source
+
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadAssertionsResponse.php)
+
 ## Implements
-* [ReadAssertionsResponseInterface](Responses-ReadAssertionsResponseInterface)
-* [ResponseInterface](Responses-ResponseInterface)
 
+* [`ReadAssertionsResponseInterface`](ReadAssertionsResponseInterface)
+* [`ResponseInterface`](ResponseInterface)
 
+## Related Classes
+
+* [ReadAssertionsResponseInterface](Responses-ReadAssertionsResponseInterface) (interface)
+* [ReadAssertionsRequest](Requests-ReadAssertionsRequest) (request)
 
 ## Methods
-### fromResponse
 
-*<small>Implements Responses\ReadAssertionsResponseInterface</small>*  
+### List Operations
 
-```php
-public function fromResponse(Psr\Http\Message\ResponseInterface $response, Psr\Http\Message\RequestInterface $request, OpenFGA\Schema\SchemaValidator $validator): self
-```
-
-
-#### Parameters
-| Name | Type | Description |
-|------|------|-------------|
-| `$response` | Psr\Http\Message\ResponseInterface |  |
-| `$request` | Psr\Http\Message\RequestInterface |  |
-| `$validator` | [SchemaValidator](Schema-SchemaValidator) |  |
-
-#### Returns
-self
-
-### getAssertions
-
+#### getAssertions
 
 ```php
 public function getAssertions(): ?OpenFGA\Models\Collections\AssertionsInterface
+
 ```
 
+Get the collection of assertions from the authorization model. Returns a type-safe collection containing the assertion objects associated with the authorization model. Each assertion defines a test case with expected permission check results for validating model behavior.
 
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadAssertionsResponse.php#L95)
 
 #### Returns
-?[AssertionsInterface](Models/Collections-AssertionsInterface)
 
-### getModel
+[`AssertionsInterface`](Models/Collections-AssertionsInterface) &#124; `null` — The collection of assertions, or null if no assertions are defined
 
+#### getModel
 
 ```php
 public function getModel(): string
+
 ```
 
+Get the authorization model identifier for these assertions. Returns the unique identifier of the authorization model that contains these assertions. This ties the assertions to a specific model version for validation and testing purposes.
 
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadAssertionsResponse.php#L104)
 
 #### Returns
-string
 
-### schema
+`string` — The authorization model identifier
 
-*<small>Implements Responses\ReadAssertionsResponseInterface</small>*  
+### Model Management
+
+#### schema
+
+*<small>Implements Responses\ReadAssertionsResponseInterface</small>*
 
 ```php
-public function schema(): OpenFGA\Schema\SchemaInterface
+public function schema(): SchemaInterface
+
 ```
 
+Get the schema definition for this response. Returns the schema that defines the structure and validation rules for assertions reading response data, ensuring consistent parsing and validation of API responses.
 
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadAssertionsResponseInterface.php#L34)
 
 #### Returns
-[SchemaInterface](Schema-SchemaInterface)
 
+`SchemaInterface` — The schema definition for response validation
+
+### Other
+
+#### fromResponse
+
+*<small>Implements Responses\ReadAssertionsResponseInterface</small>*
+
+```php
+public function fromResponse(
+    HttpResponseInterface $response,
+    HttpRequestInterface $request,
+    SchemaValidator $validator,
+): static
+
+```
+
+Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+
+#### Parameters
+
+| Name         | Type                    | Description                                               |
+| ------------ | ----------------------- | --------------------------------------------------------- |
+| `$response`  | `HttpResponseInterface` | The raw HTTP response from the OpenFGA API                |
+| `$request`   | `HttpRequestInterface`  | The original HTTP request that generated this response    |
+| `$validator` | `SchemaValidator`       | Schema validator for parsing and validating response data |
+
+#### Returns
+
+`static` — The parsed and validated response instance containing the API response data

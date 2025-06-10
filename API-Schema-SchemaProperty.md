@@ -1,8 +1,0 @@
-
-
-## Namespace
-`OpenFGA\Schema`
-
-
-
-
