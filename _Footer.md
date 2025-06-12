@@ -9,7 +9,7 @@
 ## Developer Resources
 
 - **[📖 Complete API Reference](API-Client)** - Full class and method documentation
-- **[🚀 Quick Start Examples](Introduction#quick-start)** - Get up and running in minutes  
+- **[🚀 Quick Start Examples](Introduction#quick-start)** - Get up and running in minutes
 - **[🔧 Helper Functions](Introduction#helper-functions)** - Convenient shortcuts for common operations
 - **[🧪 Testing Guide](Integration#testing)** - Unit testing with the SDK
 - **[📊 Performance Guide](Concurrency)** - Optimize for high-scale applications
@@ -30,4 +30,4 @@
 
 ---
 
-*OpenFGA PHP SDK • [MIT License](https://github.com/evansims/openfga-php/blob/main/LICENSE) • Version: `composer show evansims/openfga-php | grep 'versions'`*
+*OpenFGA PHP SDK • [Apache 2.0 License](https://github.com/evansims/openfga-php/blob/main/LICENSE) • Version: `composer show evansims/openfga-php | grep 'versions'`*
