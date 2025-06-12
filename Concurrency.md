@@ -32,7 +32,6 @@ With this setup established, the examples below focus on the concurrency feature
 - [Performance Optimization](#performance-optimization)
 - [Monitoring and Debugging](#monitoring-and-debugging)
 - [Best Practices](#best-practices)
-- [Next Steps](#next-steps)
 
 ## Quick Start
 
@@ -485,7 +484,7 @@ class BatchMetrics {
     }
 }
 
-// Use metrics to compare strategies  
+// Use metrics to compare strategies
 $metrics = BatchMetrics::track($client, $storeId, $modelId, $tuplesToWrite, ['parallelism' => 10]);
 echo "Throughput: {$metrics['throughput']} tuples/sec\n";
 echo "Memory usage: {$metrics['memory_mb']} MB\n";
@@ -627,12 +626,3 @@ class BatchCircuitBreaker {
     }
 }
 ```
-
-## Next Steps
-
-- Review the [Non-Transactional Writes Example](../examples/non-transactional-writes-example.php) for detailed parallel processing patterns
-- Explore [Integration Tests](../tests/Integration-BatchTuplesIntegrationTest.php) for advanced usage patterns
-- Check out [Observability Guide](Observability) for monitoring concurrent operations
-- Read about [Error Handling](Results) for comprehensive failure management
-
-With these concurrency features, you can scale your authorization system to handle millions of relationships efficiently while maintaining reliability and performance.
