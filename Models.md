@@ -323,7 +323,7 @@ $newModelId = $client->createAuthorizationModel(/*...*/)
 
 ### "My permissions aren't working as expected"
 
-- Use the [expand query](Queries.md#expand-relationships-debugging) to see the permission tree
+- Use the [expand query](Queries#expand-relationships-debugging) to see the permission tree
 - Check if you're using the correct model ID in your checks
 - Verify your authorization model DSL syntax
 
@@ -337,7 +337,7 @@ $newModelId = $client->createAuthorizationModel(/*...*/)
 
 - Verify relationships are written correctly as tuples
 - Check if you're querying with the right object/relation names
-- Use [read tuples](Tuples.md#reading-existing-permissions) to see what permissions exist
+- Use [read tuples](Tuples#reading-existing-permissions) to see what permissions exist
 
 ## What's next
 
