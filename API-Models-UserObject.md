@@ -1,5 +1,5 @@
 
-Represents a specific user object with type and identifier. A UserObject provides a structured way to represent users in your authorization system with both a type (like &quot;user&quot;, &quot;service&quot;, &quot;bot&quot;) and a unique identifier. This allows for clear categorization of different kinds of entities that can have permissions in your system. Use this when you need to represent users in a structured format rather than simple string identifiers.
+Represents a specific user object with type and identifier. A UserObject provides a structured way to represent users in your authorization system with both a type (like &quot;user,&quot; &quot;service,&quot; &quot;bot&quot;) and a unique identifier. This allows for clear categorization of different kinds of entities that can have permissions in your system. Use this when you need to represent users in a structured format rather than simple string identifiers.
 
 ## Namespace
 
@@ -52,7 +52,7 @@ public function getType(): string
 
 ```
 
-Get the type of the user object. The type defines the category or class of the object (e.g., &#039;user&#039;, &#039;group&#039;, &#039;organization&#039;) and must be defined in the authorization model.
+Get the type of the user object. The type defines the category or class of the object (for example &#039;user&#039;, &#039;group&#039;, &#039;organization&#039;) and must be defined in the authorization model.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObject.php#L78)
 
