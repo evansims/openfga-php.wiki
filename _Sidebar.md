@@ -11,6 +11,7 @@
 - **[Assertions](Assertions)**
 
 ## Features
+- **[Helper Functions](Helpers)**
 - **[Concurrency](Concurrency)**
 - **[Exceptions](Exceptions)**
 - **[Integration](Integration)**
