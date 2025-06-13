@@ -22,7 +22,7 @@
 
 ### Core
 - **[Client](API-Client)**
-- **[Client Interface](API-ClientInterface)**
+- **[i18n Messages](API-Messages)**
 
 ### Authentication
 - **[Access Token](API-Authentication-AccessToken)**
