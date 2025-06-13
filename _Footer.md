@@ -8,7 +8,7 @@
 
 ## Developer Resources
 
-- **[API Reference](API-Client)** - Full class and method documentation
+- **[API Reference](API-README)** - Full class and method documentation
 - **[Quickstart Examples](Introduction#build-your-first-authorization-system)** - Get up and running in minutes
 - **[Helpers](Introduction#helper-functions)** - Convenient shortcuts for common operations
 - **[Testing Guide](Integration#testing)** - Unit testing with the SDK

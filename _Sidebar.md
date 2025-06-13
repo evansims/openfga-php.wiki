@@ -36,11 +36,11 @@
 - **[User](API-Models-User)**
 - **[Assertion](API-Models-Assertion)**
 - **[Condition](API-Models-Condition)**
-- **[All Models →](API-Models-README)**
+- **[Browse Models →](API-Models-README)**
 
 ### Requests & Responses
-- **[Requests →](API-Requests)**
-- **[Responses →](API-Responses)**
+- **[Requests →](API-Requests-README)**
+- **[Responses →](API-Responses-README)**
 
 ### Schema & Validation
 - **[Schema](API-Schema-Schema)**
