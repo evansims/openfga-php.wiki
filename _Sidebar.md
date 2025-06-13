@@ -20,13 +20,15 @@
 
 ## API Reference
 
-### SDK
-- **[Client](API-Client)**
-- **[i18n](API-Messages)**
+- **[SDK Client](API-Client)**
+- **[Results Pattern](API-Results-README)**
+- **[i18n Messages](API-Messages)**
+- **[DSL Transformer](API-Language-DslTransformer)**
 
 ### Authentication
 - **[Access Token](API-Authentication-AccessToken)**
 - **[Client Credentials](API-Authentication-ClientCredentialAuthentication)**
+- **[More Authentication …](API-Authentication-README)**
 
 ### Events
 - **[Event Dispatcher](API-Events-EventDispatcher)**
@@ -34,6 +36,7 @@
 - **[HTTP Response Received Event](API-Events-HttpResponseReceivedEvent)**
 - **[Operation Started Event](API-Events-OperationStartedEvent)**
 - **[Operation Completed Event](API-Events-OperationCompletedEvent)**
+- **[More Events …](API-Events-README)**
 
 ### Exceptions
 - **[Authentication Exception](API-Exceptions-AuthenticationException)**
@@ -41,6 +44,7 @@
 - **[Configuration Exception](API-Exceptions-ConfigurationException)**
 - **[Network Exception](API-Exceptions-NetworkException)**
 - **[Serialization Exception](API-Exceptions-SerializationException)**
+- **[More Exceptions …](API-Exceptions-README)**
 
 ### Integration
 - **[Service Provider](API-Integration-ServiceProvider)**
@@ -53,17 +57,22 @@
 - **[User](API-Models-User)**
 - **[Assertion](API-Models-Assertion)**
 - **[Condition](API-Models-Condition)**
-- **[Browse Models →](API-Models-README)**
+- **[More Models …](API-Models-README)**
 
-### Network
+### Networking & Concurrency
 - **[Request Manager](API-Network-RequestManager)**
 - **[Request Context](API-Network-RequestContext)**
 - **[Circuit Breaker](API-Network-CircuitBreaker)**
 - **[Parallel Task Executor](API-Network-ParallelTaskExecutor)**
 - **[Fiber Concurrent Executor](API-Network-FiberConcurrentExecutor)**
 - **[Simple Concurrent Executor](API-Network-SimpleConcurrentExecutor)**
-- **[RetryHandler](API-Network-RetryHandler)**
+- **[Retry Handler](API-Network-RetryHandler)**
 - **[Exponential Backoff Retry Strategy](API-Network-ExponetialBackoffRetryStrategy)**
+- **[More Networking …](API-Network-README)**
+
+### Observability
+- **[Telemetry Factory](API-Observability-TelemetryFactory)**
+- **[OpenTelemetry Provider](API-Observability-OpenTelemetryProvider)**
 
 ### Requests & Responses
 - **[Requests →](API-Requests-README)**
@@ -72,14 +81,7 @@
 ### Schema & Validation
 - **[Schema](API-Schema-Schema)**
 - **[Schema Validator](API-Schema-SchemaValidator)**
-- **[Browse Schema →](API-Schema)**
-
-### Language Support
-- **[DSL Transformer](API-Language-DslTransformer)**
-
-### Results & Exceptions
-- **[Results →](API-Results)**
-- **[Exceptions →](API-Exceptions)**
+- **[More Schema …](API-Schema)**
 
 ---
 
