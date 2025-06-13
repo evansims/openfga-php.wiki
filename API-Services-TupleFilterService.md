@@ -1,3 +1,4 @@
+# TupleFilterService
 
 Default implementation of TupleFilterServiceInterface. Provides efficient duplicate filtering for tuple operations using hash-based lookups to ensure O(n) complexity.
 

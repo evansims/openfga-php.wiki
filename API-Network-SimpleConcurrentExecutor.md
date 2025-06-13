@@ -1,3 +1,4 @@
+# SimpleConcurrentExecutor
 
 Simple concurrent executor implementation. This implementation provides a fallback for environments without Fiber support. It executes tasks sequentially while maintaining the same interface as the fiber-based implementation.
 

@@ -1,3 +1,4 @@
+# AuthorizationModels
 
 Collection implementation for OpenFGA authorization model objects. This class provides a concrete implementation for managing collections of authorization model objects. Authorization models define the relationship structure, permissions, and conditions within an OpenFGA store, serving as the schema for authorization decisions.
 

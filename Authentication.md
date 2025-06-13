@@ -1,3 +1,4 @@
+# Authentication
 
 Most OpenFGA servers require authentication, especially in production. This guide shows you how to configure authentication for different environments and use cases.
 

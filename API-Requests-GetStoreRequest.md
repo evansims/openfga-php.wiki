@@ -1,3 +1,4 @@
+# GetStoreRequest
 
 Request for retrieving store information by its ID. This request fetches the details of a specific store, including its name and metadata. It&#039;s useful for store management, displaying store information, and validating store existence before performing operations.
 

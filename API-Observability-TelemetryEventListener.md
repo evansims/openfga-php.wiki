@@ -1,3 +1,4 @@
+# TelemetryEventListener
 
 Event listener that forwards domain events to the telemetry provider. This decouples business logic from telemetry by using events to communicate what happened without the business logic needing to know about telemetry.
 

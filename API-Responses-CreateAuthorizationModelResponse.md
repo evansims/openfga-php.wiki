@@ -1,3 +1,4 @@
+# CreateAuthorizationModelResponse
 
 Response confirming successful creation of a new authorization model. This response provides the unique identifier of the newly created authorization model, which can be used for subsequent operations like checks, expansions, and model management activities.
 

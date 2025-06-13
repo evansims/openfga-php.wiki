@@ -1,3 +1,4 @@
+# RequestManagerFactory
 
 Factory for creating RequestManager instances. This factory encapsulates the creation of RequestManager instances with the appropriate configuration for different use cases (normal requests vs batch operations).
 

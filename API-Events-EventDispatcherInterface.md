@@ -1,3 +1,4 @@
+# EventDispatcherInterface
 
 Event dispatcher interface for handling domain events. The event dispatcher decouples event publishers from subscribers, allowing for flexible event handling and observability without tight coupling between business logic and infrastructure concerns.
 

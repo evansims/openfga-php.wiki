@@ -1,3 +1,4 @@
+# EventDispatcher
 
 Simple event dispatcher implementation. Manages event listeners and dispatches events to registered handlers. Supports event propagation control for stoppable events.
 

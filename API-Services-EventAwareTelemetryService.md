@@ -1,3 +1,4 @@
+# EventAwareTelemetryService
 
 Event-aware telemetry service that emits domain events. This service extends the base TelemetryService functionality by emitting domain events for operation lifecycle, enabling decoupled observability.
 

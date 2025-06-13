@@ -1,3 +1,4 @@
+# Models
 
 Authorization models are your permission blueprint. They define what types of things exist in your system and how they relate to each other. Think database schema, but for permissions.
 
