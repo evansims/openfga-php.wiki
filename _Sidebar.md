@@ -20,15 +20,14 @@
 
 ## API Reference
 
-### Core
+### SDK
 - **[Client](API-Client)**
-- **[i18n Messages](API-Messages)**
+- **[i18n](API-Messages)**
 
 ### Authentication
 - **[Access Token](API-Authentication-AccessToken)**
-- **[Client Credentials](API-Authentication-ClientCredentialAuthentication)**
-- **[Authentication Interface](API-Authentication-AuthenticationInterface)**
-- **[Access Token Interface](API-Authentication-AccessTokenInterface)**
+- **[Client Credentials Authentication](API-Authentication-ClientCredentialAuthentication)**
+- **[Token Authentication](API-Authentication-TokenAuthentication)**
 
 ### Models
 - **[Authorization Model](API-Models-AuthorizationModel)**
