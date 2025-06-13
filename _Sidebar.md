@@ -26,8 +26,7 @@
 
 ### Authentication
 - **[Access Token](API-Authentication-AccessToken)**
-- **[Client Credentials Authentication](API-Authentication-ClientCredentialAuthentication)**
-- **[Token Authentication](API-Authentication-TokenAuthentication)**
+- **[Client Credentials](API-Authentication-ClientCredentialAuthentication)**
 
 ### Models
 - **[Authorization Model](API-Models-AuthorizationModel)**
@@ -37,7 +36,7 @@
 - **[User](API-Models-User)**
 - **[Assertion](API-Models-Assertion)**
 - **[Condition](API-Models-Condition)**
-- **[Browse Collections →](API-Models)**
+- **[All Models →](API-Models-README)**
 
 ### Requests & Responses
 - **[Requests →](API-Requests)**
