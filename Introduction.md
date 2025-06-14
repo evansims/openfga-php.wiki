@@ -1,4 +1,3 @@
-
 Build your first authorization system in under 10 minutes. You'll install the SDK, connect to OpenFGA, and check your first permission.
 
 ## Prerequisites
@@ -6,16 +5,8 @@ Build your first authorization system in under 10 minutes. You'll install the SD
 **Required:**
 
 - PHP 8.3+ and Composer
-- An OpenFGA server (local or remote)
-
-**HTTP Libraries (auto-detected):**
-The SDK will automatically discover and use existing PSR-7/17/18 libraries in your project.
-
-If you don't have any compatible libraries installed yet, you can use Guzzle:
-
-```bash
-composer require guzzlehttp/guzzle guzzlehttp/psr7
-```
+- An [OpenFGA](https:/-openfga.dev) server (local or remote)
+- [PSR-7](https://packagist.org/providers/psr-http-message-implementation), [PSR-17](https://packagist.org/providers/psr-http-factory-implementation) and [PSR-18](https://packagist.org/providers/psr-http-client-implementation) implimentations
 
 **Common imports for examples:**
 Most examples in this guide use these imports:
@@ -27,11 +18,21 @@ use OpenFGA\Client;
 use function OpenFGA\{store, dsl, model, tuple, tuples, write, allowed};
 ```
 
-## Start an OpenFGA server
+## Anatomy of Authorization
 
-> **Using a managed service?** Skip this step and use your Auth0 FGA or hosted OpenFGA URL instead.
+Authorization with OpenFGA boils down to three things:
 
-The easiest way is Docker - one command gets you running:
+- A [store](Stores), which acts ike a database for your permissions.
+- An [authorization model](Models), which defines what permissions exist. Like "documents can have viewers and editors."
+- The [relationships](Tuples), which establish specific permissions between users and resources. Like "Alice can view document:readme."
+
+With these, you can query OpenFGA to answer questions like "can Alice edit this document?"
+
+## Quickstart
+
+### 1. Start OpenFGA
+
+The quickeast method is Docker — one command gets you up and running:
 
 ```bash
 docker run -d -p 8080:8080 --name openfga openfga/openfga run
@@ -39,46 +40,36 @@ docker run -d -p 8080:8080 --name openfga openfga/openfga run
 
 Your server is now accessible at `http://localhost:8080`.
 
-## Install the SDK
+### 2. Install the SDK
+
+Use Composer to add the SDK to your application:
 
 ```bash
 composer require evansims/openfga-php
 ```
 
-## Create your first client
+### 3. Integrate the SDK
+
+#### 3.1. Create a Client
+
+Begin integrating the SDK by initialiazing an SDK Client in your application:
 
 ```php
 $client = new Client(url: 'http://localhost:8080');
 ```
 
-That's it. The client automatically discovers your HTTP libraries and handles all the low-level communication.
+In a production environment you'll want [authentication](Authentication) and [error handling](Results).
 
-**For production:** you'll want authentication and better error handling. We'll cover that in [Authentication →](Authentication) and [Results →](Results).
-
-## How authorization works
-
-Every authorization system needs three things:
-
-**1. A store**—Think of this as a database for your permissions. Each application or tenant gets its own store.
-
-**2. A model**—The rules that define what permissions exist. Like "documents can have viewers and editors."
-
-**3. Relationships**—Specific permissions between users and resources. Like "Alice can view document:readme."
-
-Once you have these, you can ask questions like "Can Alice edit this document?" and get instant answers.
-
-## Build your first authorization system
-
-Here's a complete working example that sets up authorization for a document system:
+#### 3.2. Create a Store
 
 ```php
-$client = new Client(url: 'http://localhost:8080');
-
-// 1. Create a store for your app
-$storeId = store($client, 'document-system');
+$storeId = store($client, 'example-document-system');
 echo "Created store: {$storeId}\n";
+```
 
-// 2. Define what permissions exist
+#### 3.3 Define a Model
+
+```php
 $dsl = <<<DSL
 model
   schema 1.1
@@ -92,19 +83,32 @@ type document
 DSL;
 
 $model = dsl($client, $dsl);
-$modelId = model($client, $storeId, $model);
-echo "Created model: {$modelId}\n";
+```
 
-// 3. Grant Alice permission to view the readme
+#### 3.4 Create a Model
+
+```php
+$modelId = model($client, $storeId, $model);
+
+echo "Created model: {$modelId}\n";
+```
+
+#### 3.5 Grant Permission
+
+```php
 write(
     client: $client,
     store: $storeId,
     model: $modelId,
     tuples: tuple('user:alice', 'viewer', 'document:readme')
 );
-echo "Granted alice viewer permission on readme\n";
 
-// 4. Check if Alice can view the document
+echo "Granted alice viewer permission on readme\n";
+```
+
+#### 3.6 Check Permission
+
+```php
 $canView = allowed(
     client: $client,
     store: $storeId,
@@ -115,40 +119,8 @@ $canView = allowed(
 echo $canView ? "✅ Alice can view readme" : "❌ Access denied";
 ```
 
-**Run this example:**
+### 4. **Run the Example**
 
 1. Make sure your OpenFGA server is running
 2. Save the code as `example.php`
 3. Run `php example.php`
-
-You should see confirmation messages and a final "Alice can view readme" success message.
-
-## Helper functions
-
-The example above uses helper functions like `store()`, `dsl()`, `write()`, and `allowed()`. These helpers dramatically simplify common operations:
-
-```php
-// With helpers - clean and readable
-$storeId = store($client, 'my-app');
-write($client, $storeId, $modelId, tuple('user:anne', 'viewer', 'doc:readme'));
-$canView = allowed($client, $storeId, $modelId, tuple('user:anne', 'viewer', 'doc:readme'));
-
-// Without helpers - more verbose
-$response = $client->createStore(name: 'my-app')->unwrap();
-$storeId = $response->getId();
-
-$client->writeTuples(
-    store: $storeId,
-    model: $modelId,
-    writes: new TupleKeys([new TupleKey('user:anne', 'viewer', 'doc:readme')])
-)->unwrap();
-
-$response = $client->check(
-    store: $storeId,
-    model: $modelId,
-    tupleKey: new TupleKey('user:anne', 'viewer', 'doc:readme')
-)->unwrap();
-$canView = $response->getAllowed();
-```
-
-Learn more about all available helpers in the [Helper Functions Guide](Helpers).
