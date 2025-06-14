@@ -1,4 +1,3 @@
-# Assertions
 
 Collection implementation for OpenFGA assertion models.
 

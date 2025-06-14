@@ -1,4 +1,3 @@
-# CreateStoreRequest
 
 Request for creating a new OpenFGA store. Stores provide data isolation for different applications or environments, maintaining separate authorization models, relationship tuples, and providing complete separation from other stores.
 

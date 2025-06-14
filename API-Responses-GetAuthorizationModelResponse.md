@@ -1,4 +1,3 @@
-# GetAuthorizationModelResponse
 
 Response containing a specific authorization model from the store. This response provides the complete authorization model including type definitions, relationships, and conditions. Use this to retrieve and examine the authorization schema that defines how permissions work in your application.
 

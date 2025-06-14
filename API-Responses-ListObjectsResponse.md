@@ -1,4 +1,3 @@
-# ListObjectsResponse
 
 Response containing a list of objects that a user has a specific relationship with. This response provides an array of object identifiers that the specified user has the given relationship with. Use this to discover what resources a user can access in your authorization system.
 

@@ -1,4 +1,3 @@
-# DeleteStoreRequest
 
 Request for permanently deleting a store and all its data. This request removes the entire store, including all authorization models, relationship tuples, and associated metadata. This operation is irreversible and should be used with extreme caution in production environments.
 

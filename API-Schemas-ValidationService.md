@@ -1,4 +1,3 @@
-# ValidationService
 
 Service for validating data against schemas. This service encapsulates validation logic, separating it from object construction concerns in SchemaValidator. It provides validation for both complete data structures and individual properties, with detailed error reporting.
 

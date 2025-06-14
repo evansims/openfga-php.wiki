@@ -1,4 +1,3 @@
-# TypeDefinitionRelations
 
 ## Table of Contents
 

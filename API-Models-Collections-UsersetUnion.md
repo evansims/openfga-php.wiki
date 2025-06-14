@@ -1,4 +1,3 @@
-# UsersetUnion
 
 ## Table of Contents
 

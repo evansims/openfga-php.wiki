@@ -1,4 +1,3 @@
-# TypeDefinitionRelationsInterface
 
 ## Table of Contents
 

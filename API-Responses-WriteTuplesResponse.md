@@ -1,4 +1,3 @@
-# WriteTuplesResponse
 
 Response for tuple writing operations supporting both transactional and non-transactional modes. This response handles results from both transactional writes (all-or-nothing) and non-transactional writes (independent operations with detailed tracking).
 

@@ -1,4 +1,3 @@
-# ListAuthorizationModelsRequest
 
 Request for listing all authorization models in a store. This request retrieves a paginated list of authorization models, including their IDs and metadata. It&#039;s useful for browsing available models, model management interfaces, and selecting models for operations.
 

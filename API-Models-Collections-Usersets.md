@@ -1,4 +1,3 @@
-# Usersets
 
 ## Table of Contents
 

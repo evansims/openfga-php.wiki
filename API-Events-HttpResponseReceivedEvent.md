@@ -1,4 +1,3 @@
-# HttpResponseReceivedEvent
 
 Event fired when an HTTP response is received from the OpenFGA API. This event contains both the request and response for complete telemetry tracking.
 

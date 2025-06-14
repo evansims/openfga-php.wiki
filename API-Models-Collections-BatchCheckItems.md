@@ -1,4 +1,3 @@
-# BatchCheckItems
 
 Collection of batch check items for batch authorization requests. This collection maintains a list of BatchCheckItem objects, each representing a single authorization check to be performed as part of a batch request.
 

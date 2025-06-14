@@ -1,4 +1,3 @@
-# ReadAssertionsResponse
 
 Response containing test assertions associated with an authorization model. This response provides access to test assertions that validate authorization model behavior. These assertions define expected outcomes for specific authorization scenarios and help ensure model correctness.
 

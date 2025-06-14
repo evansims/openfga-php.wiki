@@ -1,4 +1,3 @@
-# ConfigurationException
 
 Configuration-related exception for the OpenFGA SDK. Thrown when configuration errors occur, typically related to missing or invalid PSR HTTP components required for SDK operation. Provides detailed context about the configuration failure and guidance for resolution.
 

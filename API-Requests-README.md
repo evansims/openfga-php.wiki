@@ -1,4 +1,3 @@
-# Requests
 
 [API Documentation](..-README) > Requests
 

@@ -1,4 +1,3 @@
-# Computeds
 
 ## Table of Contents
 

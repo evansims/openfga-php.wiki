@@ -1,4 +1,3 @@
-# AuthorizationModelsInterface
 
 Collection interface for OpenFGA authorization model objects. This interface defines a collection that holds authorization model objects, which define the relationship structure and permissions within an OpenFGA store. Each model contains type definitions, relations, and optionally conditions.
 

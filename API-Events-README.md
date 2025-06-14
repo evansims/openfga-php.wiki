@@ -1,4 +1,3 @@
-# Events
 
 [API Documentation](..-README) > Events
 

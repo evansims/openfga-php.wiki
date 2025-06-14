@@ -1,4 +1,3 @@
-# Exception Handling Guide
 
 This guide explains how to properly handle errors in the OpenFGA PHP SDK using our Result type system and enum-based exceptions.
 

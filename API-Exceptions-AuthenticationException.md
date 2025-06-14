@@ -1,4 +1,3 @@
-# AuthenticationException
 
 Authentication-related exception for the OpenFGA SDK. Thrown when authentication failures occur, such as expired or invalid tokens. Provides detailed context about the authentication failure including the specific error type and any associated HTTP request/response information.
 

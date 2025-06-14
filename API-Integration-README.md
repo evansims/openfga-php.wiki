@@ -1,4 +1,3 @@
-# Integration
 
 [API Documentation](..-README) > Integration
 

@@ -1,4 +1,3 @@
-# BatchCheckItem
 
 Represents a single item in a batch check request. Each batch check item contains a tuple key to check, an optional context, optional contextual tuples, and a correlation ID to map the result back to this specific check.
 

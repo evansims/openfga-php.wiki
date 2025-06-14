@@ -1,4 +1,3 @@
-# NodeInterface
 
 Represents a node in a userset tree structure. Nodes are fundamental building blocks in OpenFGA&#039;s authorization model that represent different types of relationships and operations within the access control evaluation tree.
 

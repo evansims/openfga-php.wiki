@@ -1,4 +1,3 @@
-# TypeDefinitions
 
 Collection implementation for OpenFGA type definition objects. This class provides a concrete implementation for managing collections of type definition objects that specify object types, relations, and metadata within an authorization model. Type definitions are fundamental building blocks that define the schema for authorization relationships.
 

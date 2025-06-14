@@ -1,4 +1,3 @@
-# UserTypeFilters
 
 ## Table of Contents
 

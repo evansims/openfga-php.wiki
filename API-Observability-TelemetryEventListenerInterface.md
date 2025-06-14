@@ -1,4 +1,3 @@
-# TelemetryEventListenerInterface
 
 Interface for event listeners that forward domain events to telemetry providers. This interface defines the contract for handling telemetry-related events throughout the OpenFGA client lifecycle, enabling observability without tightly coupling business logic to telemetry concerns.
 

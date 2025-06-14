@@ -1,4 +1,3 @@
-# CheckRequestInterface
 
 Interface for authorization check request specifications. This interface defines the contract for creating authorization check requests that determine whether a user has a specific relationship with an object. It&#039;s the core interface for implementing permission verification in applications.
 

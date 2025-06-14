@@ -1,4 +1,3 @@
-# NodesInterface
 
 ## Table of Contents
 

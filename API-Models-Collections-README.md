@@ -1,4 +1,3 @@
-# Collections
 
 [API Documentation](..-README) > Models > Collections
 

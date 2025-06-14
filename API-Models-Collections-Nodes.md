@@ -1,4 +1,3 @@
-# Nodes
 
 ## Table of Contents
 
