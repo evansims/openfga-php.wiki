@@ -1,4 +1,4 @@
-# Assertions
+# Testing Your Authorization Model
 
 Think of assertions as unit tests for your permission system. They let you define what should and shouldn't be allowed, then verify your authorization model works correctly before deploying it to production.
 
@@ -199,6 +199,7 @@ Integrate assertion testing into your deployment pipeline to catch permission re
 ### GitHub Actions Example
 
 ```yaml
+# .github/workflows/authorization-tests.yml
 name: Authorization Model Tests
 
 on:
@@ -418,6 +419,7 @@ class AuthorizationModelTest extends TestCase
 ### Docker Compose for Local Testing
 
 ```yaml
+# docker-compose.test.yml
 version: '3.8'
 
 services:

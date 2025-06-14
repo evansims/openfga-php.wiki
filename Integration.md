@@ -1,4 +1,4 @@
-# Integration
+# Framework Integration
 
 Ready to integrate OpenFGA into your existing application? This guide shows you how to add authorization to popular PHP frameworks and patterns.
 
@@ -272,6 +272,7 @@ class DocumentController extends Controller
 Configure OpenFGA as a service in `config/services.yaml`:
 
 ```yaml
+# config/services.yaml
 services:
   OpenFGA\ClientInterface:
     class: OpenFGA\Client

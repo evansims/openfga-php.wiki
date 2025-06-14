@@ -1,4 +1,4 @@
-# Observability
+# OpenTelemetry Observability with the OpenFGA PHP SDK
 
 The OpenFGA PHP SDK includes comprehensive OpenTelemetry support for observability, providing distributed tracing, metrics collection, and telemetry data to help you monitor, debug, and optimize your authorization workflows. Whether you're troubleshooting performance issues or gaining insights into your application's authorization patterns, the SDK's telemetry features give you the visibility you need.
 
@@ -235,6 +235,7 @@ $client = new Client(
 For local development with Jaeger:
 
 ```bash
+# Start Jaeger with Docker
 docker run -d --name jaeger \
   -p 16686:16686 \
   -p 14250:14250 \
@@ -420,12 +421,15 @@ The telemetry overhead is minimal in production:
 Common OpenTelemetry environment variables that work with the SDK:
 
 ```bash
+# Service identification
 export OTEL_SERVICE_NAME="my-authorization-service"
 export OTEL_SERVICE_VERSION="1.0.0"
 
+# Exporter configuration
 export OTEL_EXPORTER_OTLP_ENDPOINT="http://localhost:4317"
 export OTEL_EXPORTER_OTLP_HEADERS="api-key=your-api-key"
 
+# Sampling (to reduce overhead in high-traffic scenarios)
 export OTEL_TRACES_SAMPLER="traceidratio"
 export OTEL_TRACES_SAMPLER_ARG="0.1"  # Sample 10% of traces
 ```

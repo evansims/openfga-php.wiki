@@ -1,4 +1,4 @@
-# README
+# Observability
 
 [API Documentation](..-README) > Observability
 

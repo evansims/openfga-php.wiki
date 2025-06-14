@@ -1,4 +1,4 @@
-# README
+# Responses
 
 [API Documentation](..-README) > Responses
 

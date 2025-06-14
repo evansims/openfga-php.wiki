@@ -1,4 +1,4 @@
-# README
+# OpenFGA SDK
 
 **Total Components:** 6
 

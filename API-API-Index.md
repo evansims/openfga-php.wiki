@@ -1,4 +1,4 @@
-# Index
+# OpenFGA PHP SDK API Documentation
 
 ## Complete API Reference
 

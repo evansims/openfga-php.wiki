@@ -1,4 +1,4 @@
-# README
+# Schemas
 
 [API Documentation](..-README) > Schemas
 

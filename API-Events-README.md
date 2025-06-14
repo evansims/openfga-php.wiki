@@ -1,4 +1,4 @@
-# README
+# Events
 
 [API Documentation](..-README) > Events
 

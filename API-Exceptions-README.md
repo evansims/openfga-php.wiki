@@ -1,4 +1,4 @@
-# README
+# Exceptions
 
 [API Documentation](..-README) > Exceptions
 
