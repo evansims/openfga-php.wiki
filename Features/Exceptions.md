@@ -1,4 +1,3 @@
-
 This guide explains how to properly handle errors in the OpenFGA PHP SDK using our Result type system and enum-based exceptions.
 
 ## Prerequisites
@@ -173,7 +172,7 @@ The SDK uses enum-backed exceptions for type-safe error handling. Each exception
 
 ### Exception Hierarchy
 
-```
+````
 ClientThrowable (interface)
 ├── ClientException
 │   └── Backed by ClientError enum:
@@ -211,7 +210,7 @@ ClientThrowable (interface)
         ├── UndefinedItemType
         ├── EmptyCollection
         └── CouldNotAddItems
-```
+````
 
 ### When to Use Each Exception Type
 

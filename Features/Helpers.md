@@ -1,4 +1,3 @@
-
 The OpenFGA PHP SDK provides a collection of helper functions that dramatically simplify common authorization operations. These helpers reduce boilerplate code and make your authorization logic more readable and maintainable.
 
 ## Prerequisites
@@ -30,11 +29,13 @@ $client = new Client(url: 'http://localhost:8080');
 The `tuple()` helper simplifies creating relationship tuples:
 
 **Helper usage:**
+
 ```php
 $tuple = tuple('user:anne', 'viewer', 'document:budget');
 ```
 
 **Standard long-form:**
+
 ```php
 $tuple = new TupleKey('user:anne', 'viewer', 'document:budget');
 ```
@@ -42,12 +43,14 @@ $tuple = new TupleKey('user:anne', 'viewer', 'document:budget');
 With conditions:
 
 **Helper usage:**
+
 ```php
 $condition = new Condition(name: 'in_office_hours');
 $tuple = tuple('user:anne', 'viewer', 'document:budget', $condition);
 ```
 
 **Standard long-form:**
+
 ```php
 $condition = new Condition(name: 'in_office_hours');
 $tuple = new TupleKey('user:anne', 'viewer', 'document:budget', $condition);
@@ -58,6 +61,7 @@ $tuple = new TupleKey('user:anne', 'viewer', 'document:budget', $condition);
 The `tuples()` helper creates collections for batch operations:
 
 **Helper usage:**
+
 ```php
 $tupleCollection = tuples(
     tuple('user:anne', 'viewer', 'document:budget'),
@@ -67,6 +71,7 @@ $tupleCollection = tuples(
 ```
 
 **Standard long-form:**
+
 ```php
 $tupleCollection = new TupleKeys([
     new TupleKey('user:anne', 'viewer', 'document:budget'),
@@ -80,11 +85,13 @@ $tupleCollection = new TupleKeys([
 The `store()` helper creates a store and returns its ID directly:
 
 **Helper usage:**
+
 ```php
 $storeId = store($client, 'my-application');
 ```
 
 **Standard long-form:**
+
 ```php
 $response = $client->createStore(name: 'my-application')->unwrap();
 $storeId = $response->getId();
@@ -95,6 +102,7 @@ $storeId = $response->getId();
 The `dsl()` helper parses DSL strings into authorization models:
 
 **Helper usage:**
+
 ```php
 $model = dsl($client, '
     model
@@ -109,6 +117,7 @@ $model = dsl($client, '
 ```
 
 **Standard long-form:**
+
 ```php
 $model = $client->dsl('
     model
@@ -127,11 +136,13 @@ $model = $client->dsl('
 The `model()` helper creates an authorization model and returns its ID:
 
 **Helper usage:**
+
 ```php
 $modelId = model($client, $storeId, $authModel);
 ```
 
 **Standard long-form:**
+
 ```php
 $response = $client->createAuthorizationModel(
     store: $storeId,
@@ -149,11 +160,13 @@ $modelId = $response->getModel();
 The `write()` helper provides the simplest way to write tuples:
 
 **Helper usage (single tuple):**
+
 ```php
 write($client, $storeId, $modelId, tuple('user:anne', 'viewer', 'document:budget'));
 ```
 
 **Standard long-form (single tuple):**
+
 ```php
 $client->writeTuples(
     store: $storeId,
@@ -164,6 +177,7 @@ $client->writeTuples(
 ```
 
 **Helper usage (multiple tuples):**
+
 ```php
 write($client, $storeId, $modelId, tuples(
     tuple('user:anne', 'viewer', 'document:budget'),
@@ -172,6 +186,7 @@ write($client, $storeId, $modelId, tuples(
 ```
 
 **Standard long-form (multiple tuples):**
+
 ```php
 $client->writeTuples(
     store: $storeId,
@@ -185,6 +200,7 @@ $client->writeTuples(
 ```
 
 **Non-transactional mode:**
+
 ```php
 // Helper - allows partial success
 write($client, $storeId, $modelId, $tuples, transactional: false);
@@ -203,11 +219,13 @@ $client->writeTuples(
 The `delete()` helper simplifies tuple deletion:
 
 **Helper usage:**
+
 ```php
 delete($client, $storeId, $modelId, tuple('user:anne', 'viewer', 'document:budget'));
 ```
 
 **Standard long-form:**
+
 ```php
 $client->writeTuples(
     store: $storeId,
@@ -222,6 +240,7 @@ $client->writeTuples(
 The `allowed()` helper returns a boolean directly:
 
 **Helper usage:**
+
 ```php
 if (allowed($client, $storeId, $modelId, tuple('user:anne', 'viewer', 'document:budget'))) {
     // User has access
@@ -229,6 +248,7 @@ if (allowed($client, $storeId, $modelId, tuple('user:anne', 'viewer', 'document:
 ```
 
 **Standard long-form:**
+
 ```php
 $response = $client->check(
     store: $storeId,
@@ -242,6 +262,7 @@ if ($response->getAllowed()) {
 ```
 
 **With advanced options:**
+
 ```php
 // Helper with all options
 $hasAccess = allowed(
@@ -277,6 +298,7 @@ $hasAccess = $response->getAllowed();
 The `batch()` helper handles large-scale tuple operations with automatic chunking:
 
 **Helper usage:**
+
 ```php
 $result = batch(
     client: $client,
@@ -297,6 +319,7 @@ echo "Success rate: " . ($result->getSuccessRate() * 100) . "%\n";
 ```
 
 **Standard long-form:**
+
 ```php
 $result = $client->writeTuples(
     store: $storeId,
@@ -322,6 +345,7 @@ echo "Success rate: " . ($result->getSuccessRate() * 100) . "%\n";
 ### Creating results
 
 **Helper usage:**
+
 ```php
 // Create a Success
 $success = ok('Operation completed');
@@ -331,6 +355,7 @@ $failure = err(new Exception('Operation failed'));
 ```
 
 **Standard long-form:**
+
 ```php
 // Create a Success
 $success = new Success('Operation completed');
@@ -344,6 +369,7 @@ $failure = new Failure(new Exception('Operation failed'));
 The `result()` helper provides unified handling:
 
 **Helper usage:**
+
 ```php
 // Execute a closure safely
 $result = result(function () {
@@ -356,6 +382,7 @@ $value = result($someResult);
 ```
 
 **Standard long-form:**
+
 ```php
 // Execute a closure safely
 try {
@@ -375,6 +402,7 @@ $value = $someResult->val();
 ### Handling success and failure
 
 **Helper usage:**
+
 ```php
 // Handle success
 success($result, function ($value) {
@@ -391,6 +419,7 @@ $value = unwrap($result, fn() => 'default value');
 ```
 
 **Standard long-form:**
+
 ```php
 // Handle success
 if ($result->succeeded()) {
@@ -413,6 +442,7 @@ $value = $result->unwrap(fn() => 'default value');
 Here's how helpers simplify building a complete authorization system:
 
 **Using helpers:**
+
 ```php
 // 1. Create a store
 $storeId = store($client, 'document-sharing-app');
@@ -466,6 +496,7 @@ foreach ($users as $user) {
 ```
 
 **Standard long-form equivalent:**
+
 ```php
 // 1. Create a store
 $storeResponse = $client->createStore(name: 'document-sharing-app')->unwrap();
@@ -575,7 +606,7 @@ For performance-critical paths, both approaches perform identically after PHP's 
 
 ## Next steps
 
-- Explore the [Tuples Guide](Tuples) for more details on relationship tuples
-- Learn about [Batch Operations](Concurrency#batch-operations) for handling large datasets
-- Understand [Result Patterns](Results) for robust error handling
-- See [Integration Examples](Integration) for real-world usage patterns
+- Explore the Tuples Guide for more details on relationship tuples
+- Learn about Batch Operations for handling large datasets
+- Understand Result Patterns for robust error handling
+- See Integration Examples for real-world usage patterns

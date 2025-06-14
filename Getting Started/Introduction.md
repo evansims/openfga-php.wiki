@@ -2,11 +2,9 @@ Build your first authorization system in under 10 minutes. You'll install the SD
 
 ## Prerequisites
 
-**Required:**
-
 - PHP 8.3+ and Composer
 - An [OpenFGA](https:/-openfga.dev) server (local or remote)
-- [PSR-7](https://packagist.org/providers/psr-http-message-implementation), [PSR-17](https://packagist.org/providers/psr-http-factory-implementation) and [PSR-18](https://packagist.org/providers/psr-http-client-implementation) implimentations
+- [PSR-7](https://packagist.org/providers/psr-http-message-implementation), [PSR-17](https://packagist.org/providers/psr-http-factory-implementation) and [PSR-18](https://packagist.org/providers/psr-http-client-implementation) implementations
 
 ## Anatomy of Authorization
 
@@ -42,7 +40,7 @@ composer require evansims/openfga-php
 
 #### 3.1. Create a Client
 
-Begin integrating the SDK by initialiazing an SDK Client in your application:
+Begin integrating the SDK by initializing an SDK Client in your application:
 
 ```php
 <?php
@@ -119,3 +117,6 @@ echo $canView ? "✅ Alice can view readme" : "❌ Access denied";
 1. Make sure your OpenFGA server is running
 2. Save the code as `example.php`
 3. Run `php example.php`
+
+
+

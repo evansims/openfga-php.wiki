@@ -1,4 +1,3 @@
-
 Most OpenFGA servers require authentication, especially in production. This guide shows you how to configure authentication for different environments and use cases.
 
 ## Prerequisites
@@ -159,7 +158,7 @@ If authentication isn't working locally:
 
 ### Handling authentication errors
 
-For comprehensive error handling patterns including authentication failures, see the **[Results](Results)** guide which covers specific error handling for authentication errors.
+For comprehensive error handling patterns including authentication failures, see the **Results** guide which covers specific error handling for authentication errors.
 
 ### Environment variable loading
 

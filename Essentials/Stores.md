@@ -1,4 +1,3 @@
-
 Think of a store as your authorization workspace. It contains your permission rules, user relationships, and everything needed to answer "can this user do that?" Each store is completely isolated - perfect for separating environments, tenants, or applications.
 
 Every OpenFGA operation happens within a store, making them the foundation of your authorization system.

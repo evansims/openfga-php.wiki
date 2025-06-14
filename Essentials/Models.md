@@ -1,4 +1,3 @@
-
 Authorization models are your permission blueprint. They define what types of things exist in your system and how they relate to each other. Think database schema, but for permissions.
 
 ## Prerequisites
@@ -323,7 +322,7 @@ $newModelId = $client->createAuthorizationModel(/*...*/)
 
 ### "My permissions aren't working as expected"
 
-- Use the [expand query](Queries#expand-relationships-debugging) to see the permission tree
+- Use the expand query to see the permission tree
 - Check if you're using the correct model ID in your checks
 - Verify your authorization model DSL syntax
 
@@ -331,14 +330,14 @@ $newModelId = $client->createAuthorizationModel(/*...*/)
 
 - Check for unintended `or` relationships in your model
 - Review inheritance patterns - owners might inherit editor/viewer permissions
-- Use [assertions](Assertions) to test expected vs actual permissions
+- Use assertions to test expected vs actual permissions
 
 ### "Users don't have enough permissions"
 
 - Verify relationships are written correctly as tuples
 - Check if you're querying with the right object/relation names
-- Use [read tuples](Tuples#reading-existing-permissions) to see what permissions exist
+- Use read tuples to see what permissions exist
 
 ## What's Next?
 
-Once you've created your authorization model, it's crucial to test it thoroughly. The **[Assertions](Assertions)** guide shows you how to write comprehensive tests for your authorization models, ensuring they behave exactly as expected before deploying to production.
+Once you've created your authorization model, it's crucial to test it thoroughly. The **Assertions** guide shows you how to write comprehensive tests for your authorization models, ensuring they behave exactly as expected before deploying to production.

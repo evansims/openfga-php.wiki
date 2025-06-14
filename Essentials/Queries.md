@@ -1,5 +1,4 @@
-
-Ready to check permissions? Once you've set up your [authorization model](Models) and [relationship tuples](Tuples), it's time to actually use them. This is where OpenFGA shines - answering permission questions in real-time.
+Ready to check permissions? Once you've set up your authorization model and relationship tuples, it's time to actually use them. This is where OpenFGA shines - answering permission questions in real-time.
 
 ## Prerequisites
 
