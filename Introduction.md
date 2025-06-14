@@ -8,16 +8,6 @@ Build your first authorization system in under 10 minutes. You'll install the SD
 - An [OpenFGA](https:/-openfga.dev) server (local or remote)
 - [PSR-7](https://packagist.org/providers/psr-http-message-implementation), [PSR-17](https://packagist.org/providers/psr-http-factory-implementation) and [PSR-18](https://packagist.org/providers/psr-http-client-implementation) implimentations
 
-**Common imports for examples:**
-Most examples in this guide use these imports:
-
-```php
-<?php
-
-use OpenFGA\Client;
-use function OpenFGA\{store, dsl, model, tuple, tuples, write, allowed};
-```
-
 ## Anatomy of Authorization
 
 Authorization with OpenFGA boils down to three things:
@@ -55,6 +45,11 @@ composer require evansims/openfga-php
 Begin integrating the SDK by initialiazing an SDK Client in your application:
 
 ```php
+<?php
+
+use OpenFGA\Client;
+use function OpenFGA\{store, dsl, model, tuple, tuples, write, allowed};
+
 $client = new Client(url: 'http://localhost:8080');
 ```
 
