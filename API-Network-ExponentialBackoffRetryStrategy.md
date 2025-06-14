@@ -1,4 +1,3 @@
-# ExponentialBackoffRetryStrategy
 
 Exponential backoff retry strategy implementation. This strategy implements exponential backoff with jitter for retrying failed operations. It increases the delay between retries exponentially to reduce load on the server during failure scenarios, while adding random jitter to prevent thundering herd problems.
 

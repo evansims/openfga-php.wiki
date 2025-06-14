@@ -1,4 +1,3 @@
-# OperationCompletedEvent
 
 Event fired when a high-level operation completes. This event tracks the completion of business operations with success/failure information.
 

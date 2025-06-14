@@ -1,4 +1,3 @@
-# HttpServiceInterface
 
 Service for handling HTTP communication. This service abstracts HTTP operations from the Client class, providing a clean interface for sending requests and managing HTTP-related state like last request/response tracking.
 

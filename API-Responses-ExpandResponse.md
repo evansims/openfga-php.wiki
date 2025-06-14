@@ -1,4 +1,3 @@
-# ExpandResponse
 
 Response containing the expanded userset tree for a relationship query. This response provides a hierarchical tree structure showing how a relationship is computed, including all the users, usersets, and computed relationships that contribute to the final authorization decision.
 

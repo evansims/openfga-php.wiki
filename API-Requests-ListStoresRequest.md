@@ -1,4 +1,3 @@
-# ListStoresRequest
 
 Request for listing all available stores with pagination support. This request retrieves a paginated list of stores accessible to the authenticated user or application. It&#039;s useful for store selection interfaces, administrative dashboards, and multi-tenant applications.
 

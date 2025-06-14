@@ -1,4 +1,3 @@
-# ServiceProvider
 
 Service provider for automatic dependency injection container registration. This class enables automatic registration of OpenFGA services in frameworks that support the tbachert/spi service provider interface pattern.
 

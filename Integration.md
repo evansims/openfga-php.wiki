@@ -1,4 +1,3 @@
-# Framework Integration
 
 Ready to integrate OpenFGA into your existing application? This guide shows you how to add authorization to popular PHP frameworks and patterns.
 

@@ -1,4 +1,3 @@
-# UsersList
 
 ## Table of Contents
 

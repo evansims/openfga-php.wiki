@@ -1,4 +1,3 @@
-# CheckResponse
 
 Response containing the result of an authorization check. This response indicates whether a user has a specific relationship with an object, along with optional resolution details explaining how the decision was reached. Use this to make authorization decisions in your application.
 

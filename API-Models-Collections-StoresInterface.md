@@ -1,4 +1,3 @@
-# StoresInterface
 
 Collection interface for OpenFGA store objects. This interface defines a collection that holds store objects representing individual OpenFGA authorization stores. Each store is an isolated authorization domain with its own models, tuples, and configuration, providing multi-tenancy within the OpenFGA system.
 

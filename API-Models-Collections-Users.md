@@ -1,4 +1,3 @@
-# Users
 
 ## Table of Contents
 

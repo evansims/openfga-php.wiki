@@ -1,4 +1,3 @@
-# ConditionParametersInterface
 
 ## Table of Contents
 

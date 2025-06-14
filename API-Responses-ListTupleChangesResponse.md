@@ -1,4 +1,3 @@
-# ListTupleChangesResponse
 
 Response containing a paginated list of tuple changes from the store. This response provides a collection of tuple changes (additions, deletions) along with pagination information for retrieving additional pages of results. Use this to track the history of relationship changes in your authorization store.
 

@@ -1,4 +1,3 @@
-# ReadTuplesRequest
 
 Request for reading relationship tuples that match specified criteria. This request retrieves tuples from a store based on filtering criteria, with support for pagination and consistency levels. It&#039;s essential for querying existing relationships, debugging authorization data, and building administrative interfaces.
 

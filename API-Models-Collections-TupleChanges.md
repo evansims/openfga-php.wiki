@@ -1,4 +1,3 @@
-# TupleChanges
 
 ## Table of Contents
 

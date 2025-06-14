@@ -1,4 +1,3 @@
-# BatchTupleOperationInterface
 
 Interface for batch tuple operations. Defines the contract for organizing tuple writes and deletes into batches that can be processed efficiently while respecting API limitations.
 

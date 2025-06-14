@@ -1,4 +1,3 @@
-# Tuples
 
 Collection implementation for OpenFGA tuple objects. This class provides a concrete implementation for managing collections of tuple objects that represent relationship facts in the OpenFGA authorization system. Tuples define the actual relationships between users, objects, and relations that drive authorization decisions. Each tuple includes both the relationship key and a timestamp, making this collection useful for both current state queries and historical analysis.
 

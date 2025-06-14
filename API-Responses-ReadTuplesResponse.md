@@ -1,4 +1,3 @@
-# ReadTuplesResponse
 
 Response containing a paginated list of relationship tuples. This response provides access to relationship tuples that match the query criteria, with pagination support for handling large result sets. Each tuple represents a specific relationship between a user and an object.
 

@@ -4,19 +4,19 @@
 - **[Authentication](Authentication)**
 
 ## Essentials
-- **[Stores](Stores)**
+- **[Authorization Stores](Stores)**
 - **[Authorization Models](Models)**
 - **[Relationship Tuples](Tuples)**
-- **[Permissions Queries](Queries)**
-- **[Assertions](Assertions)**
+- **[Permission Queries](Queries)**
+- **[Testing with Assertions](Assertions)**
 
 ## Features
 - **[Helper Functions](Helpers)**
 - **[Concurrency](Concurrency)**
-- **[Exceptions](Exceptions)**
-- **[Integration](Integration)**
-- **[Observability](Observability)**
-- **[Results](Results)**
+- **[Error Handling](Exceptions)**
+- **[Framework Integration](Integration)**
+- **[OpenTelemetry Observability](Observability)**
+- **[Result Pattern](Results)**
 
 ## API Reference
 

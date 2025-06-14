@@ -1,4 +1,3 @@
-# ListAuthorizationModelsResponse
 
 Response containing a paginated list of authorization models. This response provides access to authorization models within a store, including pagination support for handling large numbers of models. Each model includes its ID, schema version, and complete type definitions.
 

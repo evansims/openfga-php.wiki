@@ -1,4 +1,3 @@
-# ListUsersRequest
 
 Request for listing users who have a specific relationship with an object. This request finds all users (or usersets) that have the specified relationship with a given object, filtered by user type. It&#039;s useful for building access management interfaces, member lists, and permission auditing tools.
 

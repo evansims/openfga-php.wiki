@@ -1,4 +1,3 @@
-# TupleKeysInterface
 
 A collection of relationship tuple keys. This interface represents a type-safe collection of tuple keys that define relationships between users, objects, and relations in the authorization model. Tuple keys are the fundamental building blocks for expressing permissions and relationships.
 
