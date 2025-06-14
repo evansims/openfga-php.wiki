@@ -378,4 +378,3 @@ This documentation provides a complete reference for all classes, interfaces, an
 | [`SerializationError`](./Exceptions-SerializationError)   | `Exceptions`   | Serialization error types for the OpenFGA SDK. Defines specific serialization and data processing failures that can o... |
 | [`TupleOperation`](./Models/Enums-TupleOperation)         | `Models\Enums` | Operations that can be performed on relationship tuples in OpenFGA. This enum defines the available operations for ma... |
 | [`TypeName`](./Models/Enums-TypeName)                     | `Models\Enums` | Data types supported in OpenFGA condition parameters. This enum defines the available data types that can be used for... |
-
