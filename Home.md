@@ -50,6 +50,6 @@ Explore advanced features and patterns
 - [Integration](Integration)<br />
   Integrating OpenFGA with your existing systems and frameworks.
 - [Observability](Observability)<br />
-  Comprehensive tracing and metrics to monitor your authorization system.
+  Essential tracing and metrics to monitor your authorization system, including advanced event-driven telemetry and custom monitoring patterns.
 - [Results](Results)<br />
   Building robust applications with proper response handling using the SDK's Result pattern.
