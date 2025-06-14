@@ -4,17 +4,17 @@ Request for listing all authorization models in a store. This request retrieves 
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getContinuationToken()`](#getcontinuationtoken)
-    * [`getPageSize()`](#getpagesize)
-    * [`getRequest()`](#getrequest)
-    * [`getStore()`](#getstore)
+- [List Operations](#list-operations)
+  - [`getContinuationToken()`](#getcontinuationtoken)
+  - [`getPageSize()`](#getpagesize)
+  - [`getRequest()`](#getrequest)
+  - [`getStore()`](#getstore)
 
 ## Namespace
 
@@ -26,13 +26,13 @@ Request for listing all authorization models in a store. This request retrieves 
 
 ## Implements
 
-* [`ListAuthorizationModelsRequestInterface`](ListAuthorizationModelsRequestInterface)
-* [`RequestInterface`](RequestInterface)
+- [`ListAuthorizationModelsRequestInterface`](ListAuthorizationModelsRequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [ListAuthorizationModelsResponse](Responses-ListAuthorizationModelsResponse) (response)
-* [ListAuthorizationModelsRequestInterface](Requests-ListAuthorizationModelsRequestInterface) (interface)
+- [ListAuthorizationModelsResponse](Responses-ListAuthorizationModelsResponse) (response)
+- [ListAuthorizationModelsRequestInterface](Requests-ListAuthorizationModelsRequestInterface) (interface)
 
 ## Methods
 

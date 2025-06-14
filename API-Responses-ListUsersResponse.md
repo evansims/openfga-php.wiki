@@ -4,18 +4,18 @@ Response containing a list of users that have a specific relationship with an ob
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getUsers()`](#getusers)
-* [Model Management](#model-management)
-    * [`schema()`](#schema)
-* [Other](#other)
-    * [`fromResponse()`](#fromresponse)
+- [List Operations](#list-operations)
+  - [`getUsers()`](#getusers)
+- [Model Management](#model-management)
+  - [`schema()`](#schema)
+- [Other](#other)
+  - [`fromResponse()`](#fromresponse)
 
 ## Namespace
 
@@ -27,13 +27,13 @@ Response containing a list of users that have a specific relationship with an ob
 
 ## Implements
 
-* [`ListUsersResponseInterface`](ListUsersResponseInterface)
-* [`ResponseInterface`](ResponseInterface)
+- [`ListUsersResponseInterface`](ListUsersResponseInterface)
+- [`ResponseInterface`](ResponseInterface)
 
 ## Related Classes
 
-* [ListUsersResponseInterface](Responses-ListUsersResponseInterface) (interface)
-* [ListUsersRequest](Requests-ListUsersRequest) (request)
+- [ListUsersResponseInterface](Responses-ListUsersResponseInterface) (interface)
+- [ListUsersRequest](Requests-ListUsersRequest) (request)
 
 ## Methods
 

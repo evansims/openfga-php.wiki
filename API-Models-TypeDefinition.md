@@ -4,21 +4,21 @@ Represents a type definition in your authorization model. A TypeDefinition defin
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Constants](#constants)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Constants](#constants)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getMetadata()`](#getmetadata)
-    * [`getRelations()`](#getrelations)
-    * [`getType()`](#gettype)
-* [Model Management](#model-management)
-    * [`schema()`](#schema)
-* [Other](#other)
-    * [`jsonSerialize()`](#jsonserialize)
+- [List Operations](#list-operations)
+  - [`getMetadata()`](#getmetadata)
+  - [`getRelations()`](#getrelations)
+  - [`getType()`](#gettype)
+- [Model Management](#model-management)
+  - [`schema()`](#schema)
+- [Other](#other)
+  - [`jsonSerialize()`](#jsonserialize)
 
 ## Namespace
 
@@ -30,14 +30,14 @@ Represents a type definition in your authorization model. A TypeDefinition defin
 
 ## Implements
 
-* [`TypeDefinitionInterface`](TypeDefinitionInterface)
-* `JsonSerializable`
-* [`ModelInterface`](ModelInterface)
+- [`TypeDefinitionInterface`](TypeDefinitionInterface)
+- `JsonSerializable`
+- [`ModelInterface`](ModelInterface)
 
 ## Related Classes
 
-* [TypeDefinitionInterface](Models-TypeDefinitionInterface) (interface)
-* [TypeDefinitions](Models/Collections-TypeDefinitions) (collection)
+- [TypeDefinitionInterface](Models-TypeDefinitionInterface) (interface)
+- [TypeDefinitions](Models/Collections-TypeDefinitions) (collection)
 
 ## Constants
 

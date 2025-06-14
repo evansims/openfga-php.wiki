@@ -4,16 +4,16 @@ Request for performing multiple authorization checks in a single batch. This req
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [Authorization](#authorization)
-    * [`getChecks()`](#getchecks)
-* [List Operations](#list-operations)
-    * [`getRequest()`](#getrequest)
+- [Authorization](#authorization)
+  - [`getChecks()`](#getchecks)
+- [List Operations](#list-operations)
+  - [`getRequest()`](#getrequest)
 
 ## Namespace
 
@@ -25,13 +25,13 @@ Request for performing multiple authorization checks in a single batch. This req
 
 ## Implements
 
-* [`BatchCheckRequestInterface`](BatchCheckRequestInterface)
-* [`RequestInterface`](RequestInterface)
+- [`BatchCheckRequestInterface`](BatchCheckRequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [BatchCheckResponse](Responses-BatchCheckResponse) (response)
-* [BatchCheckRequestInterface](Requests-BatchCheckRequestInterface) (interface)
+- [BatchCheckResponse](Responses-BatchCheckResponse) (response)
+- [BatchCheckRequestInterface](Requests-BatchCheckRequestInterface) (interface)
 
 ## Methods
 

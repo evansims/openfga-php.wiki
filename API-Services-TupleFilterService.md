@@ -4,14 +4,14 @@ Default implementation of TupleFilterServiceInterface. Provides efficient duplic
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [Other](#other)
-    * [`filterDuplicates()`](#filterduplicates)
+- [Other](#other)
+  - [`filterDuplicates()`](#filterduplicates)
 
 ## Namespace
 
@@ -23,11 +23,11 @@ Default implementation of TupleFilterServiceInterface. Provides efficient duplic
 
 ## Implements
 
-* [`TupleFilterServiceInterface`](TupleFilterServiceInterface)
+- [`TupleFilterServiceInterface`](TupleFilterServiceInterface)
 
 ## Related Classes
 
-* [TupleFilterServiceInterface](Services-TupleFilterServiceInterface) (interface)
+- [TupleFilterServiceInterface](Services-TupleFilterServiceInterface) (interface)
 
 ## Methods
 

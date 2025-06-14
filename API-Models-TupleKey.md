@@ -4,22 +4,22 @@ Represents a relationship tuple key defining a connection between user, relation
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Constants](#constants)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Constants](#constants)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getCondition()`](#getcondition)
-    * [`getObject()`](#getobject)
-    * [`getRelation()`](#getrelation)
-    * [`getUser()`](#getuser)
-* [Model Management](#model-management)
-    * [`schema()`](#schema)
-* [Other](#other)
-    * [`jsonSerialize()`](#jsonserialize)
+- [List Operations](#list-operations)
+  - [`getCondition()`](#getcondition)
+  - [`getObject()`](#getobject)
+  - [`getRelation()`](#getrelation)
+  - [`getUser()`](#getuser)
+- [Model Management](#model-management)
+  - [`schema()`](#schema)
+- [Other](#other)
+  - [`jsonSerialize()`](#jsonserialize)
 
 ## Namespace
 
@@ -31,14 +31,14 @@ Represents a relationship tuple key defining a connection between user, relation
 
 ## Implements
 
-* [`TupleKeyInterface`](TupleKeyInterface)
-* `JsonSerializable`
-* [`ModelInterface`](ModelInterface)
+- [`TupleKeyInterface`](TupleKeyInterface)
+- `JsonSerializable`
+- [`ModelInterface`](ModelInterface)
 
 ## Related Classes
 
-* [TupleKeyInterface](Models-TupleKeyInterface) (interface)
-* [TupleKeys](Models/Collections-TupleKeys) (collection)
+- [TupleKeyInterface](Models-TupleKeyInterface) (interface)
+- [TupleKeys](Models/Collections-TupleKeys) (collection)
 
 ## Constants
 

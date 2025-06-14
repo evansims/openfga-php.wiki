@@ -4,22 +4,22 @@ Response confirming successful creation of a new store. This response provides t
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [CRUD Operations](#crud-operations)
-    * [`getCreatedAt()`](#getcreatedat)
-    * [`getUpdatedAt()`](#getupdatedat)
-* [List Operations](#list-operations)
-    * [`getId()`](#getid)
-    * [`getName()`](#getname)
-* [Model Management](#model-management)
-    * [`schema()`](#schema)
-* [Other](#other)
-    * [`fromResponse()`](#fromresponse)
+- [CRUD Operations](#crud-operations)
+  - [`getCreatedAt()`](#getcreatedat)
+  - [`getUpdatedAt()`](#getupdatedat)
+- [List Operations](#list-operations)
+  - [`getId()`](#getid)
+  - [`getName()`](#getname)
+- [Model Management](#model-management)
+  - [`schema()`](#schema)
+- [Other](#other)
+  - [`fromResponse()`](#fromresponse)
 
 ## Namespace
 
@@ -31,13 +31,13 @@ Response confirming successful creation of a new store. This response provides t
 
 ## Implements
 
-* [`CreateStoreResponseInterface`](CreateStoreResponseInterface)
-* [`ResponseInterface`](ResponseInterface)
+- [`CreateStoreResponseInterface`](CreateStoreResponseInterface)
+- [`ResponseInterface`](ResponseInterface)
 
 ## Related Classes
 
-* [CreateStoreResponseInterface](Responses-CreateStoreResponseInterface) (interface)
-* [CreateStoreRequest](Requests-CreateStoreRequest) (request)
+- [CreateStoreResponseInterface](Responses-CreateStoreResponseInterface) (interface)
+- [CreateStoreRequest](Requests-CreateStoreRequest) (request)
 
 ## Methods
 

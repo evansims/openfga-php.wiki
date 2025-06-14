@@ -4,22 +4,22 @@ Interface for listing objects that a user has access to. This interface defines 
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getConsistency()`](#getconsistency)
-    * [`getContext()`](#getcontext)
-    * [`getContextualTuples()`](#getcontextualtuples)
-    * [`getModel()`](#getmodel)
-    * [`getRelation()`](#getrelation)
-    * [`getRequest()`](#getrequest)
-    * [`getStore()`](#getstore)
-    * [`getType()`](#gettype)
-    * [`getUser()`](#getuser)
+- [List Operations](#list-operations)
+  - [`getConsistency()`](#getconsistency)
+  - [`getContext()`](#getcontext)
+  - [`getContextualTuples()`](#getcontextualtuples)
+  - [`getModel()`](#getmodel)
+  - [`getRelation()`](#getrelation)
+  - [`getRequest()`](#getrequest)
+  - [`getStore()`](#getstore)
+  - [`getType()`](#gettype)
+  - [`getUser()`](#getuser)
 
 ## Namespace
 
@@ -31,12 +31,12 @@ Interface for listing objects that a user has access to. This interface defines 
 
 ## Implements
 
-* [`RequestInterface`](RequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [ListObjectsResponseInterface](Responses-ListObjectsResponseInterface) (response)
-* [ListObjectsRequest](Requests-ListObjectsRequest) (implementation)
+- [ListObjectsResponseInterface](Responses-ListObjectsResponseInterface) (response)
+- [ListObjectsRequest](Requests-ListObjectsRequest) (implementation)
 
 ## Methods
 

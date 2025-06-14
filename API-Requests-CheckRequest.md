@@ -4,21 +4,21 @@ Request for performing authorization checks in OpenFGA. This request determines 
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getAuthorizationModel()`](#getauthorizationmodel)
-    * [`getConsistency()`](#getconsistency)
-    * [`getContext()`](#getcontext)
-    * [`getContextualTuples()`](#getcontextualtuples)
-    * [`getRequest()`](#getrequest)
-    * [`getStore()`](#getstore)
-    * [`getTrace()`](#gettrace)
-    * [`getTupleKey()`](#gettuplekey)
+- [List Operations](#list-operations)
+  - [`getAuthorizationModel()`](#getauthorizationmodel)
+  - [`getConsistency()`](#getconsistency)
+  - [`getContext()`](#getcontext)
+  - [`getContextualTuples()`](#getcontextualtuples)
+  - [`getRequest()`](#getrequest)
+  - [`getStore()`](#getstore)
+  - [`getTrace()`](#gettrace)
+  - [`getTupleKey()`](#gettuplekey)
 
 ## Namespace
 
@@ -30,13 +30,13 @@ Request for performing authorization checks in OpenFGA. This request determines 
 
 ## Implements
 
-* [`CheckRequestInterface`](CheckRequestInterface)
-* [`RequestInterface`](RequestInterface)
+- [`CheckRequestInterface`](CheckRequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [CheckResponse](Responses-CheckResponse) (response)
-* [CheckRequestInterface](Requests-CheckRequestInterface) (interface)
+- [CheckResponse](Responses-CheckResponse) (response)
+- [CheckRequestInterface](Requests-CheckRequestInterface) (interface)
 
 ## Methods
 

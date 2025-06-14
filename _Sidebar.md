@@ -20,10 +20,16 @@
 
 ## API Reference
 
+### Core
+
 - **[SDK Client](API-Client)**
+- **[Helper Functions](API-Helpers)**
 - **[Results Pattern](API-Results-README)**
-- **[i18n Messages](API-Messages)**
 - **[DSL Transformer](API-Language-DslTransformer)**
+
+### i18n
+- **[Languages](API-Language)**
+- **[Messages](API-Messages)**
 
 ### Authentication
 - **[Access Token](API-Authentication-AccessToken)**

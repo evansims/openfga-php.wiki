@@ -4,18 +4,18 @@ OpenFGA DSL Transformer Interface for authorization model conversions. This inte
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Related Classes](#related-classes)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Related Classes](#related-classes)
 
 ## Namespace
 
-`OpenFGA\Language`
+`OpenFGA`
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Language-TransformerInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src-TransformerInterface.php)
 
 ## Related Classes
 
-* [Transformer](Language-Transformer) (implementation)
+- [Transformer](Transformer) (implementation)

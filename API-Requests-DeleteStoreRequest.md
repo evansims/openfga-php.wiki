@@ -4,15 +4,15 @@ Request for permanently deleting a store and all its data. This request removes 
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getRequest()`](#getrequest)
-    * [`getStore()`](#getstore)
+- [List Operations](#list-operations)
+  - [`getRequest()`](#getrequest)
+  - [`getStore()`](#getstore)
 
 ## Namespace
 
@@ -24,13 +24,13 @@ Request for permanently deleting a store and all its data. This request removes 
 
 ## Implements
 
-* [`DeleteStoreRequestInterface`](DeleteStoreRequestInterface)
-* [`RequestInterface`](RequestInterface)
+- [`DeleteStoreRequestInterface`](DeleteStoreRequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [DeleteStoreResponse](Responses-DeleteStoreResponse) (response)
-* [DeleteStoreRequestInterface](Requests-DeleteStoreRequestInterface) (interface)
+- [DeleteStoreResponse](Responses-DeleteStoreResponse) (response)
+- [DeleteStoreRequestInterface](Requests-DeleteStoreRequestInterface) (interface)
 
 ## Methods
 

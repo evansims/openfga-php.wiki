@@ -1,15 +1,15 @@
 ---
 
-## Quick Navigation
+**Getting Started:** [Introduction](Introduction) • [Installation](Introduction#install-the-sdk) • [Authentication](Authentication)
 
-**Essential Guides:** [Introduction](Introduction) • [Installation](Introduction#install-the-sdk) • [Authentication](Authentication) • [Stores](Stores) • [Models](Models) • [Tuples](Tuples) • [Queries](Queries)
+**Essentials:** [Stores](Stores) • [Authorization Models](Models) • [Relationship Tuples](Tuples) • [Permissions Queries](Queries)
 
-**Advanced Features:** [Helper](Helpers) • [Concurrency](Concurrency) • [Results](Results) • [Exceptions](Exceptions) • [Observability](Observability) • [Integration](Integration)
+**Features:** [Helper Functions](Helpers) • [Concurrency](Concurrency) • [Results](Results) • [Exceptions](Exceptions) • [Observability](Observability) • [Integration](Integration)
 
 ## Developer Resources
 
 - **[API Reference](API-README)** - Full class and method documentation
-- **[Quickstart Examples](Introduction#build-your-first-authorization-system)** - Get up and running in minutes
+- **[Quickstart](Introduction#build-your-first-authorization-system)** - Get up and running in minutes
 - **[Helpers](Introduction#helper-functions)** - Convenient shortcuts for common operations
 - **[Testing Guide](Integration#testing)** - Unit testing with the SDK
 - **[Performance Guide](Concurrency)** - Optimize for high-scale applications

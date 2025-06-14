@@ -4,19 +4,19 @@ Represents the evaluation tree for determining user access. When OpenFGA evaluat
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Constants](#constants)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Constants](#constants)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getRoot()`](#getroot)
-* [Model Management](#model-management)
-    * [`schema()`](#schema)
-* [Other](#other)
-    * [`jsonSerialize()`](#jsonserialize)
+- [List Operations](#list-operations)
+  - [`getRoot()`](#getroot)
+- [Model Management](#model-management)
+  - [`schema()`](#schema)
+- [Other](#other)
+  - [`jsonSerialize()`](#jsonserialize)
 
 ## Namespace
 
@@ -28,13 +28,13 @@ Represents the evaluation tree for determining user access. When OpenFGA evaluat
 
 ## Implements
 
-* [`UsersetTreeInterface`](UsersetTreeInterface)
-* `JsonSerializable`
-* [`ModelInterface`](ModelInterface)
+- [`UsersetTreeInterface`](UsersetTreeInterface)
+- `JsonSerializable`
+- [`ModelInterface`](ModelInterface)
 
 ## Related Classes
 
-* [UsersetTreeInterface](Models-UsersetTreeInterface) (interface)
+- [UsersetTreeInterface](Models-UsersetTreeInterface) (interface)
 
 ## Constants
 

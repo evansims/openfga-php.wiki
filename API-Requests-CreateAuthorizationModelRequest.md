@@ -4,18 +4,18 @@ Request for creating a new authorization model in OpenFGA. Authorization models 
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getConditions()`](#getconditions)
-    * [`getRequest()`](#getrequest)
-    * [`getSchemaVersion()`](#getschemaversion)
-    * [`getStore()`](#getstore)
-    * [`getTypeDefinitions()`](#gettypedefinitions)
+- [List Operations](#list-operations)
+  - [`getConditions()`](#getconditions)
+  - [`getRequest()`](#getrequest)
+  - [`getSchemaVersion()`](#getschemaversion)
+  - [`getStore()`](#getstore)
+  - [`getTypeDefinitions()`](#gettypedefinitions)
 
 ## Namespace
 
@@ -27,13 +27,13 @@ Request for creating a new authorization model in OpenFGA. Authorization models 
 
 ## Implements
 
-* [`CreateAuthorizationModelRequestInterface`](CreateAuthorizationModelRequestInterface)
-* [`RequestInterface`](RequestInterface)
+- [`CreateAuthorizationModelRequestInterface`](CreateAuthorizationModelRequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [CreateAuthorizationModelResponse](Responses-CreateAuthorizationModelResponse) (response)
-* [CreateAuthorizationModelRequestInterface](Requests-CreateAuthorizationModelRequestInterface) (interface)
+- [CreateAuthorizationModelResponse](Responses-CreateAuthorizationModelResponse) (response)
+- [CreateAuthorizationModelRequestInterface](Requests-CreateAuthorizationModelRequestInterface) (interface)
 
 ## Methods
 

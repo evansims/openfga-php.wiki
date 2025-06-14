@@ -4,17 +4,17 @@ Response containing the results of a batch authorization check. This response co
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getResult()`](#getresult)
-    * [`getResultForCorrelationId()`](#getresultforcorrelationid)
-* [Other](#other)
-    * [`fromResponse()`](#fromresponse)
+- [List Operations](#list-operations)
+  - [`getResult()`](#getresult)
+  - [`getResultForCorrelationId()`](#getresultforcorrelationid)
+- [Other](#other)
+  - [`fromResponse()`](#fromresponse)
 
 ## Namespace
 
@@ -26,13 +26,13 @@ Response containing the results of a batch authorization check. This response co
 
 ## Implements
 
-* [`BatchCheckResponseInterface`](BatchCheckResponseInterface)
-* [`ResponseInterface`](ResponseInterface)
+- [`BatchCheckResponseInterface`](BatchCheckResponseInterface)
+- [`ResponseInterface`](ResponseInterface)
 
 ## Related Classes
 
-* [BatchCheckResponseInterface](Responses-BatchCheckResponseInterface) (interface)
-* [BatchCheckRequest](Requests-BatchCheckRequest) (request)
+- [BatchCheckResponseInterface](Responses-BatchCheckResponseInterface) (interface)
+- [BatchCheckRequest](Requests-BatchCheckRequest) (request)
 
 ## Methods
 

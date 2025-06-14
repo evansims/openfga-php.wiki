@@ -4,15 +4,15 @@ Interface for authorization models listing response objects. This interface defi
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getContinuationToken()`](#getcontinuationtoken)
-    * [`getModels()`](#getmodels)
+- [List Operations](#list-operations)
+  - [`getContinuationToken()`](#getcontinuationtoken)
+  - [`getModels()`](#getmodels)
 
 ## Namespace
 
@@ -24,12 +24,12 @@ Interface for authorization models listing response objects. This interface defi
 
 ## Implements
 
-* [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](ResponseInterface)
 
 ## Related Classes
 
-* [ListAuthorizationModelsResponse](Responses-ListAuthorizationModelsResponse) (implementation)
-* [ListAuthorizationModelsRequestInterface](Requests-ListAuthorizationModelsRequestInterface) (request)
+- [ListAuthorizationModelsResponse](Responses-ListAuthorizationModelsResponse) (implementation)
+- [ListAuthorizationModelsRequestInterface](Requests-ListAuthorizationModelsRequestInterface) (request)
 
 ## Methods
 

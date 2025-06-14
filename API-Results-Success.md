@@ -4,23 +4,23 @@ Concrete implementation of a successful result containing a value. This class re
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [Other](#other)
-    * [`err()`](#err)
-    * [`failed()`](#failed)
-    * [`failure()`](#failure)
-    * [`recover()`](#recover)
-    * [`rethrow()`](#rethrow)
-    * [`succeeded()`](#succeeded)
-    * [`success()`](#success)
-    * [`then()`](#then)
-    * [`unwrap()`](#unwrap)
-    * [`val()`](#val)
+- [Other](#other)
+  - [`err()`](#err)
+  - [`failed()`](#failed)
+  - [`failure()`](#failure)
+  - [`recover()`](#recover)
+  - [`rethrow()`](#rethrow)
+  - [`succeeded()`](#succeeded)
+  - [`success()`](#success)
+  - [`then()`](#then)
+  - [`unwrap()`](#unwrap)
+  - [`val()`](#val)
 
 ## Namespace
 
@@ -32,12 +32,12 @@ Concrete implementation of a successful result containing a value. This class re
 
 ## Implements
 
-* [`ResultInterface`](ResultInterface)
-* [`SuccessInterface`](SuccessInterface)
+- [`ResultInterface`](ResultInterface)
+- [`SuccessInterface`](SuccessInterface)
 
 ## Related Classes
 
-* [SuccessInterface](Results-SuccessInterface) (interface)
+- [SuccessInterface](Results-SuccessInterface) (interface)
 
 ## Methods
 

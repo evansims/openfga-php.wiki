@@ -4,10 +4,10 @@ Interface for store deletion response objects. This interface defines the contra
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
 
 ## Namespace
 
@@ -19,9 +19,9 @@ Interface for store deletion response objects. This interface defines the contra
 
 ## Implements
 
-* [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](ResponseInterface)
 
 ## Related Classes
 
-* [DeleteStoreResponse](Responses-DeleteStoreResponse) (implementation)
-* [DeleteStoreRequestInterface](Requests-DeleteStoreRequestInterface) (request)
+- [DeleteStoreResponse](Responses-DeleteStoreResponse) (implementation)
+- [DeleteStoreRequestInterface](Requests-DeleteStoreRequestInterface) (request)

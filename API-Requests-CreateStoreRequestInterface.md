@@ -4,15 +4,15 @@ Interface for creating a new OpenFGA store. This interface defines the contract 
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getName()`](#getname)
-    * [`getRequest()`](#getrequest)
+- [List Operations](#list-operations)
+  - [`getName()`](#getname)
+  - [`getRequest()`](#getrequest)
 
 ## Namespace
 
@@ -24,12 +24,12 @@ Interface for creating a new OpenFGA store. This interface defines the contract 
 
 ## Implements
 
-* [`RequestInterface`](RequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [CreateStoreResponseInterface](Responses-CreateStoreResponseInterface) (response)
-* [CreateStoreRequest](Requests-CreateStoreRequest) (implementation)
+- [CreateStoreResponseInterface](Responses-CreateStoreResponseInterface) (response)
+- [CreateStoreRequest](Requests-CreateStoreRequest) (implementation)
 
 ## Methods
 

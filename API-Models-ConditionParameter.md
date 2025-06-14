@@ -4,20 +4,20 @@ Represents a parameter type definition for ABAC conditions. ConditionParameter d
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Constants](#constants)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Constants](#constants)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getGenericTypes()`](#getgenerictypes)
-    * [`getTypeName()`](#gettypename)
-* [Model Management](#model-management)
-    * [`schema()`](#schema)
-* [Other](#other)
-    * [`jsonSerialize()`](#jsonserialize)
+- [List Operations](#list-operations)
+  - [`getGenericTypes()`](#getgenerictypes)
+  - [`getTypeName()`](#gettypename)
+- [Model Management](#model-management)
+  - [`schema()`](#schema)
+- [Other](#other)
+  - [`jsonSerialize()`](#jsonserialize)
 
 ## Namespace
 
@@ -29,14 +29,14 @@ Represents a parameter type definition for ABAC conditions. ConditionParameter d
 
 ## Implements
 
-* [`ConditionParameterInterface`](ConditionParameterInterface)
-* `JsonSerializable`
-* [`ModelInterface`](ModelInterface)
+- [`ConditionParameterInterface`](ConditionParameterInterface)
+- `JsonSerializable`
+- [`ModelInterface`](ModelInterface)
 
 ## Related Classes
 
-* [ConditionParameterInterface](Models-ConditionParameterInterface) (interface)
-* [ConditionParameters](Models/Collections-ConditionParameters) (collection)
+- [ConditionParameterInterface](Models-ConditionParameterInterface) (interface)
+- [ConditionParameters](Models/Collections-ConditionParameters) (collection)
 
 ## Constants
 

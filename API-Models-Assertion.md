@@ -4,22 +4,22 @@ Tests whether your authorization model behaves correctly for specific scenarios.
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Constants](#constants)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Constants](#constants)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getContext()`](#getcontext)
-    * [`getContextualTuples()`](#getcontextualtuples)
-    * [`getExpectation()`](#getexpectation)
-    * [`getTupleKey()`](#gettuplekey)
-* [Model Management](#model-management)
-    * [`schema()`](#schema)
-* [Other](#other)
-    * [`jsonSerialize()`](#jsonserialize)
+- [List Operations](#list-operations)
+  - [`getContext()`](#getcontext)
+  - [`getContextualTuples()`](#getcontextualtuples)
+  - [`getExpectation()`](#getexpectation)
+  - [`getTupleKey()`](#gettuplekey)
+- [Model Management](#model-management)
+  - [`schema()`](#schema)
+- [Other](#other)
+  - [`jsonSerialize()`](#jsonserialize)
 
 ## Namespace
 
@@ -31,13 +31,13 @@ Tests whether your authorization model behaves correctly for specific scenarios.
 
 ## Implements
 
-* [`AssertionInterface`](AssertionInterface)
-* `JsonSerializable`
-* [`ModelInterface`](ModelInterface)
+- [`AssertionInterface`](AssertionInterface)
+- `JsonSerializable`
+- [`ModelInterface`](ModelInterface)
 
 ## Related Classes
 
-* [AssertionInterface](Models-AssertionInterface) (interface)
+- [AssertionInterface](Models-AssertionInterface) (interface)
 
 ## Constants
 

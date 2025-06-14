@@ -4,23 +4,23 @@ Represents a node in the authorization evaluation tree structure. When OpenFGA e
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Constants](#constants)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Constants](#constants)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getDifference()`](#getdifference)
-    * [`getIntersection()`](#getintersection)
-    * [`getLeaf()`](#getleaf)
-    * [`getName()`](#getname)
-    * [`getUnion()`](#getunion)
-* [Model Management](#model-management)
-    * [`schema()`](#schema)
-* [Other](#other)
-    * [`jsonSerialize()`](#jsonserialize)
+- [List Operations](#list-operations)
+  - [`getDifference()`](#getdifference)
+  - [`getIntersection()`](#getintersection)
+  - [`getLeaf()`](#getleaf)
+  - [`getName()`](#getname)
+  - [`getUnion()`](#getunion)
+- [Model Management](#model-management)
+  - [`schema()`](#schema)
+- [Other](#other)
+  - [`jsonSerialize()`](#jsonserialize)
 
 ## Namespace
 
@@ -32,14 +32,14 @@ Represents a node in the authorization evaluation tree structure. When OpenFGA e
 
 ## Implements
 
-* [`NodeInterface`](NodeInterface)
-* `JsonSerializable`
-* [`ModelInterface`](ModelInterface)
+- [`NodeInterface`](NodeInterface)
+- `JsonSerializable`
+- [`ModelInterface`](ModelInterface)
 
 ## Related Classes
 
-* [NodeInterface](Models-NodeInterface) (interface)
-* [Nodes](Models/Collections-Nodes) (collection)
+- [NodeInterface](Models-NodeInterface) (interface)
+- [Nodes](Models/Collections-Nodes) (collection)
 
 ## Constants
 

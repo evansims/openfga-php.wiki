@@ -4,19 +4,19 @@ Represents a computed userset reference in authorization evaluation trees. A Com
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Constants](#constants)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Constants](#constants)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getUserset()`](#getuserset)
-* [Model Management](#model-management)
-    * [`schema()`](#schema)
-* [Other](#other)
-    * [`jsonSerialize()`](#jsonserialize)
+- [List Operations](#list-operations)
+  - [`getUserset()`](#getuserset)
+- [Model Management](#model-management)
+  - [`schema()`](#schema)
+- [Other](#other)
+  - [`jsonSerialize()`](#jsonserialize)
 
 ## Namespace
 
@@ -28,14 +28,14 @@ Represents a computed userset reference in authorization evaluation trees. A Com
 
 ## Implements
 
-* [`ComputedInterface`](ComputedInterface)
-* `JsonSerializable`
-* [`ModelInterface`](ModelInterface)
+- [`ComputedInterface`](ComputedInterface)
+- `JsonSerializable`
+- [`ModelInterface`](ModelInterface)
 
 ## Related Classes
 
-* [ComputedInterface](Models-ComputedInterface) (interface)
-* [Computeds](Models/Collections-Computeds) (collection)
+- [ComputedInterface](Models-ComputedInterface) (interface)
+- [Computeds](Models/Collections-Computeds) (collection)
 
 ## Constants
 

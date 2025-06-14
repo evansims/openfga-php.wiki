@@ -4,19 +4,19 @@ Interface for listing historical changes to relationship tuples. This interface 
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getContinuationToken()`](#getcontinuationtoken)
-    * [`getPageSize()`](#getpagesize)
-    * [`getRequest()`](#getrequest)
-    * [`getStartTime()`](#getstarttime)
-    * [`getStore()`](#getstore)
-    * [`getType()`](#gettype)
+- [List Operations](#list-operations)
+  - [`getContinuationToken()`](#getcontinuationtoken)
+  - [`getPageSize()`](#getpagesize)
+  - [`getRequest()`](#getrequest)
+  - [`getStartTime()`](#getstarttime)
+  - [`getStore()`](#getstore)
+  - [`getType()`](#gettype)
 
 ## Namespace
 
@@ -28,12 +28,12 @@ Interface for listing historical changes to relationship tuples. This interface 
 
 ## Implements
 
-* [`RequestInterface`](RequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [ListTupleChangesResponseInterface](Responses-ListTupleChangesResponseInterface) (response)
-* [ListTupleChangesRequest](Requests-ListTupleChangesRequest) (implementation)
+- [ListTupleChangesResponseInterface](Responses-ListTupleChangesResponseInterface) (response)
+- [ListTupleChangesRequest](Requests-ListTupleChangesRequest) (implementation)
 
 ## Methods
 

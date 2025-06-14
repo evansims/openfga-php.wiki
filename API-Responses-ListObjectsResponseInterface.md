@@ -4,14 +4,14 @@ Interface for object listing response objects. This interface defines the contra
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getObjects()`](#getobjects)
+- [List Operations](#list-operations)
+  - [`getObjects()`](#getobjects)
 
 ## Namespace
 
@@ -23,12 +23,12 @@ Interface for object listing response objects. This interface defines the contra
 
 ## Implements
 
-* [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](ResponseInterface)
 
 ## Related Classes
 
-* [ListObjectsResponse](Responses-ListObjectsResponse) (implementation)
-* [ListObjectsRequestInterface](Requests-ListObjectsRequestInterface) (request)
+- [ListObjectsResponse](Responses-ListObjectsResponse) (implementation)
+- [ListObjectsRequestInterface](Requests-ListObjectsRequestInterface) (request)
 
 ## Methods
 

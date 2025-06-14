@@ -4,16 +4,16 @@ Interface for permission check response objects. This interface defines the cont
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [Authorization](#authorization)
-    * [`getAllowed()`](#getallowed)
-* [List Operations](#list-operations)
-    * [`getResolution()`](#getresolution)
+- [Authorization](#authorization)
+  - [`getAllowed()`](#getallowed)
+- [List Operations](#list-operations)
+  - [`getResolution()`](#getresolution)
 
 ## Namespace
 
@@ -25,12 +25,12 @@ Interface for permission check response objects. This interface defines the cont
 
 ## Implements
 
-* [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](ResponseInterface)
 
 ## Related Classes
 
-* [CheckResponse](Responses-CheckResponse) (implementation)
-* [CheckRequestInterface](Requests-CheckRequestInterface) (request)
+- [CheckResponse](Responses-CheckResponse) (implementation)
+- [CheckRequestInterface](Requests-CheckRequestInterface) (request)
 
 ## Methods
 

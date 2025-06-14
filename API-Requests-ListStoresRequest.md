@@ -4,16 +4,16 @@ Request for listing all available stores with pagination support. This request r
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getContinuationToken()`](#getcontinuationtoken)
-    * [`getPageSize()`](#getpagesize)
-    * [`getRequest()`](#getrequest)
+- [List Operations](#list-operations)
+  - [`getContinuationToken()`](#getcontinuationtoken)
+  - [`getPageSize()`](#getpagesize)
+  - [`getRequest()`](#getrequest)
 
 ## Namespace
 
@@ -25,13 +25,13 @@ Request for listing all available stores with pagination support. This request r
 
 ## Implements
 
-* [`ListStoresRequestInterface`](ListStoresRequestInterface)
-* [`RequestInterface`](RequestInterface)
+- [`ListStoresRequestInterface`](ListStoresRequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [ListStoresResponse](Responses-ListStoresResponse) (response)
-* [ListStoresRequestInterface](Requests-ListStoresRequestInterface) (interface)
+- [ListStoresResponse](Responses-ListStoresResponse) (response)
+- [ListStoresRequestInterface](Requests-ListStoresRequestInterface) (interface)
 
 ## Methods
 

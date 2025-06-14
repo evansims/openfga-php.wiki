@@ -4,19 +4,19 @@ Authentication error types for the OpenFGA SDK. Defines specific authentication 
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Constants](#constants)
-* [Cases](#cases)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Constants](#constants)
+- [Cases](#cases)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getUserMessage()`](#getusermessage)
-* [Utility](#utility)
-    * [`isTokenRefreshable()`](#istokenrefreshable)
-* [Other](#other)
-    * [`exception()`](#exception)
+- [List Operations](#list-operations)
+  - [`getUserMessage()`](#getusermessage)
+- [Utility](#utility)
+  - [`isTokenRefreshable()`](#istokenrefreshable)
+- [Other](#other)
+  - [`exception()`](#exception)
 
 ## Namespace
 
@@ -28,8 +28,8 @@ Authentication error types for the OpenFGA SDK. Defines specific authentication 
 
 ## Implements
 
-* `UnitEnum`
-* `BackedEnum`
+- `UnitEnum`
+- `BackedEnum`
 
 ## Constants
 
@@ -81,7 +81,7 @@ public function isTokenRefreshable(): bool
 
 Check if this authentication error indicates the token should be refreshed. Useful for implementing automatic token refresh logic in OAuth flows.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-AuthenticationError.php#L108)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-AuthenticationError.php#L110)
 
 #### Returns
 

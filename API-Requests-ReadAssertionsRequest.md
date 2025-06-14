@@ -4,16 +4,16 @@ Request for reading test assertions associated with an authorization model. This
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getModel()`](#getmodel)
-    * [`getRequest()`](#getrequest)
-    * [`getStore()`](#getstore)
+- [List Operations](#list-operations)
+  - [`getModel()`](#getmodel)
+  - [`getRequest()`](#getrequest)
+  - [`getStore()`](#getstore)
 
 ## Namespace
 
@@ -25,13 +25,13 @@ Request for reading test assertions associated with an authorization model. This
 
 ## Implements
 
-* [`ReadAssertionsRequestInterface`](ReadAssertionsRequestInterface)
-* [`RequestInterface`](RequestInterface)
+- [`ReadAssertionsRequestInterface`](ReadAssertionsRequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [ReadAssertionsResponse](Responses-ReadAssertionsResponse) (response)
-* [ReadAssertionsRequestInterface](Requests-ReadAssertionsRequestInterface) (interface)
+- [ReadAssertionsResponse](Responses-ReadAssertionsResponse) (response)
+- [ReadAssertionsRequestInterface](Requests-ReadAssertionsRequestInterface) (interface)
 
 ## Methods
 

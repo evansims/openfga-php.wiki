@@ -4,15 +4,15 @@ Request for retrieving store information by its ID. This request fetches the det
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getRequest()`](#getrequest)
-    * [`getStore()`](#getstore)
+- [List Operations](#list-operations)
+  - [`getRequest()`](#getrequest)
+  - [`getStore()`](#getstore)
 
 ## Namespace
 
@@ -24,13 +24,13 @@ Request for retrieving store information by its ID. This request fetches the det
 
 ## Implements
 
-* [`GetStoreRequestInterface`](GetStoreRequestInterface)
-* [`RequestInterface`](RequestInterface)
+- [`GetStoreRequestInterface`](GetStoreRequestInterface)
+- [`RequestInterface`](RequestInterface)
 
 ## Related Classes
 
-* [GetStoreResponse](Responses-GetStoreResponse) (response)
-* [GetStoreRequestInterface](Requests-GetStoreRequestInterface) (interface)
+- [GetStoreResponse](Responses-GetStoreResponse) (response)
+- [GetStoreRequestInterface](Requests-GetStoreRequestInterface) (interface)
 
 ## Methods
 

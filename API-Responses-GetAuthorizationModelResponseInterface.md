@@ -4,14 +4,14 @@ Interface for authorization model retrieval response objects. This interface def
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getModel()`](#getmodel)
+- [List Operations](#list-operations)
+  - [`getModel()`](#getmodel)
 
 ## Namespace
 
@@ -23,12 +23,12 @@ Interface for authorization model retrieval response objects. This interface def
 
 ## Implements
 
-* [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](ResponseInterface)
 
 ## Related Classes
 
-* [GetAuthorizationModelResponse](Responses-GetAuthorizationModelResponse) (implementation)
-* [GetAuthorizationModelRequestInterface](Requests-GetAuthorizationModelRequestInterface) (request)
+- [GetAuthorizationModelResponse](Responses-GetAuthorizationModelResponse) (implementation)
+- [GetAuthorizationModelRequestInterface](Requests-GetAuthorizationModelRequestInterface) (request)
 
 ## Methods
 

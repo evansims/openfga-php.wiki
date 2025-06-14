@@ -4,22 +4,22 @@ Concrete implementation of HTTP request management for OpenFGA API communication
 
 ## Table of Contents
 
-* [Namespace](#namespace)
-* [Source](#source)
-* [Implements](#implements)
-* [Related Classes](#related-classes)
-* [Methods](#methods)
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
 
-* [List Operations](#list-operations)
-    * [`getHttpClient()`](#gethttpclient)
-    * [`getHttpRequestFactory()`](#gethttprequestfactory)
-    * [`getHttpResponseFactory()`](#gethttpresponsefactory)
-    * [`getHttpStreamFactory()`](#gethttpstreamfactory)
-* [Other](#other)
-    * [`executeParallel()`](#executeparallel)
-    * [`handleResponseException()`](#handleresponseexception)
-    * [`request()`](#request)
-    * [`send()`](#send)
+- [List Operations](#list-operations)
+  - [`getHttpClient()`](#gethttpclient)
+  - [`getHttpRequestFactory()`](#gethttprequestfactory)
+  - [`getHttpResponseFactory()`](#gethttpresponsefactory)
+  - [`getHttpStreamFactory()`](#gethttpstreamfactory)
+- [Other](#other)
+  - [`executeParallel()`](#executeparallel)
+  - [`handleResponseException()`](#handleresponseexception)
+  - [`request()`](#request)
+  - [`send()`](#send)
 
 ## Namespace
 
@@ -31,11 +31,11 @@ Concrete implementation of HTTP request management for OpenFGA API communication
 
 ## Implements
 
-* [`RequestManagerInterface`](RequestManagerInterface)
+- [`RequestManagerInterface`](RequestManagerInterface)
 
 ## Related Classes
 
-* [RequestManagerInterface](Network-RequestManagerInterface) (interface)
+- [RequestManagerInterface](Network-RequestManagerInterface) (interface)
 
 ## Methods
 
