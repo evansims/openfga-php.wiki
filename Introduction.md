@@ -1,3 +1,4 @@
+# Getting started
 
 Build your first authorization system in under 10 minutes. You'll install the SDK, connect to OpenFGA, and check your first permission.
 

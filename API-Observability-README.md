@@ -1,3 +1,4 @@
+# Observability
 
 [API Documentation](..-README) > Observability
 

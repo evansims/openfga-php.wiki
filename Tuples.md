@@ -1,3 +1,4 @@
+# Relationship Tuples
 
 Relationship tuples are where the rubber meets the road. They're the actual permissions in your system - who can do what to which resource.
 

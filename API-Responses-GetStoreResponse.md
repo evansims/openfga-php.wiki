@@ -1,3 +1,4 @@
+# GetStoreResponse
 
 Response containing detailed information about a specific store. This response provides comprehensive store metadata including its unique identifier, name, and timestamps for creation, updates, and deletion (if applicable). Use this to retrieve information about an authorization store.
 

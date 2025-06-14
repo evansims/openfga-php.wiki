@@ -1,3 +1,4 @@
+# Exceptions
 
 [API Documentation](..-README) > Exceptions
 

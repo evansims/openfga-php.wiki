@@ -1,3 +1,4 @@
+# Failure
 
 Concrete implementation of a failed result containing an error. This class represents the failed outcome of an operation, storing the error that caused the failure and providing safe access through the Result pattern&#039;s fluent interface.
 

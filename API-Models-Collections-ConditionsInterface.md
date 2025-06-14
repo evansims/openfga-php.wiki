@@ -1,3 +1,4 @@
+# ConditionsInterface
 
 Collection interface for OpenFGA condition objects. This interface defines a collection that holds condition objects used in authorization models to implement context-aware authorization decisions. Conditions allow for dynamic authorization based on attributes and runtime context, enabling sophisticated access control patterns. Each condition includes an expression, parameters, and optional metadata that define how the condition should be evaluated during authorization checks.
 

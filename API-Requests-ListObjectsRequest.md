@@ -1,3 +1,4 @@
+# ListObjectsRequest
 
 Request for listing objects that a user has a specific relationship with. This request finds all objects of a given type where the specified user has the requested relationship. It&#039;s useful for building resource lists, dashboards, or any interface that shows what a user can access.
 

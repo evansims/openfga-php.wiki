@@ -1,3 +1,4 @@
+# CreateAuthorizationModelRequest
 
 Request for creating a new authorization model in OpenFGA. Authorization models define the permission structure for your application, including object types, relationships, and how permissions are computed. Models are immutable once created and identified by a unique ID.
 

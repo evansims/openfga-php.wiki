@@ -1,3 +1,4 @@
+# BatchTupleResultInterface
 
 Interface for batch tuple operation results. Defines the contract for tracking and analyzing the results of batch tuple operations, including success rates, responses, and error handling.
 

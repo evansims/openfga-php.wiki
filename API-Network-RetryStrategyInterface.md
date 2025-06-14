@@ -1,3 +1,4 @@
+# RetryStrategyInterface
 
 Interface for implementing retry strategies. This interface defines the contract for different retry strategies that can be used when operations fail. Implementations can provide various retry algorithms such as exponential backoff, linear retry, or custom strategies based on specific requirements.
 

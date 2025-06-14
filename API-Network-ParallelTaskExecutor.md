@@ -1,3 +1,4 @@
+# ParallelTaskExecutor
 
 Executes tasks in parallel using the RequestManager infrastructure. This class provides a clean abstraction for parallel task execution, leveraging the existing Fiber-based implementation in RequestManager.
 

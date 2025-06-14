@@ -1,3 +1,4 @@
+# HttpRequestSentEvent
 
 Event fired when an HTTP request is sent to the OpenFGA API. This event contains the outgoing request details for telemetry and debugging.
 

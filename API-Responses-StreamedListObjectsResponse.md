@@ -1,3 +1,4 @@
+# StreamedListObjectsResponse
 
 Response containing streaming objects that a user has a specific relationship with. This response processes a streaming HTTP response and yields object identifiers as they are received from the server. This allows for memory-efficient processing of large result sets without loading the entire dataset into memory.
 

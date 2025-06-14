@@ -1,3 +1,4 @@
+# GetAuthorizationModelRequest
 
 Request for retrieving a specific authorization model by its ID. This request fetches the complete definition of an authorization model, including all type definitions, relations, and conditions. It&#039;s useful for inspecting model configurations, debugging, and model management.
 

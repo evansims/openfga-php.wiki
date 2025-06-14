@@ -1,3 +1,4 @@
+# BatchRequestProcessor
 
 Handles batch processing of write tuple requests. This class encapsulates the logic for processing write tuple requests in both transactional and non-transactional modes. It handles chunking, parallel execution, retries, and error aggregation.
 

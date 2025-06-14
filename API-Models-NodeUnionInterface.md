@@ -1,3 +1,4 @@
+# NodeUnionInterface
 
 Represents a union operation between multiple nodes in a userset tree. A node union combines multiple authorization nodes where users from any of the constituent nodes are included in the result set. This implements the logical OR operation in authorization evaluation.
 

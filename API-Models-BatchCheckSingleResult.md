@@ -1,3 +1,4 @@
+# BatchCheckSingleResult
 
 Represents the result of a single check within a batch check response. Each result contains whether the check was allowed and any error information if the check failed to complete successfully.
 

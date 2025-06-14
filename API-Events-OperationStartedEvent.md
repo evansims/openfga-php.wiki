@@ -1,3 +1,4 @@
+# OperationStartedEvent
 
 Event fired when a high-level operation starts. This event tracks business operations like check, expand, writeTuples, etc.
 

@@ -1,3 +1,4 @@
+# AuthorizationServiceInterface
 
 Service interface for authorization operations. This interface defines methods for all authorization operations including permission checks, relationship expansions, and object/user listing. It provides a focused API for authorization decisions separate from store and model management operations.
 

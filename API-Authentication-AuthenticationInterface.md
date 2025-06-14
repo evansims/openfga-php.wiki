@@ -1,3 +1,4 @@
+# AuthenticationInterface
 
 Interface for OpenFGA authentication strategies. This interface defines the contract for different authentication methods that can be used with the OpenFGA client. Authentication strategies handle the generation and management of authorization headers for API requests.
 

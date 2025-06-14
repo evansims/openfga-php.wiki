@@ -1,3 +1,4 @@
+# Helper functions guide
 
 The OpenFGA PHP SDK provides a collection of helper functions that dramatically simplify common authorization operations. These helpers reduce boilerplate code and make your authorization logic more readable and maintainable.
 

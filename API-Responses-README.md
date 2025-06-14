@@ -1,3 +1,4 @@
+# Responses
 
 [API Documentation](..-README) > Responses
 

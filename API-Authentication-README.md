@@ -1,3 +1,4 @@
+# Authentication
 
 [API Documentation](..-README) > Authentication
 

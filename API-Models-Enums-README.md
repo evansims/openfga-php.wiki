@@ -1,3 +1,4 @@
+# Enums
 
 [API Documentation](..-README) > Models > Enums
 

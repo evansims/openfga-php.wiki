@@ -1,3 +1,4 @@
+# Stores
 
 Collection implementation for OpenFGA store objects. This class provides a concrete implementation for managing collections of store objects that represent individual OpenFGA authorization stores. Each store provides an isolated authorization domain with its own models, tuples, and configuration for multi-tenant authorization systems.
 
