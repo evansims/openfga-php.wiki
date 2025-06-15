@@ -5,18 +5,16 @@ The OpenFGA PHP SDK provides a collection of helper functions that dramatically 
 All examples in this guide assume the following setup:
 
 ```php
-<?php
-
 require_once __DIR__ . '/vendor/autoload.php';
 
 use OpenFGA\Client;
-use OpenFGA\Models\{Store, AuthorizationModel, Condition, TupleKey};
+use OpenFGA\Models\{BatchCheckItem, Store, AuthorizationModel, Condition, TupleKey};
 use OpenFGA\Models\Collections\{TupleKeys, TypeDefinitions};
 use OpenFGA\Models\Enums\{Consistency, SchemaVersion};
 use OpenFGA\Results\{Success, Failure};
 
 // Import helper functions
-use function OpenFGA\{allowed, batch, delete, dsl, err, failure, model, ok, result, store, success, tuple, tuples, unwrap, write};
+use function OpenFGA\{allowed, check, checks, delete, dsl, err, failure, model, models, objects, ok, result, store, success, tuple, tuples, unwrap, write, writes};
 
 // Basic client setup
 $client = new Client(url: 'http://localhost:8080');
@@ -78,6 +76,62 @@ $tupleCollection = new TupleKeys([
     new TupleKey('user:bob', 'editor', 'document:budget'),
     new TupleKey('user:charlie', 'owner', 'document:budget')
 ]);
+```
+
+### Creating batch check items
+
+The `check()` helper creates BatchCheckItem instances for batch authorization checks. If no correlation ID is provided, one is automatically generated based on the tuple key:
+
+**Helper usage (with auto-generated correlation ID):**
+
+```php
+$checkItem = check(
+    tupleKey: tuple('user:anne', 'viewer', 'document:budget')
+);
+```
+
+**Helper usage (with explicit correlation ID):**
+
+```php
+$checkItem = check(
+    tupleKey: tuple('user:anne', 'viewer', 'document:budget'),
+    correlation: 'anne-budget-check'
+);
+```
+
+**Standard long-form:**
+
+```php
+$checkItem = new BatchCheckItem(
+    tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
+    correlationId: 'anne-budget-check'
+);
+```
+
+**With context and contextual tuples:**
+
+```php
+$checkItem = check(
+    tupleKey: tuple('user:bob', 'editor', 'document:budget'),
+    correlation: 'bob-budget-edit',
+    contextualTuples: tuples(
+        tuple('user:bob', 'member', 'team:finance')
+    ),
+    context: (object)['time' => '10:00', 'department' => 'finance']
+);
+```
+
+**Standard long-form (with context and contextual tuples):**
+
+```php
+$checkItem = new BatchCheckItem(
+    tupleKey: new TupleKey('user:bob', 'editor', 'document:budget'),
+    correlationId: 'bob-budget-edit',
+    contextualTuples: new TupleKeys([
+        new TupleKey('user:bob', 'member', 'team:finance')
+    ]),
+    context: (object)['time' => '10:00', 'department' => 'finance']
+);
 ```
 
 ### Creating stores
@@ -205,7 +259,7 @@ $client->writeTuples(
 // Helper - allows partial success
 write($client, $storeId, $modelId, $tuples, transactional: false);
 
-// Standard - allows partial success  
+// Standard - allows partial success
 $client->writeTuples(
     store: $storeId,
     model: $modelId,
@@ -237,38 +291,51 @@ $client->writeTuples(
 
 ### Checking permissions
 
-The `allowed()` helper returns a boolean directly:
+The `allowed()` helper returns a boolean directly with guaranteed error-safe behavior:
 
 **Helper usage:**
 
 ```php
+// Returns true only if explicitly allowed, false for denied or any error
 if (allowed($client, $storeId, $modelId, tuple('user:anne', 'viewer', 'document:budget'))) {
     // User has access
 }
+
+// Safe to use even with network issues, invalid stores, etc.
+$canRead = allowed($client, $storeId, $modelId, tuple('user:anne', 'reader', 'document:budget'));
+$canEdit = allowed($client, $storeId, $modelId, tuple('user:anne', 'editor', 'document:budget'));
+
+// Both will return false if there are any errors (network, auth, validation, etc.)
 ```
 
 **Standard long-form:**
 
 ```php
-$response = $client->check(
-    store: $storeId,
-    model: $modelId,
-    tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget')
-)->unwrap();
+// Standard approach requires explicit error handling
+try {
+    $response = $client->check(
+        store: $storeId,
+        model: $modelId,
+        tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget')
+    )->unwrap();
 
-if ($response->getAllowed()) {
-    // User has access
+    if ($response->getAllowed()) {
+        // User has access
+    }
+} catch (Throwable $error) {
+    // Handle network issues, authentication failures, etc.
+    // Must decide what to do with errors
 }
 ```
 
 **With advanced options:**
 
 ```php
-// Helper with all options
+// Helper with all options - still error-safe
 $hasAccess = allowed(
-    $client, 
-    $storeId, 
-    $modelId, 
+    $client,
+    $storeId,
+    $modelId,
     tuple('user:anne', 'viewer', 'document:budget'),
     trace: true,
     context: (object)['time' => '2024-01-15T10:00:00Z'],
@@ -277,30 +344,168 @@ $hasAccess = allowed(
     ),
     consistency: Consistency::FULL
 );
+// Returns false for any error, true only if explicitly allowed
 
-// Standard long-form
-$response = $client->check(
-    store: $storeId,
-    model: $modelId,
-    tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
-    trace: true,
-    context: (object)['time' => '2024-01-15T10:00:00Z'],
-    contextualTuples: new TupleKeys([
-        new TupleKey('user:anne', 'member', 'team:engineering')
-    ]),
-    consistency: Consistency::FULL
-)->unwrap();
-$hasAccess = $response->getAllowed();
+// Standard long-form - requires error handling
+try {
+    $response = $client->check(
+        store: $storeId,
+        model: $modelId,
+        tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
+        trace: true,
+        context: (object)['time' => '2024-01-15T10:00:00Z'],
+        contextualTuples: new TupleKeys([
+            new TupleKey('user:anne', 'member', 'team:engineering')
+        ]),
+        consistency: Consistency::FULL
+    )->unwrap();
+    $hasAccess = $response->getAllowed();
+} catch (Throwable $error) {
+    // Handle errors explicitly
+    $hasAccess = false; // or throw, or log, etc.
+}
 ```
 
-### Batch operations
+### Finding accessible objects
 
-The `batch()` helper handles large-scale tuple operations with automatic chunking:
+The `objects()` helper simplifies finding all objects a user has access to with guaranteed error-safe behavior:
 
 **Helper usage:**
 
 ```php
-$result = batch(
+// Find all documents Anne can view - returns empty array on any error
+$documents = objects($client, $storeId, $modelId, 'document', 'viewer', 'user:anne');
+// Returns: ['document:budget', 'document:forecast', 'document:report'] or [] on error
+
+// Find all folders Bob owns - safe to use even with network issues
+$folders = objects($client, $storeId, $modelId, 'folder', 'owner', 'user:bob');
+// Returns: ['folder:shared', 'folder:personal'] or [] on error
+
+// Safe to use even with invalid stores, authentication failures, etc.
+$userDocs = objects($client, $invalidStore, $modelId, 'document', 'viewer', 'user:anne');
+// Will return [] instead of throwing an exception
+```
+
+**Standard long-form:**
+
+```php
+// Standard approach requires explicit error handling
+try {
+    $generator = $client->streamedListObjects(
+        store: $storeId,
+        model: $modelId,
+        type: 'document',
+        relation: 'viewer',
+        user: 'user:anne'
+    )->unwrap();
+
+    $documents = [];
+    foreach ($generator as $streamedResponse) {
+        $documents[] = $streamedResponse->getObject();
+    }
+} catch (Throwable $error) {
+    // Handle network issues, authentication failures, etc.
+    // Must decide what to do with errors
+    $documents = []; // or throw, or log, etc.
+}
+```
+
+**With advanced options:**
+
+```php
+// Helper with contextual tuples and consistency - still error-safe
+$accessibleDocs = objects(
+    $client,
+    $storeId,
+    $modelId,
+    'document',
+    'viewer',
+    'user:anne',
+    context: (object)['department' => 'engineering'],
+    contextualTuples: tuples(
+        tuple('user:anne', 'member', 'team:engineering')
+    ),
+    consistency: Consistency::HIGHER_CONSISTENCY
+);
+// Returns array of accessible documents or [] on any error
+
+// Standard long-form equivalent - requires error handling
+try {
+    $generator = $client->streamedListObjects(
+        store: $storeId,
+        model: $modelId,
+        type: 'document',
+        relation: 'viewer',
+        user: 'user:anne',
+        context: (object)['department' => 'engineering'],
+        contextualTuples: new TupleKeys([
+            new TupleKey('user:anne', 'member', 'team:engineering')
+        ]),
+        consistency: Consistency::HIGHER_CONSISTENCY
+    )->unwrap();
+
+    $accessibleDocs = [];
+    foreach ($generator as $streamedResponse) {
+        $accessibleDocs[] = $streamedResponse->getObject();
+    }
+} catch (Throwable $error) {
+    // Handle errors explicitly
+    $accessibleDocs = []; // or throw, or log, etc.
+}
+```
+
+### Listing authorization models
+
+The `models()` helper simplifies retrieving all authorization models with automatic pagination:
+
+**Helper usage:**
+
+```php
+// Get all authorization models in a store
+$allModels = models($client, $storeId);
+foreach ($allModels as $model) {
+    echo "Model: {$model->getId()}\n";
+}
+
+// Find the latest authorization model
+$allModels = models($client, $store);
+$latestModel = end($allModels); // Models are typically returned in chronological order
+```
+
+**Standard long-form:**
+
+```php
+$allModels = [];
+$continuationToken = null;
+
+do {
+    $response = $client->listAuthorizationModels(
+        store: $storeId,
+        continuationToken: $continuationToken
+    )->unwrap();
+
+    // Add models from current page to collection
+    foreach ($response->getModels() as $model) {
+        $allModels[] = $model;
+    }
+
+    // Get continuation token for next page
+    $continuationToken = $response->getContinuationToken();
+} while (null !== $continuationToken);
+
+foreach ($allModels as $model) {
+    echo "Model: {$model->getId()}\n";
+}
+```
+
+### Batch write operations
+
+The `writes()` helper handles large-scale tuple operations with automatic chunking:
+
+**Helper usage:**
+
+```php
+$result = writes(
     client: $client,
     store: $storeId,
     model: $modelId,
@@ -338,6 +543,137 @@ $result = $client->writeTuples(
 )->unwrap();
 
 echo "Success rate: " . ($result->getSuccessRate() * 100) . "%\n";
+```
+
+### Batch authorization checks
+
+The `checks()` helper simplifies performing multiple authorization checks in a single request:
+
+**Helper usage (with auto-generated correlation IDs):**
+
+```php
+// Check multiple permissions using the check() helper with auto-generated correlation IDs
+$results = checks($client, $storeId, $modelId,
+    check(tuple('user:anne', 'viewer', 'document:budget')),
+    check(tuple('user:bob', 'editor', 'document:budget')),
+    check(tuple('user:charlie', 'owner', 'document:budget'))
+);
+// Returns: ['8a2c3e4f5d6...' => true, '9b3d4f5e6c7...' => false, 'a4e5f6d7c8...' => true]
+
+foreach ($results as $correlationId => $allowed) {
+    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "\n";
+}
+```
+
+**Helper usage (with explicit correlation IDs):**
+
+```php
+// Check multiple permissions using the check() helper with explicit correlation IDs
+$results = checks($client, $storeId, $modelId,
+    check(tuple('user:anne', 'viewer', 'document:budget'), 'anne-check'),
+    check(tuple('user:bob', 'editor', 'document:budget'), 'bob-check'),
+    check(tuple('user:charlie', 'owner', 'document:budget'), 'charlie-check')
+);
+// Returns: ['anne-check' => true, 'bob-check' => false, 'charlie-check' => true]
+
+foreach ($results as $correlationId => $allowed) {
+    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "\n";
+}
+```
+
+**Standard long-form:**
+
+```php
+$batchItems = [
+    new BatchCheckItem(
+        tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
+        correlationId: 'anne-check'
+    ),
+    new BatchCheckItem(
+        tupleKey: new TupleKey('user:bob', 'editor', 'document:budget'),
+        correlationId: 'bob-check'
+    ),
+    new BatchCheckItem(
+        tupleKey: new TupleKey('user:charlie', 'owner', 'document:budget'),
+        correlationId: 'charlie-check'
+    )
+];
+
+$batchCheckItems = new BatchCheckItems($batchItems);
+$response = $client->batchCheck(
+    store: $storeId,
+    model: $modelId,
+    checks: $batchCheckItems
+)->unwrap();
+
+$results = [];
+foreach ($response->getResult() as $correlationId => $result) {
+    $results[$correlationId] = $result->getAllowed();
+}
+
+foreach ($results as $correlationId => $allowed) {
+    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "\n";
+}
+```
+
+**Helper usage (with context and contextual tuples):**
+
+```php
+// Check with context and contextual tuples using check() helper
+$results = checks($client, $storeId, $modelId,
+    check(
+        tupleKey: tuple('user:anne', 'viewer', 'document:budget'),
+        correlation: 'anne-budget-view'
+    ),
+    check(
+        tupleKey: tuple('user:bob', 'editor', 'document:budget'),
+        correlation: 'bob-budget-edit',
+        context: (object)['time' => '10:00', 'ip' => '192.168.1.1']
+    ),
+    check(
+        tupleKey: tuple('user:charlie', 'owner', 'document:budget'),
+        correlation: 'charlie-budget-own',
+        contextualTuples: tuples(
+            tuple('user:charlie', 'member', 'team:finance')
+        )
+    )
+);
+// Returns: ['anne-budget-view' => true, 'bob-budget-edit' => false, 'charlie-budget-own' => true]
+```
+
+**Standard long-form (with context and contextual tuples):**
+
+```php
+$batchItems = [
+    new BatchCheckItem(
+        tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
+        correlationId: 'anne-budget-view'
+    ),
+    new BatchCheckItem(
+        tupleKey: new TupleKey('user:bob', 'editor', 'document:budget'),
+        correlationId: 'bob-budget-edit',
+        context: (object)['time' => '10:00', 'ip' => '192.168.1.1']
+    ),
+    new BatchCheckItem(
+        tupleKey: new TupleKey('user:charlie', 'owner', 'document:budget'),
+        correlationId: 'charlie-budget-own',
+        contextualTuples: new TupleKeys([
+            new TupleKey('user:charlie', 'member', 'team:finance')
+        ])
+    )
+];
+
+$batchCheckItems = new BatchCheckItems($batchItems);
+$response = $client->batchCheck(
+    store: $storeId,
+    model: $modelId,
+    checks: $batchCheckItems
+)->unwrap();
+
+$results = [];
+foreach ($response->getResult() as $correlationId => $result) {
+    $results[$correlationId] = $result->getAllowed();
+}
 ```
 
 ## Result helpers
@@ -451,13 +787,13 @@ $storeId = store($client, 'document-sharing-app');
 $authModel = dsl($client, '
     model
       schema 1.1
-    
+
     type user
-    
+
     type team
       relations
         define member: [user]
-    
+
     type document
       relations
         define owner: [user]
@@ -473,11 +809,11 @@ write($client, $storeId, $modelId, tuples(
     // Direct permissions
     tuple('user:alice', 'owner', 'document:budget'),
     tuple('user:bob', 'editor', 'document:budget'),
-    
+
     // Team membership
     tuple('user:charlie', 'member', 'team:finance'),
     tuple('user:david', 'member', 'team:finance'),
-    
+
     // Team permissions
     tuple('team:finance#member', 'viewer', 'document:budget')
 ));
@@ -506,13 +842,13 @@ $storeId = $storeResponse->getId();
 $authModel = $client->dsl('
     model
       schema 1.1
-    
+
     type user
-    
+
     type team
       relations
         define member: [user]
-    
+
     type document
       relations
         define owner: [user]
@@ -537,11 +873,11 @@ $client->writeTuples(
         // Direct permissions
         new TupleKey('user:alice', 'owner', 'document:budget'),
         new TupleKey('user:bob', 'editor', 'document:budget'),
-        
+
         // Team membership
         new TupleKey('user:charlie', 'member', 'team:finance'),
         new TupleKey('user:david', 'member', 'team:finance'),
-        
+
         // Team permissions
         new TupleKey('team:finance#member', 'viewer', 'document:budget')
     ]),
@@ -559,7 +895,7 @@ foreach ($users as $user) {
             model: $modelId,
             tupleKey: new TupleKey("user:$user", $relation, 'document:budget')
         )->unwrap();
-        
+
         if ($checkResponse->getAllowed()) {
             echo "$user can $relation document:budget\n";
         }
@@ -576,14 +912,18 @@ foreach ($users as $user) {
 - You're writing scripts or simple applications
 - You prefer functional-style programming
 - You want to reduce boilerplate in tests
+- You want fail-safe behavior where errors default to "false/denied"
+- You're building UI components that need graceful degradation
 
 ### Use standard methods when:
 
 - You need fine-grained control over error handling
 - You're building complex error recovery logic
-- You want to access all response metadata
+- You want to access all response metadata (like trace information)
+- You need to distinguish between "permission denied" and "error occurred"
 - You're building abstractions on top of the SDK
 - Your team prefers explicit object construction
+- You want to handle different types of errors differently
 
 ## Benefits of using helpers
 
@@ -598,11 +938,14 @@ foreach ($users as $user) {
 Helpers have minimal overhead - they're thin wrappers around the standard methods:
 
 - `tuple()` and `tuples()` are simple constructors
-- `write()`, `delete()`, and `allowed()` add one function call
-- `batch()` delegates directly to the client's batch processing
+- `write()`, `delete()` add one function call
+- `allowed()` and `objects()` add one function call plus try-catch overhead (negligible)
+- `writes()` and `checks()` delegate directly to the client's batch processing
 - Result helpers add negligible overhead for error handling
 
 For performance-critical paths, both approaches perform identically after PHP's optimizer runs.
+
+**Note**: The `allowed()` and `objects()` helpers' error-safe behavior does add a try-catch block, but this has no performance impact when no exceptions occur, which is the common case.
 
 ## Next steps
 

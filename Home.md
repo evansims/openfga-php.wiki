@@ -16,8 +16,8 @@ Build your authorization integration
 
 - [Introduction](Introduction)<br />
   Start here to get your first authorization check working.
-- [Installation](Introduction#install-the-sdk)<br />
-  Install the SDK and set up your first authorization store.
+- [Installation](Installation)<br />
+  Install the SDK and set up required dependencies for your environment.
 - [Authentication](Authentication)<br />
   Set up authentication for production environments and managed services.
 

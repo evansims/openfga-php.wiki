@@ -1,7 +1,8 @@
 
 Interface for authorization check request specifications. This interface defines the contract for creating authorization check requests that determine whether a user has a specific relationship with an object. It&#039;s the core interface for implementing permission verification in applications.
 
-## Table of Contents
+<details>
+<summary><strong>Table of Contents</strong></summary>
 
 - [Namespace](#namespace)
 - [Source](#source)
@@ -9,8 +10,7 @@ Interface for authorization check request specifications. This interface defines
 - [Related Classes](#related-classes)
 - [Methods](#methods)
 
-- [List Operations](#list-operations)
-  - [`getAuthorizationModel()`](#getauthorizationmodel)
+- [`getAuthorizationModel()`](#getauthorizationmodel)
   - [`getConsistency()`](#getconsistency)
   - [`getContext()`](#getcontext)
   - [`getContextualTuples()`](#getcontextualtuples)
@@ -18,6 +18,8 @@ Interface for authorization check request specifications. This interface defines
   - [`getStore()`](#getstore)
   - [`getTrace()`](#gettrace)
   - [`getTupleKey()`](#gettuplekey)
+
+</details>
 
 ## Namespace
 
@@ -38,7 +40,7 @@ Interface for authorization check request specifications. This interface defines
 
 ## Methods
 
-#### getAuthorizationModel
+### getAuthorizationModel
 
 ```php
 public function getAuthorizationModel(): string
@@ -53,7 +55,7 @@ Get the authorization model ID to use for the check. This specifies which versio
 
 `string` — The authorization model ID for permission evaluation
 
-#### getConsistency
+### getConsistency
 
 ```php
 public function getConsistency(): Consistency|null
@@ -68,7 +70,7 @@ Get the consistency level for the check operation. This determines the read cons
 
 [`Consistency`](Models/Enums-Consistency) &#124; `null` — The consistency level, or null to use the default consistency setting
 
-#### getContext
+### getContext
 
 ```php
 public function getContext(): object|null
@@ -83,7 +85,7 @@ Get additional context data for conditional evaluation. This provides contextual
 
 `object` &#124; `null` — The context object containing additional data for evaluation, or null if no context is provided
 
-#### getContextualTuples
+### getContextualTuples
 
 ```php
 public function getContextualTuples(): TupleKeysInterface|null
@@ -98,7 +100,7 @@ Get additional tuples to consider during the check. These contextual tuples are 
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — Additional relationship tuples for evaluation, or null if none provided
 
-#### getRequest
+### getRequest
 
 ```php
 public function getRequest(StreamFactoryInterface $streamFactory): RequestContext
@@ -119,7 +121,7 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 `RequestContext` — The prepared request context containing HTTP method, URL, headers, and body ready for execution
 
-#### getStore
+### getStore
 
 ```php
 public function getStore(): string
@@ -134,7 +136,7 @@ Get the store ID containing the authorization data. This identifies which OpenFG
 
 `string` — The store ID containing the authorization data
 
-#### getTrace
+### getTrace
 
 ```php
 public function getTrace(): bool|null
@@ -149,7 +151,7 @@ Get whether to include evaluation trace in the response. When enabled, the respo
 
 `bool` &#124; `null` — Whether to include trace information, or null to use the default setting
 
-#### getTupleKey
+### getTupleKey
 
 ```php
 public function getTupleKey(): TupleKeyInterface

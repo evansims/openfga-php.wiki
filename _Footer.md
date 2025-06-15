@@ -1,6 +1,6 @@
 ---
 
-**Getting Started:** [Introduction](Introduction) • [Installation](Introduction#install-the-sdk) • [Authentication](Authentication)
+**Getting Started:** [Introduction](Introduction) • [Installation](Installation) • [Authentication](Authentication)
 
 **Essentials:** [Stores](Stores) • [Authorization Models](Models) • [Relationship Tuples](Tuples) • [Permissions Queries](Queries)
 

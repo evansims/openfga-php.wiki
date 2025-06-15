@@ -1,7 +1,8 @@
 
 Interface for object listing response objects. This interface defines the contract for responses returned when listing objects that a user has access to in OpenFGA. This is the inverse of permission checking - instead of asking &quot;can this user access this object?,&quot; it asks &quot;what objects can this user access?&quot; Object listing is particularly useful for building user interfaces that need to display only the resources a user can access, such as file listings, document repositories, or administrative dashboards.
 
-## Table of Contents
+<details>
+<summary><strong>Table of Contents</strong></summary>
 
 - [Namespace](#namespace)
 - [Source](#source)
@@ -9,8 +10,9 @@ Interface for object listing response objects. This interface defines the contra
 - [Related Classes](#related-classes)
 - [Methods](#methods)
 
-- [List Operations](#list-operations)
-  - [`getObjects()`](#getobjects)
+- [`getObjects()`](#getobjects)
+
+</details>
 
 ## Namespace
 
@@ -31,7 +33,7 @@ Interface for object listing response objects. This interface defines the contra
 
 ## Methods
 
-#### getObjects
+### getObjects
 
 ```php
 public function getObjects(): array<int, string>

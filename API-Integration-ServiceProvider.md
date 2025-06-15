@@ -1,14 +1,16 @@
 
 Service provider for automatic dependency injection container registration. This class enables automatic registration of OpenFGA services in frameworks that support the tbachert/spi service provider interface pattern.
 
-## Table of Contents
+<details>
+<summary><strong>Table of Contents</strong></summary>
 
 - [Namespace](#namespace)
 - [Source](#source)
 - [Methods](#methods)
 
-- [Utility](#utility)
-  - [`register()`](#register)
+- [`register()`](#register)
+
+</details>
 
 ## Namespace
 
@@ -20,7 +22,7 @@ Service provider for automatic dependency injection container registration. This
 
 ## Methods
 
-#### register
+### register
 
 ```php
 public function register(object $container): void

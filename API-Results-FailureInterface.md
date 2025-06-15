@@ -1,7 +1,8 @@
 
 Represents a failed result containing an error. Failure results indicate that an operation encountered an error and contain the throwable that caused the failure. They provide safe access to error information while maintaining compatibility with the Result pattern&#039;s fluent interface. Failure results behave predictably in all Result operations: - `succeeded()` always returns false - `failed()` always returns true - `err()` returns the contained error safely - `val()` throws since failures have no values - `failure()` executes callbacks with the error - `success()` skips callbacks and returns unchanged - `then()` skips transformations and returns unchanged - `recover()` applies recovery functions to the error - `rethrow()` throws the error or provided throwable
 
-## Table of Contents
+<details>
+<summary><strong>Table of Contents</strong></summary>
 
 - [Namespace](#namespace)
 - [Source](#source)
@@ -9,8 +10,7 @@ Represents a failed result containing an error. Failure results indicate that an
 - [Related Classes](#related-classes)
 - [Methods](#methods)
 
-- [Other](#other)
-  - [`err()`](#err)
+- [`err()`](#err)
   - [`failed()`](#failed)
   - [`failure()`](#failure)
   - [`recover()`](#recover)
@@ -20,6 +20,8 @@ Represents a failed result containing an error. Failure results indicate that an
   - [`then()`](#then)
   - [`unwrap()`](#unwrap)
   - [`val()`](#val)
+
+</details>
 
 ## Namespace
 
@@ -39,7 +41,7 @@ Represents a failed result containing an error. Failure results indicate that an
 
 ## Methods
 
-#### err
+### err
 
 ```php
 public function err(): Throwable
@@ -54,7 +56,7 @@ Retrieves the error from a failed result. This method should only be called on F
 
 `Throwable` — The error that caused the failure
 
-#### failed
+### failed
 
 ```php
 public function failed(): bool
@@ -69,7 +71,7 @@ Determines if this result represents a failure.
 
 `bool` — True if this is a Failure result, false if it&#039;s a Success
 
-#### failure
+### failure
 
 ```php
 public function failure(callable $fn): ResultInterface
@@ -90,7 +92,7 @@ Executes a callback when the result is a failure and continues the chain. The ca
 
 [`ResultInterface`](ResultInterface) — The original result for method chaining
 
-#### recover
+### recover
 
 ```php
 public function recover(callable $fn): ResultInterface
@@ -111,7 +113,7 @@ Recovers from a failure by transforming it into a success or different failure. 
 
 [`ResultInterface`](ResultInterface) — The recovered result or original success
 
-#### rethrow
+### rethrow
 
 ```php
 public function rethrow(Throwable|null $throwable = NULL): ResultInterface
@@ -132,7 +134,7 @@ Throws the contained error or continues the chain. For Failure results, this thr
 
 [`ResultInterface`](ResultInterface) — The original result for method chaining
 
-#### succeeded
+### succeeded
 
 ```php
 public function succeeded(): bool
@@ -147,7 +149,7 @@ Determines if this result represents a success.
 
 `bool` — True if this is a Success result, false if it&#039;s a Failure
 
-#### success
+### success
 
 ```php
 public function success(callable $fn): ResultInterface
@@ -168,7 +170,7 @@ Executes a callback when the result is a success and continues the chain. The ca
 
 [`ResultInterface`](ResultInterface) — The original result for method chaining
 
-#### then
+### then
 
 ```php
 public function then(callable $fn): ResultInterface
@@ -189,7 +191,7 @@ Transforms a successful result using a callback and continues the chain. The cal
 
 [`ResultInterface`](ResultInterface) — The transformed result or original failure
 
-#### unwrap
+### unwrap
 
 ```php
 public function unwrap(?callable $fn = NULL): mixed
@@ -210,7 +212,7 @@ Extracts the value from the result or applies a transformation. Without a callba
 
 `mixed` — The response interface, callback result, or throws the error
 
-#### val
+### val
 
 ```php
 public function val(): mixed

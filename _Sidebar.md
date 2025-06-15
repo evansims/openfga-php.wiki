@@ -1,6 +1,6 @@
 ## Getting Started
 - **[Introduction](Introduction)**
-- **[Installation](Introduction#install-the-sdk)**
+- **[Installation](Installation)**
 - **[Authentication](Authentication)**
 
 ## Essentials

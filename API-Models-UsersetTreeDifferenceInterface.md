@@ -1,7 +1,8 @@
 
 Defines a difference operation node in authorization evaluation trees. UsersetTreeDifference represents a node in the userset evaluation tree that computes the difference between two child nodes, effectively calculating &quot;users in base except those in subtract.&quot; This enables authorization patterns where access is granted to one group while explicitly excluding another. Use this interface when working with authorization evaluation trees that contain difference operations, typically returned from expand operations.
 
-## Table of Contents
+<details>
+<summary><strong>Table of Contents</strong></summary>
 
 - [Namespace](#namespace)
 - [Source](#source)
@@ -9,11 +10,11 @@ Defines a difference operation node in authorization evaluation trees. UsersetTr
 - [Related Classes](#related-classes)
 - [Methods](#methods)
 
-- [List Operations](#list-operations)
-  - [`getBase()`](#getbase)
+- [`getBase()`](#getbase)
   - [`getSubtract()`](#getsubtract)
-- [Other](#other)
   - [`jsonSerialize()`](#jsonserialize)
+
+</details>
 
 ## Namespace
 
@@ -34,9 +35,7 @@ Defines a difference operation node in authorization evaluation trees. UsersetTr
 
 ## Methods
 
-### List Operations
-
-#### getBase
+### getBase
 
 ```php
 public function getBase(): NodeInterface
@@ -51,7 +50,7 @@ Get the base node from which the subtract node will be removed. This represents 
 
 [`NodeInterface`](NodeInterface) — The base node for the difference operation
 
-#### getSubtract
+### getSubtract
 
 ```php
 public function getSubtract(): NodeInterface
@@ -66,9 +65,7 @@ Get the node representing users to subtract from the base. This represents the n
 
 [`NodeInterface`](NodeInterface) — The node to subtract from the base
 
-### Other
-
-#### jsonSerialize
+### jsonSerialize
 
 ```php
 public function jsonSerialize(): array<string, mixed>

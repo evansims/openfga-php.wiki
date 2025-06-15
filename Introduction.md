@@ -1,4 +1,4 @@
-Build your first authorization system in under 10 minutes. You'll install the SDK, connect to OpenFGA, and check your first permission.
+This guide takes you through building your first authorization. You'll install the SDK, connect to OpenFGA, and check your first permission.
 
 ## Prerequisites
 
@@ -10,17 +10,17 @@ Build your first authorization system in under 10 minutes. You'll install the SD
 
 Authorization with OpenFGA boils down to three things:
 
-- A [store](Stores), which acts ike a database for your permissions.
-- An [authorization model](Models), which defines what permissions exist. Like "documents can have viewers and editors."
-- The [relationships](Tuples), which establish specific permissions between users and resources. Like "Alice can view document:readme."
+- A [store](..%2FEssentials%2FStores), which acts like a database for your permissions.
+- An [authorization model](..%2FEssentials%2FModels), which defines what permissions exist. Like "documents can have viewers and editors."
+- The [relationship tuples](..%2FEssentials%2FTuples), which establish specific permissions between users and resources. Like "Alice can view document:readme."
 
-With these, you can query OpenFGA to answer questions like "can Alice edit this document?"
+With those elements in place, you can then use [permission queries](..%2FEssentials%2FQueries) to have OpenFGA answer questions like "can Alice edit this document?"
 
 ## Quickstart
 
 ### 1. Start OpenFGA
 
-The quickeast method is Docker — one command gets you up and running:
+The quickest method is Docker — one command gets you up and running:
 
 ```bash
 docker run -d -p 8080:8080 --name openfga openfga/openfga run
@@ -36,6 +36,8 @@ Use Composer to add the SDK to your application:
 composer require evansims/openfga-php
 ```
 
+In some cases you may need to [install additional dependencies](Installation) for the SDK.
+
 ### 3. Integrate the SDK
 
 #### 3.1. Create a Client
@@ -43,12 +45,10 @@ composer require evansims/openfga-php
 Begin integrating the SDK by initializing an SDK Client in your application:
 
 ```php
-<?php
-
 use OpenFGA\Client;
 use function OpenFGA\{store, dsl, model, tuple, tuples, write, allowed};
 
-$client = new Client(url: 'http://localhost:8080');
+$client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
 ```
 
 In a production environment you'll want [authentication](Authentication) and [error handling](Results).
@@ -117,6 +117,3 @@ echo $canView ? "✅ Alice can view readme" : "❌ Access denied";
 1. Make sure your OpenFGA server is running
 2. Save the code as `example.php`
 3. Run `php example.php`
-
-
-
