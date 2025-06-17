@@ -9,30 +9,19 @@ This is the recommended authentication method when using the SDK with [Auth0 FGA
 ```php
 <?php
 
-use OpenFga\Sdk\Client;
-use OpenFga\Sdk\ClientConfiguration;
+use OpenFGA\Client;
+use OpenFGA\Authentication\ClientCredentialAuthentication;
 
-// API Token authentication
-$configuration = new ClientConfiguration([
-    'api_url' => 'https://api.us1.fga.dev',
-    'store_id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV',
-    'credentials' => 'YOUR_API_TOKEN',
-]);
-
-// Client credentials (OAuth 2.0) authentication
-$configuration = new ClientConfiguration([
-    'api_url' => 'https://api.us1.fga.dev',
-    'store_id' => '01ARZ3NDEKTSV4RRFFQ69G5FAV',
-    'credentials' => [
-        'method' => 'client_credentials',
-        'client_id' => 'YOUR_CLIENT_ID',
-        'client_secret' => 'YOUR_CLIENT_SECRET',
-        'api_token_issuer' => 'https://fga.us.auth0.com',
-        'api_audience' => 'https://api.us1.fga.dev',
-    ],
-]);
-
-$client = new Client($configuration);```
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    authentication: new ClientCredentialAuthentication(
+        clientId: $_ENV['FGA_CLIENT_ID'],
+        clientSecret: $_ENV['FGA_CLIENT_SECRET'],
+        issuer: $_ENV['FGA_ISSUER'],
+        audience: $_ENV['FGA_AUDIENCE'],
+    ),
+);
+```
 
 **Environment variables:**
 
@@ -49,6 +38,8 @@ FGA_AUDIENCE=https://api.us1.fga.dev/
 For simpler setups or self-hosted OpenFGA instances that support API tokens:
 
 ```php
+<?php
+
 use OpenFGA\Client;
 use OpenFGA\Authentication\TokenAuthentication;
 
