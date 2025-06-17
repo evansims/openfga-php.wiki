@@ -20,24 +20,42 @@ Interface for batch tuple operations. Defines the contract for organizing tuple 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperationInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [BatchTupleOperation](Models-BatchTupleOperation) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### chunk
 
@@ -50,15 +68,24 @@ Split this operation into smaller chunks that respect API limits. If the operati
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperationInterface.php#L37)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type  | Description                                   |
 | ------------ | ----- | --------------------------------------------- |
 | `$chunkSize` | `int` | Maximum tuples per chunk (default: API limit) |
 
+
+<br />
+
 #### Returns
 
 `array&lt;[`BatchTupleOperationInterface`](BatchTupleOperationInterface)&gt;` — Array of operations, each within the chunk size
+
+
+<br />
 
 ### getDeletes
 
@@ -71,9 +98,15 @@ Get the tuples to delete in this operation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperationInterface.php#L44)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — Collection of tuples to delete, or null if none
+
+
+<br />
 
 ### getTotalOperations
 
@@ -86,9 +119,15 @@ Get the total number of operations (writes + deletes).
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperationInterface.php#L51)
 
+
+<br />
+
 #### Returns
 
 `int` — Total count of tuples to be processed
+
+
+<br />
 
 ### getWrites
 
@@ -101,9 +140,15 @@ Get the tuples to write in this operation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperationInterface.php#L58)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — Collection of tuples to write, or null if none
+
+
+<br />
 
 ### isEmpty
 
@@ -116,9 +161,15 @@ Check if this operation is empty (no writes or deletes).
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperationInterface.php#L65)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if no operations are defined
+
+
+<br />
 
 ### jsonSerialize
 
@@ -126,6 +177,9 @@ Check if this operation is empty (no writes or deletes).
 public function jsonSerialize()
 
 ```
+
+
+<br />
 
 ### requiresChunking
 
@@ -138,11 +192,17 @@ Check if this operation requires chunking due to size limits.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperationInterface.php#L73)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type  | Description                                   |
 | ------------ | ----- | --------------------------------------------- |
 | `$chunkSize` | `int` | Maximum tuples per chunk (default: API limit) |
+
+
+<br />
 
 #### Returns
 

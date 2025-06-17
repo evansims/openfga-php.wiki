@@ -15,25 +15,43 @@ Request for performing multiple authorization checks in a single batch. This req
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-BatchCheckRequest.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`BatchCheckRequestInterface`](BatchCheckRequestInterface)
 - [`RequestInterface`](RequestInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [BatchCheckResponse](Responses-BatchCheckResponse) (response)
 - [BatchCheckRequestInterface](Requests-BatchCheckRequestInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getChecks
 
@@ -46,9 +64,15 @@ Get the collection of checks to perform in this batch. Each item contains a tupl
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-BatchCheckRequest.php#L63)
 
+
+<br />
+
 #### Returns
 
 [`BatchCheckItemsInterface`](Models/Collections-BatchCheckItemsInterface) — The batch check items
+
+
+<br />
 
 ### getRequest
 
@@ -61,11 +85,17 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-BatchCheckRequest.php#L72)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
+
+
+<br />
 
 #### Returns
 

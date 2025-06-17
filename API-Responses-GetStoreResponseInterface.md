@@ -19,24 +19,42 @@ Interface for store retrieval response objects. This interface defines the contr
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [GetStoreResponse](Responses-GetStoreResponse) (implementation)
 - [GetStoreRequestInterface](Requests-GetStoreRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getCreatedAt
 
@@ -49,9 +67,15 @@ Get the timestamp when the store was created. Returns the exact moment when the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponseInterface.php#L44)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` — The creation timestamp of the store
+
+
+<br />
 
 ### getDeletedAt
 
@@ -64,9 +88,15 @@ Get the timestamp when the store was deleted, if applicable. Returns the deletio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponseInterface.php#L55)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` &#124; `null` — The deletion timestamp, or null if the store is not deleted
+
+
+<br />
 
 ### getId
 
@@ -79,9 +109,15 @@ Get the unique identifier of the store. Returns the system-generated unique iden
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponseInterface.php#L65)
 
+
+<br />
+
 #### Returns
 
 `string` — The unique store identifier
+
+
+<br />
 
 ### getName
 
@@ -94,9 +130,15 @@ Get the human-readable name of the store. Returns the descriptive name that was 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponseInterface.php#L75)
 
+
+<br />
+
 #### Returns
 
 `string` — The descriptive name of the store
+
+
+<br />
 
 ### getStore
 
@@ -109,9 +151,15 @@ Get the complete store object. Returns the full store object containing all stor
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponseInterface.php#L86)
 
+
+<br />
+
 #### Returns
 
 [`StoreInterface`](Models-StoreInterface) — The complete store object
+
+
+<br />
 
 ### getUpdatedAt
 
@@ -123,6 +171,9 @@ public function getUpdatedAt(): DateTimeImmutable
 Get the timestamp when the store was last updated. Returns the timestamp of the most recent modification to the store&#039;s metadata or configuration. This is updated whenever store properties are changed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponseInterface.php#L96)
+
+
+<br />
 
 #### Returns
 

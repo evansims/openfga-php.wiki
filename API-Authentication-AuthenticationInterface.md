@@ -15,15 +15,27 @@ Interface for OpenFGA authentication strategies. This interface defines the cont
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Authentication`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AuthenticationInterface.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getAuthenticationRequest
 
@@ -36,15 +48,24 @@ Get an authentication request context if this strategy requires token acquisitio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AuthenticationInterface.php#L31)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                               |
 | ---------------- | ------------------------ | ----------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | Factory for creating request body streams |
 
+
+<br />
+
 #### Returns
 
 `RequestContext` &#124; `null` — The authentication request context, or null if not needed
+
+
+<br />
 
 ### getAuthorizationHeader
 
@@ -57,9 +78,15 @@ Get the authorization header value for API requests. Returns the authorization h
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AuthenticationInterface.php#L45)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The authorization header value, or null if no authentication is needed
+
+
+<br />
 
 ### handleAuthenticationResponse
 
@@ -72,15 +99,24 @@ Handle the authentication response and update internal state. This method is cal
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AuthenticationInterface.php#L56)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                                  | Description                 |
 | ----------- | ----------------------------------------------------- | --------------------------- |
 | `$response` | [`ResponseInterface`](Responses-ResponseInterface) | The authentication response |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### requiresAuthentication
 
@@ -92,6 +128,9 @@ public function requiresAuthentication(): bool
 Check if authentication is required for this strategy.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AuthenticationInterface.php#L63)
+
+
+<br />
 
 #### Returns
 

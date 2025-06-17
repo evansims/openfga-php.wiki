@@ -17,24 +17,42 @@ Defines the contract for userset user specifications. A userset user represents 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetUserInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UsersetUser](Models-UsersetUser) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getId
 
@@ -47,9 +65,15 @@ Get the object identifier in the userset reference. This represents the specific
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetUserInterface.php#L30)
 
+
+<br />
+
 #### Returns
 
 `string` — The object identifier
+
+
+<br />
 
 ### getRelation
 
@@ -62,9 +86,15 @@ Get the relation name in the userset reference. This represents the specific rel
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetUserInterface.php#L40)
 
+
+<br />
+
 #### Returns
 
 `string` — The relation name
+
+
+<br />
 
 ### getType
 
@@ -77,9 +107,15 @@ Get the object type in the userset reference. This represents the type of object
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetUserInterface.php#L50)
 
+
+<br />
+
 #### Returns
 
 `string` — The object type
+
+
+<br />
 
 ### jsonSerialize
 
@@ -89,6 +125,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetUserInterface.php#L56)
+
+
+<br />
 
 #### Returns
 

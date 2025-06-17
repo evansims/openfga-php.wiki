@@ -17,25 +17,43 @@ Response containing a paginated list of authorization models. This response prov
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListAuthorizationModelsResponse.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ListAuthorizationModelsResponseInterface`](ListAuthorizationModelsResponseInterface)
 - [`ResponseInterface`](ResponseInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ListAuthorizationModelsResponseInterface](Responses-ListAuthorizationModelsResponseInterface) (interface)
 - [ListAuthorizationModelsRequest](Requests-ListAuthorizationModelsRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -54,6 +72,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                               |
@@ -62,9 +83,15 @@ Create a response instance from an HTTP response. This method transforms a raw H
 | `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
 
+
+<br />
+
 #### Returns
 
 `static` — The parsed and validated response instance containing the API response data
+
+
+<br />
 
 ### getContinuationToken
 
@@ -77,9 +104,15 @@ Get the continuation token for pagination. Returns a token that can be used to r
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListAuthorizationModelsResponse.php#L102)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The continuation token for fetching more results, or null if no more pages exist
+
+
+<br />
 
 ### getModels
 
@@ -92,9 +125,15 @@ Get the collection of authorization models. Returns a type-safe collection conta
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListAuthorizationModelsResponse.php#L111)
 
+
+<br />
+
 #### Returns
 
 [`AuthorizationModelsInterface`](Models/Collections-AuthorizationModelsInterface) — The collection of authorization models
+
+
+<br />
 
 ### schema
 
@@ -108,6 +147,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this response. Returns the schema that defines the structure and validation rules for authorization models listing response data, ensuring consistent parsing and validation of API responses.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListAuthorizationModelsResponseInterface.php#L33)
+
+
+<br />
 
 #### Returns
 

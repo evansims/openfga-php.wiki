@@ -17,24 +17,42 @@ Represents metadata associated with OpenFGA authorization model components. Meta
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-MetadataInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [Metadata](Models-Metadata) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getModule
 
@@ -47,9 +65,15 @@ Get the module name for this metadata. Modules provide a way to organize and nam
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-MetadataInterface.php#L33)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The module name, or null if not specified
+
+
+<br />
 
 ### getRelations
 
@@ -62,9 +86,15 @@ Get the collection of relation metadata. Relation metadata provides additional c
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-MetadataInterface.php#L45)
 
+
+<br />
+
 #### Returns
 
 [`RelationMetadataCollection`](Models/Collections-RelationMetadataCollection) &#124; `null` — The relation metadata collection, or null if not specified
+
+
+<br />
 
 ### getSourceInfo
 
@@ -77,9 +107,15 @@ Get the source code information for this metadata. Source information provides d
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-MetadataInterface.php#L56)
 
+
+<br />
+
 #### Returns
 
 [`SourceInfoInterface`](SourceInfoInterface) &#124; `null` — The source information, or null if not available
+
+
+<br />
 
 ### jsonSerialize
 
@@ -89,6 +125,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-MetadataInterface.php#L62)
+
+
+<br />
 
 #### Returns
 

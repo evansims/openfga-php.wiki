@@ -20,19 +20,34 @@ Service interface for managing OpenFGA relationship tuples. This service provide
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Services`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleServiceInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [TupleService](Services-TupleService) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### delete
 
@@ -51,6 +66,9 @@ Delete a single relationship tuple. Removes the specified relationship, with opt
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleServiceInterface.php#L79)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                                                         | Description                                                    |
@@ -61,9 +79,15 @@ Delete a single relationship tuple. Removes the specified relationship, with opt
 | `$object`        | `string`                                                     | The object identifier                                          |
 | `$confirmExists` | `bool`                                                       | Whether to check tuple exists before deletion (default: false) |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success if deleted, or Failure with error details
+
+
+<br />
 
 ### deleteBatch
 
@@ -81,6 +105,9 @@ Delete multiple relationship tuples in a batch operation. Efficiently removes mu
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleServiceInterface.php#L99)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                                                             | Description                                                    |
@@ -90,9 +117,15 @@ Delete multiple relationship tuples in a batch operation. Efficiently removes mu
 | `$transactional` | `bool`                                                           | Whether to use transactional deletes (default: true)           |
 | `$confirmExists` | `bool`                                                           | Whether to check tuples exist before deletion (default: false) |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success if all deleted, or Failure with error details
+
+
+<br />
 
 ### exists
 
@@ -110,6 +143,9 @@ Check if a specific tuple exists in the store. Efficiently verifies tuple existe
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleServiceInterface.php#L118)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                                         | Description           |
@@ -119,9 +155,15 @@ Check if a specific tuple exists in the store. Efficiently verifies tuple existe
 | `$relation` | `string`                                                     | The relationship type |
 | `$object`   | `string`                                                     | The object identifier |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with true/false, or Failure with error details
+
+
+<br />
 
 ### getStatistics
 
@@ -134,15 +176,24 @@ Get statistics about tuples in the store. Provides insights into the tuple distr
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleServiceInterface.php#L134)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                         | Description          |
 | -------- | ------------------------------------------------------------ | -------------------- |
 | `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to analyze |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with statistics array, or Failure with error details
+
+
+<br />
 
 ### listChanges
 
@@ -161,6 +212,9 @@ List changes to tuples over time for auditing purposes. Retrieves a chronologica
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleServiceInterface.php#L151)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                                                         | Description                                          |
@@ -171,9 +225,15 @@ List changes to tuples over time for auditing purposes. Retrieves a chronologica
 | `$continuationToken` | `string` &#124; `null`                                       | Token for pagination (optional)                      |
 | `$pageSize`          | `int` &#124; `null`                                          | Maximum number of changes to retrieve (default: 100) |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with changes collection, or Failure with error details
+
+
+<br />
 
 ### read
 
@@ -192,6 +252,9 @@ Read relationship tuples with optional filtering. Retrieves tuples matching the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleServiceInterface.php#L172)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                                                             | Description                                         |
@@ -202,9 +265,15 @@ Read relationship tuples with optional filtering. Retrieves tuples matching the 
 | `$pageSize`          | `int` &#124; `null`                                              | Maximum number of tuples to retrieve (null for all) |
 | `$consistency`       | [`Consistency`](Models/Enums-Consistency) &#124; `null`       | Read consistency level (optional)                   |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with tuples collection, or Failure with error details
+
+
+<br />
 
 ### write
 
@@ -222,6 +291,9 @@ Write a single relationship tuple. Creates a relationship between a user and an 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleServiceInterface.php#L192)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                                         | Description                                                                |
@@ -231,9 +303,15 @@ Write a single relationship tuple. Creates a relationship between a user and an 
 | `$relation` | `string`                                                     | The relationship type (for example &#039;reader&#039;, &#039;writer&#039;) |
 | `$object`   | `string`                                                     | The object identifier (for example &#039;document:budget-2024&#039;)       |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success if written, or Failure with error details
+
+
+<br />
 
 ### writeBatch
 
@@ -257,6 +335,9 @@ Write multiple relationship tuples in a batch operation. Efficiently writes mult
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleServiceInterface.php#L217)
 
+
+<br />
+
 #### Parameters
 
 | Name                   | Type                                                                                   | Description                                         |
@@ -271,6 +352,9 @@ Write multiple relationship tuples in a batch operation. Efficiently writes mult
 | `$maxRetries`          | `int`                                                                                  | Maximum retries (default: 0)                        |
 | `$retryDelaySeconds`   | `float`                                                                                | Retry delay in seconds (default: 1.0)               |
 | `$stopOnFirstError`    | `bool`                                                                                 | Whether to stop on first error (default: false)     |
+
+
+<br />
 
 #### Returns
 

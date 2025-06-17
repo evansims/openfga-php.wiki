@@ -19,23 +19,41 @@ Service implementation for authorization operations. This service handles all au
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Services`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`AuthorizationServiceInterface`](AuthorizationServiceInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [AuthorizationServiceInterface](Services-AuthorizationServiceInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### batchCheck
 
@@ -52,6 +70,9 @@ Performs multiple authorization checks in a single batch request. This method al
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L59)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type                                                                                   | Description                                |
@@ -60,9 +81,15 @@ Performs multiple authorization checks in a single batch request. This method al
 | `$model`  | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The authorization model to use             |
 | `$checks` | [`BatchCheckItemsInterface`](Models/Collections-BatchCheckItemsInterface)           | The batch check items with correlation IDs |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with BatchCheckResponse, or Failure with error details
+
+
+<br />
 
 ### check
 
@@ -83,6 +110,9 @@ Checks if a user has a specific relationship with an object. This method verifie
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L90)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                                                   | Description                                 |
@@ -95,9 +125,15 @@ Checks if a user has a specific relationship with an object. This method verifie
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with CheckResponse, or Failure with error details
+
+
+<br />
 
 ### expand
 
@@ -116,6 +152,9 @@ Expands a relationship tuple to show all users that have the relationship. This 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L129)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                                                                               | Description                                 |
@@ -126,9 +165,15 @@ Expands a relationship tuple to show all users that have the relationship. This 
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                                         | Override the default consistency level      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with ExpandResponse, or Failure with error details
+
+
+<br />
 
 ### listObjects
 
@@ -150,6 +195,9 @@ Lists objects that have a specific relationship with a user. This method finds a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L164)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                                                   | Description                                 |
@@ -163,9 +211,15 @@ Lists objects that have a specific relationship with a user. This method finds a
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with ListObjectsResponse, or Failure with error details
+
+
+<br />
 
 ### listUsers
 
@@ -187,6 +241,9 @@ Lists users that have a specific relationship with an object. This method finds 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L205)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                                                   | Description                                 |
@@ -200,9 +257,15 @@ Lists users that have a specific relationship with an object. This method finds 
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with ListUsersResponse, or Failure with error details
+
+
+<br />
 
 ### streamedListObjects
 
@@ -224,6 +287,9 @@ Lists objects that a user has a specific relationship with using streaming. This
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L246)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                                                   | Description                                 |
@@ -236,6 +302,9 @@ Lists objects that a user has a specific relationship with using streaming. This
 | `$context`          | `object` &#124; `null`                                                                 | Additional context for evaluation           |
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
+
+
+<br />
 
 #### Returns
 

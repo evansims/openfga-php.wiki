@@ -23,18 +23,30 @@ Supported languages for OpenFGA SDK internationalization. This enum represents a
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src-Language.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -55,6 +67,9 @@ Supported languages for OpenFGA SDK internationalization. This enum represents a
 | `Turkish`             | `tr`    | Turkish language support.              |
 | `Ukrainian`           | `uk`    | Ukrainian language support.            |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name                  | Value   | Description                            |
@@ -74,7 +89,13 @@ Supported languages for OpenFGA SDK internationalization. This enum represents a
 | `Turkish`             | `tr`    | Turkish language support.              |
 | `Ukrainian`           | `uk`    | Ukrainian language support.            |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### apply
 
@@ -87,9 +108,15 @@ Apply this language as the active translation locale. Sets this language as the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Language.php#L137)
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### displayName
 
@@ -102,9 +129,15 @@ Get the display name of the language in English. Returns the English name of the
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Language.php#L150)
 
+
+<br />
+
 #### Returns
 
 `string` — The English name of the language
+
+
+<br />
 
 ### isActive
 
@@ -117,9 +150,15 @@ Check if this language is the currently active locale. Determines whether this l
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Language.php#L178)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if this is the active language
+
+
+<br />
 
 ### isRightToLeft
 
@@ -132,9 +171,15 @@ Check if this language uses right-to-left text direction. Useful for UI implemen
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Language.php#L209)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the language is RTL
+
+
+<br />
 
 ### isoCode
 
@@ -147,9 +192,15 @@ Get the ISO 639-1 two-letter language code. Returns the base language code witho
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Language.php#L191)
 
+
+<br />
+
 #### Returns
 
 `string` — The ISO 639-1 language code
+
+
+<br />
 
 ### locale
 
@@ -162,9 +213,15 @@ Get the locale code for this language. Returns the full locale identifier includ
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Language.php#L224)
 
+
+<br />
+
 #### Returns
 
 `string` — The locale code
+
+
+<br />
 
 ### nativeName
 
@@ -177,9 +234,15 @@ Get the native name of the language. Returns the language name as written in tha
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Language.php#L237)
 
+
+<br />
+
 #### Returns
 
 `string` — The native language name
+
+
+<br />
 
 ### regionCode
 
@@ -192,9 +255,15 @@ Get the region code if this is a regional language variant. Returns the ISO 3166
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Language.php#L265)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The region code or null
+
+
+<br />
 
 ### withLocale
 
@@ -207,11 +276,17 @@ Execute a callback with this language as the active locale. Temporarily sets thi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Language.php#L290)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type       | Description |
 | ----------- | ---------- | ----------- |
 | `$callback` | `callable` |             |
+
+
+<br />
 
 #### Returns
 

@@ -1,5 +1,8 @@
 The OpenFGA PHP SDK provides a collection of helper functions that dramatically simplify common authorization operations. These helpers reduce boilerplate code and make your authorization logic more readable and maintainable.
 
+
+<p><br /></p>
+
 ## Prerequisites
 
 All examples in this guide assume the following setup:
@@ -20,7 +23,13 @@ use function OpenFGA\{allowed, check, checks, delete, dsl, err, failure, model, 
 $client = new Client(url: 'http://localhost:8080');
 ```
 
+
+<p><br /></p>
+
 ## Model helpers
+
+
+<br />
 
 ### Creating tuples
 
@@ -54,6 +63,9 @@ $condition = new Condition(name: 'in_office_hours');
 $tuple = new TupleKey('user:anne', 'viewer', 'document:budget', $condition);
 ```
 
+
+<br />
+
 ### Creating tuple collections
 
 The `tuples()` helper creates collections for batch operations:
@@ -77,6 +89,9 @@ $tupleCollection = new TupleKeys([
     new TupleKey('user:charlie', 'owner', 'document:budget')
 ]);
 ```
+
+
+<br />
 
 ### Creating batch check items
 
@@ -134,6 +149,9 @@ $checkItem = new BatchCheckItem(
 );
 ```
 
+
+<br />
+
 ### Creating stores
 
 The `store()` helper creates a store and returns its ID directly:
@@ -150,6 +168,9 @@ $storeId = store($client, 'my-application');
 $response = $client->createStore(name: 'my-application')->unwrap();
 $storeId = $response->getId();
 ```
+
+
+<br />
 
 ### Creating authorization models from DSL
 
@@ -185,6 +206,9 @@ $model = $client->dsl('
 ')->unwrap();
 ```
 
+
+<br />
+
 ### Creating models in a store
 
 The `model()` helper creates an authorization model and returns its ID:
@@ -207,7 +231,13 @@ $response = $client->createAuthorizationModel(
 $modelId = $response->getModel();
 ```
 
+
+<p><br /></p>
+
 ## Request helpers
+
+
+<br />
 
 ### Writing tuples
 
@@ -268,6 +298,9 @@ $client->writeTuples(
 )->unwrap();
 ```
 
+
+<br />
+
 ### Deleting tuples
 
 The `delete()` helper simplifies tuple deletion:
@@ -288,6 +321,9 @@ $client->writeTuples(
     transactional: true
 )->unwrap();
 ```
+
+
+<br />
 
 ### Checking permissions
 
@@ -365,6 +401,9 @@ try {
     $hasAccess = false; // or throw, or log, etc.
 }
 ```
+
+
+<br />
 
 ### Finding accessible objects
 
@@ -454,6 +493,9 @@ try {
 }
 ```
 
+
+<br />
+
 ### Listing authorization models
 
 The `models()` helper simplifies retrieving all authorization models with automatic pagination:
@@ -497,6 +539,9 @@ foreach ($allModels as $model) {
     echo "Model: {$model->getId()}\n";
 }
 ```
+
+
+<br />
 
 ### Batch write operations
 
@@ -544,6 +589,9 @@ $result = $client->writeTuples(
 
 echo "Success rate: " . ($result->getSuccessRate() * 100) . "%\n";
 ```
+
+
+<br />
 
 ### Batch authorization checks
 
@@ -676,7 +724,13 @@ foreach ($response->getResult() as $correlationId => $result) {
 }
 ```
 
+
+<p><br /></p>
+
 ## Result helpers
+
+
+<br />
 
 ### Creating results
 
@@ -699,6 +753,9 @@ $success = new Success('Operation completed');
 // Create a Failure
 $failure = new Failure(new Exception('Operation failed'));
 ```
+
+
+<br />
 
 ### Working with results
 
@@ -734,6 +791,9 @@ if ($someResult->failed()) {
 }
 $value = $someResult->val();
 ```
+
+
+<br />
 
 ### Handling success and failure
 
@@ -772,6 +832,9 @@ if ($result->failed()) {
 // Unwrap with fallback
 $value = $result->unwrap(fn() => 'default value');
 ```
+
+
+<p><br /></p>
 
 ## Complete example: Building an authorization system
 
@@ -903,7 +966,13 @@ foreach ($users as $user) {
 }
 ```
 
+
+<p><br /></p>
+
 ## When to use helpers vs standard methods
+
+
+<br />
 
 ### Use helpers when:
 
@@ -915,6 +984,9 @@ foreach ($users as $user) {
 - You want fail-safe behavior where errors default to "false/denied"
 - You're building UI components that need graceful degradation
 
+
+<br />
+
 ### Use standard methods when:
 
 - You need fine-grained control over error handling
@@ -925,6 +997,9 @@ foreach ($users as $user) {
 - Your team prefers explicit object construction
 - You want to handle different types of errors differently
 
+
+<p><br /></p>
+
 ## Benefits of using helpers
 
 1. **Reduced Boilerplate**: Helpers eliminate repetitive code patterns
@@ -932,6 +1007,9 @@ foreach ($users as $user) {
 3. **Faster Development**: Less typing means faster prototyping
 4. **Fewer Errors**: Less code means fewer opportunities for mistakes
 5. **Consistent Patterns**: Helpers enforce best practices by default
+
+
+<p><br /></p>
 
 ## Performance considerations
 
@@ -946,6 +1024,9 @@ Helpers have minimal overhead - they're thin wrappers around the standard method
 For performance-critical paths, both approaches perform identically after PHP's optimizer runs.
 
 **Note**: The `allowed()` and `objects()` helpers' error-safe behavior does add a try-catch block, but this has no performance impact when no exceptions occur, which is the common case.
+
+
+<p><br /></p>
 
 ## Next steps
 

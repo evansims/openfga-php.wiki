@@ -11,17 +11,29 @@ Interface for store deletion response objects. This interface defines the contra
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-DeleteStoreResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 

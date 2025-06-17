@@ -18,23 +18,41 @@ Simple event dispatcher implementation. Manages event listeners and dispatches e
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Events`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Events-EventDispatcher.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`EventDispatcherInterface`](EventDispatcherInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [EventDispatcherInterface](Events-EventDispatcherInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### addListener
 
@@ -47,6 +65,9 @@ Register an event listener for a specific event type.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventDispatcher.php#L25)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type       | Description                                             |
@@ -54,9 +75,15 @@ Register an event listener for a specific event type.
 | `$eventType` | `string`   | The class name or identifier of the event to listen for |
 | `$listener`  | `callable` |                                                         |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### dispatch
 
@@ -69,15 +96,24 @@ Dispatch an event to all registered listeners. Calls all listeners registered fo
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventDispatcher.php#L35)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                  | Description           |
 | -------- | ------------------------------------- | --------------------- |
 | `$event` | [`EventInterface`](EventInterface) | The event to dispatch |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### getListeners
 
@@ -90,15 +126,24 @@ Get all registered listeners for a specific event type.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventDispatcher.php#L56)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description                         |
 | ------------ | -------- | ----------------------------------- |
 | `$eventType` | `string` | The event type to get listeners for |
 
+
+<br />
+
 #### Returns
 
 `array&lt;`callable(object): void`&gt;` — Array of listeners for the event type
+
+
+<br />
 
 ### hasListeners
 
@@ -111,15 +156,24 @@ Check if there are any listeners for a specific event type.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventDispatcher.php#L62)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description             |
 | ------------ | -------- | ----------------------- |
 | `$eventType` | `string` | The event type to check |
 
+
+<br />
+
 #### Returns
 
 `bool` — True if there are listeners, false otherwise
+
+
+<br />
 
 ### removeListeners
 
@@ -132,11 +186,17 @@ Remove all listeners for a specific event type.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventDispatcher.php#L68)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description                           |
 | ------------ | -------- | ------------------------------------- |
 | `$eventType` | `string` | The event type to clear listeners for |
+
+
+<br />
 
 #### Returns
 

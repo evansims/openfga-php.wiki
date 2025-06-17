@@ -19,24 +19,42 @@ Interface for reading relationship tuples from an OpenFGA store. This interface 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-ReadTuplesRequestInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RequestInterface`](RequestInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ReadTuplesResponseInterface](Responses-ReadTuplesResponseInterface) (response)
 - [ReadTuplesRequest](Requests-ReadTuplesRequest) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getConsistency
 
@@ -49,9 +67,15 @@ Get the read consistency level for the read operation. Determines the consistenc
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ReadTuplesRequestInterface.php#L43)
 
+
+<br />
+
 #### Returns
 
 [`Consistency`](Models/Enums-Consistency) &#124; `null` — The consistency level for the operation, or null to use the default consistency setting
+
+
+<br />
 
 ### getContinuationToken
 
@@ -64,9 +88,15 @@ Get the continuation token for paginated results. Returns the pagination token f
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ReadTuplesRequestInterface.php#L55)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The continuation token from a previous read operation, or null for the first page
+
+
+<br />
 
 ### getPageSize
 
@@ -79,9 +109,15 @@ Get the maximum number of tuples to return. Specifies the page size for paginate
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ReadTuplesRequestInterface.php#L67)
 
+
+<br />
+
 #### Returns
 
 `int` &#124; `null` — The maximum number of tuples to return per page, or null to use the default page size
+
+
+<br />
 
 ### getRequest
 
@@ -94,15 +130,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 `RequestContext` — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStore
 
@@ -115,9 +160,15 @@ Get the store ID containing the tuples to read. Identifies which OpenFGA store c
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ReadTuplesRequestInterface.php#L78)
 
+
+<br />
+
 #### Returns
 
 `string` — The store ID containing the relationship tuples to read
+
+
+<br />
 
 ### getTupleKey
 
@@ -129,6 +180,9 @@ public function getTupleKey(): TupleKeyInterface
 Get the tuple key pattern for filtering results. Specifies the relationship pattern to match when reading tuples. This can include specific values for object, user, and relation, or use partial patterns with wildcards to match multiple tuples. Empty or null values in the tuple key act as wildcards.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ReadTuplesRequestInterface.php#L90)
+
+
+<br />
 
 #### Returns
 

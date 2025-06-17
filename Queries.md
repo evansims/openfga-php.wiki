@@ -1,5 +1,8 @@
 **Queries are how your application enforces access control.** With an [authorization model](Models) and [relationship tuples](Tuples) in place, it's time to put them to use.
 
+
+<p><br /></p>
+
 ## Prerequisites
 
 Before diving into the examples, make sure you have the necessary setup:
@@ -15,6 +18,9 @@ $storeId = 'your-store-id';
 $modelId = 'your-model-id';
 ```
 
+
+<p><br /></p>
+
 ## Queries
 
 Queries let you ask OpenFGA about permissions. There are four types:
@@ -27,6 +33,9 @@ Queries let you ask OpenFGA about permissions. There are four types:
   "Who can edit this document?"
 - **Expand relationships**<br />
   "How does Alice have edit access?"
+
+
+<br />
 
 ### Check permissions
 
@@ -78,6 +87,9 @@ echo match($canView) {
 ```
 
 </details>
+
+
+<br />
 
 #### Check multiple permissions at once
 
@@ -152,6 +164,9 @@ $result = $client->batchCheck(
 
 </details>
 
+
+<br />
+
 ### List accessible objects
 
 Use the `objects` helper to retrieve a list of objects a user can access.
@@ -199,6 +214,9 @@ $documents = $client->streamedListObjects(
 ```
 
 </details>
+
+
+<br />
 
 ### Find users with permission
 
@@ -268,6 +286,9 @@ foreach ($editors as $editor) {
 
 </details>
 
+
+<br />
+
 ### Expand relationships
 
 When permissions aren't working as expected, use the `expand` helper to discovery why. It returns the complete relationship tree, and is useful for debugging complex permission structures or understanding why a user has (or doesn't have) access.
@@ -318,7 +339,13 @@ print_r($tree);
 
 </details>
 
+
+<p><br /></p>
+
 ## Advanced patterns
+
+
+<br />
 
 ### Contextual tuples
 
@@ -352,6 +379,9 @@ echo match ($wouldHaveAccess) {
 };
 ```
 
+
+<br />
+
 ### Consistency levels
 
 For read-after-write scenarios, you might need stronger consistency:
@@ -372,6 +402,9 @@ $result = allowed(
     consistency: Consistency::HIGHER_CONSISTENCY
 );
 ```
+
+
+<br />
 
 #### Advanced error handling
 
@@ -466,7 +499,13 @@ class PermissionService
 }
 ```
 
+
+<p><br /></p>
+
 ## Common Query Patterns
+
+
+<br />
 
 ### Permission gates for routes
 
@@ -506,6 +545,9 @@ class FgaAuthMiddleware
 }
 ```
 
+
+<br />
+
 ### Efficient data filtering
 
 ```php
@@ -533,6 +575,9 @@ function getEditableDocuments(ClientInterface $client, string $storeId, string $
     return Document::whereIn('id', $editableDocuments)->get();
 }
 ```
+
+
+<br />
 
 ### Debugging permission issues
 

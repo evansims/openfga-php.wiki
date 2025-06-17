@@ -22,24 +22,42 @@ Interface for listing users who have a specific relation to an object. This inte
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListUsersRequestInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RequestInterface`](RequestInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ListUsersResponseInterface](Responses-ListUsersResponseInterface) (response)
 - [ListUsersRequest](Requests-ListUsersRequest) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getConsistency
 
@@ -52,9 +70,15 @@ Get the read consistency level for the list operation. Determines the consistenc
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListUsersRequestInterface.php#L55)
 
+
+<br />
+
 #### Returns
 
 [`Consistency`](Models/Enums-Consistency) &#124; `null` — The consistency level for the operation, or null to use the default consistency setting
+
+
+<br />
 
 ### getContext
 
@@ -67,9 +91,15 @@ Get additional context data for conditional evaluation. Provides contextual info
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListUsersRequestInterface.php#L67)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null` — The context object containing additional data for evaluation, or null if no context is provided
+
+
+<br />
 
 ### getContextualTuples
 
@@ -82,9 +112,15 @@ Get additional tuples to consider during the list operation. Returns a collectio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListUsersRequestInterface.php#L79)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — Additional relationship tuples for evaluation, or null if none provided
+
+
+<br />
 
 ### getModel
 
@@ -97,9 +133,15 @@ Get the authorization model ID to use for the list operation. Specifies which ve
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListUsersRequestInterface.php#L90)
 
+
+<br />
+
 #### Returns
 
 `string` — The authorization model ID for evaluating user relationships
+
+
+<br />
 
 ### getObject
 
@@ -112,9 +154,15 @@ Get the object to list users for. Specifies the target object for which users wi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListUsersRequestInterface.php#L101)
 
+
+<br />
+
 #### Returns
 
 `string` — The object identifier to list users for
+
+
+<br />
 
 ### getRelation
 
@@ -127,9 +175,15 @@ Get the relation to check for user access. Specifies the relationship type to ev
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListUsersRequestInterface.php#L113)
 
+
+<br />
+
 #### Returns
 
 `string` — The relation name to check for user access
+
+
+<br />
 
 ### getRequest
 
@@ -142,15 +196,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 `RequestContext` — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStore
 
@@ -163,9 +226,15 @@ Get the store ID containing the authorization data. Identifies which OpenFGA sto
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListUsersRequestInterface.php#L124)
 
+
+<br />
+
 #### Returns
 
 `string` — The store ID containing the authorization data
+
+
+<br />
 
 ### getUserFilters
 
@@ -177,6 +246,9 @@ public function getUserFilters(): UserTypeFiltersInterface
 Get the user type filters to apply to results. Returns a collection of filters that control which types of users are included in the results. This allows you to narrow the scope of the query to specific user types, such as individual users, groups, or service accounts, based on your application&#039;s needs. User filters help optimize performance and focus results by excluding user types that are not relevant to the current operation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListUsersRequestInterface.php#L139)
+
+
+<br />
 
 #### Returns
 

@@ -16,25 +16,43 @@ Response containing the expanded userset tree for a relationship query. This res
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ExpandResponse.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ExpandResponseInterface`](ExpandResponseInterface)
 - [`ResponseInterface`](ResponseInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ExpandResponseInterface](Responses-ExpandResponseInterface) (interface)
 - [ExpandRequest](Requests-ExpandRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -53,6 +71,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                               |
@@ -61,9 +82,15 @@ Create a response instance from an HTTP response. This method transforms a raw H
 | `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
 
+
+<br />
+
 #### Returns
 
 `static` — The parsed and validated response instance containing the API response data
+
+
+<br />
 
 ### getTree
 
@@ -76,9 +103,15 @@ Get the expansion tree for the queried relationship. Returns a hierarchical tree
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ExpandResponse.php#L107)
 
+
+<br />
+
 #### Returns
 
 [`UsersetTreeInterface`](Models-UsersetTreeInterface) &#124; `null` — The relationship expansion tree, or null if no relationships found
+
+
+<br />
 
 ### schema
 
@@ -92,6 +125,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this response. Returns the schema that defines the structure and validation rules for relationship expansion response data, ensuring consistent parsing and validation of API responses.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ExpandResponseInterface.php#L34)
+
+
+<br />
 
 #### Returns
 

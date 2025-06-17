@@ -22,23 +22,41 @@ Translation service for OpenFGA SDK messages. This implementation provides centr
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Translation`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Translation-Translator.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`TranslatorInterface`](TranslatorInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [TranslatorInterface](Translation-TranslatorInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### addResource
 
@@ -58,6 +76,9 @@ Add a translation resource to the translator. Registers a translation file with 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Translation-TranslatorInterface.php#L39)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type     | Description                                                                        |
@@ -67,9 +88,15 @@ Add a translation resource to the translator. Registers a translation file with 
 | `$locale`   | `string` | The locale code (for example, &#039;en&#039;, &#039;es&#039;, &#039;fr&#039;)      |
 | `$domain`   | `string` | The translation domain (defaults to &#039;messages&#039;)                          |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### getDefaultLanguage
 
@@ -84,9 +111,15 @@ Get the current default language. Returns the Language enum representing the cur
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Translation-TranslatorInterface.php#L48)
 
+
+<br />
+
 #### Returns
 
 [`Language`](Language) — The current default language
+
+
+<br />
 
 ### getDefaultLocale
 
@@ -101,9 +134,15 @@ Get the current default locale.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Translation-TranslatorInterface.php#L55)
 
+
+<br />
+
 #### Returns
 
 `string` — The current default locale code
+
+
+<br />
 
 ### has
 
@@ -118,6 +157,9 @@ Check if a translation exists for the given message. Determines whether a specif
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Translation-TranslatorInterface.php#L68)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type                      | Description                                     |
@@ -125,9 +167,15 @@ Check if a translation exists for the given message. Determines whether a specif
 | `$message` | [`Messages`](Messages) | The message enum case to check                  |
 | `$locale`  | `string` &#124; `null`    | Locale to check (defaults to configured locale) |
 
+
+<br />
+
 #### Returns
 
 `bool` — True if translation exists, false otherwise
+
+
+<br />
 
 ### reset
 
@@ -142,9 +190,15 @@ Reset the translator instance. Clears the current translator instance and forces
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Translation-TranslatorInterface.php#L77)
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### setDefaultLanguage
 
@@ -159,15 +213,24 @@ Set the default language for translations. Configures the default language that 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Translation-TranslatorInterface.php#L88)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                      | Description                    |
 | ----------- | ------------------------- | ------------------------------ |
 | `$language` | [`Language`](Language) | The language to set as default |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### setDefaultLocale
 
@@ -182,15 +245,24 @@ Set the default locale for translations. Configures the default locale that is u
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Translation-TranslatorInterface.php#L101)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type     | Description                                                                   |
 | --------- | -------- | ----------------------------------------------------------------------------- |
 | `$locale` | `string` | The locale code (for example, &#039;en&#039;, &#039;es&#039;, &#039;fr&#039;) |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### trans
 
@@ -205,6 +277,9 @@ Translate a message using a Messages enum case with Language enum. Provides type
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Translation-TranslatorInterface.php#L115)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type                                    | Description                                       |
@@ -213,9 +288,15 @@ Translate a message using a Messages enum case with Language enum. Provides type
 | `$parameters` | `array&lt;`string`, `mixed`&gt;`        |                                                   |
 | `$language`   | [`Language`](Language) &#124; `null` | Language to use (defaults to configured language) |
 
+
+<br />
+
 #### Returns
 
 `string` — The translated and parameterized message
+
+
+<br />
 
 ### transKey
 
@@ -230,6 +311,9 @@ Translate a message using a translation key string. Provides direct translation 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Translation-TranslatorInterface.php#L132)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type                             | Description                                   |
@@ -237,6 +321,9 @@ Translate a message using a translation key string. Provides direct translation 
 | `$key`        | `string`                         | The translation key to look up                |
 | `$parameters` | `array&lt;`string`, `mixed`&gt;` |                                               |
 | `$locale`     | `string` &#124; `null`           | Locale to use (defaults to configured locale) |
+
+
+<br />
 
 #### Returns
 

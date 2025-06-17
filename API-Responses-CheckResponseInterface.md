@@ -15,24 +15,42 @@ Interface for permission check response objects. This interface defines the cont
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [CheckResponse](Responses-CheckResponse) (implementation)
 - [CheckRequestInterface](Requests-CheckRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getAllowed
 
@@ -45,9 +63,15 @@ Get whether the permission check was allowed. This is the primary result of the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponseInterface.php#L43)
 
+
+<br />
+
 #### Returns
 
 `bool` &#124; `null` — True if permission is granted, false if denied, or null if the result is indeterminate
+
+
+<br />
 
 ### getResolution
 
@@ -59,6 +83,9 @@ public function getResolution(): string|null
 Get the resolution details for the permission decision. This provides additional information about how the permission decision was reached, which can be useful for understanding complex authorization logic or debugging permission issues.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponseInterface.php#L54)
+
+
+<br />
 
 #### Returns
 

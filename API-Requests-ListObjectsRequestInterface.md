@@ -22,24 +22,42 @@ Interface for listing objects that a user has access to. This interface defines 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListObjectsRequestInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RequestInterface`](RequestInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ListObjectsResponseInterface](Responses-ListObjectsResponseInterface) (response)
 - [ListObjectsRequest](Requests-ListObjectsRequest) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getConsistency
 
@@ -52,9 +70,15 @@ Get the read consistency level for the list operation. Determines the consistenc
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListObjectsRequestInterface.php#L46)
 
+
+<br />
+
 #### Returns
 
 [`Consistency`](Models/Enums-Consistency) &#124; `null` — The consistency level for the operation, or null to use the default consistency setting
+
+
+<br />
 
 ### getContext
 
@@ -67,9 +91,15 @@ Get additional context data for conditional evaluation. Provides contextual info
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListObjectsRequestInterface.php#L58)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null` — The context object containing additional data for evaluation, or null if no context is provided
+
+
+<br />
 
 ### getContextualTuples
 
@@ -82,9 +112,15 @@ Get additional tuples to consider during the list operation. Returns a collectio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListObjectsRequestInterface.php#L70)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — Additional relationship tuples for evaluation, or null if none provided
+
+
+<br />
 
 ### getModel
 
@@ -97,9 +133,15 @@ Get the authorization model ID to use for the list operation. Specifies which ve
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListObjectsRequestInterface.php#L82)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The authorization model ID for evaluation, or null to use the latest model version
+
+
+<br />
 
 ### getRelation
 
@@ -112,9 +154,15 @@ Get the relation to check for object access. Specifies the relationship type to 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListObjectsRequestInterface.php#L93)
 
+
+<br />
+
 #### Returns
 
 `string` — The relation name to check for object access
+
+
+<br />
 
 ### getRequest
 
@@ -127,15 +175,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 `RequestContext` — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStore
 
@@ -148,9 +205,15 @@ Get the store ID containing the authorization data. Identifies which OpenFGA sto
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListObjectsRequestInterface.php#L104)
 
+
+<br />
+
 #### Returns
 
 `string` — The store ID containing the authorization data
+
+
+<br />
 
 ### getType
 
@@ -163,9 +226,15 @@ Get the object type to filter results by. Specifies the type of objects to inclu
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListObjectsRequestInterface.php#L115)
 
+
+<br />
+
 #### Returns
 
 `string` — The object type to filter results by
+
+
+<br />
 
 ### getUser
 
@@ -177,6 +246,9 @@ public function getUser(): string
 Get the user to check object access for. Identifies the user for whom object access is being evaluated. This can be a direct user identifier or a userset expression. The operation will return all objects of the specified type that this user can access through the specified relation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListObjectsRequestInterface.php#L127)
+
+
+<br />
 
 #### Returns
 

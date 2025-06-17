@@ -15,13 +15,22 @@ Defines the contract for typed wildcard specifications. A typed wildcard represe
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-TypedWildcardInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -29,11 +38,20 @@ Defines the contract for typed wildcard specifications. A typed wildcard represe
 - `Stringable`
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [TypedWildcard](Models-TypedWildcard) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getType
 
@@ -46,9 +64,15 @@ Get the object type that this wildcard represents. This returns the type name fo
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TypedWildcardInterface.php#L41)
 
+
+<br />
+
 #### Returns
 
 `string` — The object type that this wildcard represents
+
+
+<br />
 
 ### jsonSerialize
 
@@ -58,6 +82,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TypedWildcardInterface.php#L47)
+
+
+<br />
 
 #### Returns
 

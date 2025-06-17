@@ -11,17 +11,29 @@ Interface for assertions writing response objects. This interface defines the co
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteAssertionsResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 

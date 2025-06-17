@@ -18,24 +18,42 @@ Represents an assertion used to test authorization model correctness. Assertions
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [Assertion](Models-Assertion) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getContext
 
@@ -48,9 +66,15 @@ Get the context data for evaluating ABAC conditions. Context provides additional
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php#L32)
 
+
+<br />
+
 #### Returns
 
 `array` &#124; `null`
+
+
+<br />
 
 ### getContextualTuples
 
@@ -63,9 +87,15 @@ Get the contextual tuples for this assertion. Contextual tuples provide addition
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php#L44)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`
+
+
+<br />
 
 ### getExpectation
 
@@ -78,9 +108,15 @@ Get the expected result for this assertion. The expectation defines whether the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php#L55)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if access should be granted, false if access should be denied
+
+
+<br />
 
 ### getTupleKey
 
@@ -93,9 +129,15 @@ Get the tuple key that defines what to test. The tuple key specifies the exact a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php#L66)
 
+
+<br />
+
 #### Returns
 
 [`AssertionTupleKeyInterface`](AssertionTupleKeyInterface) — The tuple key defining the authorization question
+
+
+<br />
 
 ### jsonSerialize
 
@@ -105,6 +147,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php#L77)
+
+
+<br />
 
 #### Returns
 

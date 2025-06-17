@@ -18,19 +18,34 @@ Manages HTTP requests and responses for OpenFGA API communication. This interfac
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [RequestManager](Network-RequestManager) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getHttpClient
 
@@ -43,9 +58,15 @@ Get the configured PSR-18 HTTP client. Returns the HTTP client instance used for
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerInterface.php#L96)
 
+
+<br />
+
 #### Returns
 
 [`ClientInterface`](ClientInterface) — The PSR-18 HTTP client instance for executing requests
+
+
+<br />
 
 ### getHttpRequestFactory
 
@@ -58,9 +79,15 @@ Get the configured PSR-17 HTTP request factory. Returns the factory used for cre
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerInterface.php#L112)
 
+
+<br />
+
 #### Returns
 
 `RequestFactoryInterface` — The PSR-17 factory for creating HTTP request objects
+
+
+<br />
 
 ### getHttpResponseFactory
 
@@ -73,9 +100,15 @@ Get the configured PSR-17 HTTP response factory. Returns the factory used for cr
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerInterface.php#L128)
 
+
+<br />
+
 #### Returns
 
 `ResponseFactoryInterface` — The PSR-17 factory for creating HTTP response objects
+
+
+<br />
 
 ### getHttpStreamFactory
 
@@ -88,9 +121,15 @@ Get the configured PSR-17 HTTP stream factory. Returns the factory used for crea
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerInterface.php#L144)
 
+
+<br />
+
 #### Returns
 
 `StreamFactoryInterface` — The PSR-17 factory for creating HTTP message body streams
+
+
+<br />
 
 ### request
 
@@ -103,15 +142,24 @@ Convert an OpenFGA request into a PSR-7 HTTP request. Transforms high-level Open
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerInterface.php#L169)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type                                               | Description                                   |
 | ---------- | -------------------------------------------------- | --------------------------------------------- |
 | `$request` | [`RequestInterface`](Requests-RequestInterface) | The high-level OpenFGA API request to convert |
 
+
+<br />
+
 #### Returns
 
 `HttpRequestInterface` — The PSR-7 HTTP request ready for execution
+
+
+<br />
 
 ### send
 
@@ -124,11 +172,17 @@ Send an HTTP request and return the response. Executes the provided PSR-7 HTTP r
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerInterface.php#L192)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type                   | Description                       |
 | ---------- | ---------------------- | --------------------------------- |
 | `$request` | `HttpRequestInterface` | The PSR-7 HTTP request to execute |
+
+
+<br />
 
 #### Returns
 

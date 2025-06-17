@@ -15,24 +15,42 @@ Interface for creating a new OpenFGA store. This interface defines the contract 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateStoreRequestInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RequestInterface`](RequestInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [CreateStoreResponseInterface](Responses-CreateStoreResponseInterface) (response)
 - [CreateStoreRequest](Requests-CreateStoreRequest) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getName
 
@@ -45,9 +63,15 @@ Get the name for the new store. Returns the human-readable name that will be ass
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateStoreRequestInterface.php#L45)
 
+
+<br />
+
 #### Returns
 
 `string` — The descriptive name for the new authorization store
+
+
+<br />
 
 ### getRequest
 
@@ -60,11 +84,17 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
+
+
+<br />
 
 #### Returns
 

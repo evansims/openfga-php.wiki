@@ -15,19 +15,34 @@ Service for handling HTTP communication. This service abstracts HTTP operations 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Services`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-HttpServiceInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [HttpService](Services-HttpService) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getLastRequest
 
@@ -40,9 +55,15 @@ Get the last HTTP request sent. Returns the most recent HTTP request sent by thi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-HttpServiceInterface.php#L28)
 
+
+<br />
+
 #### Returns
 
 `HttpRequestInterface` &#124; `null` — The last request, or null if no requests sent
+
+
+<br />
 
 ### getLastResponse
 
@@ -55,9 +76,15 @@ Get the last HTTP response received. Returns the most recent HTTP response recei
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-HttpServiceInterface.php#L38)
 
+
+<br />
+
 #### Returns
 
 `HttpResponseInterface` &#124; `null` — The last response, or null if no responses received
+
+
+<br />
 
 ### send
 
@@ -70,11 +97,17 @@ Send an HTTP request. Sends a request to the OpenFGA API and returns the respons
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-HttpServiceInterface.php#L54)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type                                               | Description                 |
 | ---------- | -------------------------------------------------- | --------------------------- |
 | `$request` | [`RequestInterface`](Requests-RequestInterface) | The OpenFGA request to send |
+
+
+<br />
 
 #### Returns
 

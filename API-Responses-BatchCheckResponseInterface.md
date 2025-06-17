@@ -15,24 +15,42 @@ Response containing the results of a batch authorization check. This response co
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-BatchCheckResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [BatchCheckResponse](Responses-BatchCheckResponse) (implementation)
 - [BatchCheckRequestInterface](Requests-BatchCheckRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getResult
 
@@ -45,9 +63,15 @@ Get the results map from correlation IDs to check results. Each key in the map i
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-BatchCheckResponseInterface.php#L29)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, [`BatchCheckSingleResultInterface`](Models-BatchCheckSingleResultInterface)&gt;` — Map of correlation ID to check result
+
+
+<br />
 
 ### getResultForCorrelationId
 
@@ -60,11 +84,17 @@ Get the result for a specific correlation ID. Returns the check result for the g
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-BatchCheckResponseInterface.php#L40)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type     | Description                   |
 | ---------------- | -------- | ----------------------------- |
 | `$correlationId` | `string` | The correlation ID to look up |
+
+
+<br />
 
 #### Returns
 

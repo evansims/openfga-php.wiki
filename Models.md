@@ -1,5 +1,8 @@
 **Authorization models are your permission blueprint.** They define what types of things exist in your system and how they relate to each other. Think database schema, but for permissions.
 
+
+<p><br /></p>
+
 ## Prerequisites
 
 The examples in this guide assume you have the following setup:
@@ -14,6 +17,9 @@ $client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
 $storeId = 'your-store-id';
 $modelId = 'your-model-id';
 ```
+
+
+<p><br /></p>
 
 ## Building your first model
 
@@ -40,6 +46,9 @@ type document
 ```
 
 The `or` keyword creates inheritance - owners automatically become editors, and editors automatically become viewers.
+
+
+<p><br /></p>
 
 ## Creating your model
 
@@ -77,7 +86,13 @@ $modelId = model(
 
 Save that returned `$modelId` — you'll need it for future API calls.
 
+
+<p><br /></p>
+
 ## Common patterns
+
+
+<br />
 
 ### Direct assignment
 
@@ -91,6 +106,9 @@ type document
 
 This lets you write tuples like `user:alice owner document:readme`.
 
+
+<br />
+
 ### Computed relations
 
 Relations that inherit from other relations:
@@ -103,6 +121,9 @@ type document
     define viewer: editor // All editors are viewers
 ```
 
+
+<br />
+
 ### Union relations
 
 Multiple ways to get the same permission:
@@ -114,6 +135,9 @@ type document
     define editor: [user] or owner     // Direct editors OR owners
     define viewer: [user] or editor    // Direct viewers OR editors
 ```
+
+
+<br />
 
 ### Hierarchical permissions
 
@@ -134,6 +158,9 @@ type document
 
 Now documents inherit viewer permissions from their parent folder.
 
+
+<br />
+
 ### Group membership
 
 Users belong to groups, groups have permissions:
@@ -152,6 +179,9 @@ type document
 ```
 
 The `group#member` syntax means "users who are members of the group".
+
+
+<p><br /></p>
 
 ## Working with conditions
 
@@ -193,7 +223,13 @@ $modelId = $client->createAuthorizationModel(
   ->unwrap(fn(CreateAuthorizationModelResponse $response) => $response->getModel());
 ```
 
+
+<p><br /></p>
+
 ## Using models in your application
+
+
+<br />
 
 ### Check permissions
 
@@ -247,6 +283,9 @@ if ($canView) {
 }
 ```
 
+
+<br />
+
 ### List user's objects
 
 The `objects` [helper](../Features-Helpers#listing-objects) provides a convenient shorthand for listing user's objects, and returns an array of object identifiers:
@@ -299,7 +338,13 @@ foreach ($objects as $object) {
 }
 ```
 
+
+<p><br /></p>
+
 ## Advanced patterns
+
+
+<br />
 
 ### Multi-tenant systems
 
@@ -322,6 +367,9 @@ type document
 
 The `and` keyword requires both conditions - users must be both assigned the role AND be members of the tenant.
 
+
+<br />
+
 ### Approval workflows
 
 Documents need approval before publishing:
@@ -336,6 +384,9 @@ type document
     define viewer: [user] or can_publish
 ```
 
+
+<br />
+
 ### Time-based access
 
 ```yaml
@@ -344,6 +395,9 @@ type document
     define owner: [user]
     define viewer: [user with during_work_hours] or owner
 ```
+
+
+<br />
 
 ### Nested resources
 
@@ -368,7 +422,13 @@ type document
     define viewer: [user] or member from project
 ```
 
+
+<p><br /></p>
+
 ## Managing models
+
+
+<br />
 
 ### List all models
 
@@ -408,6 +468,9 @@ foreach ($models as $model) {
 }
 ```
 
+
+<br />
+
 ### Get a specific model
 
 ```php
@@ -420,7 +483,13 @@ $model = $client->getAuthorizationModel(
 echo $model->dsl();
 ```
 
+
+<p><br /></p>
+
 ## Troubleshooting Common Issues
+
+
+<br />
 
 ### "My permissions aren't working as expected"
 
@@ -428,17 +497,26 @@ echo $model->dsl();
 - Check if you're using the correct model ID in your checks
 - Verify your authorization model DSL syntax
 
+
+<br />
+
 ### "Users have too many permissions"
 
 - Check for unintended `or` relationships in your model
 - Review inheritance patterns - owners might inherit editor/viewer permissions
 - Use [assertions](Assertions) to test expected vs actual permissions
 
+
+<br />
+
 ### "Users don't have enough permissions"
 
 - Verify relationships are written correctly as [tuples](Tuples)
 - Check if you're [querying](Queries) with the right object/relation names
 - Use [`readTuples()`](Tuples#reading-existing-permissions) to see what permissions exist
+
+
+<p><br /></p>
 
 ## What's Next?
 

@@ -14,15 +14,27 @@ Interface for implementing retry strategies. This interface defines the contract
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryStrategyInterface.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### execute
 
@@ -35,6 +47,9 @@ Execute an operation with retry logic. Executes the given operation and retries 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryStrategyInterface.php#L36)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                             | Description |
@@ -42,9 +57,15 @@ Execute an operation with retry logic. Executes the given operation and retries 
 | `$operation` | `callable`                       |             |
 | `$config`    | `array&lt;`string`, `mixed`&gt;` |             |
 
+
+<br />
+
 #### Returns
 
 `T` — The result of the successful operation
+
+
+<br />
 
 ### getRetryDelay
 
@@ -57,6 +78,9 @@ Get the delay before the next retry attempt.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryStrategyInterface.php#L45)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type                             | Description                          |
@@ -64,9 +88,15 @@ Get the delay before the next retry attempt.
 | `$attempt` | `int`                            | The current attempt number (1-based) |
 | `$config`  | `array&lt;`string`, `mixed`&gt;` |                                      |
 
+
+<br />
+
 #### Returns
 
 `int` — The delay in milliseconds
+
+
+<br />
 
 ### isRetryable
 
@@ -79,11 +109,17 @@ Determine if an exception is retryable.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryStrategyInterface.php#L53)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type        | Description            |
 | ------------ | ----------- | ---------------------- |
 | `$exception` | `Throwable` | The exception to check |
+
+
+<br />
 
 #### Returns
 

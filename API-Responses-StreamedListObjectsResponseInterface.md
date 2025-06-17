@@ -13,20 +13,35 @@ Response interface for streaming objects that a user has a specific relationship
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-StreamedListObjectsResponseInterface.php)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [StreamedListObjectsResponse](Responses-StreamedListObjectsResponse) (implementation)
 - [StreamedListObjectsRequestInterface](Requests-StreamedListObjectsRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getObject
 
@@ -38,6 +53,9 @@ public function getObject(): string
 Get a single object identifier from a streamed response chunk.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-StreamedListObjectsResponseInterface.php#L53)
+
+
+<br />
 
 #### Returns
 

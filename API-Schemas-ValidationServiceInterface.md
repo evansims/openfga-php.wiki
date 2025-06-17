@@ -16,19 +16,34 @@ Service for validating data against schemas. This service encapsulates the valid
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Schemas`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationServiceInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ValidationService](Schemas-ValidationService) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### hasSchema
 
@@ -41,15 +56,24 @@ Check if a schema is registered for a class.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationServiceInterface.php#L24)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description             |
 | ------------ | -------- | ----------------------- |
 | `$className` | `string` | The class name to check |
 
+
+<br />
+
 #### Returns
 
 `bool` — True if schema is registered
+
+
+<br />
 
 ### registerSchema
 
@@ -62,15 +86,24 @@ Register a schema for validation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationServiceInterface.php#L32)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type                                    | Description            |
 | --------- | --------------------------------------- | ---------------------- |
 | `$schema` | [`SchemaInterface`](SchemaInterface) | The schema to register |
 
+
+<br />
+
 #### Returns
 
 `self` — For method chaining
+
+
+<br />
 
 ### validate
 
@@ -83,6 +116,9 @@ Validate data against a schema. Validates the provided data against the schema f
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationServiceInterface.php#L47)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description                                     |
@@ -90,9 +126,15 @@ Validate data against a schema. Validates the provided data against the schema f
 | `$data`      | `mixed`  | The data to validate                            |
 | `$className` | `string` | The class name whose schema to validate against |
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, `mixed`&gt;` — The validated data (may be normalized/cleaned)
+
+
+<br />
 
 ### validateProperty
 
@@ -105,6 +147,9 @@ Validate a property value against its schema definition.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationServiceInterface.php#L60)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                                    | Description                           |
@@ -112,6 +157,9 @@ Validate a property value against its schema definition.
 | `$value`    | `mixed`                                                 | The value to validate                 |
 | `$property` | [`SchemaPropertyInterface`](SchemaPropertyInterface) | The property schema                   |
 | `$path`     | `string`                                                | The property path for error reporting |
+
+
+<br />
 
 #### Returns
 

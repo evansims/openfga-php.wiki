@@ -26,24 +26,42 @@ Interface for batch tuple operation results. Defines the contract for tracking a
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [BatchTupleResult](Models-BatchTupleResult) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getErrors
 
@@ -56,9 +74,15 @@ Get all errors from failed chunks.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L32)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`Throwable`&gt;` — Errors from failed API calls
+
+
+<br />
 
 ### getFailedChunks
 
@@ -71,9 +95,15 @@ Get the number of chunks that failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L39)
 
+
+<br />
+
 #### Returns
 
 `int` — Number of failed API requests
+
+
+<br />
 
 ### getFirstError
 
@@ -86,9 +116,15 @@ Get the first error that occurred.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L46)
 
+
+<br />
+
 #### Returns
 
 `Throwable` &#124; `null` — The first error, or null if no errors occurred
+
+
+<br />
 
 ### getResponses
 
@@ -101,9 +137,15 @@ Get all successful responses from completed chunks.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L53)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`mixed`&gt;` — Responses from successful API calls
+
+
+<br />
 
 ### getSuccessRate
 
@@ -116,9 +158,15 @@ Calculate the success rate as a percentage.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L67)
 
+
+<br />
+
 #### Returns
 
 `float` — Success rate from 0.0 to 1.0
+
+
+<br />
 
 ### getSuccessfulChunks
 
@@ -131,9 +179,15 @@ Get the number of chunks that completed successfully.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L60)
 
+
+<br />
+
 #### Returns
 
 `int` — Number of successful API requests
+
+
+<br />
 
 ### getTotalChunks
 
@@ -146,9 +200,15 @@ Get the total number of chunks that were processed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L74)
 
+
+<br />
+
 #### Returns
 
 `int` — Number of API requests made
+
+
+<br />
 
 ### getTotalOperations
 
@@ -161,9 +221,15 @@ Get the total number of tuple operations that were requested.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L81)
 
+
+<br />
+
 #### Returns
 
 `int` — Total operations across all chunks
+
+
+<br />
 
 ### isCompleteFailure
 
@@ -176,9 +242,15 @@ Check if all chunks failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L88)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if no chunks succeeded
+
+
+<br />
 
 ### isCompleteSuccess
 
@@ -191,9 +263,15 @@ Check if all chunks completed successfully.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L95)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if no chunks failed
+
+
+<br />
 
 ### isPartialSuccess
 
@@ -206,9 +284,15 @@ Check if some chunks succeeded and some failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L102)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if there were both successes and failures
+
+
+<br />
 
 ### jsonSerialize
 
@@ -216,6 +300,9 @@ Check if some chunks succeeded and some failed.
 public function jsonSerialize()
 
 ```
+
+
+<br />
 
 ### throwOnFailure
 
@@ -227,6 +314,9 @@ public function throwOnFailure(): void
 Throw an exception if any chunks failed. If there were failures, throws the first error that occurred. This is useful for treating partial failures as complete failures when strict error handling is required.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L113)
+
+
+<br />
 
 #### Returns
 

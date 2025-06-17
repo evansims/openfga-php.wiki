@@ -5,12 +5,18 @@ Domain models representing OpenFGA entities like stores, tuples, and authorizati
 
 **Total Components:** 73
 
+
+<p><br /></p>
+
 ## Subdirectories
 
 | Directory | Description |
 |-----------|-------------|
 | [`Collections`](./Collections-README) | Type-safe collections for managing groups of domain objects. |
 | [`Enums`](./Enums-README) | Enumeration types for consistent value constraints across the SDK. |
+
+
+<p><br /></p>
 
 ## Interfaces
 
@@ -53,6 +59,9 @@ Domain models representing OpenFGA entities like stores, tuples, and authorizati
 | [`UsersetTreeInterface`](.-UsersetTreeInterface) | Defines a tree structure for representing complex userset operations. UsersetTree provides a hier... |
 | [`UsersetTreeTupleToUsersetInterface`](.-UsersetTreeTupleToUsersetInterface) | Defines a tuple-to-userset operation node in authorization evaluation trees. UsersetTreeTupleToUs... |
 | [`UsersetUserInterface`](.-UsersetUserInterface) | Defines the contract for userset user specifications. A userset user represents a reference to us... |
+
+
+<p><br /></p>
 
 ## Classes
 

@@ -16,24 +16,42 @@ Interface for listing available OpenFGA stores. This interface defines the contr
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListStoresRequestInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RequestInterface`](RequestInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ListStoresResponseInterface](Responses-ListStoresResponseInterface) (response)
 - [ListStoresRequest](Requests-ListStoresRequest) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getContinuationToken
 
@@ -46,9 +64,15 @@ Get the continuation token for paginated results. Returns the pagination token f
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListStoresRequestInterface.php#L41)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The continuation token from a previous operation, or null for the first page
+
+
+<br />
 
 ### getPageSize
 
@@ -61,9 +85,15 @@ Get the maximum number of stores to return per page. Specifies the page size for
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListStoresRequestInterface.php#L53)
 
+
+<br />
+
 #### Returns
 
 `int` &#124; `null` — The maximum number of stores to return per page, or null to use the default page size
+
+
+<br />
 
 ### getRequest
 
@@ -76,11 +106,17 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
+
+
+<br />
 
 #### Returns
 

@@ -15,24 +15,42 @@ Response containing streaming objects that a user has a specific relationship wi
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-StreamedListObjectsResponse.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`StreamedListObjectsResponseInterface`](StreamedListObjectsResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [StreamedListObjectsResponseInterface](Responses-StreamedListObjectsResponseInterface) (interface)
 - [StreamedListObjectsRequest](Requests-StreamedListObjectsRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -51,6 +69,9 @@ Create a streaming response from an HTTP response. Processes the streaming HTTP 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-StreamedListObjectsResponseInterface.php#L42)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                              |
@@ -59,9 +80,15 @@ Create a streaming response from an HTTP response. Processes the streaming HTTP 
 | `$request`   | `HttpRequestInterface`     | The original HTTP request                |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for response validation |
 
+
+<br />
+
 #### Returns
 
 `Generator`&lt;`int`, [`StreamedListObjectsResponseInterface`](StreamedListObjectsResponseInterface)&gt; — Generator yielding response objects
+
+
+<br />
 
 ### getObject
 
@@ -73,6 +100,9 @@ public function getObject(): string
 Get a single object identifier from a streamed response chunk.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-StreamedListObjectsResponse.php#L128)
+
+
+<br />
 
 #### Returns
 

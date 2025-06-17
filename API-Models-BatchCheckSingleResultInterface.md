@@ -16,24 +16,42 @@ Represents the result of a single check within a batch check response. Each resu
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResultInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [BatchCheckSingleResult](Models-BatchCheckSingleResult) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getAllowed
 
@@ -46,9 +64,15 @@ Get whether this check was allowed. Returns true if the user has the specified r
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResultInterface.php#L25)
 
+
+<br />
+
 #### Returns
 
 `bool` &#124; `null`
+
+
+<br />
 
 ### getError
 
@@ -61,9 +85,15 @@ Get any error that occurred during this check. Returns error information if the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResultInterface.php#L35)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null`
+
+
+<br />
 
 ### jsonSerialize
 

@@ -16,24 +16,42 @@ Represents an object-relation pair in OpenFGA authorization models. Object-relat
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelationInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ObjectRelation](Models-ObjectRelation) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getObject
 
@@ -46,9 +64,15 @@ Get the object identifier in an object-relation pair. The object represents the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelationInterface.php#L40)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null`
+
+
+<br />
 
 ### getRelation
 
@@ -61,9 +85,15 @@ Get the relation name that defines the type of relationship to the object. The r
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelationInterface.php#L50)
 
+
+<br />
+
 #### Returns
 
 `string` — The non-empty relation name
+
+
+<br />
 
 ### jsonSerialize
 
@@ -73,6 +103,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelationInterface.php#L56)
+
+
+<br />
 
 #### Returns
 

@@ -18,13 +18,22 @@ Represents a specific user object with type and identifier. A UserObject provide
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObject.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -33,9 +42,15 @@ Represents a specific user object with type and identifier. A UserObject provide
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UserObjectInterface](Models-UserObjectInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -43,7 +58,13 @@ Represents a specific user object with type and identifier. A UserObject provide
 | --------------- | ------------ | ----------- |
 | `OPENAPI_MODEL` | `UserObject` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getId
 
@@ -56,9 +77,15 @@ Get the unique identifier of the user object. The ID is unique within the contex
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObject.php#L69)
 
+
+<br />
+
 #### Returns
 
 `string` — The object identifier
+
+
+<br />
 
 ### getType
 
@@ -71,9 +98,15 @@ Get the type of the user object. The type defines the category or class of the o
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObject.php#L78)
 
+
+<br />
+
 #### Returns
 
 `string` — The object type
+
+
+<br />
 
 ### jsonSerialize
 
@@ -86,9 +119,15 @@ Serialize the user object to its JSON representation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObject.php#L87)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -102,6 +141,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

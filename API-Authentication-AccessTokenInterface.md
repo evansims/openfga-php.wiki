@@ -17,23 +17,41 @@ Represents an access token for OpenFGA API authentication. Access tokens are cre
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Authentication`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `Stringable`
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [AccessToken](Authentication-AccessToken) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getExpires
 
@@ -46,9 +64,15 @@ Get the Unix timestamp when this access token expires. The expiration timestamp 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php#L79)
 
+
+<br />
+
 #### Returns
 
 `int` — Unix timestamp representing when the token expires
+
+
+<br />
 
 ### getScope
 
@@ -61,9 +85,15 @@ Get the scope that defines the permissions granted by this access token. The sco
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php#L91)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The token scope defining granted permissions, or null if no scope is specified
+
+
+<br />
 
 ### getToken
 
@@ -76,9 +106,15 @@ Get the raw access token value. This method returns the actual token string that
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php#L102)
 
+
+<br />
+
 #### Returns
 
 `string` — The raw access token value
+
+
+<br />
 
 ### isExpired
 
@@ -90,6 +126,9 @@ public function isExpired(): bool
 Check whether this access token has expired and needs to be refreshed. This method compares the token&#039;s expiration time against the current time to determine if the token is still valid. Expired tokens cannot be used for API requests as they result in authentication failures.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php#L113)
+
+
+<br />
 
 #### Returns
 

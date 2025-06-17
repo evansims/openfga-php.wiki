@@ -17,19 +17,34 @@ Token-based authentication strategy for OpenFGA client. This authentication stra
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Authentication`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Authentication-TokenAuthentication.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`AuthenticationInterface`](AuthenticationInterface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getAuthenticationRequest
 
@@ -44,15 +59,24 @@ Get an authentication request context if this strategy requires token acquisitio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-TokenAuthentication.php#L47)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                               |
 | ---------------- | ------------------------ | ----------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | Factory for creating request body streams |
 
+
+<br />
+
 #### Returns
 
 [`RequestContext`](Network-RequestContext) &#124; `null` — The authentication request context, or null if not needed
+
+
+<br />
 
 ### getAuthorizationHeader
 
@@ -65,9 +89,15 @@ Get the authorization header value for API requests. Returns the authorization h
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-TokenAuthentication.php#L56)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The authorization header value, or null if no authentication is needed
+
+
+<br />
 
 ### getToken
 
@@ -80,9 +110,15 @@ Get the current authentication token. Returns the token that was provided during
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-TokenAuthentication.php#L78)
 
+
+<br />
+
 #### Returns
 
 [`AccessTokenInterface`](AccessTokenInterface) &#124; `string` — The authentication token used by this strategy
+
+
+<br />
 
 ### handleAuthenticationResponse
 
@@ -95,15 +131,24 @@ Handle the authentication response and update internal state. This method is cal
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-TokenAuthentication.php#L87)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                 | Description                 |
 | ----------- | ------------------------------------ | --------------------------- |
 | `$response` | `Psr\Http\Message\ResponseInterface` | The authentication response |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### requiresAuthentication
 
@@ -115,6 +160,9 @@ public function requiresAuthentication(): bool
 Check if authentication is required for this strategy.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-TokenAuthentication.php#L95)
+
+
+<br />
 
 #### Returns
 

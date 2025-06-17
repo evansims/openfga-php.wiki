@@ -14,23 +14,41 @@ Default implementation of TupleFilterServiceInterface. Provides efficient duplic
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Services`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleFilterService.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`TupleFilterServiceInterface`](TupleFilterServiceInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [TupleFilterServiceInterface](Services-TupleFilterServiceInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### filterDuplicates
 
@@ -46,12 +64,18 @@ Filter duplicate tuples from writes and deletes collections. This method ensures
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleFilterService.php#L26)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type                                                                           | Description           |
 | ---------- | ------------------------------------------------------------------------------ | --------------------- |
 | `$writes`  | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` | The writes to filter  |
 | `$deletes` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` | The deletes to filter |
+
+
+<br />
 
 #### Returns
 

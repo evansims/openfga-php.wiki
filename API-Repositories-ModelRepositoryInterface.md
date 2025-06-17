@@ -14,15 +14,27 @@ Repository contract for authorization model operations. This interface defines t
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Repositories`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Repositories-ModelRepositoryInterface.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### create
 
@@ -39,6 +51,9 @@ Create a new authorization model in the store. Creates an immutable authorizatio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-ModelRepositoryInterface.php#L40)
 
+
+<br />
+
 #### Parameters
 
 | Name               | Type                                                                             | Description                                        |
@@ -47,9 +62,15 @@ Create a new authorization model in the store. Creates an immutable authorizatio
 | `$schemaVersion`   | [`SchemaVersion`](Models/Enums-SchemaVersion)                                 | The schema version for the model (defaults to 1.1) |
 | `$conditions`      | [`ConditionsInterface`](Models/Collections-ConditionsInterface) &#124; `null` | Optional conditions for dynamic permissions        |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the created AuthorizationModelInterface, or Failure with error details
+
+
+<br />
 
 ### get
 
@@ -62,15 +83,24 @@ Get a specific authorization model by ID. Retrieves the complete authorization m
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-ModelRepositoryInterface.php#L58)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type     | Description                                      |
 | ---------- | -------- | ------------------------------------------------ |
 | `$modelId` | `string` | The unique identifier of the authorization model |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the AuthorizationModelInterface, or Failure with error details
+
+
+<br />
 
 ### list
 
@@ -86,12 +116,18 @@ List authorization models in the store. Returns a paginated list of authorizatio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-ModelRepositoryInterface.php#L72)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                   | Description                                 |
 | -------------------- | ---------------------- | ------------------------------------------- |
 | `$pageSize`          | `int` &#124; `null`    | Maximum number of models to return (1-100)  |
 | `$continuationToken` | `string` &#124; `null` | Token from previous response for pagination |
+
+
+<br />
 
 #### Returns
 

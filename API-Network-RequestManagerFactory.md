@@ -14,15 +14,27 @@ Factory for creating RequestManager instances. This factory encapsulates the cre
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerFactory.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### create
 
@@ -35,9 +47,15 @@ Create a RequestManager for normal operations.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerFactory.php#L38)
 
+
+<br />
+
 #### Returns
 
 [`RequestManager`](RequestManager)
+
+
+<br />
 
 ### createForBatch
 
@@ -50,9 +68,15 @@ Create a RequestManager for batch operations (no HTTP retries).
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerFactory.php#L58)
 
+
+<br />
+
 #### Returns
 
 [`RequestManager`](RequestManager)
+
+
+<br />
 
 ### createWithRetries
 
@@ -65,11 +89,17 @@ Create a RequestManager with custom retry configuration.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerFactory.php#L80)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type  | Description |
 | ------------- | ----- | ----------- |
 | `$maxRetries` | `int` |             |
+
+
+<br />
 
 #### Returns
 

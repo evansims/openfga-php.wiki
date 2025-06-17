@@ -17,25 +17,43 @@ Request for writing test assertions to validate authorization model behavior. Th
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-WriteAssertionsRequest.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`WriteAssertionsRequestInterface`](WriteAssertionsRequestInterface)
 - [`RequestInterface`](RequestInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [WriteAssertionsResponse](Responses-WriteAssertionsResponse) (response)
 - [WriteAssertionsRequestInterface](Requests-WriteAssertionsRequestInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getAssertions
 
@@ -48,9 +66,15 @@ Get the test assertions to write to the authorization model. Returns a collectio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-WriteAssertionsRequest.php#L61)
 
+
+<br />
+
 #### Returns
 
 [`AssertionsInterface`](Models/Collections-AssertionsInterface) — Collection of test assertions to validate authorization model behavior
+
+
+<br />
 
 ### getModel
 
@@ -63,9 +87,15 @@ Get the authorization model ID to associate assertions with. Specifies which ver
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-WriteAssertionsRequest.php#L70)
 
+
+<br />
+
 #### Returns
 
 `string` — The authorization model ID that these assertions will test
+
+
+<br />
 
 ### getRequest
 
@@ -78,15 +108,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-WriteAssertionsRequest.php#L81)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 [`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStore
 
@@ -98,6 +137,9 @@ public function getStore(): string
 Get the store ID where assertions will be written. Identifies the OpenFGA store that contains the authorization model and where the test assertions will be stored. Assertions are stored alongside the model they test, providing a complete testing framework within each store.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-WriteAssertionsRequest.php#L98)
+
+
+<br />
 
 #### Returns
 

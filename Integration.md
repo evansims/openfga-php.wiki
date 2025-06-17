@@ -1,5 +1,8 @@
 Ready to integrate OpenFGA into your existing application? This guide shows you how to add authorization to popular PHP frameworks and patterns.
 
+
+<p><br /></p>
+
 ## Prerequisites
 
 Before integrating with your framework, you'll need these common OpenFGA imports and setup patterns used throughout the examples:
@@ -40,7 +43,13 @@ All examples assume these environment variables are configured:
 - `OPENFGA_ISSUER` - Token issuer URL
 - `OPENFGA_AUDIENCE` - Token audience
 
+
+<p><br /></p>
+
 ## Laravel Integration
+
+
+<br />
 
 ### Service Provider Setup
 
@@ -83,6 +92,9 @@ return [
     'audience' => env('OPENFGA_AUDIENCE'),
 ];
 ```
+
+
+<br />
 
 ### Permission Middleware
 
@@ -181,6 +193,9 @@ Route::middleware(['auth', 'permission:viewer,document'])->group(function () {
 });
 ```
 
+
+<br />
+
 ### Eloquent Model Integration
 
 Add authorization helpers to your models:
@@ -251,7 +266,13 @@ class DocumentController extends Controller
 }
 ```
 
+
+<p><br /></p>
+
 ## Symfony Integration
+
+
+<br />
 
 ### Service Configuration
 
@@ -278,6 +299,9 @@ parameters:
   openfga.store_id: "%env(OPENFGA_STORE_ID)%"
   openfga.model_id: "%env(OPENFGA_MODEL_ID)%"
 ```
+
+
+<br />
 
 ### Voter Implementation
 
@@ -376,7 +400,13 @@ class DocumentController extends AbstractController
 }
 ```
 
+
+<p><br /></p>
+
 ## Generic PHP Integration
+
+
+<br />
 
 ### Simple Authorization Service
 
@@ -480,7 +510,13 @@ $auth->grant($newUserId, 'viewer', 'document:readme');
 $editableDocuments = $auth->listUserResources($currentUserId, 'editor', 'document');
 ```
 
+
+<p><br /></p>
+
 ## Common Integration Patterns
+
+
+<br />
 
 ### Caching Layer
 
@@ -550,6 +586,9 @@ class CachedAuthorizationService
 }
 ```
 
+
+<br />
+
 ### Middleware Factory
 
 Create reusable middleware for different frameworks:
@@ -589,7 +628,13 @@ class AuthorizationMiddlewareFactory
 }
 ```
 
+
+<p><br /></p>
+
 ## Testing Integration
+
+
+<br />
 
 ### Mock Service for Tests
 

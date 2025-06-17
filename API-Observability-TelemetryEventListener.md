@@ -17,23 +17,41 @@ Event listener that forwards domain events to the telemetry provider. This decou
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Observability`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryEventListener.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`TelemetryEventListenerInterface`](TelemetryEventListenerInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [TelemetryEventListenerInterface](Observability-TelemetryEventListenerInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### onHttpRequestSent
 
@@ -46,15 +64,24 @@ Handle HTTP request sent events. Records telemetry data when an HTTP request is 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryEventListener.php#L29)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                     | Description                 |
 | -------- | -------------------------------------------------------- | --------------------------- |
 | `$event` | [`HttpRequestSentEvent`](Events-HttpRequestSentEvent) | The HTTP request sent event |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### onHttpResponseReceived
 
@@ -67,15 +94,24 @@ Handle HTTP response received events. Records telemetry data when an HTTP respon
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryEventListener.php#L46)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                               | Description                      |
 | -------- | ------------------------------------------------------------------ | -------------------------------- |
 | `$event` | [`HttpResponseReceivedEvent`](Events-HttpResponseReceivedEvent) | The HTTP response received event |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### onOperationCompleted
 
@@ -88,15 +124,24 @@ Handle operation completed events. Records telemetry data when an OpenFGA operat
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryEventListener.php#L72)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                           | Description                   |
 | -------- | -------------------------------------------------------------- | ----------------------------- |
 | `$event` | [`OperationCompletedEvent`](Events-OperationCompletedEvent) | The operation completed event |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### onOperationStarted
 
@@ -109,11 +154,17 @@ Handle operation started events. Records telemetry data when an OpenFGA operatio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryEventListener.php#L94)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                       | Description                 |
 | -------- | ---------------------------------------------------------- | --------------------------- |
 | `$event` | [`OperationStartedEvent`](Events-OperationStartedEvent) | The operation started event |
+
+
+<br />
 
 #### Returns
 

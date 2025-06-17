@@ -10,6 +10,9 @@
 
 <p><br /></p>
 
+
+<p><br /></p>
+
 ## Getting Started
 
 Build your authorization integration
@@ -20,6 +23,9 @@ Build your authorization integration
   Install the SDK and set up required dependencies for your environment.
 - [Authentication](Authentication)<br />
   Set up authentication for production environments and managed services.
+
+
+<p><br /></p>
 
 ## Essentials
 
@@ -35,6 +41,9 @@ Learn the core concepts and patterns
   Master the four types of queries: check permissions, list objects, find users, and expand relationships.
 - [Assertions](Assertions)<br />
   Define test cases to verify your authorization model.
+
+
+<p><br /></p>
 
 ## Features
 

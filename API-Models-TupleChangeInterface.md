@@ -17,24 +17,42 @@ Represents a change event for a relationship tuple in OpenFGA. Tuple changes cap
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChangeInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [TupleChange](Models-TupleChange) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getOperation
 
@@ -47,9 +65,15 @@ Get the type of operation performed on the tuple. Operations indicate whether th
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChangeInterface.php#L39)
 
+
+<br />
+
 #### Returns
 
 [`TupleOperation`](Models/Enums-TupleOperation) — The operation type (write or delete)
+
+
+<br />
 
 ### getTimestamp
 
@@ -62,9 +86,15 @@ Get the timestamp when this tuple change occurred. Timestamps help track the chr
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChangeInterface.php#L50)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` — The change timestamp
+
+
+<br />
 
 ### getTupleKey
 
@@ -77,9 +107,15 @@ Get the tuple key that was affected by this change. The tuple key identifies whi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChangeInterface.php#L61)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeyInterface`](TupleKeyInterface) — The tuple key that was modified
+
+
+<br />
 
 ### jsonSerialize
 
@@ -89,6 +125,9 @@ public function jsonSerialize(): array<string, mixed>
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChangeInterface.php#L67)
+
+
+<br />
 
 #### Returns
 

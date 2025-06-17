@@ -21,19 +21,34 @@ Interface for building schema definitions using the builder pattern. This interf
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Schemas`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [SchemaBuilder](Schemas-SchemaBuilder) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### array
 
@@ -51,6 +66,9 @@ Add an array property to the schema.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L46)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type     | Description                           |
@@ -60,9 +78,15 @@ Add an array property to the schema.
 | `$required` | `bool`   | Whether the property is required      |
 | `$default`  | `mixed`  | Default value for optional properties |
 
+
+<br />
+
 #### Returns
 
 `self` — Returns the builder instance for method chaining
+
+
+<br />
 
 ### boolean
 
@@ -75,6 +99,9 @@ Add a boolean property to the schema.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L56)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                  | Description                           |
@@ -83,9 +110,15 @@ Add a boolean property to the schema.
 | `$required` | `bool`                | Whether the property is required      |
 | `$default`  | `mixed` &#124; `null` | Default value for optional properties |
 
+
+<br />
+
 #### Returns
 
 `self` — Returns the builder instance for method chaining
+
+
+<br />
 
 ### date
 
@@ -98,6 +131,9 @@ Add a date property to the schema.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L66)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                  | Description                           |
@@ -106,9 +142,15 @@ Add a date property to the schema.
 | `$required` | `bool`                | Whether the property is required      |
 | `$default`  | `mixed` &#124; `null` | Default value for optional properties |
 
+
+<br />
+
 #### Returns
 
 `self` — Returns the builder instance for method chaining
+
+
+<br />
 
 ### datetime
 
@@ -121,6 +163,9 @@ Add a datetime property to the schema.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L76)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                  | Description                           |
@@ -129,9 +174,15 @@ Add a datetime property to the schema.
 | `$required` | `bool`                | Whether the property is required      |
 | `$default`  | `mixed` &#124; `null` | Default value for optional properties |
 
+
+<br />
+
 #### Returns
 
 `self` — Returns the builder instance for method chaining
+
+
+<br />
 
 ### integer
 
@@ -144,6 +195,9 @@ Add an integer property to the schema.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L86)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                  | Description                           |
@@ -152,9 +206,15 @@ Add an integer property to the schema.
 | `$required` | `bool`                | Whether the property is required      |
 | `$default`  | `mixed` &#124; `null` | Default value for optional properties |
 
+
+<br />
+
 #### Returns
 
 `self` — Returns the builder instance for method chaining
+
+
+<br />
 
 ### number
 
@@ -167,6 +227,9 @@ Add a number (float) property to the schema.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L96)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                  | Description                           |
@@ -175,9 +238,15 @@ Add a number (float) property to the schema.
 | `$required` | `bool`                | Whether the property is required      |
 | `$default`  | `mixed` &#124; `null` | Default value for optional properties |
 
+
+<br />
+
 #### Returns
 
 `self` — Returns the builder instance for method chaining
+
+
+<br />
 
 ### object
 
@@ -190,6 +259,9 @@ Add an object property to the schema.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L106)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description                            |
@@ -198,9 +270,15 @@ Add an object property to the schema.
 | `$className` | `string` | The class name for the object property |
 | `$required`  | `bool`   | Whether the property is required       |
 
+
+<br />
+
 #### Returns
 
 `self` — Returns the builder instance for method chaining
+
+
+<br />
 
 ### register
 
@@ -213,9 +291,15 @@ Build and register the schema. Creates a Schema instance with all defined proper
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L116)
 
+
+<br />
+
 #### Returns
 
 [`Schema`](Schema) — The built and registered schema
+
+
+<br />
 
 ### string
 
@@ -234,6 +318,9 @@ Add a string property to the schema.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L128)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                  | Description                                                                   |
@@ -243,6 +330,9 @@ Add a string property to the schema.
 | `$format`   | `string` &#124; `null`                | String format constraint (for example &#039;date&#039;, &#039;datetime&#039;) |
 | `$enum`     | `array&lt;`string`&gt;` &#124; `null` | Array of allowed string values                                                |
 | `$default`  | `mixed`                               | Default value for optional properties                                         |
+
+
+<br />
 
 #### Returns
 

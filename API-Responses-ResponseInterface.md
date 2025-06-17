@@ -10,13 +10,22 @@ Base interface for all OpenFGA API response objects. This interface establishes 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php)
+
+
+<p><br /></p>
 
 ## Related Classes
 

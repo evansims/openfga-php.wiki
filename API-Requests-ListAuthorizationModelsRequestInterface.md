@@ -17,24 +17,42 @@ Interface for listing authorization models in a store. This interface defines th
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListAuthorizationModelsRequestInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RequestInterface`](RequestInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ListAuthorizationModelsResponseInterface](Responses-ListAuthorizationModelsResponseInterface) (response)
 - [ListAuthorizationModelsRequest](Requests-ListAuthorizationModelsRequest) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getContinuationToken
 
@@ -47,9 +65,15 @@ Get the continuation token for paginated results. Returns the pagination token f
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListAuthorizationModelsRequestInterface.php#L42)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The continuation token from a previous operation, or null for the first page
+
+
+<br />
 
 ### getPageSize
 
@@ -62,9 +86,15 @@ Get the maximum number of models to return per page. Specifies the page size for
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListAuthorizationModelsRequestInterface.php#L54)
 
+
+<br />
+
 #### Returns
 
 `int` &#124; `null` — The maximum number of models to return per page, or null to use the default page size
+
+
+<br />
 
 ### getRequest
 
@@ -77,15 +107,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 `RequestContext` — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStore
 
@@ -97,6 +136,9 @@ public function getStore(): string
 Get the store ID containing the authorization models to list. Identifies which OpenFGA store contains the authorization models to enumerate. Each store maintains its own independent collection of model versions, representing the evolution of that store&#039;s authorization schema over time.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListAuthorizationModelsRequestInterface.php#L66)
+
+
+<br />
 
 #### Returns
 

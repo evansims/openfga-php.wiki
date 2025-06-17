@@ -16,13 +16,22 @@ Represents a user object in OpenFGA authorization model. User objects are typed 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObjectInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -30,11 +39,20 @@ Represents a user object in OpenFGA authorization model. User objects are typed 
 - `Stringable`
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UserObject](Models-UserObject) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getId
 
@@ -47,9 +65,15 @@ Get the unique identifier of the user object. The ID is unique within the contex
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObjectInterface.php#L36)
 
+
+<br />
+
 #### Returns
 
 `string` — The object identifier
+
+
+<br />
 
 ### getType
 
@@ -62,9 +86,15 @@ Get the type of the user object. The type defines the category or class of the o
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObjectInterface.php#L46)
 
+
+<br />
+
 #### Returns
 
 `string` — The object type
+
+
+<br />
 
 ### jsonSerialize
 
@@ -76,6 +106,9 @@ public function jsonSerialize(): array
 Serialize the user object to its JSON representation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObjectInterface.php#L54)
+
+
+<br />
 
 #### Returns
 

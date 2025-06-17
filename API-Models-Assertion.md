@@ -20,13 +20,22 @@ Tests whether your authorization model behaves correctly for specific scenarios.
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -34,9 +43,15 @@ Tests whether your authorization model behaves correctly for specific scenarios.
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [AssertionInterface](Models-AssertionInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -44,7 +59,13 @@ Tests whether your authorization model behaves correctly for specific scenarios.
 | --------------- | ----------- | ----------- |
 | `OPENAPI_MODEL` | `Assertion` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getContext
 
@@ -57,9 +78,15 @@ Get the context data for evaluating ABAC conditions. Context provides additional
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php#L176)
 
+
+<br />
+
 #### Returns
 
 `array` &#124; `null`
+
+
+<br />
 
 ### getContextualTuples
 
@@ -72,9 +99,15 @@ Get the contextual tuples for this assertion. Contextual tuples provide addition
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php#L185)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`
+
+
+<br />
 
 ### getExpectation
 
@@ -87,9 +120,15 @@ Get the expected result for this assertion. The expectation defines whether the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php#L194)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if access should be granted, false if access should be denied
+
+
+<br />
 
 ### getTupleKey
 
@@ -102,9 +141,15 @@ Get the tuple key that defines what to test. The tuple key specifies the exact a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php#L203)
 
+
+<br />
+
 #### Returns
 
 [`AssertionTupleKeyInterface`](AssertionTupleKeyInterface) — The tuple key defining the authorization question
+
+
+<br />
 
 ### jsonSerialize
 
@@ -115,9 +160,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php#L212)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -131,6 +182,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

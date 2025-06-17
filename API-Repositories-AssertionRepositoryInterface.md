@@ -13,15 +13,27 @@ Repository interface for managing OpenFGA authorization model assertions. This i
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Repositories`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Repositories-AssertionRepositoryInterface.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### read
 
@@ -34,15 +46,24 @@ Read assertions from an authorization model. Retrieves all test assertions defin
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-AssertionRepositoryInterface.php#L30)
 
+
+<br />
+
 #### Parameters
 
 | Name                    | Type     | Description                                      |
 | ----------------------- | -------- | ------------------------------------------------ |
 | `$authorizationModelId` | `string` | The authorization model ID containing assertions |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with assertions collection, or Failure with error details
+
+
+<br />
 
 ### write
 
@@ -55,12 +76,18 @@ Write assertions to an authorization model. Updates the test assertions for the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-AssertionRepositoryInterface.php#L42)
 
+
+<br />
+
 #### Parameters
 
 | Name                    | Type                                                               | Description                          |
 | ----------------------- | ------------------------------------------------------------------ | ------------------------------------ |
 | `$authorizationModelId` | `string`                                                           | The authorization model ID to update |
 | `$assertions`           | [`AssertionsInterface`](Models/Collections-AssertionsInterface) | The assertions to write              |
+
+
+<br />
 
 #### Returns
 

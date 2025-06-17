@@ -24,13 +24,22 @@ General client exception for the OpenFGA SDK. Thrown for high-level client error
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Exceptions`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientException.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -38,7 +47,13 @@ General client exception for the OpenFGA SDK. Thrown for high-level client error
 - `Throwable`
 - [`ClientThrowable`](ClientThrowable)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### context
 
@@ -51,9 +66,15 @@ Get additional context information about the exception. Provides access to conte
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ExceptionTrait.php#L32)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, `mixed`&gt;` — Associative array of context data including parameter values, error details, and debugging information
+
+
+<br />
 
 ### getCode
 
@@ -62,6 +83,9 @@ public function getCode()
 
 ```
 
+
+<br />
+
 ### getFile
 
 ```php
@@ -69,9 +93,15 @@ public function getFile(): string
 
 ```
 
+
+<br />
+
 #### Returns
 
 `string`
+
+
+<br />
 
 ### getLine
 
@@ -80,9 +110,15 @@ public function getLine(): int
 
 ```
 
+
+<br />
+
 #### Returns
 
 `int`
+
+
+<br />
 
 ### getMessage
 
@@ -91,9 +127,15 @@ public function getMessage(): string
 
 ```
 
+
+<br />
+
 #### Returns
 
 `string`
+
+
+<br />
 
 ### getPrevious
 
@@ -102,9 +144,15 @@ public function getPrevious(): ?Throwable
 
 ```
 
+
+<br />
+
 #### Returns
 
 `Throwable` &#124; `null`
+
+
+<br />
 
 ### getTrace
 
@@ -113,9 +161,15 @@ public function getTrace(): array
 
 ```
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### getTraceAsString
 
@@ -124,9 +178,15 @@ public function getTraceAsString(): string
 
 ```
 
+
+<br />
+
 #### Returns
 
 `string`
+
+
+<br />
 
 ### kind
 
@@ -139,9 +199,15 @@ Get the specific error category for this exception. Returns the error classifica
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ExceptionTrait.php#L40)
 
+
+<br />
+
 #### Returns
 
 [`ClientError`](ClientError) &#124; [`AuthenticationError`](AuthenticationError) &#124; [`ConfigurationError`](ConfigurationError) &#124; [`NetworkError`](NetworkError) &#124; [`SerializationError`](SerializationError) — The error category enum indicating the type of failure
+
+
+<br />
 
 ### previous
 
@@ -154,9 +220,15 @@ Get the previous exception that caused this one. Provides access to the exceptio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ExceptionTrait.php#L48)
 
+
+<br />
+
 #### Returns
 
 `Throwable` &#124; `null` — The previous exception in the chain, or null if this is the root exception
+
+
+<br />
 
 ### request
 
@@ -169,9 +241,15 @@ Get the HTTP request associated with this exception. Returns the PSR-7 HTTP requ
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ExceptionTrait.php#L56)
 
+
+<br />
+
 #### Returns
 
 `Psr\Http\Message\RequestInterface` &#124; `null` — The PSR-7 HTTP request that triggered the exception, or null if not applicable
+
+
+<br />
 
 ### response
 
@@ -183,6 +261,9 @@ public function response(): ?Psr\Http\Message\ResponseInterface
 Get the HTTP response associated with this exception. Returns the PSR-7 HTTP response that was received when this exception occurred, providing access to status codes, headers, and response body for debugging. This is especially valuable for understanding API-level failures and can contain detailed error messages from the OpenFGA service.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ExceptionTrait.php#L64)
+
+
+<br />
 
 #### Returns
 

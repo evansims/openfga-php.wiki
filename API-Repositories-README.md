@@ -5,6 +5,9 @@ Data access interfaces and implementations for managing OpenFGA resources.
 
 **Total Components:** 8
 
+
+<p><br /></p>
+
 ## Interfaces
 
 | Name | Description |
@@ -13,6 +16,9 @@ Data access interfaces and implementations for managing OpenFGA resources.
 | [`ModelRepositoryInterface`](.-ModelRepositoryInterface) | Repository contract for authorization model operations. This interface defines the contract for m... |
 | [`StoreRepositoryInterface`](.-StoreRepositoryInterface) | Repository interface for store operations. This interface defines the contract for store reposito... |
 | [`TupleRepositoryInterface`](.-TupleRepositoryInterface) | Repository contract for relationship tuple operations. This interface defines the contract for ma... |
+
+
+<p><br /></p>
 
 ## Classes
 

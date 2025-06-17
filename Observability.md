@@ -4,6 +4,9 @@ The OpenFGA PHP SDK includes comprehensive OpenTelemetry support for observabili
 
 **Already using OpenTelemetry?** The SDK integrates seamlessly with your existing setup - just configure your telemetry provider and start getting insights into your OpenFGA operations automatically.
 
+
+<p><br /></p>
+
 ## Table of Contents
 
 - What You Get
@@ -20,6 +23,9 @@ The OpenFGA PHP SDK includes comprehensive OpenTelemetry support for observabili
 - Advanced Monitoring Patterns
 - Testing Advanced Observability
 
+
+<p><br /></p>
+
 ## What You Get
 
 The SDK automatically instruments and provides telemetry for:
@@ -29,6 +35,9 @@ The SDK automatically instruments and provides telemetry for:
 - **Retry Logic:** Failed requests, retry attempts, and backoff delays
 - **Circuit Breaker:** State changes and failure rate tracking
 - **Authentication:** Token requests, refreshes, and authentication events
+
+
+<p><br /></p>
 
 ## Prerequisites
 
@@ -80,6 +89,9 @@ $storeId = 'your-store-id';
 $modelId = 'your-model-id';
 ```
 
+
+<p><br /></p>
+
 ## Quick Start
 
 For production use with a telemetry backend, install the OpenTelemetry packages and configure them:
@@ -122,7 +134,13 @@ $result = $client->listObjects(
 );
 ```
 
+
+<p><br /></p>
+
 ## Telemetry Data Collected
+
+
+<br />
 
 ### HTTP Request Telemetry
 
@@ -152,6 +170,9 @@ openfga.sdk.name: openfga-php
 openfga.sdk.version: 1.0.0
 ```
 
+
+<br />
+
 ### OpenFGA Operation Telemetry
 
 Business-level operations provide higher-level observability:
@@ -177,6 +198,9 @@ openfga.sdk.name: openfga-php
 openfga.sdk.version: 1.0.0
 ```
 
+
+<br />
+
 ### Retry and Reliability Telemetry
 
 The SDK automatically tracks retry attempts and circuit breaker behavior:
@@ -195,7 +219,13 @@ The SDK automatically tracks retry attempts and circuit breaker behavior:
 - `openfga.auth.events.total` - Counter of authentication events
 - `openfga.auth.duration` - Histogram of authentication operation durations
 
+
+<p><br /></p>
+
 ## Configuration Options
+
+
+<br />
 
 ### Service Identification
 
@@ -207,6 +237,9 @@ $telemetry = TelemetryFactory::create(
     serviceVersion: '2.1.0'                 // Your service version
 );
 ```
+
+
+<br />
 
 ### Custom Telemetry Providers
 
@@ -226,7 +259,13 @@ $client = new Client(
 );
 ```
 
+
+<p><br /></p>
+
 ## Common Integration Patterns
+
+
+<br />
 
 ### Jaeger (Local Development)
 
@@ -259,6 +298,9 @@ Globals::registerInitializer(function () use ($tracerProvider) {
 $telemetry = TelemetryFactory::create('my-service', '1.0.0');
 ```
 
+
+<br />
+
 ### Cloud Providers
 
 For cloud-based observability services:
@@ -268,6 +310,9 @@ For cloud-based observability services:
 $exporter = new SpanExporter($_ENV['OTEL_EXPORTER_OTLP_ENDPOINT']);
 // Configure with your cloud provider's specific settings
 ```
+
+
+<br />
 
 ### Existing OpenTelemetry Setup
 
@@ -284,6 +329,9 @@ $client = new Client(
 
 // Traces will be included in your existing observability setup
 ```
+
+
+<p><br /></p>
 
 ## Example: Complete Authorization Workflow with Tracing
 
@@ -350,7 +398,13 @@ try {
 }
 ```
 
+
+<p><br /></p>
+
 ## Viewing Your Telemetry Data
+
+
+<br />
 
 ### In Jaeger UI
 
@@ -358,6 +412,9 @@ try {
 2. Select your service name from the dropdown
 3. Click "Find Traces" to see recent authorization operations
 4. Click on a trace to see the detailed span timeline
+
+
+<br />
 
 ### Key Things to Look For
 
@@ -379,7 +436,13 @@ try {
 - What types of authorization checks are most common?
 - How often do retries occur?
 
+
+<p><br /></p>
+
 ## Troubleshooting
+
+
+<br />
 
 ### No Telemetry Data
 
@@ -407,6 +470,9 @@ try {
    - Verify authentication if required
    - Check firewall and network settings
 
+
+<br />
+
 ### Performance Impact
 
 The telemetry overhead is minimal in production:
@@ -414,6 +480,9 @@ The telemetry overhead is minimal in production:
 - **No-op mode:** Virtually zero overhead when telemetry is disabled
 - **OpenTelemetry mode:** Low overhead (~1-2% typically) with async exporters
 - **Graceful degradation:** Continues working even if telemetry backend is unavailable
+
+
+<br />
 
 ### Environment Variables
 
@@ -433,9 +502,15 @@ export OTEL_TRACES_SAMPLER="traceidratio"
 export OTEL_TRACES_SAMPLER_ARG="0.1"  # Sample 10% of traces
 ```
 
+
+<p><br /></p>
+
 ## Event-Driven Telemetry
 
 The SDK provides a powerful event-driven telemetry system that allows you to create custom observability solutions without tight coupling to the main client functionality. This approach lets you build specialized listeners for different concerns like logging, metrics collection, alerting, or custom analytics.
+
+
+<br />
 
 ### Available Events
 
@@ -445,6 +520,9 @@ The SDK emits events at key points during operation execution:
 - **`OperationCompletedEvent`** **OperationCompletedEvent** - When an operation finishes (success or failure)
 - **`HttpRequestSentEvent`** **HttpRequestSentEvent** - When HTTP requests are sent to the OpenFGA API
 - **`HttpResponseReceivedEvent`** **HttpResponseReceivedEvent** - When HTTP responses are received
+
+
+<br />
 
 ### Creating Custom Event Listeners
 
@@ -516,6 +594,9 @@ final class MetricsEventListener
 }
 ```
 
+
+<br />
+
 ### Registering Event Listeners
 
 Register your listeners with the event dispatcher:
@@ -539,6 +620,9 @@ $eventDispatcher->addListener(OperationCompletedEvent::class, [$metricsListener,
 // Note: In production, you would configure the event dispatcher through dependency injection
 // The above example shows the concept for educational purposes
 ```
+
+
+<br />
 
 ### Complete Event-Driven Example
 
@@ -583,6 +667,9 @@ $canView = allowed($client, $storeId, $modelId, tuple('user:alice', 'viewer', 'd
 echo "Collected Metrics:\n";
 print_r($metricsListener->getMetrics());
 ```
+
+
+<br />
 
 ### Production Use Cases
 
@@ -702,6 +789,9 @@ final class PerformanceEventListener
 }
 ```
 
+
+<br />
+
 ### Benefits of Event-Driven Telemetry
 
 - **Decoupling:** Observability logic is separate from business logic
@@ -710,6 +800,9 @@ final class PerformanceEventListener
 - **Testability:** Easy to unit test telemetry functionality in isolation
 - **Extensibility:** Add new observability features without changing core code
 - **Custom Integration:** Perfect for integrating with proprietary monitoring systems
+
+
+<br />
 
 ### Integration with Dependency Injection
 
@@ -739,7 +832,13 @@ $container->singleton(Client::class, function ($container) {
 });
 ```
 
+
+<p><br /></p>
+
 ## Advanced OpenTelemetry Integration
+
+
+<br />
 
 ### Custom Attributes
 
@@ -764,6 +863,9 @@ $result = $client->check(
 );
 ```
 
+
+<br />
+
 ### Correlation with Application Traces
 
 The SDK integrates with your application's existing traces:
@@ -779,6 +881,9 @@ $result = $client->check(
     tupleKey: tuple(user: 'user:anne', relation: 'viewer', object: 'document:readme')
 ); // This becomes a child of $parentSpan
 ```
+
+
+<br />
 
 ### Distributed Tracing Across Services
 
@@ -805,6 +910,9 @@ $allowed = $client->check(
 );
 ```
 
+
+<br />
+
 ### Metrics-Only Mode
 
 If you only want metrics without distributed tracing:
@@ -821,6 +929,9 @@ $meterProvider = new MeterProvider([
 // Don't configure a tracer provider - only metrics will be collected
 $telemetry = TelemetryFactory::create('my-service');
 ```
+
+
+<br />
 
 ### Custom Sampling Strategies
 
@@ -840,7 +951,13 @@ $tracerProvider = new TracerProvider([
 ], sampler: $customSampler);
 ```
 
+
+<p><br /></p>
+
 ## Advanced Monitoring Patterns
+
+
+<br />
 
 ### Circuit Breaker Monitoring
 
@@ -873,6 +990,9 @@ final class CircuitBreakerEventListener
 }
 ```
 
+
+<br />
+
 ### A/B Testing Integration
 
 Track authorization model performance across different versions:
@@ -899,6 +1019,9 @@ final class ABTestingEventListener
     }
 }
 ```
+
+
+<br />
 
 ### SLA Monitoring
 
@@ -929,7 +1052,13 @@ final class SLAEventListener
 }
 ```
 
+
+<p><br /></p>
+
 ## Testing Advanced Observability
+
+
+<br />
 
 ### Unit Testing Event Listeners
 
@@ -957,6 +1086,9 @@ class SecurityEventListenerTest extends TestCase
     }
 }
 ```
+
+
+<br />
 
 ### Integration Testing with Telemetry
 

@@ -28,13 +28,22 @@ Represents the result of a batch tuple operation. This model tracks the results 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -42,9 +51,15 @@ Represents the result of a batch tuple operation. This model tracks the results 
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [BatchTupleResultInterface](Models-BatchTupleResultInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -52,7 +67,13 @@ Represents the result of a batch tuple operation. This model tracks the results 
 | --------------- | ------------------ | ----------- |
 | `OPENAPI_MODEL` | `BatchTupleResult` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getErrors
 
@@ -65,9 +86,15 @@ Get all errors from failed chunks.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L78)
 
+
+<br />
+
 #### Returns
 
 `array` — Errors from failed API calls
+
+
+<br />
 
 ### getFailedChunks
 
@@ -80,9 +107,15 @@ Get the number of chunks that failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L87)
 
+
+<br />
+
 #### Returns
 
 `int` — Number of failed API requests
+
+
+<br />
 
 ### getFirstError
 
@@ -95,9 +128,15 @@ Get the first error that occurred.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L96)
 
+
+<br />
+
 #### Returns
 
 `Throwable` &#124; `null` — The first error, or null if no errors occurred
+
+
+<br />
 
 ### getResponses
 
@@ -110,9 +149,15 @@ Get all successful responses from completed chunks.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L105)
 
+
+<br />
+
 #### Returns
 
 `array` — Responses from successful API calls
+
+
+<br />
 
 ### getSuccessRate
 
@@ -125,9 +170,15 @@ Calculate the success rate as a percentage.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L123)
 
+
+<br />
+
 #### Returns
 
 `float` — Success rate from 0.0 to 1.0
+
+
+<br />
 
 ### getSuccessfulChunks
 
@@ -140,9 +191,15 @@ Get the number of chunks that completed successfully.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L114)
 
+
+<br />
+
 #### Returns
 
 `int` — Number of successful API requests
+
+
+<br />
 
 ### getTotalChunks
 
@@ -155,9 +212,15 @@ Get the total number of chunks that were processed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L136)
 
+
+<br />
+
 #### Returns
 
 `int` — Number of API requests made
+
+
+<br />
 
 ### getTotalOperations
 
@@ -170,9 +233,15 @@ Get the total number of tuple operations that were requested.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L145)
 
+
+<br />
+
 #### Returns
 
 `int` — Total operations across all chunks
+
+
+<br />
 
 ### isCompleteFailure
 
@@ -185,9 +254,15 @@ Check if all chunks failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L154)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if no chunks succeeded
+
+
+<br />
 
 ### isCompleteSuccess
 
@@ -200,9 +275,15 @@ Check if all chunks completed successfully.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L163)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if no chunks failed
+
+
+<br />
 
 ### isPartialSuccess
 
@@ -215,9 +296,15 @@ Check if some chunks succeeded and some failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L172)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if there were both successes and failures
+
+
+<br />
 
 ### jsonSerialize
 
@@ -228,9 +315,15 @@ public function jsonSerialize(): array<string, mixed>
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L183)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, `mixed`&gt;`
+
+
+<br />
 
 ### schema
 
@@ -245,9 +338,15 @@ Get the JSON schema for this model.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L25)
 
+
+<br />
+
 #### Returns
 
 `SchemaInterface` — The schema definition
+
+
+<br />
 
 ### throwOnFailure
 
@@ -259,6 +358,9 @@ public function throwOnFailure(): void
 Throw an exception if any chunks failed. If there were failures, throws the first error that occurred. This is useful for treating partial failures as complete failures when strict error handling is required.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResult.php#L201)
+
+
+<br />
 
 #### Returns
 

@@ -17,18 +17,30 @@ HTTP request methods supported by the OpenFGA API. This enum defines the specifi
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestMethod.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -39,6 +51,9 @@ HTTP request methods supported by the OpenFGA API. This enum defines the specifi
 | `POST`   | `POST`   | POST method for creating resources and performing operations. Used for operations that create new resources or perform actions that may have side effects on the OpenFGA system. POST requests are neither safe nor idempotent, as each request may create new resources or trigger different system behaviors. Common OpenFGA operations using POST: - Performing authorization checks - Writing relationship tuples - Creating authorization models - Creating new stores - Expanding relationship queries |
 | `PUT`    | `PUT`    | PUT method for updating or replacing resources. Used for operations that update existing resources or create resources with client-specified identifiers. PUT requests are idempotent, meaning that multiple identical requests result in the same final system state. Common OpenFGA operations using PUT: - Updating store metadata - Replacing authorization model configurations - Updating assertion data                                                                                               |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name     | Value    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
@@ -48,7 +63,13 @@ HTTP request methods supported by the OpenFGA API. This enum defines the specifi
 | `POST`   | `POST`   | POST method for creating resources and performing operations. Used for operations that create new resources or perform actions that may have side effects on the OpenFGA system. POST requests are neither safe nor idempotent, as each request may create new resources or trigger different system behaviors. Common OpenFGA operations using POST: - Performing authorization checks - Writing relationship tuples - Creating authorization models - Creating new stores - Expanding relationship queries |
 | `PUT`    | `PUT`    | PUT method for updating or replacing resources. Used for operations that update existing resources or create resources with client-specified identifiers. PUT requests are idempotent, meaning that multiple identical requests result in the same final system state. Common OpenFGA operations using PUT: - Updating store metadata - Replacing authorization model configurations - Updating assertion data                                                                                               |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### hasRequestBody
 
@@ -61,9 +82,15 @@ Check if this HTTP method typically expects a request body. Useful for client im
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestMethod.php#L101)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the method typically has a request body, false otherwise
+
+
+<br />
 
 ### isIdempotent
 
@@ -76,9 +103,15 @@ Check if this HTTP method is idempotent. Idempotent methods can be called multip
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestMethod.php#L117)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the method is idempotent, false otherwise
+
+
+<br />
 
 ### isSafe
 
@@ -90,6 +123,9 @@ public function isSafe(): bool
 Check if this HTTP method is safe. Safe methods do not modify server state and can be cached. This is important for HTTP middleware and caching strategies.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestMethod.php#L133)
+
+
+<br />
 
 #### Returns
 

@@ -16,24 +16,42 @@ Defines a difference operation node in authorization evaluation trees. UsersetTr
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifferenceInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UsersetTreeDifference](Models-UsersetTreeDifference) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getBase
 
@@ -46,9 +64,15 @@ Get the base node from which the subtract node will be removed. This represents 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifferenceInterface.php#L30)
 
+
+<br />
+
 #### Returns
 
 [`NodeInterface`](NodeInterface) — The base node for the difference operation
+
+
+<br />
 
 ### getSubtract
 
@@ -61,9 +85,15 @@ Get the node representing users to subtract from the base. This represents the n
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifferenceInterface.php#L40)
 
+
+<br />
+
 #### Returns
 
 [`NodeInterface`](NodeInterface) — The node to subtract from the base
+
+
+<br />
 
 ### jsonSerialize
 
@@ -73,6 +103,9 @@ public function jsonSerialize(): array<string, mixed>
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifferenceInterface.php#L46)
+
+
+<br />
 
 #### Returns
 

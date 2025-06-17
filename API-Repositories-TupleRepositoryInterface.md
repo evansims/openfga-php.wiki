@@ -16,15 +16,27 @@ Repository contract for relationship tuple operations. This interface defines th
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Repositories`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Repositories-TupleRepositoryInterface.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### delete
 
@@ -43,6 +55,9 @@ Delete relationship tuples from the store. Removes existing relationship tuples 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-TupleRepositoryInterface.php#L43)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                                                                   | Description                                       |
@@ -53,9 +68,15 @@ Delete relationship tuples from the store. Removes existing relationship tuples 
 | `$transactional` | `bool`                                                                 | Whether to use transactional mode (default: true) |
 | `$options`       | `array&lt;`string`, `mixed`&gt;`                                       |                                                   |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with WriteTuplesResponse containing operation results, or Failure with error details
+
+
+<br />
 
 ### listChanges
 
@@ -74,6 +95,9 @@ List changes to relationship tuples over time. Retrieves a chronological log of 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-TupleRepositoryInterface.php#L67)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                                         | Description                                              |
@@ -84,9 +108,15 @@ List changes to relationship tuples over time. Retrieves a chronological log of 
 | `$continuationToken` | `string` &#124; `null`                       | Token from previous response for pagination              |
 | `$pageSize`          | `int` &#124; `null`                          | Maximum number of changes to return                      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with ListTupleChangesResponse containing change history, or Failure with error details
+
+
+<br />
 
 ### read
 
@@ -104,6 +134,9 @@ Read relationship tuples from the store. Retrieves tuples matching the specified
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-TupleRepositoryInterface.php#L90)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                                               | Description                                 |
@@ -113,9 +146,15 @@ Read relationship tuples from the store. Retrieves tuples matching the specified
 | `$continuationToken` | `string` &#124; `null`                             | Token from previous response for pagination |
 | `$pageSize`          | `int` &#124; `null`                                | Maximum number of tuples to return (1-100)  |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with ReadTuplesResponse containing matching tuples, or Failure with error details
+
+
+<br />
 
 ### write
 
@@ -134,6 +173,9 @@ Write relationship tuples to the store. Creates new relationship tuples in the s
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-TupleRepositoryInterface.php#L118)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                                                                   | Description                                       |
@@ -144,9 +186,15 @@ Write relationship tuples to the store. Creates new relationship tuples in the s
 | `$transactional` | `bool`                                                                 | Whether to use transactional mode (default: true) |
 | `$options`       | `array&lt;`string`, `mixed`&gt;`                                       |                                                   |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with WriteTuplesResponse containing operation results, or Failure with error details
+
+
+<br />
 
 ### writeAndDelete
 
@@ -166,6 +214,9 @@ Write and delete relationship tuples in a single operation. Combines write and d
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-TupleRepositoryInterface.php#L144)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                                                                           | Description                                       |
@@ -176,6 +227,9 @@ Write and delete relationship tuples in a single operation. Combines write and d
 | `$deletes`       | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` | Tuples to delete (optional)                       |
 | `$transactional` | `bool`                                                                         | Whether to use transactional mode (default: true) |
 | `$options`       | `array&lt;`string`, `mixed`&gt;`                                               |                                                   |
+
+
+<br />
 
 #### Returns
 

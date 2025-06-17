@@ -19,25 +19,43 @@ Schema definition specifically for validating and transforming collection data s
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Schemas`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchema.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`CollectionSchemaInterface`](CollectionSchemaInterface)
 - [`SchemaInterface`](SchemaInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [CollectionSchemaInterface](Schemas-CollectionSchemaInterface) (interface)
 - [Schema](Schemas-Schema) (item)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getClassName
 
@@ -50,9 +68,15 @@ Get the fully qualified class name this schema defines. This method returns the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchema.php#L56)
 
+
+<br />
+
 #### Returns
 
 `string` — The fully qualified class name for the model this schema defines
+
+
+<br />
 
 ### getItemType
 
@@ -65,9 +89,15 @@ Get the type of each item in the collection.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchema.php#L65)
 
+
+<br />
+
 #### Returns
 
 `string`
+
+
+<br />
 
 ### getProperties
 
@@ -80,9 +110,15 @@ Get all properties defined in this schema. This method returns a comprehensive c
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchema.php#L74)
 
+
+<br />
+
 #### Returns
 
 `array` — An associative array of property names to their schema property definitions
+
+
+<br />
 
 ### getProperty
 
@@ -95,15 +131,24 @@ Get a specific property definition by name. This method retrieves the schema def
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchema.php#L84)
 
+
+<br />
+
 #### Parameters
 
 | Name    | Type     | Description                          |
 | ------- | -------- | ------------------------------------ |
 | `$name` | `string` | The name of the property to retrieve |
 
+
+<br />
+
 #### Returns
 
 [`SchemaProperty`](SchemaProperty) &#124; `null` — The property definition if it exists, or null if the property is not defined in this schema
+
+
+<br />
 
 ### getWrapperKey
 
@@ -116,9 +161,15 @@ Get the wrapper key for the collection data if any. Some collections expect data
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchema.php#L94)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The wrapper key or null if data is not wrapped
+
+
+<br />
 
 ### requiresItems
 
@@ -130,6 +181,9 @@ public function requiresItems(): bool
 Whether the collection requires at least one item.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchema.php#L103)
+
+
+<br />
 
 #### Returns
 

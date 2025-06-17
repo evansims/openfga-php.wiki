@@ -21,25 +21,43 @@ Response containing detailed information about a specific store. This response p
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponse.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`GetStoreResponseInterface`](GetStoreResponseInterface)
 - [`ResponseInterface`](ResponseInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [GetStoreResponseInterface](Responses-GetStoreResponseInterface) (interface)
 - [GetStoreRequest](Requests-GetStoreRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -58,6 +76,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                               |
@@ -66,9 +87,15 @@ Create a response instance from an HTTP response. This method transforms a raw H
 | `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
 
+
+<br />
+
 #### Returns
 
 `static` — The parsed and validated response instance containing the API response data
+
+
+<br />
 
 ### getCreatedAt
 
@@ -81,9 +108,15 @@ Get the timestamp when the store was created. Returns the exact moment when the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponse.php#L101)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` — The creation timestamp of the store
+
+
+<br />
 
 ### getDeletedAt
 
@@ -96,9 +129,15 @@ Get the timestamp when the store was deleted, if applicable. Returns the deletio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponse.php#L110)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` &#124; `null` — The deletion timestamp, or null if the store is not deleted
+
+
+<br />
 
 ### getId
 
@@ -111,9 +150,15 @@ Get the unique identifier of the store. Returns the system-generated unique iden
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponse.php#L119)
 
+
+<br />
+
 #### Returns
 
 `string` — The unique store identifier
+
+
+<br />
 
 ### getName
 
@@ -126,9 +171,15 @@ Get the human-readable name of the store. Returns the descriptive name that was 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponse.php#L128)
 
+
+<br />
+
 #### Returns
 
 `string` — The descriptive name of the store
+
+
+<br />
 
 ### getStore
 
@@ -141,9 +192,15 @@ Get the complete store object. Returns the full store object containing all stor
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponse.php#L137)
 
+
+<br />
+
 #### Returns
 
 [`StoreInterface`](Models-StoreInterface) — The complete store object
+
+
+<br />
 
 ### getUpdatedAt
 
@@ -156,9 +213,15 @@ Get the timestamp when the store was last updated. Returns the timestamp of the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponse.php#L152)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` — The last update timestamp of the store
+
+
+<br />
 
 ### schema
 
@@ -172,6 +235,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this response. Returns the schema that defines the structure and validation rules for store retrieval response data, ensuring consistent parsing and validation of API responses.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetStoreResponseInterface.php#L34)
+
+
+<br />
 
 #### Returns
 

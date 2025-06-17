@@ -13,19 +13,34 @@ Retry handler interface for advanced HTTP request retry strategies. This interfa
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryHandlerInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [RetryHandler](Network-RetryHandler) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### executeWithRetry
 
@@ -42,6 +57,9 @@ Execute an HTTP request with automatic retry logic. Performs the HTTP request wi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryHandlerInterface.php#L55)
 
+
+<br />
+
 #### Parameters
 
 | Name               | Type                                               | Description                                   |
@@ -49,6 +67,9 @@ Execute an HTTP request with automatic retry logic. Performs the HTTP request wi
 | `$requestExecutor` | `callable`                                         |                                               |
 | `$request`         | [`RequestInterface`](Requests-RequestInterface) | The original HTTP request for context         |
 | `$endpoint`        | `string`                                           | The endpoint URL for circuit breaker tracking |
+
+
+<br />
 
 #### Returns
 

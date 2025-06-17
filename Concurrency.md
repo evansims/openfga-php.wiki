@@ -1,5 +1,8 @@
 Learn how to leverage the OpenFGA PHP SDK's powerful concurrency features to dramatically improve performance when working with large-scale authorization operations. This guide covers async patterns, fiber-based parallelism, and bulk write operations that can speed up your authorization workflows by orders of magnitude.
 
+
+<p><br /></p>
+
 ## Prerequisites
 
 All examples in this guide assume you have the following setup:
@@ -18,6 +21,9 @@ $modelId = 'your-model-id';  // or: $modelId = model($client, $storeId, $authori
 
 With this setup established, the examples below focus on the concurrency features without repetitive boilerplate.
 
+
+<p><br /></p>
+
 ## Table of Contents
 
 - Quick Start
@@ -29,6 +35,9 @@ With this setup established, the examples below focus on the concurrency feature
 - Performance Optimization
 - Monitoring and Debugging
 - Best Practices
+
+
+<p><br /></p>
 
 ## Quick Start
 
@@ -61,7 +70,13 @@ $result = writes(
 );
 ```
 
+
+<p><br /></p>
+
 ## Core Concepts
+
+
+<br />
 
 ### Why Concurrency Matters
 
@@ -72,11 +87,20 @@ When managing thousands or millions of authorization tuples, sequential processi
 - **Handle failures gracefully** without losing successful operations
 - **Scale efficiently** while respecting API rate limits
 
+
+<br />
+
 ### PHP Fibers: Modern Async Without the Complexity
 
 The SDK uses PHP 8.1+ Fibers to provide true concurrency without the complexity of promises or callbacks. Fibers allow cooperative multitasking where operations yield control when waiting for I/O, enabling other operations to proceed.
 
+
+<p><br /></p>
+
 ## Bulk Write Operations
+
+
+<br />
 
 ### Basic Bulk Usage
 
@@ -103,6 +127,9 @@ echo "Failed: {$result->getFailedChunks()}\n";
 echo "Total operations: {$result->getTotalOperations()}\n";
 ```
 
+
+<br />
+
 ### Configuration Options
 
 Fine-tune bulk write behavior for your specific needs:
@@ -121,6 +148,9 @@ $result = writes(
     stopOnFirstError: false       // Continue on failures
 );
 ```
+
+
+<br />
 
 ### Using the Writes Helper Function
 
@@ -163,7 +193,13 @@ foreach ($result->getErrors() as $error) {
 }
 ```
 
+
+<p><br /></p>
+
 ## Parallel Processing Patterns
+
+
+<br />
 
 ### Optimal Parallelism Levels
 
@@ -197,6 +233,9 @@ $result = writes(
     maxParallelRequests: 10
 );
 ```
+
+
+<br />
 
 ### Performance Comparison Example
 
@@ -237,7 +276,13 @@ echo "Parallel: {$parallelTime}s\n";
 echo "Speedup: " . round($sequentialTime / $parallelTime, 2) . "x faster\n";
 ```
 
+
+<p><br /></p>
+
 ## Error Handling and Resilience
+
+
+<br />
 
 ### Partial Success Handling
 
@@ -267,6 +312,9 @@ if ($result->hasErrors()) {
 }
 ```
 
+
+<br />
+
 ### Retry Strategies
 
 Configure retry behavior for transient failures:
@@ -288,7 +336,13 @@ $result = writes(
 // - Third retry: 4 second delay
 ```
 
+
+<p><br /></p>
+
 ## Integration with Async Frameworks
+
+
+<br />
 
 ### Using with ReactPHP
 
@@ -329,6 +383,9 @@ batchTuplesAsync($client, $storeId, $modelId, $writes, $deletes, ['maxParallelRe
     });
 ```
 
+
+<br />
+
 ### Using with Swoole
 
 Integrate with Swoole coroutines:
@@ -352,7 +409,13 @@ Coroutine\run(function () use ($client, $storeId, $modelId, $tuplesToWrite) {
 });
 ```
 
+
+<p><br /></p>
+
 ## Performance Optimization
+
+
+<br />
 
 ### Chunk Size Optimization
 
@@ -400,6 +463,9 @@ $optimal = array_reduce(array_keys($results), function ($carry, $size) use ($res
 echo "Optimal chunk size: {$optimal} (throughput: {$results[$optimal]['throughput']} tuples/sec)\n";
 ```
 
+
+<br />
+
 ### Memory Management
 
 Handle large datasets efficiently:
@@ -445,7 +511,13 @@ function processLargeTupleSet($client, $storeId, $modelId, $totalTuples) {
 }
 ```
 
+
+<p><br /></p>
+
 ## Monitoring and Debugging
+
+
+<br />
 
 ### Performance Metrics
 
@@ -488,6 +560,9 @@ echo "Memory usage: {$metrics['memory_mb']} MB\n";
 echo "Efficiency: " . ($metrics['efficiency'] * 100) . "%\n";
 ```
 
+
+<br />
+
 ### Debug Logging
 
 Enable detailed logging for troubleshooting:
@@ -519,7 +594,13 @@ class BatchLogger {
 }
 ```
 
+
+<p><br /></p>
+
 ## Best Practices
+
+
+<br />
 
 ### 1. Start Conservative, Scale Up
 
@@ -535,6 +616,9 @@ $parallelism = 5;
 // Production (after load testing)
 $parallelism = 10;
 ```
+
+
+<br />
 
 ### 2. Handle Rate Limits Gracefully
 
@@ -552,6 +636,9 @@ $result = writes(
     stopOnFirstError: false     // Continue on error
 );
 ```
+
+
+<br />
 
 ### 3. Monitor Resource Usage
 
@@ -579,6 +666,9 @@ echo "CPU load increase: " . ($cpuAfter - $cpuBefore) . "\n";
 echo "Memory increase: " . (($memAfter - $memBefore) / 1024 / 1024) . " MB\n";
 ```
 
+
+<br />
+
 ### 4. Use Appropriate Chunk Sizes
 
 Balance between API limits and efficiency:
@@ -586,6 +676,9 @@ Balance between API limits and efficiency:
 - **Small chunks (10-25)**: Lower latency per request, more overhead
 - **Medium chunks (50)**: Good balance for most use cases
 - **Large chunks (75-100)**: Maximum efficiency, higher latency per request
+
+
+<br />
 
 ### 5. Implement Circuit Breakers
 

@@ -5,6 +5,9 @@ JSON schema validation for ensuring data integrity and type safety.
 
 **Total Components:** 14
 
+
+<p><br /></p>
+
 ## Interfaces
 
 | Name | Description |
@@ -16,6 +19,9 @@ JSON schema validation for ensuring data integrity and type safety.
 | [`SchemaRegistryInterface`](.-SchemaRegistryInterface) | Registry for managing schema definitions in the OpenFGA system. This interface provides a central... |
 | [`SchemaValidatorInterface`](.-SchemaValidatorInterface) | Interface for schema validation and object transformation in the OpenFGA system. This interface d... |
 | [`ValidationServiceInterface`](.-ValidationServiceInterface) | Service for validating data against schemas. This service encapsulates the validation logic, sepa... |
+
+
+<p><br /></p>
 
 ## Classes
 

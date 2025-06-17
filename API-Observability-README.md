@@ -5,12 +5,18 @@ Telemetry providers and monitoring integrations for operational visibility.
 
 **Total Components:** 5
 
+
+<p><br /></p>
+
 ## Interfaces
 
 | Name | Description |
 |------|-------------|
 | [`TelemetryEventListenerInterface`](.-TelemetryEventListenerInterface) | Interface for event listeners that forward domain events to telemetry providers. This interface d... |
 | [`TelemetryInterface`](.-TelemetryInterface) | Interface for OpenTelemetry integration in the OpenFGA SDK. This interface provides methods for i... |
+
+
+<p><br /></p>
 
 ## Classes
 

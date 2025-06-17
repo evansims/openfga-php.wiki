@@ -17,24 +17,42 @@ Represents metadata associated with a relation in OpenFGA authorization models. 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationMetadataInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [RelationMetadata](Models-RelationMetadata) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getDirectlyRelatedUserTypes
 
@@ -47,9 +65,15 @@ Get the user types that can be directly related through this relation. This defi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationMetadataInterface.php#L41)
 
+
+<br />
+
 #### Returns
 
 [`RelationReferencesInterface`](Models/Collections-RelationReferencesInterface) &#124; `null` — The directly related user types, or null if not specified
+
+
+<br />
 
 ### getModule
 
@@ -62,9 +86,15 @@ Get the optional module name for organization. This provides organizational info
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationMetadataInterface.php#L52)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The module name, or null if not specified
+
+
+<br />
 
 ### getSourceInfo
 
@@ -77,9 +107,15 @@ Get optional source file information for debugging and tooling. This provides in
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationMetadataInterface.php#L63)
 
+
+<br />
+
 #### Returns
 
 [`SourceInfoInterface`](SourceInfoInterface) &#124; `null` — The source file information, or null if not available
+
+
+<br />
 
 ### jsonSerialize
 
@@ -89,6 +125,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationMetadataInterface.php#L69)
+
+
+<br />
 
 #### Returns
 

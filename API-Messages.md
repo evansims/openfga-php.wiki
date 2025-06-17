@@ -16,18 +16,30 @@ Centralized message keys for all exception messages in the OpenFGA PHP SDK. This
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src-Messages.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -146,6 +158,9 @@ Centralized message keys for all exception messages in the OpenFGA PHP SDK. This
 | `YAML_INVALID_SYNTAX_MISSING_COLON`          | `yaml.invalid_syntax_missing_colon`                              |             |
 | `YAML_INVALID_SYNTAX_MISSING_VALUE`          | `yaml.invalid_syntax_missing_value`                              |             |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name                                         | Value                                                            | Description |
@@ -263,9 +278,15 @@ Centralized message keys for all exception messages in the OpenFGA PHP SDK. This
 | `YAML_INVALID_SYNTAX_MISSING_COLON`          | `yaml.invalid_syntax_missing_colon`                              |             |
 | `YAML_INVALID_SYNTAX_MISSING_VALUE`          | `yaml.invalid_syntax_missing_value`                              |             |
 
+
+<p><br /></p>
+
 ## Translation Tables
 
 The following tables show all available translations for each message key used throughout the OpenFGA PHP SDK.
+
+
+<br />
 
 ### `assertions.empty_collection`
 
@@ -286,6 +307,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Колекція тверджень не може бути порожньою             |
 | Chinese (Simplified)   | 断言集合不能为空                                      |
 
+
+<br />
+
 ### `assertions.invalid_tuple_key`
 
 | Locale                 | Translation                                                                                                |
@@ -304,6 +328,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Onaylama geçersiz tuple anahtarı içeriyor: kullanıcı, ilişki ve nesne gerekli                              |
 | Ukrainian              | Твердження містить недійсний ключ кортежу: потрібні користувач, відношення та об&#039;єкт                  |
 | Chinese (Simplified)   | 断言包含无效的元组键：用户、关系和对象是必需的                                                             |
+
+
+<br />
 
 ### `auth.access_token_must_be_string`
 
@@ -324,6 +351,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | access_token має бути рядком             |
 | Chinese (Simplified)   | access_token必须是字符串                 |
 
+
+<br />
+
 ### `exception.auth.token_expired`
 
 | Locale                 | Translation                               |
@@ -342,6 +372,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Kimlik doğrulama tokeni süresi doldu      |
 | Ukrainian              | Токен автентифікації закінчився           |
 | Chinese (Simplified)   | 身份验证令牌已过期                        |
+
+
+<br />
 
 ### `exception.auth.token_invalid`
 
@@ -362,6 +395,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Токен автентифікації недійсний                |
 | Chinese (Simplified)   | 身份验证令牌无效                              |
 
+
+<br />
+
 ### `auth.expires_in_must_be_integer`
 
 | Locale                 | Translation                             |
@@ -380,6 +416,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | expires_in bir tamsayı olmalıdır        |
 | Ukrainian              | expires_in має бути цілим числом        |
 | Chinese (Simplified)   | expires_in必须是整数                    |
+
+
+<br />
 
 ### `auth.invalid_response_format`
 
@@ -400,6 +439,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Недійсний формат відповіді     |
 | Chinese (Simplified)   | 无效的响应格式                 |
 
+
+<br />
+
 ### `auth.missing_required_fields`
 
 | Locale                 | Translation                                   |
@@ -418,6 +460,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Yanıtta gerekli alanlar eksik                 |
 | Ukrainian              | Відсутні обов&#039;язкові поля у відповіді    |
 | Chinese (Simplified)   | 响应中缺少必需字段                            |
+
+
+<br />
 
 ### `auth.user_message.token_expired`
 
@@ -438,6 +483,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Ваша сесія закінчилася. Будь ласка, увійдіть знову.            |
 | Chinese (Simplified)   | 您的会话已过期，请重新登录。                                   |
 
+
+<br />
+
 ### `auth.user_message.token_invalid`
 
 | Locale                 | Translation                                               |
@@ -456,6 +504,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Geçersiz kimlik doğrulama bilgileri sağlandı.             |
 | Ukrainian              | Надано недійсні облікові дані автентифікації.             |
 | Chinese (Simplified)   | 提供的身份验证凭据无效。                                  |
+
+
+<br />
 
 ### `validation.batch_tuple_chunk_size_exceeded`
 
@@ -476,6 +527,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Розмір блоку не може перевищувати %max_size%        |
 | Chinese (Simplified)   | 块大小不能超过%max_size%                            |
 
+
+<br />
+
 ### `validation.batch_tuple_chunk_size_positive`
 
 | Locale                 | Translation                                                   |
@@ -494,6 +548,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Parça boyutu pozitif bir tamsayı olmalıdır                    |
 | Ukrainian              | Розмір блоку має бути додатним цілим числом                   |
 | Chinese (Simplified)   | 块大小必须是正整数                                            |
+
+
+<br />
 
 ### `exception.client.authentication`
 
@@ -514,6 +571,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Сталася помилка автентифікації              |
 | Chinese (Simplified)   | 发生身份验证错误                            |
 
+
+<br />
+
 ### `exception.client.configuration`
 
 | Locale                 | Translation                       |
@@ -532,6 +592,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Yapılandırma hatası tespit edildi |
 | Ukrainian              | Виявлено помилку конфігурації     |
 | Chinese (Simplified)   | 检测到配置错误                    |
+
+
+<br />
 
 ### `exception.client.network`
 
@@ -552,6 +615,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Помилка мережевого з&#039;єднання |
 | Chinese (Simplified)   | 网络通信错误                      |
 
+
+<br />
+
 ### `exception.client.serialization`
 
 | Locale                 | Translation                         |
@@ -570,6 +636,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Veri serileştirme hatası            |
 | Ukrainian              | Помилка серіалізації даних          |
 | Chinese (Simplified)   | 数据序列化错误                      |
+
+
+<br />
 
 ### `exception.client.validation`
 
@@ -590,6 +659,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Перевірка запиту не вдалася          |
 | Chinese (Simplified)   | 请求验证失败                         |
 
+
+<br />
+
 ### `collection.invalid_item_instance`
 
 | Locale                 | Translation                                                     |
@@ -608,6 +680,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | %expected% örneği bekleniyor, %given% verildi                   |
 | Ukrainian              | Очікується екземпляр %expected%, надано %given%                 |
 | Chinese (Simplified)   | 期望%expected%的实例，提供了%given%                             |
+
+
+<br />
 
 ### `collection.invalid_item_type_interface`
 
@@ -628,6 +703,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Очікується, що тип елемента реалізує %interface%, надано %given%                   |
 | Chinese (Simplified)   | 期望项目类型实现%interface%，提供了%given%                                         |
 
+
+<br />
+
 ### `collection.invalid_key_type`
 
 | Locale                 | Translation                                                           |
@@ -646,6 +724,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Geçersiz anahtar türü; dize bekleniyor, %given% verildi.              |
 | Ukrainian              | Недійсний тип ключа; очікується рядок, надано %given%.                |
 | Chinese (Simplified)   | 无效的键类型；期望字符串，提供了%given%。                             |
+
+
+<br />
 
 ### `collection.invalid_position`
 
@@ -666,6 +747,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Недійсна позиція     |
 | Chinese (Simplified)   | 无效的位置           |
 
+
+<br />
+
 ### `collection.invalid_value_type`
 
 | Locale                 | Translation                                                       |
@@ -684,6 +768,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | %expected% örneği bekleniyor, %given% verildi.                    |
 | Ukrainian              | Очікується екземпляр %expected%, надано %given%.                  |
 | Chinese (Simplified)   | 期望%expected%的实例，提供了%given%。                             |
+
+
+<br />
 
 ### `collection.key_must_be_string`
 
@@ -704,6 +791,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Ключ має бути рядком.                  |
 | Chinese (Simplified)   | 键必须是字符串。                       |
 
+
+<br />
+
 ### `collection.undefined_item_type`
 
 | Locale                 | Translation                                                                                                            |
@@ -722,6 +812,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | %class% için tanımlanmamış öğe türü. $itemType özelliğini tanımlayın veya yapıcıyı geçersiz kılın.                     |
 | Ukrainian              | Невизначений тип елемента для %class%. Визначте властивість $itemType або перевизначте конструктор.                    |
 | Chinese (Simplified)   | %class%的项目类型未定义。请定义$itemType属性或覆盖构造函数。                                                           |
+
+
+<br />
 
 ### `exception.config.http_client_missing`
 
@@ -742,6 +835,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | HTTP клієнт не налаштований             |
 | Chinese (Simplified)   | HTTP客户端未配置                        |
 
+
+<br />
+
 ### `exception.config.http_request_factory_missing`
 
 | Locale                 | Translation                                            |
@@ -760,6 +856,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | HTTP istek fabrikası yapılandırılmamış                 |
 | Ukrainian              | Фабрика HTTP запитів не налаштована                    |
 | Chinese (Simplified)   | HTTP请求工厂未配置                                     |
+
+
+<br />
 
 ### `exception.config.http_response_factory_missing`
 
@@ -780,6 +879,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Фабрика HTTP відповідей не налаштована                 |
 | Chinese (Simplified)   | HTTP响应工厂未配置                                     |
 
+
+<br />
+
 ### `exception.config.http_stream_factory_missing`
 
 | Locale                 | Translation                                        |
@@ -798,6 +900,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | HTTP akış fabrikası yapılandırılmamış              |
 | Ukrainian              | Фабрика HTTP потоків не налаштована                |
 | Chinese (Simplified)   | HTTP流工厂未配置                                   |
+
+
+<br />
 
 ### `exception.config.invalid_language`
 
@@ -818,6 +923,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Надано недійсний код мови: %language%               |
 | Chinese (Simplified)   | 提供的语言代码无效：%language%                      |
 
+
+<br />
+
 ### `exception.config.invalid_retry_count`
 
 | Locale                 | Translation                                               |
@@ -836,6 +944,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Geçersiz yeniden deneme sayısı sağlandı: %retries%        |
 | Ukrainian              | Надано недійсну кількість повторів: %retries%             |
 | Chinese (Simplified)   | 提供的重试次数无效：%retries%                             |
+
+
+<br />
 
 ### `exception.config.invalid_url`
 
@@ -856,6 +967,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Надано недійсний URL: %url%          |
 | Chinese (Simplified)   | 提供的URL无效：%url%                 |
 
+
+<br />
+
 ### `consistency.higher_consistency.description`
 
 | Locale                 | Translation                                                                                                              |
@@ -874,6 +988,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Sorgu performansından ziyade veri tutarlılığını önceleyerek en güncel sonuçları sağlar                                   |
 | Ukrainian              | Пріоритизує узгодженість даних над продуктивністю запитів, забезпечуючи найновіші результати                             |
 | Chinese (Simplified)   | 优先考虑数据一致性而非查询性能，确保最新的结果                                                                           |
+
+
+<br />
 
 ### `consistency.minimize_latency.description`
 
@@ -894,6 +1011,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Пріоритизує продуктивність запитів над узгодженістю даних, потенційно використовуючи дещо застарілі дані                                  |
 | Chinese (Simplified)   | 优先考虑查询性能而非数据一致性，可能使用稍旧的数据                                                                                        |
 
+
+<br />
+
 ### `consistency.unspecified.description`
 
 | Locale                 | Translation                                                                                       |
@@ -912,6 +1032,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | OpenFGA sunucu yapılandırması tarafından belirlenen varsayılan tutarlılık seviyesini kullanır     |
 | Ukrainian              | Використовує рівень узгодженості за замовчуванням, визначений конфігурацією сервера OpenFGA       |
 | Chinese (Simplified)   | 使用由OpenFGA服务器配置确定的默认一致性级别                                                       |
+
+
+<br />
 
 ### `dsl.input_empty`
 
@@ -932,6 +1055,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Рядок введення не може бути порожнім          |
 | Chinese (Simplified)   | 输入字符串不能为空                            |
 
+
+<br />
+
 ### `dsl.invalid_computed_userset`
 
 | Locale                 | Translation                                   |
@@ -950,6 +1076,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Geçersiz hesaplanmış kullanıcı kümesi         |
 | Ukrainian              | Недійсний обчислений набір користувачів       |
 | Chinese (Simplified)   | 无效的计算用户集                              |
+
+
+<br />
 
 ### `dsl.invalid_computed_userset_relation`
 
@@ -970,6 +1099,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Відношення обчисленого набору користувачів не може бути порожнім.                 |
 | Chinese (Simplified)   | 计算用户集关系不能为空。                                                          |
 
+
+<br />
+
 ### `dsl.parse_failed`
 
 | Locale                 | Translation                                   |
@@ -988,6 +1120,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | DSL girişi ayrıştırılamadı                    |
 | Ukrainian              | Не вдалося розібрати введення DSL             |
 | Chinese (Simplified)   | 解析DSL输入失败                               |
+
+
+<br />
 
 ### `dsl.pattern_empty`
 
@@ -1008,6 +1143,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Шаблон не може бути порожнім       |
 | Chinese (Simplified)   | 模式不能为空                       |
 
+
+<br />
+
 ### `dsl.unbalanced_parentheses_closing`
 
 | Locale                 | Translation                                                                           |
@@ -1026,6 +1164,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Dengesiz parantezler: %position% konumunda çok fazla kapanış parantezi                |
 | Ukrainian              | Незбалансовані дужки: забагато закриваючих дужок у позиції %position%                 |
 | Chinese (Simplified)   | 括号不匹配：位置%position%有过多的右括号                                              |
+
+
+<br />
 
 ### `dsl.unbalanced_parentheses_opening`
 
@@ -1046,6 +1187,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Незбалансовані дужки: %count% незакритих відкриваючих %parentheses%          |
 | Chinese (Simplified)   | 括号不匹配：%count%个未关闭的%parentheses%                                   |
 
+
+<br />
+
 ### `dsl.unrecognized_term`
 
 | Locale                 | Translation                          |
@@ -1064,6 +1208,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Tanınmayan DSL terimi: %term%        |
 | Ukrainian              | Нерозпізнаний термін DSL: %term%     |
 | Chinese (Simplified)   | 无法识别的DSL术语：%term%            |
+
+
+<br />
 
 ### `validation.batch_check_empty`
 
@@ -1084,6 +1231,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Запит пакетної перевірки не може бути порожнім              |
 | Chinese (Simplified)   | 批量检查请求不能为空                                        |
 
+
+<br />
+
 ### `validation.invalid_correlation_id`
 
 | Locale                 | Translation                                                                                                        |
@@ -1102,6 +1252,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Korelasyon ID &quot;%correlationId%&quot; geçersiz. Desene uymalı: %pattern%                                       |
 | Ukrainian              | ID кореляції &quot;%correlationId%&quot; недійсний. Має відповідати шаблону: %pattern%                             |
 | Chinese (Simplified)   | 关联ID&quot;%correlationId%&quot;无效。必须匹配模式：%pattern%                                                     |
+
+
+<br />
 
 ### `auth.jwt.invalid_audience`
 
@@ -1122,6 +1275,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Аудиторія JWT токена не відповідає очікуваній аудиторії                            |
 | Chinese (Simplified)   | JWT令牌受众与期望受众不匹配                                                        |
 
+
+<br />
+
 ### `auth.jwt.invalid_format`
 
 | Locale                 | Translation                    |
@@ -1140,6 +1296,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Geçersiz JWT token formatı     |
 | Ukrainian              | Недійсний формат JWT токена    |
 | Chinese (Simplified)   | 无效的JWT令牌格式              |
+
+
+<br />
 
 ### `auth.jwt.invalid_header`
 
@@ -1160,6 +1319,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Недійсний заголовок JWT    |
 | Chinese (Simplified)   | 无效的JWT标头              |
 
+
+<br />
+
 ### `auth.jwt.invalid_issuer`
 
 | Locale                 | Translation                                                                          |
@@ -1178,6 +1340,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | JWT token veren beklenen veren ile eşleşmiyor                                        |
 | Ukrainian              | Видавець JWT токена не відповідає очікуваному видавцю                                |
 | Chinese (Simplified)   | JWT令牌颁发者与期望颁发者不匹配                                                      |
+
+
+<br />
 
 ### `auth.jwt.invalid_payload`
 
@@ -1198,6 +1363,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Недійсне корисне навантаження JWT  |
 | Chinese (Simplified)   | 无效的JWT有效负载                  |
 
+
+<br />
+
 ### `auth.jwt.missing_required_claims`
 
 | Locale                 | Translation                              |
@@ -1216,6 +1384,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Gerekli JWT talepleri eksik              |
 | Ukrainian              | Відсутні обов&#039;язкові твердження JWT |
 | Chinese (Simplified)   | 缺少必需的JWT声明                        |
+
+
+<br />
 
 ### `auth.jwt.token_expired`
 
@@ -1236,6 +1407,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | JWT токен закінчився              |
 | Chinese (Simplified)   | JWT令牌已过期                     |
 
+
+<br />
+
 ### `auth.jwt.token_not_yet_valid`
 
 | Locale                 | Translation                               |
@@ -1254,6 +1428,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | JWT token henüz geçerli değil             |
 | Ukrainian              | JWT токен ще не дійсний                   |
 | Chinese (Simplified)   | JWT令牌尚未生效                           |
+
+
+<br />
 
 ### `model.duplicate_type`
 
@@ -1274,6 +1451,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Знайдено дублікат визначення типу: %type%            |
 | Chinese (Simplified)   | 发现重复的类型定义：%type%                           |
 
+
+<br />
+
 ### `model.invalid_identifier_format`
 
 | Locale                 | Translation                                                                                                              |
@@ -1292,6 +1472,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Geçersiz tanımlayıcı formatı: tanımlayıcılar boşluk içeremez. %identifier% içinde bulundu                                |
 | Ukrainian              | Недійсний формат ідентифікатора: ідентифікатори не можуть містити пробіли. Знайдено в %identifier%                       |
 | Chinese (Simplified)   | 无效的标识符格式：标识符不能包含空白字符。在%identifier%中发现                                                           |
+
+
+<br />
 
 ### `model.invalid_tuple_key`
 
@@ -1312,6 +1495,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Недійсний tuple_key надано для Assertion::fromArray          |
 | Chinese (Simplified)   | 提供给Assertion::fromArray的tuple_key无效                    |
 
+
+<br />
+
 ### `model.leaf_missing_content`
 
 | Locale                 | Translation                                                                                    |
@@ -1330,6 +1516,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Leaf en az bir users, computed veya tupleToUserset içermelidir                                 |
 | Ukrainian              | Leaf має містити принаймні одне з users, computed або tupleToUserset                           |
 | Chinese (Simplified)   | Leaf必须包含users、computed或tupleToUserset中的至少一个                                        |
+
+
+<br />
 
 ### `model.no_models_in_store`
 
@@ -1350,6 +1539,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Моделі авторизації не знайдені у сховищі %store_id%                |
 | Chinese (Simplified)   | 在存储%store_id%中未找到授权模型                                   |
 
+
+<br />
+
 ### `model.source_info_file_empty`
 
 | Locale                 | Translation                                   |
@@ -1368,6 +1560,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | SourceInfo::$file boş olamaz.                 |
 | Ukrainian              | SourceInfo::$file не може бути порожнім.      |
 | Chinese (Simplified)   | SourceInfo::$file不能为空。                   |
+
+
+<br />
 
 ### `model.type_definitions_empty`
 
@@ -1388,6 +1583,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Визначення типів не можуть бути порожніми         |
 | Chinese (Simplified)   | 类型定义不能为空                                  |
 
+
+<br />
+
 ### `model.typed_wildcard_type_empty`
 
 | Locale                 | Translation                                      |
@@ -1406,6 +1604,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | TypedWildcard::$type boş olamaz.                 |
 | Ukrainian              | TypedWildcard::$type не може бути порожнім.      |
 | Chinese (Simplified)   | TypedWildcard::$type不能为空。                   |
+
+
+<br />
 
 ### `network.error`
 
@@ -1426,6 +1627,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Мережева помилка: %message%   |
 | Chinese (Simplified)   | 网络错误：%message%           |
 
+
+<br />
+
 ### `exception.network.conflict`
 
 | Locale                 | Translation                                                             |
@@ -1444,6 +1648,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Çakışma (409): İstek mevcut durumla çakışıyor                           |
 | Ukrainian              | Конфлікт (409): Запит конфліктує з поточним станом                      |
 | Chinese (Simplified)   | 冲突(409)：请求与当前状态冲突                                           |
+
+
+<br />
 
 ### `exception.network.forbidden`
 
@@ -1464,6 +1671,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Заборонено (403): Доступ до запитуваного ресурсу заборонений      |
 | Chinese (Simplified)   | 禁止(403)：拒绝访问请求的资源                                     |
 
+
+<br />
+
 ### `exception.network.invalid`
 
 | Locale                 | Translation                                           |
@@ -1482,6 +1692,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Hatalı İstek (400): İstek geçersiz                    |
 | Ukrainian              | Невірний запит (400): Запит недійсний                 |
 | Chinese (Simplified)   | 错误请求(400)：请求无效                               |
+
+
+<br />
 
 ### `exception.network.request`
 
@@ -1502,6 +1715,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Запит не вдався: Неможливо завершити HTTP запит                        |
 | Chinese (Simplified)   | 请求失败：无法完成HTTP请求                                             |
 
+
+<br />
+
 ### `exception.network.server`
 
 | Locale                 | Translation                                                           |
@@ -1520,6 +1736,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | İç Sunucu Hatası (500): Sunucuda hata oluştu                          |
 | Ukrainian              | Внутрішня помилка сервера (500): На сервері сталася помилка           |
 | Chinese (Simplified)   | 内部服务器错误(500)：服务器遇到错误                                   |
+
+
+<br />
 
 ### `exception.network.timeout`
 
@@ -1540,6 +1759,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Необроблювана сутність (422): Запит не може бути оброблений                    |
 | Chinese (Simplified)   | 无法处理的实体(422)：无法处理请求                                              |
 
+
+<br />
+
 ### `exception.network.unauthenticated`
 
 | Locale                 | Translation                                             |
@@ -1558,6 +1780,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Yetkisiz (401): Kimlik doğrulama gerekli                |
 | Ukrainian              | Неавторизований (401): Потрібна автентифікація          |
 | Chinese (Simplified)   | 未授权(401)：需要身份验证                               |
+
+
+<br />
 
 ### `exception.network.undefined_endpoint`
 
@@ -1578,6 +1803,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Не знайдено (404): Запитувана кінцева точка не існує                 |
 | Chinese (Simplified)   | 未找到(404)：请求的端点不存在                                        |
 
+
+<br />
+
 ### `exception.network.unexpected`
 
 | Locale                 | Translation                         |
@@ -1596,6 +1824,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Sunucudan beklenmeyen yanıt         |
 | Ukrainian              | Неочікувана відповідь від сервера   |
 | Chinese (Simplified)   | 来自服务器的意外响应                |
+
+
+<br />
 
 ### `network.unexpected_status`
 
@@ -1616,6 +1847,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | API відповів неочікуваним кодом стану: %status_code%                           |
 | Chinese (Simplified)   | API返回了意外的状态代码：%status_code%                                         |
 
+
+<br />
+
 ### `client.no_last_request_found`
 
 | Locale                 | Translation                          |
@@ -1634,6 +1868,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Son istek bulunamadı                 |
 | Ukrainian              | Останній запит не знайдено           |
 | Chinese (Simplified)   | 未找到最后的请求                     |
+
+
+<br />
 
 ### `request.continuation_token_empty`
 
@@ -1654,6 +1891,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Токен продовження не може бути порожнім        |
 | Chinese (Simplified)   | 继续令牌不能为空                               |
 
+
+<br />
+
 ### `request.model_id_empty`
 
 | Locale                 | Translation                                                        |
@@ -1672,6 +1912,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Yetkilendirme Modeli ID boş olamaz                                 |
 | Ukrainian              | ID моделі авторизації не може бути порожнім                        |
 | Chinese (Simplified)   | 授权模型ID不能为空                                                 |
+
+
+<br />
 
 ### `request.object_empty`
 
@@ -1692,6 +1935,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Об&#039;єкт не може бути порожнім         |
 | Chinese (Simplified)   | 对象不能为空                              |
 
+
+<br />
+
 ### `request.object_type_empty`
 
 | Locale                 | Translation                                  |
@@ -1710,6 +1956,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Nesne türü boş olamaz                        |
 | Ukrainian              | Тип об&#039;єкта не може бути порожнім       |
 | Chinese (Simplified)   | 对象类型不能为空                             |
+
+
+<br />
 
 ### `request.page_size_invalid`
 
@@ -1730,6 +1979,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Недійсний pageSize надано для %className%          |
 | Chinese (Simplified)   | 提供给%className%的pageSize无效                    |
 
+
+<br />
+
 ### `request.relation_empty`
 
 | Locale                 | Translation                       |
@@ -1748,6 +2000,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | İlişki boş olamaz                 |
 | Ukrainian              | Відношення не може бути порожнім  |
 | Chinese (Simplified)   | 关系不能为空                      |
+
+
+<br />
 
 ### `request.store_id_empty`
 
@@ -1768,6 +2023,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | ID сховища не може бути порожнім                 |
 | Chinese (Simplified)   | 存储ID不能为空                                   |
 
+
+<br />
+
 ### `request.store_name_empty`
 
 | Locale                 | Translation                                |
@@ -1786,6 +2044,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Mağaza adı boş olamaz                      |
 | Ukrainian              | Ім&#039;я сховища не може бути порожнім    |
 | Chinese (Simplified)   | 存储名称不能为空                           |
+
+
+<br />
 
 ### `request.transactional_limit_exceeded`
 
@@ -1806,6 +2067,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Транзакційний writeTuples перевищив ліміт: %count% операцій (максимум 100). Використовуйте нетранзакційний режим або розділіть на кілька запитів.                       |
 | Chinese (Simplified)   | 事务性writeTuples超出限制：%count%个操作（最大100个）。请使用非事务模式或拆分为多个请求。                                                                               |
 
+
+<br />
+
 ### `request.type_empty`
 
 | Locale                 | Translation                      |
@@ -1824,6 +2088,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Tür boş olamaz                   |
 | Ukrainian              | Тип не може бути порожнім        |
 | Chinese (Simplified)   | 类型不能为空                     |
+
+
+<br />
 
 ### `request.user_empty`
 
@@ -1844,6 +2111,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Користувач не може бути порожнім         |
 | Chinese (Simplified)   | 用户不能为空                             |
 
+
+<br />
+
 ### `response.unexpected_type`
 
 | Locale                 | Translation                              |
@@ -1862,6 +2132,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Beklenmeyen yanıt türü alındı            |
 | Ukrainian              | Отримано неочікуваний тип відповіді      |
 | Chinese (Simplified)   | 收到意外的响应类型                       |
+
+
+<br />
 
 ### `result.failure_no_value`
 
@@ -1882,6 +2155,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Невдача не має значення             |
 | Chinese (Simplified)   | 失败没有值                          |
 
+
+<br />
+
 ### `result.success_no_error`
 
 | Locale                 | Translation                          |
@@ -1900,6 +2176,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Başarının hatası yok                 |
 | Ukrainian              | Успіх не має помилки                 |
 | Chinese (Simplified)   | 成功没有错误                         |
+
+
+<br />
 
 ### `schema.class_not_found`
 
@@ -1920,6 +2199,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Клас &quot;%className%&quot; не існує або не може бути автозавантажений                               |
 | Chinese (Simplified)   | 类&quot;%className%&quot;不存在或无法自动加载                                                         |
 
+
+<br />
+
 ### `schema.item_type_not_found`
 
 | Locale                 | Translation                                                                                                            |
@@ -1938,6 +2220,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Öğe türü &quot;%itemType%&quot; mevcut değil veya otomatik yüklenemiyor                                                |
 | Ukrainian              | Тип елемента &quot;%itemType%&quot; не існує або не може бути автозавантажений                                         |
 | Chinese (Simplified)   | 项目类型&quot;%itemType%&quot;不存在或无法自动加载                                                                     |
+
+
+<br />
 
 ### `exception.serialization.could_not_add_items_to_collection`
 
@@ -1958,6 +2243,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Не вдалося додати елементи до колекції %className%                 |
 | Chinese (Simplified)   | 无法向集合%className%添加项目                                      |
 
+
+<br />
+
 ### `exception.serialization.empty_collection`
 
 | Locale                 | Translation                            |
@@ -1976,6 +2264,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Koleksiyon boş olamaz                  |
 | Ukrainian              | Колекція не може бути порожньою        |
 | Chinese (Simplified)   | 集合不能为空                           |
+
+
+<br />
 
 ### `exception.serialization.invalid_item_type`
 
@@ -1996,6 +2287,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Недійсний тип елемента для %property% в %className%: очікується %expected%, отримано %actual_type%         |
 | Chinese (Simplified)   | %className%中%property%的项目类型无效：期望%expected%，得到%actual_type%                                   |
 
+
+<br />
+
 ### `exception.serialization.missing_required_constructor_parameter`
 
 | Locale                 | Translation                                                                                       |
@@ -2014,6 +2308,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | %className% sınıfı için gerekli yapıcı parametresi &quot;%paramName%&quot; eksik                  |
 | Ukrainian              | Відсутній обов&#039;язковий параметр конструктора &#039;%paramName%&#039; для класу %className%   |
 | Chinese (Simplified)   | 类%className%缺少必需的构造函数参数&quot;%paramName%&quot;                                        |
+
+
+<br />
 
 ### `exception.serialization.response`
 
@@ -2034,6 +2331,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Не вдалося серіалізувати/десеріалізувати дані відповіді           |
 | Chinese (Simplified)   | 序列化/反序列化响应数据失败                                       |
 
+
+<br />
+
 ### `exception.serialization.undefined_item_type`
 
 | Locale                 | Translation                                                   |
@@ -2052,6 +2352,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | %className% için öğe türü tanımlanmamış                       |
 | Ukrainian              | Тип елемента не визначений для %className%                    |
 | Chinese (Simplified)   | %className%的项目类型未定义                                   |
+
+
+<br />
 
 ### `service.http_not_available`
 
@@ -2072,6 +2375,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | HTTP сервіс недоступний          |
 | Chinese (Simplified)   | HTTP服务不可用                   |
 
+
+<br />
+
 ### `service.schema_validator_not_available`
 
 | Locale                 | Translation                          |
@@ -2090,6 +2396,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Şema doğrulayıcı kullanılamıyor      |
 | Ukrainian              | Валідатор схеми недоступний          |
 | Chinese (Simplified)   | 模式验证器不可用                     |
+
+
+<br />
 
 ### `service.store_repository_not_available`
 
@@ -2110,6 +2419,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Репозиторій сховища недоступний      |
 | Chinese (Simplified)   | 存储仓库不可用                       |
 
+
+<br />
+
 ### `service.tuple_filter_not_available`
 
 | Locale                 | Translation                                |
@@ -2128,6 +2440,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Tuple filtre hizmeti kullanılamıyor        |
 | Ukrainian              | Служба фільтра кортежів недоступна         |
 | Chinese (Simplified)   | 元组过滤器服务不可用                       |
+
+
+<br />
 
 ### `service.tuple_repository_not_available`
 
@@ -2148,6 +2463,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Репозиторій кортежів недоступний    |
 | Chinese (Simplified)   | 元组仓库不可用                      |
 
+
+<br />
+
 ### `store.name_required`
 
 | Locale                 | Translation                                                |
@@ -2166,6 +2484,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Mağaza adı gereklidir ve boş olamaz                        |
 | Ukrainian              | Ім&#039;я сховища обов&#039;язкове і не може бути порожнім |
 | Chinese (Simplified)   | 存储名称是必需的，不能为空                                 |
+
+
+<br />
 
 ### `store.name_too_long`
 
@@ -2186,6 +2507,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Ім&#039;я сховища перевищує максимальну довжину %d символів (надано: %d)             |
 | Chinese (Simplified)   | 存储名称超过最大长度%d个字符（提供：%d）                                             |
 
+
+<br />
+
 ### `store.not_found`
 
 | Locale                 | Translation                           |
@@ -2204,6 +2528,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Mağaza %s bulunamadı                  |
 | Ukrainian              | Сховище %s не знайдено                |
 | Chinese (Simplified)   | 未找到存储%s                          |
+
+
+<br />
 
 ### `translation.file_not_found`
 
@@ -2224,6 +2551,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Файл перекладу не знайдено: %resource%          |
 | Chinese (Simplified)   | 未找到翻译文件：%resource%                      |
 
+
+<br />
+
 ### `translation.unsupported_format`
 
 | Locale                 | Translation                                              |
@@ -2242,6 +2572,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Desteklenmeyen çeviri dosya formatı: %format%            |
 | Ukrainian              | Непідтримуваний формат файлу перекладу: %format%         |
 | Chinese (Simplified)   | 不支持的翻译文件格式：%format%                           |
+
+
+<br />
 
 ### `tuple_operation.delete.description`
 
@@ -2262,6 +2595,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Видаляє існуючий кортеж відношень, відкликаючи дозволи або видаляючи відношення                 |
 | Chinese (Simplified)   | 删除现有的关系元组，撤销权限或移除关系                                                          |
 
+
+<br />
+
 ### `tuple_operation.write.description`
 
 | Locale                 | Translation                                                                                       |
@@ -2280,6 +2616,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Yeni bir ilişki tuple ekler, izinler verir veya ilişkiler kurar                                   |
 | Ukrainian              | Додає новий кортеж відношень, надаючи дозволи або встановлюючи відношення                         |
 | Chinese (Simplified)   | 添加新的关系元组，授予权限或建立关系                                                              |
+
+
+<br />
 
 ### `yaml.cannot_read_file`
 
@@ -2300,6 +2639,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Неможливо прочитати файл: %filename%        |
 | Chinese (Simplified)   | 无法读取文件：%filename%                    |
 
+
+<br />
+
 ### `yaml.file_does_not_exist`
 
 | Locale                 | Translation                               |
@@ -2318,6 +2660,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | Dosya mevcut değil: %filename%            |
 | Ukrainian              | Файл не існує: %filename%                 |
 | Chinese (Simplified)   | 文件不存在：%filename%                    |
+
+
+<br />
 
 ### `yaml.invalid_structure`
 
@@ -2338,6 +2683,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Недійсна структура YAML на рядку %line_number%      |
 | Chinese (Simplified)   | 第%line_number%行YAML结构无效                       |
 
+
+<br />
+
 ### `yaml.invalid_syntax_empty_key`
 
 | Locale                 | Translation                                                      |
@@ -2356,6 +2704,9 @@ The following tables show all available translations for each message key used t
 | Turkish                | %line_number% satırında geçersiz YAML sözdizimi: boş anahtar     |
 | Ukrainian              | Недійсний синтаксис YAML на рядку %line_number%: порожній ключ   |
 | Chinese (Simplified)   | 第%line_number%行YAML语法无效：空键                              |
+
+
+<br />
 
 ### `yaml.invalid_syntax_missing_colon`
 
@@ -2376,6 +2727,9 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Недійсний синтаксис YAML на рядку %line_number%: відсутня двокрапка        |
 | Chinese (Simplified)   | 第%line_number%行YAML语法无效：缺少冒号                                    |
 
+
+<br />
+
 ### `yaml.invalid_syntax_missing_value`
 
 | Locale                 | Translation                                                               |
@@ -2395,7 +2749,13 @@ The following tables show all available translations for each message key used t
 | Ukrainian              | Недійсний синтаксис YAML на рядку %line_number%: відсутнє значення        |
 | Chinese (Simplified)   | 第%line_number%行YAML语法无效：缺少值                                     |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### key
 
@@ -2407,6 +2767,9 @@ public function key(): string
 Get the translation key for this message.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Messages.php#L369)
+
+
+<br />
 
 #### Returns
 

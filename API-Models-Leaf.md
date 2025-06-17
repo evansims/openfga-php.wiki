@@ -19,13 +19,22 @@ Represents a leaf node in authorization evaluation trees containing specific use
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-Leaf.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -33,9 +42,15 @@ Represents a leaf node in authorization evaluation trees containing specific use
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [LeafInterface](Models-LeafInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -43,7 +58,13 @@ Represents a leaf node in authorization evaluation trees containing specific use
 | --------------- | ------ | ----------- |
 | `OPENAPI_MODEL` | `Leaf` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getComputed
 
@@ -56,9 +77,15 @@ Get the computed userset specification for this leaf. When present, this defines
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Leaf.php#L71)
 
+
+<br />
+
 #### Returns
 
 [`ComputedInterface`](ComputedInterface) &#124; `null` — The computed userset specification, or null if not used
+
+
+<br />
 
 ### getTupleToUserset
 
@@ -71,9 +98,15 @@ Get the tuple-to-userset operation for this leaf. When present, this defines how
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Leaf.php#L80)
 
+
+<br />
+
 #### Returns
 
 [`UsersetTreeTupleToUsersetInterface`](UsersetTreeTupleToUsersetInterface) &#124; `null` — The tuple-to-userset operation, or null if not used
+
+
+<br />
 
 ### getUsers
 
@@ -86,9 +119,15 @@ Get the direct list of users for this leaf node. When present, this provides an 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Leaf.php#L89)
 
+
+<br />
+
 #### Returns
 
 [`UsersListInterface`](Models/Collections-UsersListInterface) &#124; `null` — The list of users with direct access, or null if not used
+
+
+<br />
 
 ### jsonSerialize
 
@@ -99,9 +138,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Leaf.php#L98)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -115,6 +160,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

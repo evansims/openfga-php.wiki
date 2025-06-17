@@ -16,24 +16,42 @@ Defines metadata information for conditions in OpenFGA authorization models. Con
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionMetadataInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ConditionMetadata](Models-ConditionMetadata) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getModule
 
@@ -46,9 +64,15 @@ Get the module name where the condition is defined. This provides organizational
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionMetadataInterface.php#L31)
 
+
+<br />
+
 #### Returns
 
 `string` — The module name containing the condition
+
+
+<br />
 
 ### getSourceInfo
 
@@ -61,9 +85,15 @@ Get source file information for debugging and tooling. This provides information
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionMetadataInterface.php#L42)
 
+
+<br />
+
 #### Returns
 
 [`SourceInfoInterface`](SourceInfoInterface) — The source file information
+
+
+<br />
 
 ### jsonSerialize
 
@@ -73,6 +103,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionMetadataInterface.php#L48)
+
+
+<br />
 
 #### Returns
 

@@ -20,13 +20,22 @@ Represents a reference to a specific relation with optional conditions. A Relati
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReference.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -34,10 +43,16 @@ Represents a reference to a specific relation with optional conditions. A Relati
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [RelationReferenceInterface](Models-RelationReferenceInterface) (interface)
 - [RelationReferences](Models/Collections-RelationReferences) (collection)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -45,7 +60,13 @@ Represents a reference to a specific relation with optional conditions. A Relati
 | --------------- | ------------------- | ----------- |
 | `OPENAPI_MODEL` | `RelationReference` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getCondition
 
@@ -58,9 +79,15 @@ Get the optional condition name that must be satisfied. When specified, this con
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReference.php#L62)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The condition name, or null if no condition is required
+
+
+<br />
 
 ### getRelation
 
@@ -73,9 +100,15 @@ Get the optional specific relation on the referenced type. When specified, this 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReference.php#L71)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The relation name, or null to reference the entire type
+
+
+<br />
 
 ### getType
 
@@ -88,9 +121,15 @@ Get the type being referenced. This is the object type that this reference point
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReference.php#L80)
 
+
+<br />
+
 #### Returns
 
 `string` — The type name being referenced
+
+
+<br />
 
 ### getWildcard
 
@@ -103,9 +142,15 @@ Get the optional wildcard marker for type-level permissions. When present, this 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReference.php#L89)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null` — The wildcard marker, or null for instance-specific references
+
+
+<br />
 
 ### jsonSerialize
 
@@ -116,9 +161,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReference.php#L98)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -132,6 +183,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

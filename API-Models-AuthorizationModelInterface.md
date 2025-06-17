@@ -19,24 +19,42 @@ Represents an OpenFGA authorization model that defines permission structures. Au
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModelInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [AuthorizationModel](Models-AuthorizationModel) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### dsl
 
@@ -49,9 +67,15 @@ Generate a DSL (Domain Specific Language) representation of this authorization m
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModelInterface.php#L64)
 
+
+<br />
+
 #### Returns
 
 `string` — The authorization model expressed in OpenFGA DSL format for human readability
+
+
+<br />
 
 ### getConditions
 
@@ -64,9 +88,15 @@ Get the conditions defined in this authorization model. Conditions enable attrib
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModelInterface.php#L84)
 
+
+<br />
+
 #### Returns
 
 [`ConditionsInterface`](Models/Collections-ConditionsInterface) &#124; `null` — The collection of reusable conditions defined in this model, or null if no conditions are defined
+
+
+<br />
 
 ### getId
 
@@ -79,9 +109,15 @@ Get the unique identifier for this authorization model. The model ID serves as a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModelInterface.php#L102)
 
+
+<br />
+
 #### Returns
 
 `string` — The globally unique identifier for this authorization model version
+
+
+<br />
 
 ### getSchemaVersion
 
@@ -94,9 +130,15 @@ Get the schema version of this authorization model. The schema version indicates
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModelInterface.php#L121)
 
+
+<br />
+
 #### Returns
 
 [`SchemaVersion`](Models/Enums-SchemaVersion) — The schema version enumeration indicating the model format specification
+
+
+<br />
 
 ### getTypeDefinitions
 
@@ -109,9 +151,15 @@ Get the type definitions that define the structure of this authorization model. 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModelInterface.php#L142)
 
+
+<br />
+
 #### Returns
 
 [`TypeDefinitionsInterface`](Models/Collections-TypeDefinitionsInterface) — The collection of type definitions that structure this authorization model
+
+
+<br />
 
 ### jsonSerialize
 
@@ -123,6 +171,9 @@ public function jsonSerialize(): array
 Serialize the authorization model for JSON encoding. This method prepares the complete authorization model data for API communication with the OpenFGA service, converting all components into the format specified by the OpenFGA API. The serialization includes: - Model identification and versioning information - Complete type definitions with relations and metadata - Optional conditions with expressions and parameters - All nested structures properly formatted for JSON transmission The resulting structure is suitable for creating new authorization models, updating existing models, or storing model definitions in external systems. All data is formatted according to the OpenFGA API specification to ensure compatibility and correct interpretation by the authorization service.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModelInterface.php#L168)
+
+
+<br />
 
 #### Returns
 

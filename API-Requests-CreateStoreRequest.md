@@ -15,25 +15,43 @@ Request for creating a new OpenFGA store. Stores provide data isolation for diff
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateStoreRequest.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`CreateStoreRequestInterface`](CreateStoreRequestInterface)
 - [`RequestInterface`](RequestInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [CreateStoreResponse](Responses-CreateStoreResponse) (response)
 - [CreateStoreRequestInterface](Requests-CreateStoreRequestInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getName
 
@@ -46,9 +64,15 @@ Get the name for the new store. Returns the human-readable name that will be ass
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateStoreRequest.php#L52)
 
+
+<br />
+
 #### Returns
 
 `string` — The descriptive name for the new authorization store
+
+
+<br />
 
 ### getRequest
 
@@ -61,11 +85,17 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateStoreRequest.php#L63)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
+
+
+<br />
 
 #### Returns
 

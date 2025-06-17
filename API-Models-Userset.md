@@ -22,13 +22,22 @@ Represents a userset specification for computing groups of users. A Userset defi
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-Userset.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -36,9 +45,15 @@ Represents a userset specification for computing groups of users. A Userset defi
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UsersetInterface](Models-UsersetInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -46,7 +61,13 @@ Represents a userset specification for computing groups of users. A Userset defi
 | --------------- | --------- | ----------- |
 | `OPENAPI_MODEL` | `Userset` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getComputedUserset
 
@@ -59,9 +80,15 @@ Get the computed userset specification for this userset. A computed userset defi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Userset.php#L70)
 
+
+<br />
+
 #### Returns
 
 [`ObjectRelationInterface`](ObjectRelationInterface) &#124; `null` — The computed userset specification, or null if not used
+
+
+<br />
 
 ### getDifference
 
@@ -74,9 +101,15 @@ Get the difference operation specification for this userset. A difference operat
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Userset.php#L79)
 
+
+<br />
+
 #### Returns
 
 [`DifferenceV1Interface`](DifferenceV1Interface) &#124; `null` — The difference operation specification, or null if not used
+
+
+<br />
 
 ### getDirect
 
@@ -89,9 +122,15 @@ Get the direct userset value for this userset. A direct userset represents an im
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Userset.php#L88)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null` — The direct userset value, or null if not used
+
+
+<br />
 
 ### getIntersection
 
@@ -104,9 +143,15 @@ Get the intersection operation specification for this userset. An intersection o
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Userset.php#L97)
 
+
+<br />
+
 #### Returns
 
 [`UsersetsInterface`](Models/Collections-UsersetsInterface) &#124; `null` — The collection of usersets to intersect, or null if not used
+
+
+<br />
 
 ### getTupleToUserset
 
@@ -119,9 +164,15 @@ Get the tuple-to-userset operation specification for this userset. A tuple-to-us
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Userset.php#L106)
 
+
+<br />
+
 #### Returns
 
 [`TupleToUsersetV1Interface`](TupleToUsersetV1Interface) &#124; `null` — The tuple-to-userset operation specification, or null if not used
+
+
+<br />
 
 ### getUnion
 
@@ -134,9 +185,15 @@ Get the union operation specification for this userset. A union operation repres
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Userset.php#L115)
 
+
+<br />
+
 #### Returns
 
 [`UsersetsInterface`](Models/Collections-UsersetsInterface) &#124; `null` — The collection of usersets to unite, or null if not used
+
+
+<br />
 
 ### jsonSerialize
 
@@ -147,9 +204,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Userset.php#L124)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -163,6 +226,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

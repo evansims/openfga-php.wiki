@@ -21,24 +21,42 @@ Interface for authorization check request specifications. This interface defines
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RequestInterface`](RequestInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [CheckResponseInterface](Responses-CheckResponseInterface) (response)
 - [CheckRequest](Requests-CheckRequest) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getAuthorizationModel
 
@@ -51,9 +69,15 @@ Get the authorization model ID to use for the check. This specifies which versio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L30)
 
+
+<br />
+
 #### Returns
 
 `string` — The authorization model ID for permission evaluation
+
+
+<br />
 
 ### getConsistency
 
@@ -66,9 +90,15 @@ Get the consistency level for the check operation. This determines the read cons
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L40)
 
+
+<br />
+
 #### Returns
 
 [`Consistency`](Models/Enums-Consistency) &#124; `null` — The consistency level, or null to use the default consistency setting
+
+
+<br />
 
 ### getContext
 
@@ -81,9 +111,15 @@ Get additional context data for conditional evaluation. This provides contextual
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L50)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null` — The context object containing additional data for evaluation, or null if no context is provided
+
+
+<br />
 
 ### getContextualTuples
 
@@ -96,9 +132,15 @@ Get additional tuples to consider during the check. These contextual tuples are 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L60)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — Additional relationship tuples for evaluation, or null if none provided
+
+
+<br />
 
 ### getRequest
 
@@ -111,15 +153,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 `RequestContext` — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStore
 
@@ -132,9 +183,15 @@ Get the store ID containing the authorization data. This identifies which OpenFG
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L70)
 
+
+<br />
+
 #### Returns
 
 `string` — The store ID containing the authorization data
+
+
+<br />
 
 ### getTrace
 
@@ -147,9 +204,15 @@ Get whether to include evaluation trace in the response. When enabled, the respo
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L80)
 
+
+<br />
+
 #### Returns
 
 `bool` &#124; `null` — Whether to include trace information, or null to use the default setting
+
+
+<br />
 
 ### getTupleKey
 
@@ -161,6 +224,9 @@ public function getTupleKey(): TupleKeyInterface
 Get the relationship tuple to check for permission. This defines the specific relationship (user, object, relation) to evaluate for authorization. For example, checking if &quot;user:alice&quot; has &quot;can_view&quot; permission on &quot;document:readme.&quot;
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L90)
+
+
+<br />
 
 #### Returns
 

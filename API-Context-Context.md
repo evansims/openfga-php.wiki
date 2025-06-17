@@ -21,23 +21,41 @@ Ambient Context Manager. Provides Python-style context management for PHP, allow
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Context`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Context-Context.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ContextInterface`](ContextInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ContextInterface](Context-ContextInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### current
 
@@ -52,9 +70,15 @@ Get the current ambient context.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L19)
 
+
+<br />
+
 #### Returns
 
 `self`
+
+
+<br />
 
 ### depth
 
@@ -69,9 +93,15 @@ Get the current nesting depth of contexts.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L24)
 
+
+<br />
+
 #### Returns
 
 `int`
+
+
+<br />
 
 ### getClient
 
@@ -86,9 +116,15 @@ Get the current client.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L29)
 
+
+<br />
+
 #### Returns
 
 [`ClientInterface`](ClientInterface) &#124; `null`
+
+
+<br />
 
 ### getModel
 
@@ -103,9 +139,15 @@ Get the current authorization model.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L34)
 
+
+<br />
+
 #### Returns
 
 [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null`
+
+
+<br />
 
 ### getPrevious
 
@@ -120,9 +162,15 @@ Get the previous context in the stack.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L39)
 
+
+<br />
+
 #### Returns
 
 `self` &#124; `null`
+
+
+<br />
 
 ### getStore
 
@@ -137,9 +185,15 @@ Get the current store.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L44)
 
+
+<br />
+
 #### Returns
 
 [`StoreInterface`](Models-StoreInterface) &#124; `null` &#124; `string` &#124; `null`
+
+
+<br />
 
 ### hasContext
 
@@ -154,9 +208,15 @@ Check if an ambient context is currently active.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L49)
 
+
+<br />
+
 #### Returns
 
 `bool`
+
+
+<br />
 
 ### with
 
@@ -176,6 +236,9 @@ Execute a callable within a new ambient context.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L65)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type                                                                                                 | Description                     |
@@ -184,6 +247,9 @@ Execute a callable within a new ambient context.
 | `$client` | [`ClientInterface`](ClientInterface) &#124; `null`                                                | Optional client for the context |
 | `$store`  | [`StoreInterface`](Models-StoreInterface) &#124; `string` &#124; `null`                           | Optional store for the context  |
 | `$model`  | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | Optional model for the context  |
+
+
+<br />
 
 #### Returns
 

@@ -17,18 +17,30 @@ Authentication error types for the OpenFGA SDK. Defines specific authentication 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Exceptions`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-AuthenticationError.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -37,6 +49,9 @@ Authentication error types for the OpenFGA SDK. Defines specific authentication 
 | `TokenExpired` | `token_expired` | Access token has expired and needs to be refreshed. Occurs when an access token&#039;s expiration time has passed, requiring a new token to be obtained through the OAuth flow. |
 | `TokenInvalid` | `token_invalid` | Access token is invalid or malformed. Occurs when the provided token is not recognized by the authorization server or has an invalid format.                                    |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name           | Value           | Description                                                                                                                                                                     |
@@ -44,7 +59,13 @@ Authentication error types for the OpenFGA SDK. Defines specific authentication 
 | `TokenExpired` | `token_expired` | Access token has expired and needs to be refreshed. Occurs when an access token&#039;s expiration time has passed, requiring a new token to be obtained through the OAuth flow. |
 | `TokenInvalid` | `token_invalid` | Access token is invalid or malformed. Occurs when the provided token is not recognized by the authorization server or has an invalid format.                                    |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### exception
 
@@ -62,6 +83,9 @@ Create a new AuthenticationException for this error type. Factory method that cr
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-AuthenticationError.php#L71)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                                                | Description                                                                     |
@@ -71,9 +95,15 @@ Create a new AuthenticationException for this error type. Factory method that cr
 | `$context`  | `array&lt;`string`, `mixed`&gt;`                                    |                                                                                 |
 | `$prev`     | `Throwable` &#124; `null`                                           | The previous throwable used for exception chaining, if any                      |
 
+
+<br />
+
 #### Returns
 
 [`AuthenticationException`](AuthenticationException) — The newly created AuthenticationException instance with comprehensive error context
+
+
+<br />
 
 ### getUserMessage
 
@@ -86,15 +116,24 @@ Get a user-friendly error message for this authentication error. Provides approp
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-AuthenticationError.php#L93)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type                   | Description                                      |
 | --------- | ---------------------- | ------------------------------------------------ |
 | `$locale` | `string` &#124; `null` | Optional locale override for message translation |
 
+
+<br />
+
 #### Returns
 
 `string` — A descriptive, localized error message
+
+
+<br />
 
 ### isTokenRefreshable
 
@@ -106,6 +145,9 @@ public function isTokenRefreshable(): bool
 Check if this authentication error indicates the token should be refreshed. Useful for implementing automatic token refresh logic in OAuth flows.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-AuthenticationError.php#L110)
+
+
+<br />
 
 #### Returns
 

@@ -5,12 +5,18 @@ Exception hierarchy for type-safe error handling throughout the SDK.
 
 **Total Components:** 13
 
+
+<p><br /></p>
+
 ## Interfaces
 
 | Name | Description |
 |------|-------------|
 | [`ClientThrowable`](.-ClientThrowable) | Base interface for all OpenFGA SDK exceptions. Extends the standard PHP Throwable interface with ... |
 | [`DefaultMessagesInterface`](.-DefaultMessagesInterface) | Interface for mapping exception error enums to their default message keys. Provides a contract fo... |
+
+
+<p><br /></p>
 
 ## Classes
 
@@ -22,6 +28,9 @@ Exception hierarchy for type-safe error handling throughout the SDK.
 | [`DefaultMessages`](.-DefaultMessages) | Maps exception error enums to their default message keys. This class provides the concrete implem... |
 | [`NetworkException`](.-NetworkException) | Network-related exception for the OpenFGA SDK. Thrown when network or HTTP communication errors o... |
 | [`SerializationException`](.-SerializationException) | Serialization-related exception for the OpenFGA SDK. Thrown when data serialization, deserializat... |
+
+
+<p><br /></p>
 
 ## Enumerations
 

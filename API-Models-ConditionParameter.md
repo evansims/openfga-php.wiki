@@ -18,13 +18,22 @@ Represents a parameter type definition for ABAC conditions. ConditionParameter d
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameter.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -32,10 +41,16 @@ Represents a parameter type definition for ABAC conditions. ConditionParameter d
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ConditionParameterInterface](Models-ConditionParameterInterface) (interface)
 - [ConditionParameters](Models/Collections-ConditionParameters) (collection)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -43,7 +58,13 @@ Represents a parameter type definition for ABAC conditions. ConditionParameter d
 | --------------- | ----------------------- | ----------- |
 | `OPENAPI_MODEL` | `ConditionParamTypeRef` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getGenericTypes
 
@@ -56,9 +77,15 @@ Get the generic type parameters for complex types like maps and lists. This prov
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameter.php#L58)
 
+
+<br />
+
 #### Returns
 
 [`ConditionParametersInterface`](Models/Collections-ConditionParametersInterface) &#124; `null`
+
+
+<br />
 
 ### getTypeName
 
@@ -71,9 +98,15 @@ Get the primary type name of the parameter. This returns the fundamental type of
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameter.php#L67)
 
+
+<br />
+
 #### Returns
 
 [`TypeName`](Models/Enums-TypeName) — The type name enum value for this parameter
+
+
+<br />
 
 ### jsonSerialize
 
@@ -84,9 +117,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameter.php#L76)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -100,6 +139,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

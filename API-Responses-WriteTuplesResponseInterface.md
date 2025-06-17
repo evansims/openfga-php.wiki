@@ -25,24 +25,42 @@ Interface for tuple writing response objects. This interface defines the contrac
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [WriteTuplesResponse](Responses-WriteTuplesResponse) (implementation)
 - [WriteTuplesRequestInterface](Requests-WriteTuplesRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getErrors
 
@@ -55,9 +73,15 @@ Get all errors that occurred during processing.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L28)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`Throwable`&gt;` — Array of exceptions from failed operations
+
+
+<br />
 
 ### getFailedChunks
 
@@ -70,9 +94,15 @@ Get the number of failed chunks.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L35)
 
+
+<br />
+
 #### Returns
 
 `int` — The number of failed chunks
+
+
+<br />
 
 ### getFirstError
 
@@ -85,9 +115,15 @@ Get the first error that occurred.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L42)
 
+
+<br />
+
 #### Returns
 
 `Throwable` &#124; `null` — The first error, or null if no errors
+
+
+<br />
 
 ### getSuccessRate
 
@@ -100,9 +136,15 @@ Calculate the success rate of the operation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L56)
 
+
+<br />
+
 #### Returns
 
 `float` — Success rate between 0.0 and 1.0
+
+
+<br />
 
 ### getSuccessfulChunks
 
@@ -115,9 +157,15 @@ Get the number of successfully processed chunks.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L49)
 
+
+<br />
+
 #### Returns
 
 `int` — The number of successful chunks
+
+
+<br />
 
 ### getTotalChunks
 
@@ -130,9 +178,15 @@ Get the total number of chunks processed (non-transactional mode).
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L63)
 
+
+<br />
+
 #### Returns
 
 `int` — The number of chunks, or 1 for transactional mode
+
+
+<br />
 
 ### getTotalOperations
 
@@ -145,9 +199,15 @@ Get the total number of tuple operations processed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L70)
 
+
+<br />
+
 #### Returns
 
 `int` — The total number of write and delete operations
+
+
+<br />
 
 ### isCompleteFailure
 
@@ -160,9 +220,15 @@ Check if all operations failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L77)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if all operations failed
+
+
+<br />
 
 ### isCompleteSuccess
 
@@ -175,9 +241,15 @@ Check if all operations completed successfully.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L84)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if all operations succeeded
+
+
+<br />
 
 ### isPartialSuccess
 
@@ -190,9 +262,15 @@ Check if some operations succeeded and some failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L91)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if partial success (non-transactional mode only)
+
+
+<br />
 
 ### isTransactional
 
@@ -205,9 +283,15 @@ Check if the operation was executed in transactional mode.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L98)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if transactional, false if non-transactional
+
+
+<br />
 
 ### throwOnFailure
 
@@ -219,6 +303,9 @@ public function throwOnFailure(): void
 Throw an exception if any operations failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponseInterface.php#L105)
+
+
+<br />
 
 #### Returns
 

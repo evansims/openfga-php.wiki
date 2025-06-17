@@ -17,25 +17,43 @@ Response containing a paginated list of relationship tuples. This response provi
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadTuplesResponse.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ReadTuplesResponseInterface`](ReadTuplesResponseInterface)
 - [`ResponseInterface`](ResponseInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ReadTuplesResponseInterface](Responses-ReadTuplesResponseInterface) (interface)
 - [ReadTuplesRequest](Requests-ReadTuplesRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -54,6 +72,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                               |
@@ -62,9 +83,15 @@ Create a response instance from an HTTP response. This method transforms a raw H
 | `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
 
+
+<br />
+
 #### Returns
 
 `static` — The parsed and validated response instance containing the API response data
+
+
+<br />
 
 ### getContinuationToken
 
@@ -77,9 +104,15 @@ Get the continuation token for pagination. Returns a token that can be used to r
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadTuplesResponse.php#L95)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The continuation token for fetching more results, or null if no more pages exist
+
+
+<br />
 
 ### getTuples
 
@@ -92,9 +125,15 @@ Get the collection of relationship tuples. Returns a type-safe collection contai
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadTuplesResponse.php#L104)
 
+
+<br />
+
 #### Returns
 
 [`TuplesInterface`](Models/Collections-TuplesInterface) — The collection of relationship tuples
+
+
+<br />
 
 ### schema
 
@@ -108,6 +147,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this response. Returns the schema that defines the structure and validation rules for tuple reading response data, ensuring consistent parsing and validation of API responses.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadTuplesResponseInterface.php#L33)
+
+
+<br />
 
 #### Returns
 

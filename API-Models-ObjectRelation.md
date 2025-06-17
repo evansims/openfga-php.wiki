@@ -18,13 +18,22 @@ Represents a reference to a specific relation on an object. In authorization mod
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelation.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -32,9 +41,15 @@ Represents a reference to a specific relation on an object. In authorization mod
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ObjectRelationInterface](Models-ObjectRelationInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -42,7 +57,13 @@ Represents a reference to a specific relation on an object. In authorization mod
 | --------------- | ---------------- | ----------- |
 | `OPENAPI_MODEL` | `ObjectRelation` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getObject
 
@@ -55,9 +76,15 @@ Get the object identifier in an object-relation pair. The object represents the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelation.php#L62)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null`
+
+
+<br />
 
 ### getRelation
 
@@ -70,9 +97,15 @@ Get the relation name that defines the type of relationship to the object. The r
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelation.php#L71)
 
+
+<br />
+
 #### Returns
 
 `string` — The non-empty relation name
+
+
+<br />
 
 ### jsonSerialize
 
@@ -83,9 +116,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelation.php#L80)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -99,6 +138,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

@@ -15,24 +15,42 @@ Defines a tree structure for representing complex userset operations. UsersetTre
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UsersetTree](Models-UsersetTree) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getRoot
 
@@ -45,9 +63,15 @@ Get the root node of the userset tree structure. This returns the top-level node
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeInterface.php#L33)
 
+
+<br />
+
 #### Returns
 
 [`NodeInterface`](NodeInterface) — The root node of the userset tree
+
+
+<br />
 
 ### jsonSerialize
 
@@ -57,6 +81,9 @@ public function jsonSerialize(): array<string, mixed>
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeInterface.php#L39)
+
+
+<br />
 
 #### Returns
 

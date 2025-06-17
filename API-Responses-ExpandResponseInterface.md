@@ -14,24 +14,42 @@ Interface for relationship expansion response objects. This interface defines th
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ExpandResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ExpandResponse](Responses-ExpandResponse) (implementation)
 - [ExpandRequestInterface](Requests-ExpandRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getTree
 
@@ -43,6 +61,9 @@ public function getTree(): UsersetTreeInterface|null
 Get the expansion tree for the queried relationship. Returns a hierarchical tree structure that represents all users and usersets that have the specified relationship with the target object. The tree shows both direct relationships and computed relationships through other relations.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ExpandResponseInterface.php#L45)
+
+
+<br />
 
 #### Returns
 

@@ -19,19 +19,34 @@ Service interface for high-level store operations. This interface provides a bus
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Services`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-StoreServiceInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [StoreService](Services-StoreService) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### createStore
 
@@ -44,15 +59,24 @@ Creates a new store with validation. This method creates a new OpenFGA store aft
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-StoreServiceInterface.php#L33)
 
+
+<br />
+
 #### Parameters
 
 | Name    | Type     | Description                                    |
 | ------- | -------- | ---------------------------------------------- |
 | `$name` | `string` | The name for the new store (must not be empty) |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success containing the created Store, or Failure with error details
+
+
+<br />
 
 ### deleteStore
 
@@ -65,6 +89,9 @@ Deletes a store with optional confirmation. This method deletes a store after op
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-StoreServiceInterface.php#L48)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type     | Description                                        |
@@ -72,9 +99,15 @@ Deletes a store with optional confirmation. This method deletes a store after op
 | `$storeId`       | `string` | The ID of the store to delete                      |
 | `$confirmExists` | `bool`   | Whether to verify the store exists before deletion |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with null value, or Failure with error details
+
+
+<br />
 
 ### findStore
 
@@ -87,15 +120,24 @@ Finds a store by ID with enhanced error handling. This method retrieves a store 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-StoreServiceInterface.php#L62)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type     | Description                 |
 | ---------- | -------- | --------------------------- |
 | `$storeId` | `string` | The ID of the store to find |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success containing the Store, or Failure with detailed error context
+
+
+<br />
 
 ### findStoresByName
 
@@ -108,6 +150,9 @@ Finds stores by name pattern. This method searches for stores whose names match 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-StoreServiceInterface.php#L75)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                | Description                                        |
@@ -115,9 +160,15 @@ Finds stores by name pattern. This method searches for stores whose names match 
 | `$pattern`  | `string`            | The name pattern to match (supports * as wildcard) |
 | `$maxItems` | `int` &#124; `null` | Maximum number of matching stores to return        |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success containing Stores collection of matches, or Failure with error details
+
+
+<br />
 
 ### getOrCreateStore
 
@@ -130,15 +181,24 @@ Gets an existing store or creates a new one with the given name. This convenienc
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-StoreServiceInterface.php#L90)
 
+
+<br />
+
 #### Parameters
 
 | Name    | Type     | Description                             |
 | ------- | -------- | --------------------------------------- |
 | `$name` | `string` | The name of the store to find or create |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success containing the Store (existing or new), or Failure with error details
+
+
+<br />
 
 ### listAllStores
 
@@ -151,15 +211,24 @@ Lists all stores with simplified pagination. This method retrieves all accessibl
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-StoreServiceInterface.php#L104)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                | Description                                         |
 | ----------- | ------------------- | --------------------------------------------------- |
 | `$maxItems` | `int` &#124; `null` | Maximum number of stores to retrieve (null for all) |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success containing Stores collection, or Failure with error details
+
+
+<br />
 
 ### listStores
 
@@ -175,12 +244,18 @@ Lists stores with pagination support. This method retrieves stores with explicit
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-StoreServiceInterface.php#L118)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                   | Description                                   |
 | -------------------- | ---------------------- | --------------------------------------------- |
 | `$continuationToken` | `string` &#124; `null` | Token from previous response to get next page |
 | `$pageSize`          | `int` &#124; `null`    | Maximum number of stores to return per page   |
+
+
+<br />
 
 #### Returns
 

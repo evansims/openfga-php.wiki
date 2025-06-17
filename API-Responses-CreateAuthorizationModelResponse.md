@@ -16,25 +16,43 @@ Response confirming successful creation of a new authorization model. This respo
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-CreateAuthorizationModelResponse.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`CreateAuthorizationModelResponseInterface`](CreateAuthorizationModelResponseInterface)
 - [`ResponseInterface`](ResponseInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [CreateAuthorizationModelResponseInterface](Responses-CreateAuthorizationModelResponseInterface) (interface)
 - [CreateAuthorizationModelRequest](Requests-CreateAuthorizationModelRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -53,6 +71,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                               |
@@ -61,9 +82,15 @@ Create a response instance from an HTTP response. This method transforms a raw H
 | `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
 
+
+<br />
+
 #### Returns
 
 `static` — The parsed and validated response instance containing the API response data
+
+
+<br />
 
 ### getModel
 
@@ -76,9 +103,15 @@ Get the unique identifier of the created authorization model. Returns the system
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CreateAuthorizationModelResponse.php#L85)
 
+
+<br />
+
 #### Returns
 
 `string` — The unique authorization model identifier
+
+
+<br />
 
 ### schema
 
@@ -92,6 +125,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this response. Returns the schema that defines the structure and validation rules for authorization model creation response data, ensuring consistent parsing and validation of API responses.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CreateAuthorizationModelResponseInterface.php#L32)
+
+
+<br />
 
 #### Returns
 

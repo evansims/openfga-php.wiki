@@ -20,13 +20,22 @@ Represents a relationship tuple key defining a connection between user, relation
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKey.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -34,10 +43,16 @@ Represents a relationship tuple key defining a connection between user, relation
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [TupleKeyInterface](Models-TupleKeyInterface) (interface)
 - [TupleKeys](Models/Collections-TupleKeys) (collection)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -45,7 +60,13 @@ Represents a relationship tuple key defining a connection between user, relation
 | --------------- | ---------- | ----------- |
 | `OPENAPI_MODEL` | `TupleKey` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getCondition
 
@@ -58,9 +79,15 @@ Get the condition that constrains this relationship. Conditions enable dynamic a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKey.php#L80)
 
+
+<br />
+
 #### Returns
 
 [`ConditionInterface`](ConditionInterface) &#124; `null` — The condition that must be satisfied for this relationship to be valid, or null for an unconditional relationship
+
+
+<br />
 
 ### getObject
 
@@ -73,9 +100,15 @@ Get the object in this relationship tuple. The object represents the resource or
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKey.php#L89)
 
+
+<br />
+
 #### Returns
 
 `string` — The object identifier
+
+
+<br />
 
 ### getRelation
 
@@ -88,9 +121,15 @@ Get the relation that defines the type of relationship. The relation describes w
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKey.php#L98)
 
+
+<br />
+
 #### Returns
 
 `string` — The relation name defining the type of relationship
+
+
+<br />
 
 ### getUser
 
@@ -103,9 +142,15 @@ Get the user (subject) in this relationship tuple. The user represents the entit
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKey.php#L107)
 
+
+<br />
+
 #### Returns
 
 `string` — The user identifier
+
+
+<br />
 
 ### jsonSerialize
 
@@ -118,9 +163,15 @@ Serialize the tuple key for JSON encoding. This method prepares the tuple key da
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKey.php#L116)
 
+
+<br />
+
 #### Returns
 
 `array` — The serialized tuple key data ready for JSON encoding
+
+
+<br />
 
 ### schema
 
@@ -134,6 +185,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

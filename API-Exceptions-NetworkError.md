@@ -15,18 +15,30 @@ Network error types for the OpenFGA SDK. Defines specific network and HTTP-relat
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Exceptions`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-NetworkError.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -42,6 +54,9 @@ Network error types for the OpenFGA SDK. Defines specific network and HTTP-relat
 | `UndefinedEndpoint` | `http_404`       | HTTP 404 Not Found - Requested endpoint or resource does not exist. The server cannot find the requested resource, which may indicate an invalid API endpoint or a resource that has been deleted.     |
 | `Unexpected`        | `unexpected`     | Unexpected network error that doesn&#039;t fit other categories. Represents unusual network conditions or errors that are not covered by the standard HTTP status code categories.                     |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name                | Value            | Description                                                                                                                                                                                            |
@@ -56,7 +71,13 @@ Network error types for the OpenFGA SDK. Defines specific network and HTTP-relat
 | `UndefinedEndpoint` | `http_404`       | HTTP 404 Not Found - Requested endpoint or resource does not exist. The server cannot find the requested resource, which may indicate an invalid API endpoint or a resource that has been deleted.     |
 | `Unexpected`        | `unexpected`     | Unexpected network error that doesn&#039;t fit other categories. Represents unusual network conditions or errors that are not covered by the standard HTTP status code categories.                     |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### exception
 
@@ -74,6 +95,9 @@ Create a new NetworkException for this error type. Factory method that creates a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-NetworkError.php#L126)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                                                | Description                                                              |
@@ -82,6 +106,9 @@ Create a new NetworkException for this error type. Factory method that creates a
 | `$response` | [`ResponseInterface`](Responses-ResponseInterface) &#124; `null` | The PSR-7 HTTP response containing error details, if applicable          |
 | `$context`  | `array&lt;`string`, `mixed`&gt;`                                    |                                                                          |
 | `$prev`     | `Throwable` &#124; `null`                                           | The previous throwable used for exception chaining, if any               |
+
+
+<br />
 
 #### Returns
 

@@ -15,13 +15,22 @@ Represents a user in a list context for authorization operations. UsersListUser 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersListUserInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -29,11 +38,20 @@ Represents a user in a list context for authorization operations. UsersListUser 
 - `Stringable`
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UsersListUser](Models-UsersListUser) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getUser
 
@@ -46,9 +64,15 @@ Get the user identifier string. This returns the user identifier in the format e
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersListUserInterface.php#L42)
 
+
+<br />
+
 #### Returns
 
 `string` — The user identifier string
+
+
+<br />
 
 ### jsonSerialize
 
@@ -60,6 +84,9 @@ public function jsonSerialize(): string
 Serialize the user to its JSON representation. Returns the user identifier as a string for API serialization. This differs from most models which serialize to arrays.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersListUserInterface.php#L53)
+
+
+<br />
 
 #### Returns
 

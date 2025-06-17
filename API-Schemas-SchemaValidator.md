@@ -16,23 +16,41 @@ Validates and transforms data according to registered JSON schemas. This validat
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Schemas`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaValidator.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`SchemaValidatorInterface`](SchemaValidatorInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [SchemaValidatorInterface](Schemas-SchemaValidatorInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getSchemas
 
@@ -45,9 +63,15 @@ Get all currently registered schemas. Returns a comprehensive map of all schemas
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaValidator.php#L72)
 
+
+<br />
+
 #### Returns
 
 `array` — Map of class names to their schema definitions
+
+
+<br />
 
 ### registerSchema
 
@@ -60,15 +84,24 @@ Register a schema for validation use. Adds a schema to the validator&#039;s regi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaValidator.php#L81)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type                                    | Description                       |
 | --------- | --------------------------------------- | --------------------------------- |
 | `$schema` | [`SchemaInterface`](SchemaInterface) | The schema definition to register |
 
+
+<br />
+
 #### Returns
 
 `self` — Returns the validator instance for method chaining
+
+
+<br />
 
 ### validateAndTransform
 
@@ -81,12 +114,18 @@ Validate data against a registered schema and transform it into the target class
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaValidator.php#L96)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description                                             |
 | ------------ | -------- | ------------------------------------------------------- |
 | `$data`      | `mixed`  | The raw data to validate (typically an array from JSON) |
 | `$className` | `string` | The fully qualified class name to validate against      |
+
+
+<br />
 
 #### Returns
 

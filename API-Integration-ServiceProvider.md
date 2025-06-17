@@ -12,15 +12,27 @@ Service provider for automatic dependency injection container registration. This
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Integration`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Integration-ServiceProvider.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### register
 
@@ -33,11 +45,17 @@ Register OpenFGA services with the dependency injection container. This method r
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Integration-ServiceProvider.php#L46)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description                        |
 | ------------ | -------- | ---------------------------------- |
 | `$container` | `object` | The dependency injection container |
+
+
+<br />
 
 #### Returns
 

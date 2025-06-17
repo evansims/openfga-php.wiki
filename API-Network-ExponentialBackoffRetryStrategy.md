@@ -15,19 +15,34 @@ Exponential backoff retry strategy implementation. This strategy implements expo
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-ExponentialBackoffRetryStrategy.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RetryStrategyInterface`](RetryStrategyInterface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### execute
 
@@ -40,6 +55,9 @@ Execute an operation with retry logic. Executes the given operation and retries 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-ExponentialBackoffRetryStrategy.php#L65)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type       | Description |
@@ -47,9 +65,15 @@ Execute an operation with retry logic. Executes the given operation and retries 
 | `$operation` | `callable` |             |
 | `$config`    | `array`    |             |
 
+
+<br />
+
 #### Returns
 
 `mixed` — The result of the successful operation
+
+
+<br />
 
 ### getRetryDelay
 
@@ -62,6 +86,9 @@ Get the delay before the next retry attempt.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-ExponentialBackoffRetryStrategy.php#L98)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type    | Description                          |
@@ -69,9 +96,15 @@ Get the delay before the next retry attempt.
 | `$attempt` | `int`   | The current attempt number (1-based) |
 | `$config`  | `array` |                                      |
 
+
+<br />
+
 #### Returns
 
 `int` — The delay in milliseconds
+
+
+<br />
 
 ### isRetryable
 
@@ -84,11 +117,17 @@ Determine if an exception is retryable.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-ExponentialBackoffRetryStrategy.php#L125)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type        | Description            |
 | ------------ | ----------- | ---------------------- |
 | `$exception` | `Throwable` | The exception to check |
+
+
+<br />
 
 #### Returns
 

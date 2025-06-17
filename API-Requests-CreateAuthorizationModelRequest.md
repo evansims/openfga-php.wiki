@@ -18,25 +18,43 @@ Request for creating a new authorization model in OpenFGA. Authorization models 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateAuthorizationModelRequest.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`CreateAuthorizationModelRequestInterface`](CreateAuthorizationModelRequestInterface)
 - [`RequestInterface`](RequestInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [CreateAuthorizationModelResponse](Responses-CreateAuthorizationModelResponse) (response)
 - [CreateAuthorizationModelRequestInterface](Requests-CreateAuthorizationModelRequestInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getConditions
 
@@ -49,9 +67,15 @@ Get the conditional rules for the authorization model. Returns a collection of c
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateAuthorizationModelRequest.php#L58)
 
+
+<br />
+
 #### Returns
 
 [`ConditionsInterface`](Models/Collections-ConditionsInterface) &#124; `null` — Collection of conditional rules for dynamic authorization, or null if no conditions are defined
+
+
+<br />
 
 ### getRequest
 
@@ -64,15 +88,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateAuthorizationModelRequest.php#L69)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 [`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getSchemaVersion
 
@@ -85,9 +118,15 @@ Get the schema version for the authorization model. Specifies which version of t
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateAuthorizationModelRequest.php#L97)
 
+
+<br />
+
 #### Returns
 
 [`SchemaVersion`](Models/Enums-SchemaVersion) — The modeling language schema version for this authorization model
+
+
+<br />
 
 ### getStore
 
@@ -100,9 +139,15 @@ Get the store ID where the authorization model will be created. Identifies the O
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateAuthorizationModelRequest.php#L106)
 
+
+<br />
+
 #### Returns
 
 `string` — The store ID where the authorization model will be created
+
+
+<br />
 
 ### getTypeDefinitions
 
@@ -114,6 +159,9 @@ public function getTypeDefinitions(): OpenFGA\Models\Collections\TypeDefinitions
 Get the type definitions for the authorization model. Returns a collection of type definitions that specify the object types and their allowed relationships within the authorization model. Type definitions form the core schema that defines what objects exist in your system and how they can be related to users and other objects. Each type definition includes: - Object type name (for example &quot;document,&quot; &quot;folder,&quot; &quot;organization&quot;) - Allowed relationships (for example &quot;owner,&quot; &quot;editor,&quot; &quot;viewer&quot;) - Relationship inheritance and computation rules - References to conditional logic for dynamic authorization
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateAuthorizationModelRequest.php#L115)
+
+
+<br />
 
 #### Returns
 

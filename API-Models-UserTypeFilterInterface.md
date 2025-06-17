@@ -16,24 +16,42 @@ Represents a filter for limiting users by their relationships to specific object
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UserTypeFilterInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UserTypeFilter](Models-UserTypeFilter) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getRelation
 
@@ -46,9 +64,15 @@ Get the optional relation filter for limiting user types. When specified, this f
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserTypeFilterInterface.php#L39)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null`
+
+
+<br />
 
 ### getType
 
@@ -61,9 +85,15 @@ Get the object type to filter by. This specifies the type of objects that users 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserTypeFilterInterface.php#L50)
 
+
+<br />
+
 #### Returns
 
 `string` — The object type to filter by
+
+
+<br />
 
 ### jsonSerialize
 
@@ -73,6 +103,9 @@ public function jsonSerialize(): array<'relation'|'type', string>
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserTypeFilterInterface.php#L56)
+
+
+<br />
 
 #### Returns
 

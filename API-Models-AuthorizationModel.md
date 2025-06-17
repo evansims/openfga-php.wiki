@@ -21,13 +21,22 @@ Defines the authorization rules and relationships for your application. An Autho
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModel.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -35,10 +44,16 @@ Defines the authorization rules and relationships for your application. An Autho
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [AuthorizationModelInterface](Models-AuthorizationModelInterface) (interface)
 - [AuthorizationModels](Models/Collections-AuthorizationModels) (collection)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -46,7 +61,13 @@ Defines the authorization rules and relationships for your application. An Autho
 | --------------- | -------------------- | ----------- |
 | `OPENAPI_MODEL` | `AuthorizationModel` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### dsl
 
@@ -59,9 +80,15 @@ Generate a DSL (Domain Specific Language) representation of this authorization m
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModel.php#L73)
 
+
+<br />
+
 #### Returns
 
 `string` — The authorization model expressed in OpenFGA DSL format for human readability
+
+
+<br />
 
 ### getConditions
 
@@ -74,9 +101,15 @@ Get the conditions defined in this authorization model. Conditions enable attrib
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModel.php#L82)
 
+
+<br />
+
 #### Returns
 
 [`ConditionsInterface`](Models/Collections-ConditionsInterface) &#124; `null` — The collection of reusable conditions defined in this model, or null if no conditions are defined
+
+
+<br />
 
 ### getId
 
@@ -89,9 +122,15 @@ Get the unique identifier for this authorization model. The model ID serves as a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModel.php#L91)
 
+
+<br />
+
 #### Returns
 
 `string` — The globally unique identifier for this authorization model version
+
+
+<br />
 
 ### getSchemaVersion
 
@@ -104,9 +143,15 @@ Get the schema version of this authorization model. The schema version indicates
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModel.php#L100)
 
+
+<br />
+
 #### Returns
 
 [`SchemaVersion`](Models/Enums-SchemaVersion) — The schema version enumeration indicating the model format specification
+
+
+<br />
 
 ### getTypeDefinitions
 
@@ -119,9 +164,15 @@ Get the type definitions that define the structure of this authorization model. 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModel.php#L109)
 
+
+<br />
+
 #### Returns
 
 [`TypeDefinitionsInterface`](Models/Collections-TypeDefinitionsInterface) — The collection of type definitions that structure this authorization model
+
+
+<br />
 
 ### jsonSerialize
 
@@ -134,9 +185,15 @@ Serialize the authorization model for JSON encoding. This method prepares the co
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AuthorizationModel.php#L118)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -150,6 +207,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

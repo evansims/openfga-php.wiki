@@ -1,3 +1,6 @@
+
+<p><br /></p>
+
 ## Prerequisites
 
 The examples in this guide assume you have the following setup:
@@ -20,6 +23,9 @@ $model = $client->getAuthorizationModel($storeId, $modelId)->unwrap();
 // For Laravel users - the collect() function is available
 // For non-Laravel users, you can use array_map/array_filter or similar
 ```
+
+
+<p><br /></p>
 
 ## Why use Results
 
@@ -48,9 +54,15 @@ $client->getStore($storeId)
 
 All SDK methods return either `Success` or `Failure` objects instead of throwing exceptions for expected failures like "not found" or validation errors.
 
+
+<p><br /></p>
+
 ## Basic usage
 
 The most common patterns you'll need:
+
+
+<br />
 
 ### Just get the value
 
@@ -64,6 +76,9 @@ $store = $client->getStore($storeId)->unwrap(
 );
 ```
 
+
+<br />
+
 ### Handle success and failure
 
 ```php
@@ -73,6 +88,9 @@ $result
     ->success(fn($store) => logger()->info("Created store: {$store->getId()}"))
     ->failure(fn($error) => logger()->error("Failed: {$error->getMessage()}"));
 ```
+
+
+<br />
 
 ### Check the outcome
 
@@ -88,9 +106,15 @@ if ($result->failed()) {
 }
 ```
 
+
+<p><br /></p>
+
 ## Chaining operations
 
 Results really shine when you need to chain multiple operations:
+
+
+<br />
 
 ### Transform success values with `then()`
 
@@ -100,6 +124,9 @@ $result = $client->getStore($storeId)
     ->then(fn($model) => $this->processModel($model));
 ```
 
+
+<br />
+
 ### Provide fallbacks with `recover()`
 
 ```php
@@ -107,6 +134,9 @@ $model = $client->getAuthorizationModel($storeId, $modelId)
     ->recover(fn($error) => $this->getDefaultModel())
     ->unwrap();
 ```
+
+
+<br />
 
 ### Pipeline with side effects
 
@@ -120,7 +150,13 @@ $client->writeTuples($store, $model, $tuples)
     ->recover(fn($error) => $this->handleFailure($error));
 ```
 
+
+<p><br /></p>
+
 ## Error handling patterns
+
+
+<br />
 
 ### Fail gracefully with helper functions
 
@@ -145,6 +181,9 @@ function getUserPermissions(string $userId): array
     ->unwrap();
 }
 ```
+
+
+<br />
 
 ### Handling specific error types with enum-based exceptions
 
@@ -195,6 +234,9 @@ function canUserAccess(string $userId, string $documentId): bool
 }
 ```
 
+
+<br />
+
 ### Collect multiple results
 
 ```php
@@ -207,6 +249,9 @@ $permissions = collect(['read', 'write', 'delete'])
     ->map(fn($result) => $result->unwrap()->getAllowed())
     ->toArray();
 ```
+
+
+<br />
 
 ### Add context to errors
 
@@ -222,6 +267,9 @@ $result = $client->writeTuples($store, $model, $tuples)
     });
 ```
 
+
+<br />
+
 ### Convert errors to application exceptions
 
 ```php
@@ -230,7 +278,13 @@ $model = $client->getAuthorizationModel($storeId, $modelId)
     ->unwrap();
 ```
 
+
+<p><br /></p>
+
 ## Advanced patterns
+
+
+<br />
 
 ### Retry with exponential backoff
 
@@ -246,6 +300,9 @@ function checkWithRetry(string $user, string $relation, string $object): bool
     }, sleepMilliseconds: fn($attempt) => $attempt * 1000);
 }
 ```
+
+
+<br />
 
 ### Batch operations with partial failures
 
@@ -263,7 +320,13 @@ function batchCheck(array $checks): array
 }
 ```
 
+
+<br />
+
 ### Framework integration
+
+
+<br />
 
 #### Laravel Service
 
@@ -300,6 +363,9 @@ class PermissionService
 }
 ```
 
+
+<br />
+
 #### Symfony Voter
 
 ```php
@@ -319,6 +385,9 @@ class FgaVoter extends Voter
     }
 }
 ```
+
+
+<p><br /></p>
 
 ## When to use what
 

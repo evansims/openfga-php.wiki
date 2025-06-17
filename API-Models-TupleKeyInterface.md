@@ -18,24 +18,42 @@ Represents a tuple key that defines the components of a relationship in OpenFGA.
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [TupleKey](Models-TupleKey) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getCondition
 
@@ -48,9 +66,15 @@ Get the condition that constrains this relationship. Conditions enable dynamic a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php#L52)
 
+
+<br />
+
 #### Returns
 
 [`ConditionInterface`](ConditionInterface) &#124; `null` — The condition that must be satisfied for this relationship to be valid, or null for an unconditional relationship
+
+
+<br />
 
 ### getObject
 
@@ -63,9 +87,15 @@ Get the object in this relationship tuple. The object represents the resource or
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php#L63)
 
+
+<br />
+
 #### Returns
 
 `string` — The object identifier
+
+
+<br />
 
 ### getRelation
 
@@ -78,9 +108,15 @@ Get the relation that defines the type of relationship. The relation describes w
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php#L74)
 
+
+<br />
+
 #### Returns
 
 `string` — The relation name defining the type of relationship
+
+
+<br />
 
 ### getUser
 
@@ -93,9 +129,15 @@ Get the user (subject) in this relationship tuple. The user represents the entit
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php#L85)
 
+
+<br />
+
 #### Returns
 
 `string` — The user identifier
+
+
+<br />
 
 ### jsonSerialize
 
@@ -107,6 +149,9 @@ public function jsonSerialize(): array<string, mixed>
 Serialize the tuple key for JSON encoding. This method prepares the tuple key data for API requests or storage, ensuring all components (user, relation, object, and optional condition) are properly formatted according to the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php#L97)
+
+
+<br />
 
 #### Returns
 

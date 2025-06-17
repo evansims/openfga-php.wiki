@@ -15,23 +15,41 @@ OpenFGA DSL Transformer implementation for authorization model conversions. This
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src-Transformer.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`TransformerInterface`](TransformerInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [TransformerInterface](TransformerInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromDsl
 
@@ -46,6 +64,9 @@ Parse a DSL string into an authorization model. This method converts a human-rea
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-TransformerInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                                  |
@@ -53,9 +74,15 @@ Parse a DSL string into an authorization model. This method converts a human-rea
 | `$dsl`       | `string`                   | The DSL string containing the authorization model definition |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for validating the parsed model structure   |
 
+
+<br />
+
 #### Returns
 
 [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) — The parsed authorization model ready for API operations
+
+
+<br />
 
 ### toDsl
 
@@ -70,11 +97,17 @@ Convert an authorization model to its DSL string representation. This method tra
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-TransformerInterface.php#L59)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                                   | Description                                      |
 | -------- | ---------------------------------------------------------------------- | ------------------------------------------------ |
 | `$model` | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) | The authorization model to convert to DSL format |
+
+
+<br />
 
 #### Returns
 

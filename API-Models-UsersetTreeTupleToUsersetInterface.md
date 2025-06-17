@@ -16,24 +16,42 @@ Defines a tuple-to-userset operation node in authorization evaluation trees. Use
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeTupleToUsersetInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UsersetTreeTupleToUserset](Models-UsersetTreeTupleToUserset) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getComputed
 
@@ -46,9 +64,15 @@ Get the array of computed usersets for the tuple-to-userset operation. This retu
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeTupleToUsersetInterface.php#L30)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`int`, [`ComputedInterface`](ComputedInterface)&gt;` — Array of computed userset references
+
+
+<br />
 
 ### getTupleset
 
@@ -61,9 +85,15 @@ Get the tupleset string identifying which tuples to use for computation. This st
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeTupleToUsersetInterface.php#L40)
 
+
+<br />
+
 #### Returns
 
 `string` — The tupleset identifier string
+
+
+<br />
 
 ### jsonSerialize
 
@@ -73,6 +103,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeTupleToUsersetInterface.php#L46)
+
+
+<br />
 
 #### Returns
 

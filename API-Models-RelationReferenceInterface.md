@@ -18,24 +18,42 @@ Defines the contract for relation references with optional conditions. A relatio
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReferenceInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [RelationReference](Models-RelationReference) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getCondition
 
@@ -48,9 +66,15 @@ Get the optional condition name that must be satisfied. When specified, this con
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReferenceInterface.php#L31)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The condition name, or null if no condition is required
+
+
+<br />
 
 ### getRelation
 
@@ -63,9 +87,15 @@ Get the optional specific relation on the referenced type. When specified, this 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReferenceInterface.php#L42)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The relation name, or null to reference the entire type
+
+
+<br />
 
 ### getType
 
@@ -78,9 +108,15 @@ Get the type being referenced. This is the object type that this reference point
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReferenceInterface.php#L52)
 
+
+<br />
+
 #### Returns
 
 `string` — The type name being referenced
+
+
+<br />
 
 ### getWildcard
 
@@ -93,9 +129,15 @@ Get the optional wildcard marker for type-level permissions. When present, this 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReferenceInterface.php#L63)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null` — The wildcard marker, or null for instance-specific references
+
+
+<br />
 
 ### jsonSerialize
 
@@ -105,6 +147,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationReferenceInterface.php#L69)
+
+
+<br />
 
 #### Returns
 

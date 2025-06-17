@@ -9,9 +9,15 @@ Simple YAML parser for translation files. This lightweight YAML parser handles t
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Translation`
+
+
+<p><br /></p>
 
 ## Source
 

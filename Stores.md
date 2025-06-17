@@ -1,5 +1,8 @@
 **Stores can be thought of as your authorization database.** They contain your permission rules, user relationships, and everything needed to answer "can this user do that?" Every OpenFGA operation happens within a store, making them the foundation of your authorization system.
 
+
+<p><br /></p>
+
 ## Prerequisites
 
 The examples in this guide assume you have the following setup:
@@ -11,6 +14,9 @@ use OpenFGA\Client;
 $client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
 ```
 
+
+<p><br /></p>
+
 ## What are stores
 
 A store holds three things:
@@ -18,6 +24,9 @@ A store holds three things:
 - [Authorization models](Models) - your permission rules
 - [Relationship tuples](Tuples) - who can do what
 - [Assertions](Assertions) - tests to verify everything works
+
+
+<p><br /></p>
 
 ## Single application setup
 
@@ -34,6 +43,9 @@ $client = $client->withStore(store: $storeId);
 ```
 
 Save that `$storeId` in your environment configuration. You'll need it for future API calls.
+
+
+<p><br /></p>
 
 ## Multi-tenant patterns
 
@@ -65,6 +77,9 @@ $manager = new TenantStoreManager($client);
 $storeId = $manager->createTenantStore('acme-corp');
 ```
 
+
+<p><br /></p>
+
 ## Environment separation
 
 Keep your environments completely isolated:
@@ -87,6 +102,9 @@ function createEnvironmentStore(Client $client, Environment $env, string $appNam
 $devStoreId = createEnvironmentStore($client, Environment::Development, 'myapp');
 $prodStoreId = createEnvironmentStore($client, Environment::Production, 'myapp');
 ```
+
+
+<p><br /></p>
 
 ## Store management
 
@@ -125,6 +143,9 @@ do {
     $continuationToken = $response->getContinuationToken();
 } while ($continuationToken !== null);
 ```
+
+
+<p><br /></p>
 
 ## Best practices
 

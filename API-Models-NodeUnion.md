@@ -17,13 +17,22 @@ Represents a union of multiple nodes in an authorization model tree. When OpenFG
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnion.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -31,9 +40,15 @@ Represents a union of multiple nodes in an authorization model tree. When OpenFG
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [NodeUnionInterface](Models-NodeUnionInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -41,7 +56,13 @@ Represents a union of multiple nodes in an authorization model tree. When OpenFG
 | --------------- | ----------- | ----------- |
 | `OPENAPI_MODEL` | `NodeUnion` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getNodes
 
@@ -54,9 +75,15 @@ Get the collection of nodes that participate in this union. Returns all the node
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnion.php#L55)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`int`, [`NodeInterface`](NodeInterface)&gt;` — The array of nodes in the union
+
+
+<br />
 
 ### jsonSerialize
 
@@ -69,9 +96,15 @@ Serialize the node union to its JSON representation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnion.php#L64)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -85,6 +118,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

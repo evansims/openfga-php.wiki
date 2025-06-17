@@ -10,13 +10,22 @@ Registry for managing schema definitions in the OpenFGA system. This interface p
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Schemas`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaRegistryInterface.php)
+
+
+<p><br /></p>
 
 ## Related Classes
 

@@ -1,10 +1,16 @@
 This guide takes you through building your first authorization. You'll install the SDK, connect to OpenFGA, and check your first permission.
 
+
+<p><br /></p>
+
 ## Prerequisites
 
 - PHP 8.3+ and Composer
 - An [OpenFGA](https:/-openfga.dev) server (local or remote)
 - [PSR-7](https://packagist.org/providers/psr-http-message-implementation), [PSR-17](https://packagist.org/providers/psr-http-factory-implementation) and [PSR-18](https://packagist.org/providers/psr-http-client-implementation) implementations
+
+
+<p><br /></p>
 
 ## Anatomy of Authorization
 
@@ -16,7 +22,13 @@ Authorization with OpenFGA boils down to three things:
 
 With those elements in place, you can then use [permission queries](..%2FEssentials%2FQueries) to have OpenFGA answer questions like "can Alice edit this document?"
 
+
+<p><br /></p>
+
 ## Quickstart
+
+
+<br />
 
 ### 1. Start OpenFGA
 
@@ -28,6 +40,9 @@ docker run -d -p 8080:8080 --name openfga openfga/openfga run
 
 Your server is now accessible at `http://localhost:8080`.
 
+
+<br />
+
 ### 2. Install the SDK
 
 Use Composer to add the SDK to your application:
@@ -38,7 +53,13 @@ composer require evansims/openfga-php
 
 In some cases you may need to [install additional dependencies](Installation) for the SDK.
 
+
+<br />
+
 ### 3. Integrate the SDK
+
+
+<br />
 
 #### 3.1. Create a Client
 
@@ -58,6 +79,9 @@ $client = new Client(
 
 In a production environment you'll want [authentication](Authentication) and [error handling](Results).
 
+
+<br />
+
 #### 3.2. Create a Store
 
 ```php
@@ -68,6 +92,9 @@ $storeId = store(
 
 echo "Created store: {$storeId}\n";
 ```
+
+
+<br />
 
 #### 3.3 Define a Model
 
@@ -90,6 +117,9 @@ $model = dsl(
 );
 ```
 
+
+<br />
+
 #### 3.4 Create a Model
 
 ```php
@@ -101,6 +131,9 @@ $modelId = model(
 
 echo "Created model: {$modelId}\n";
 ```
+
+
+<br />
 
 #### 3.5 Grant Permission
 
@@ -115,6 +148,9 @@ write(
 echo "Granted alice viewer permission on readme\n";
 ```
 
+
+<br />
+
 #### 3.6 Check Permission
 
 ```php
@@ -127,6 +163,9 @@ $canView = allowed(
 
 echo $canView ? "✅ Alice can view readme" : "❌ Access denied";
 ```
+
+
+<br />
 
 ### 4. **Run the Example**
 

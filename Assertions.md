@@ -1,5 +1,8 @@
 **Assertions can be thought of as unit tests for your permission system.** They let you define what should and shouldn't be allowed, then verify your authorization model works correctly before deploying it to production.
 
+
+<p><br /></p>
+
 ## Prerequisites
 
 Before working with assertions, ensure you have the following setup:
@@ -15,9 +18,15 @@ $storeId = 'your-store-id';
 $modelId = 'your-model-id';
 ```
 
+
+<p><br /></p>
+
 ## What are assertions
 
 Assertions are test cases that specify expected outcomes for permission checks. Each assertion says "user X should (or shouldn't) have permission Y on resource Z" and verifies this against your authorization model.
+
+
+<p><br /></p>
 
 ## Writing your first test
 
@@ -57,6 +66,9 @@ $client->writeAssertions(
 );
 ```
 
+
+<p><br /></p>
+
 ## Testing permission inheritance
 
 Complex authorization models often have inherited permissions. Test these relationships to ensure they work as expected:
@@ -87,6 +99,9 @@ $teamFolderAccess = new Assertions(
     ),
 );
 ```
+
+
+<p><br /></p>
 
 ## Testing edge cases
 
@@ -123,6 +138,9 @@ $edgeCases = new Assertions(
     ),
 );
 ```
+
+
+<p><br /></p>
 
 ## Managing test data
 
@@ -176,6 +194,9 @@ $client->writeAssertions(
 );
 ```
 
+
+<p><br /></p>
+
 ## Best practices
 
 **Start with critical paths**: test the most important permission checks first - admin access, user data privacy, billing permissions.
@@ -203,9 +224,15 @@ foreach ($response->getAssertions() as $assertion) {
 }
 ```
 
+
+<p><br /></p>
+
 ## CI/CD Integration
 
 Integrate assertion testing into your deployment pipeline to catch permission regressions before they reach production.
+
+
+<br />
 
 ### GitHub Actions Example
 
@@ -254,6 +281,9 @@ jobs:
         env:
           FGA_API_URL: http://localhost:8080
 ```
+
+
+<br />
 
 ### Test Runner Script
 
@@ -348,6 +378,9 @@ $success = $runner->runAllTests();
 exit($success ? 0 : 1);
 ```
 
+
+<br />
+
 ### Model Assertions File Example
 
 ```php
@@ -375,7 +408,13 @@ return [
 ];
 ```
 
+
+<br />
+
 ### Integration with Testing Frameworks
+
+
+<br />
 
 #### PHPUnit Integration
 
@@ -423,6 +462,9 @@ class AuthorizationModelTest extends TestCase
     }
 }
 ```
+
+
+<br />
 
 ### Docker Compose for Local Testing
 

@@ -17,18 +17,30 @@ Consistency levels for OpenFGA authorization queries. This enum defines the avai
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models\Enums`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-Consistency.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -38,6 +50,9 @@ Consistency levels for OpenFGA authorization queries. This enum defines the avai
 | `MINIMIZE_LATENCY`   | `MINIMIZE_LATENCY`   | Prioritize query performance over data consistency. This option allows for faster authorization checks by potentially using slightly stale data. Use when speed is more important than having the absolute latest data.                         |
 | `UNSPECIFIED`        | `UNSPECIFIED`        | Use the default consistency level determined by the OpenFGA server. This option delegates the consistency decision to the server&#039;s configuration, which may change based on deployment settings.                                           |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name                 | Value                | Description                                                                                                                                                                                                                                     |
@@ -46,7 +61,13 @@ Consistency levels for OpenFGA authorization queries. This enum defines the avai
 | `MINIMIZE_LATENCY`   | `MINIMIZE_LATENCY`   | Prioritize query performance over data consistency. This option allows for faster authorization checks by potentially using slightly stale data. Use when speed is more important than having the absolute latest data.                         |
 | `UNSPECIFIED`        | `UNSPECIFIED`        | Use the default consistency level determined by the OpenFGA server. This option delegates the consistency decision to the server&#039;s configuration, which may change based on deployment settings.                                           |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getDescription
 
@@ -59,9 +80,15 @@ Get a user-friendly description of this consistency level. Provides a descriptiv
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-Consistency.php#L55)
 
+
+<br />
+
 #### Returns
 
 `string` — A descriptive explanation of the consistency level
+
+
+<br />
 
 ### prioritizesConsistency
 
@@ -74,9 +101,15 @@ Check if this consistency level prioritizes data freshness. Useful for determini
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-Consistency.php#L72)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if consistency is prioritized over performance, false otherwise
+
+
+<br />
 
 ### prioritizesPerformance
 
@@ -88,6 +121,9 @@ public function prioritizesPerformance(): bool
 Check if this consistency level prioritizes query performance. Useful for determining if a query will potentially use stale data in exchange for better performance.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-Consistency.php#L88)
+
+
+<br />
 
 #### Returns
 

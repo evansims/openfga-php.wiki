@@ -18,13 +18,22 @@ Represents a stored relationship tuple in your authorization system. A Tuple is 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-Tuple.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -32,10 +41,16 @@ Represents a stored relationship tuple in your authorization system. A Tuple is 
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [TupleInterface](Models-TupleInterface) (interface)
 - [Tuples](Models/Collections-Tuples) (collection)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -43,7 +58,13 @@ Represents a stored relationship tuple in your authorization system. A Tuple is 
 | --------------- | ------- | ----------- |
 | `OPENAPI_MODEL` | `Tuple` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getKey
 
@@ -56,9 +77,15 @@ Get the tuple key that identifies the relationship. The tuple key contains the e
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Tuple.php#L60)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeyInterface`](TupleKeyInterface) — The tuple key defining this relationship with user, relation, object, and optional condition
+
+
+<br />
 
 ### getTimestamp
 
@@ -71,9 +98,15 @@ Get the timestamp when this tuple was created or last modified. Timestamps provi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Tuple.php#L69)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` — The creation or last modification timestamp in UTC timezone
+
+
+<br />
 
 ### jsonSerialize
 
@@ -86,9 +119,15 @@ Serialize the tuple for JSON encoding. This method prepares the tuple data for A
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Tuple.php#L78)
 
+
+<br />
+
 #### Returns
 
 `array` — Tuple data formatted for JSON encoding with API-compatible structure
+
+
+<br />
 
 ### schema
 
@@ -102,6 +141,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

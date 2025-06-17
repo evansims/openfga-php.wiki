@@ -17,18 +17,30 @@ Serialization error types for the OpenFGA SDK. Defines specific serialization an
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Exceptions`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-SerializationError.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -41,6 +53,9 @@ Serialization error types for the OpenFGA SDK. Defines specific serialization an
 | `Response`                            | `response`                               |             |
 | `UndefinedItemType`                   | `undefined_item_type`                    |             |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name                                  | Value                                    | Description |
@@ -52,7 +67,13 @@ Serialization error types for the OpenFGA SDK. Defines specific serialization an
 | `Response`                            | `response`                               |             |
 | `UndefinedItemType`                   | `undefined_item_type`                    |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### exception
 
@@ -70,6 +91,9 @@ Create a new SerializationException for this error type. Factory method that cre
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-SerializationError.php#L66)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                                                | Description                                                                     |
@@ -79,9 +103,15 @@ Create a new SerializationException for this error type. Factory method that cre
 | `$context`  | `array&lt;`string`, `mixed`&gt;`                                    |                                                                                 |
 | `$prev`     | `Throwable` &#124; `null`                                           | The previous throwable used for exception chaining, if any                      |
 
+
+<br />
+
 #### Returns
 
 [`SerializationException`](SerializationException) — The newly created SerializationException instance with comprehensive error context
+
+
+<br />
 
 ### isCollectionError
 
@@ -94,9 +124,15 @@ Check if this serialization error is related to collection operations. Useful fo
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-SerializationError.php#L86)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the error is collection-related, false otherwise
+
+
+<br />
 
 ### isTypeValidationError
 
@@ -108,6 +144,9 @@ public function isTypeValidationError(): bool
 Check if this serialization error indicates a data type validation failure. Useful for distinguishing between validation errors and structural errors during serialization processes.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-SerializationError.php#L106)
+
+
+<br />
 
 #### Returns
 

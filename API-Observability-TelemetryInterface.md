@@ -20,15 +20,27 @@ Interface for OpenTelemetry integration in the OpenFGA SDK. This interface provi
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Observability`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### endHttpRequest
 
@@ -45,6 +57,9 @@ End tracing for an HTTP request. Completes the HTTP request span, recording the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L41)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                                                                | Description                                         |
@@ -53,9 +68,15 @@ End tracing for an HTTP request. Completes the HTTP request span, recording the 
 | `$response`  | [`ResponseInterface`](Responses-ResponseInterface) &#124; `null` | The HTTP response received, if any                  |
 | `$exception` | `Throwable` &#124; `null`                                           | Optional exception that occurred during the request |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### endOperation
 
@@ -73,6 +94,9 @@ End tracing for an OpenFGA API operation. Completes the trace span started with 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L59)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type                             | Description                                           |
@@ -82,9 +106,15 @@ End tracing for an OpenFGA API operation. Completes the trace span started with 
 | `$exception`  | `Throwable` &#124; `null`        | Optional exception that occurred during the operation |
 | `$attributes` | `array&lt;`string`, `mixed`&gt;` |                                                       |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### recordAuthenticationEvent
 
@@ -102,6 +132,9 @@ Record authentication events. Records metrics and traces related to authenticati
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L78)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type                             | Description                                                                                                    |
@@ -111,9 +144,15 @@ Record authentication events. Records metrics and traces related to authenticati
 | `$duration`   | `float`                          | The duration of the authentication operation in seconds                                                        |
 | `$attributes` | `array&lt;`string`, `mixed`&gt;` |                                                                                                                |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### recordCircuitBreakerState
 
@@ -131,6 +170,9 @@ Record circuit breaker state changes. Records metrics about circuit breaker stat
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L97)
 
+
+<br />
+
 #### Parameters
 
 | Name           | Type     | Description                                                                                 |
@@ -140,9 +182,15 @@ Record circuit breaker state changes. Records metrics about circuit breaker stat
 | `$failures`    | `int`    | The current failure count                                                                   |
 | `$failureRate` | `float`  | The current failure rate (0.0 to 1.0)                                                       |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### recordOperationMetrics
 
@@ -161,6 +209,9 @@ Record performance metrics for OpenFGA operations. Records timing and throughput
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L117)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type                                                                                                 | Description                       |
@@ -171,9 +222,15 @@ Record performance metrics for OpenFGA operations. Records timing and throughput
 | `$model`      | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model used      |
 | `$attributes` | `array&lt;`string`, `mixed`&gt;`                                                                     |                                   |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### recordRetryAttempt
 
@@ -192,6 +249,9 @@ Record retry attempt metrics. Records metrics about retry attempts, including th
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L138)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                      | Description                                                                               |
@@ -202,9 +262,15 @@ Record retry attempt metrics. Records metrics about retry attempts, including th
 | `$outcome`   | `string`                  | The outcome of this attempt (&#039;success&#039;, &#039;failure&#039;, &#039;retry&#039;) |
 | `$exception` | `Throwable` &#124; `null` | Optional exception from this attempt                                                      |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### recordSpan
 
@@ -217,6 +283,9 @@ Record a telemetry span with attributes. Records a complete telemetry span for e
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L156)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type                             | Description   |
@@ -224,9 +293,15 @@ Record a telemetry span with attributes. Records a complete telemetry span for e
 | `$name`       | `string`                         | The span name |
 | `$attributes` | `array&lt;`string`, `mixed`&gt;` |               |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### startHttpRequest
 
@@ -239,15 +314,24 @@ Start tracing an HTTP request. Creates a new trace span for an outgoing HTTP req
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L168)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type                                               | Description                 |
 | ---------- | -------------------------------------------------- | --------------------------- |
 | `$request` | [`RequestInterface`](Requests-RequestInterface) | The HTTP request being sent |
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null` — A span identifier or context that can be passed to endHttpRequest()
+
+
+<br />
 
 ### startOperation
 
@@ -265,6 +349,9 @@ Start tracing an OpenFGA API operation. Creates a new trace span for a high-leve
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L183)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type                                                                                                 | Description                                                                                              |
@@ -273,6 +360,9 @@ Start tracing an OpenFGA API operation. Creates a new trace span for a high-leve
 | `$store`      | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                         | The store being operated on                                                                              |
 | `$model`      | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model being used                                                                       |
 | `$attributes` | `array&lt;`string`, `mixed`&gt;`                                                                     |                                                                                                          |
+
+
+<br />
 
 #### Returns
 

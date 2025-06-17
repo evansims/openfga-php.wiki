@@ -37,21 +37,36 @@ OpenFGA Client implementation for relationship-based access control operations. 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src-Client.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ClientInterface`](ClientInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ClientInterface](ClientInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -59,7 +74,13 @@ OpenFGA Client implementation for relationship-based access control operations. 
 | --------- | ------- | ----------------------------------- |
 | `VERSION` | `1.4.0` | The version of the OpenFGA PHP SDK. |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### batchCheck
 
@@ -110,6 +131,9 @@ if ($result->success()) {
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L123)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type                                                                                   | Description                    |
@@ -118,9 +142,15 @@ if ($result->success()) {
 | `$model`  | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The authorization model to use |
 | `$checks` | [`BatchCheckItemsInterface`](Models/Collections-BatchCheckItemsInterface)           | The batch check items          |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — The batch check results
+
+
+<br />
 
 ### check
 
@@ -175,6 +205,9 @@ $result = $client->check(
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L145)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                                                   | Description                                 |
@@ -187,9 +220,15 @@ $result = $client->check(
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains CheckResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### createAuthorizationModel
 
@@ -237,6 +276,9 @@ if ($result->success()) {
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L175)
 
+
+<br />
+
 #### Parameters
 
 | Name               | Type                                                                             | Description                              |
@@ -246,9 +288,15 @@ if ($result->success()) {
 | `$conditions`      | [`ConditionsInterface`](Models/Collections-ConditionsInterface) &#124; `null` | The conditions for the model             |
 | `$schemaVersion`   | [`SchemaVersion`](Models/Enums-SchemaVersion)                                 | The schema version to use (default: 1.1) |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains CreateAuthorizationModelResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### createStore
 
@@ -261,15 +309,24 @@ Creates a new store with the given name. Stores provide data isolation for diffe
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L198)
 
+
+<br />
+
 #### Parameters
 
 | Name    | Type     | Description                |
 | ------- | -------- | -------------------------- |
 | `$name` | `string` | The name for the new store |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains CreateStoreResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### deleteStore
 
@@ -284,15 +341,24 @@ Deletes a store.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L216)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                         | Description         |
 | -------- | ------------------------------------------------------------ | ------------------- |
 | `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to delete |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains DeleteStoreResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### dsl
 
@@ -334,15 +400,24 @@ if ($result->success()) {
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L235)
 
+
+<br />
+
 #### Parameters
 
 | Name   | Type     | Description             |
 | ------ | -------- | ----------------------- |
 | `$dsl` | `string` | The DSL string to parse |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains AuthorizationModelInterface, Failure contains Throwable
+
+
+<br />
 
 ### expand
 
@@ -361,6 +436,9 @@ Expands a relationship tuple to show all users that have the relationship.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L275)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                                                                               | Description                                 |
@@ -371,9 +449,15 @@ Expands a relationship tuple to show all users that have the relationship.
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                                         | Override the default consistency level      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ExpandResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### getAuthorizationModel
 
@@ -389,6 +473,9 @@ Retrieves an authorization model by ID.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L301)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                                                   | Description                    |
@@ -396,9 +483,15 @@ Retrieves an authorization model by ID.
 | `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store containing the model |
 | `$model` | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model to retrieve          |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains GetAuthorizationModelResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### getLanguage
 
@@ -411,9 +504,15 @@ Get the configured language for i18n translations.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L320)
 
+
+<br />
+
 #### Returns
 
 `string` — The configured language code
+
+
+<br />
 
 ### getLanguageEnum
 
@@ -426,9 +525,15 @@ Get the configured language enum for type-safe access. Returns the Language enum
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L333)
 
+
+<br />
+
 #### Returns
 
 [`Language`](Language) — The configured language enum
+
+
+<br />
 
 ### getLastRequest
 
@@ -441,9 +546,15 @@ Retrieves the last HTTP request made by the client.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L344)
 
+
+<br />
+
 #### Returns
 
 `Psr\Http\Message\RequestInterface` &#124; `null`
+
+
+<br />
 
 ### getLastResponse
 
@@ -456,9 +567,15 @@ Retrieves the last HTTP response received by the client.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L357)
 
+
+<br />
+
 #### Returns
 
 `Psr\Http\Message\ResponseInterface` &#124; `null`
+
+
+<br />
 
 ### getStore
 
@@ -473,15 +590,24 @@ Retrieves store details by ID.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L370)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                         | Description           |
 | -------- | ------------------------------------------------------------ | --------------------- |
 | `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to retrieve |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains GetStoreResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### listAuthorizationModels
 
@@ -498,6 +624,9 @@ Lists authorization models in a store with pagination.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L389)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                                                         | Description                                           |
@@ -506,9 +635,15 @@ Lists authorization models in a store with pagination.
 | `$continuationToken` | `string` &#124; `null`                                       | Token for pagination                                  |
 | `$pageSize`          | `int` &#124; `null`                                          | Maximum number of models to return (must be positive) |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListAuthorizationModelsResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### listObjects
 
@@ -571,6 +706,9 @@ $result = $client->listObjects(
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L414)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                                                   | Description                                 |
@@ -584,9 +722,15 @@ $result = $client->listObjects(
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListObjectsResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### listStores
 
@@ -602,6 +746,9 @@ Lists all stores with pagination.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L446)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                   | Description                        |
@@ -609,9 +756,15 @@ Lists all stores with pagination.
 | `$continuationToken` | `string` &#124; `null` | Token for pagination               |
 | `$pageSize`          | `int` &#124; `null`    | Maximum number of stores to return |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListStoresResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### listTupleChanges
 
@@ -630,6 +783,9 @@ Lists changes to relationship tuples in a store.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L467)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                                                         | Description                                            |
@@ -640,9 +796,15 @@ Lists changes to relationship tuples in a store.
 | `$type`              | `string` &#124; `null`                                       | Filter changes by type                                 |
 | `$startTime`         | `DateTimeImmutable` &#124; `null`                            | Only include changes at or after this time (inclusive) |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListTupleChangesResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### listUsers
 
@@ -708,6 +870,9 @@ $result = $client->listUsers(
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L493)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                                                   | Description                                 |
@@ -721,9 +886,15 @@ $result = $client->listUsers(
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListUsersResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### readAssertions
 
@@ -739,6 +910,9 @@ Retrieves assertions for an authorization model.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L525)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                                                   | Description                     |
@@ -746,9 +920,15 @@ Retrieves assertions for an authorization model.
 | `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store containing the model  |
 | `$model` | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model to get assertions for |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ReadAssertionsResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### readTuples
 
@@ -767,6 +947,9 @@ Reads relationship tuples from a store with optional filtering and pagination.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L545)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                                                             | Description                                    |
@@ -777,9 +960,15 @@ Reads relationship tuples from a store with optional filtering and pagination.
 | `$pageSize`          | `int` &#124; `null`                                              | Maximum number of tuples to return             |
 | `$consistency`       | [`Consistency`](Models/Enums-Consistency) &#124; `null`       | Override the default consistency level         |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ReadTuplesResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### streamedListObjects
 
@@ -801,6 +990,9 @@ Streams objects that a user has a specific relationship with. Returns all object
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L571)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                                                   | Description                                 |
@@ -814,9 +1006,15 @@ Streams objects that a user has a specific relationship with. Returns all object
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                             | Override the default consistency level      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains Generator&lt;StreamedListObjectsResponseInterface&gt;, Failure contains Throwable
+
+
+<br />
 
 ### writeAssertions
 
@@ -833,6 +1031,9 @@ Creates or updates assertions for an authorization model.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L603)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type                                                                                   | Description                        |
@@ -841,9 +1042,15 @@ Creates or updates assertions for an authorization model.
 | `$model`      | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model to update assertions for |
 | `$assertions` | [`AssertionsInterface`](Models/Collections-AssertionsInterface)                     | The assertions to upsert           |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains WriteAssertionsResponseInterface, Failure contains Throwable
+
+
+<br />
 
 ### writeTuples
 
@@ -941,6 +1148,9 @@ $client->writeTuples(
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L625)
 
+
+<br />
+
 #### Parameters
 
 | Name                   | Type                                                                                   | Description                                                      |
@@ -955,6 +1165,9 @@ $client->writeTuples(
 | `$maxRetries`          | `int`                                                                                  | Maximum retry attempts (non-transactional only, default: 0)      |
 | `$retryDelaySeconds`   | `float`                                                                                | Retry delay in seconds (non-transactional only, default: 1.0)    |
 | `$stopOnFirstError`    | `bool`                                                                                 | Stop on first error (non-transactional only, default: false)     |
+
+
+<br />
 
 #### Returns
 

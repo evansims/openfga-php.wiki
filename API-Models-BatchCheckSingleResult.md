@@ -19,13 +19,22 @@ Represents the result of a single check within a batch check response. Each resu
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResult.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -33,9 +42,15 @@ Represents the result of a single check within a batch check response. Each resu
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [BatchCheckSingleResultInterface](Models-BatchCheckSingleResultInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -43,7 +58,13 @@ Represents the result of a single check within a batch check response. Each resu
 | --------------- | ------------------------ | ----------- |
 | `OPENAPI_MODEL` | `BatchCheckSingleResult` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getAllowed
 
@@ -56,9 +77,15 @@ Get whether this check was allowed. Returns true if the user has the specified r
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResult.php#L91)
 
+
+<br />
+
 #### Returns
 
 `bool` &#124; `null`
+
+
+<br />
 
 ### getError
 
@@ -71,9 +98,15 @@ Get any error that occurred during this check. Returns error information if the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResult.php#L100)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null`
+
+
+<br />
 
 ### jsonSerialize
 
@@ -84,9 +117,15 @@ public function jsonSerialize(): array<string, mixed>
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResult.php#L111)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, `mixed`&gt;`
+
+
+<br />
 
 ### schema
 
@@ -101,9 +140,15 @@ Get the schema definition for this model. This method returns the schema that de
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
 
+
+<br />
+
 #### Returns
 
 `SchemaInterface` — The schema definition containing validation rules and property specifications for this model
+
+
+<br />
 
 ### toArray
 
@@ -113,6 +158,9 @@ public function toArray(): array<string, mixed>
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResult.php#L124)
+
+
+<br />
 
 #### Returns
 

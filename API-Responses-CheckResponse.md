@@ -17,25 +17,43 @@ Response containing the result of an authorization check. This response indicate
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponse.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`CheckResponseInterface`](CheckResponseInterface)
 - [`ResponseInterface`](ResponseInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [CheckResponseInterface](Responses-CheckResponseInterface) (interface)
 - [CheckRequest](Requests-CheckRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -54,6 +72,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                               |
@@ -62,9 +83,15 @@ Create a response instance from an HTTP response. This method transforms a raw H
 | `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
 
+
+<br />
+
 #### Returns
 
 `static` — The parsed and validated response instance containing the API response data
+
+
+<br />
 
 ### getAllowed
 
@@ -77,9 +104,15 @@ Get whether the permission check was allowed. This is the primary result of the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponse.php#L88)
 
+
+<br />
+
 #### Returns
 
 `bool` &#124; `null` — True if permission is granted, false if denied, or null if the result is indeterminate
+
+
+<br />
 
 ### getResolution
 
@@ -92,9 +125,15 @@ Get the resolution details for the permission decision. This provides additional
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponse.php#L97)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The resolution details explaining the permission decision, or null if not provided
+
+
+<br />
 
 ### schema
 
@@ -108,6 +147,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this response. This method returns the schema that defines the structure and validation rules for check response data, ensuring consistent parsing and validation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponseInterface.php#L32)
+
+
+<br />
 
 #### Returns
 

@@ -16,19 +16,34 @@ HTTP implementation of the store repository. This repository provides a domain-f
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Repositories`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Repositories-HttpStoreRepository.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`StoreRepositoryInterface`](StoreRepositoryInterface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### create
 
@@ -41,15 +56,24 @@ Create a new store with the specified name. Creates a new OpenFGA store which se
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-HttpStoreRepository.php#L66)
 
+
+<br />
+
 #### Parameters
 
 | Name    | Type     | Description                |
 | ------- | -------- | -------------------------- |
 | `$name` | `string` | The name for the new store |
 
+
+<br />
+
 #### Returns
 
 [`ResultInterface`](Results-ResultInterface) — Success containing the created Store, or Failure with error details
+
+
+<br />
 
 ### delete
 
@@ -62,15 +86,24 @@ Delete an existing store by ID. Permanently removes a store and all its associat
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-HttpStoreRepository.php#L109)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type     | Description                   |
 | ---------- | -------- | ----------------------------- |
 | `$storeId` | `string` | The ID of the store to delete |
 
+
+<br />
+
 #### Returns
 
 [`ResultInterface`](Results-ResultInterface) — Success with null value, or Failure with error details
+
+
+<br />
 
 ### get
 
@@ -83,15 +116,24 @@ Get a store by ID. Retrieves the details of an existing store including its name
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-HttpStoreRepository.php#L139)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type     | Description                     |
 | ---------- | -------- | ------------------------------- |
 | `$storeId` | `string` | The ID of the store to retrieve |
 
+
+<br />
+
 #### Returns
 
 [`ResultInterface`](Results-ResultInterface) — Success containing the Store, or Failure with error details
+
+
+<br />
 
 ### list
 
@@ -104,12 +146,18 @@ List available stores with optional pagination. Retrieves a paginated list of al
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-HttpStoreRepository.php#L169)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                   | Description                                   |
 | -------------------- | ---------------------- | --------------------------------------------- |
 | `$continuationToken` | `string` &#124; `null` | Token from previous response to get next page |
 | `$pageSize`          | `int` &#124; `null`    | Maximum number of stores to return (1-100)    |
+
+
+<br />
 
 #### Returns
 

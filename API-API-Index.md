@@ -1,7 +1,13 @@
 
+
+<p><br /></p>
+
 ## Complete API Reference
 
 This documentation provides a complete reference for all classes, interfaces, and enumerations in the OpenFGA PHP SDK.
+
+
+<br />
 
 ### Quick Navigation
 
@@ -9,18 +15,30 @@ This documentation provides a complete reference for all classes, interfaces, an
 * **[Core Concepts](../docs-README)** - Understanding OpenFGA and the SDK
 * **[Examples](../examples-README)** - Code examples and tutorials
 
+
+<p><br /></p>
+
 ## API Components by Category
+
+
+<br />
 
 ### Core Client
 
 * [`Client`](.-Client) - Main client implementation for all OpenFGA operations
 * [`ClientInterface`](.-ClientInterface) - Interface definition for the client
 
+
+<br />
+
 ### Authentication & Security
 
 * **[Authentication](./Authentication-README)** - OAuth 2.0 and API key authentication
   * [`OAuth2ClientCredentials`](./Authentication-OAuth2ClientCredentials) - OAuth 2.0 client credentials flow
   * [`PresharedKeyAuth`](./Authentication-PresharedKeyAuth) - Pre-shared key authentication
+
+
+<br />
 
 ### Domain Models
 
@@ -31,10 +49,16 @@ This documentation provides a complete reference for all classes, interfaces, an
   * **[Collections](./Models/Collections-README)** - Type-safe collections
   * **[Enums](./Models/Enums-README)** - Enumeration types
 
+
+<br />
+
 ### API Operations
 
 * **[Requests](./Requests-README)** - Request objects for API operations
 * **[Responses](./Responses-README)** - Response objects from API calls
+
+
+<br />
 
 ### Error Handling
 
@@ -42,6 +66,9 @@ This documentation provides a complete reference for all classes, interfaces, an
   * [`Success`](./Results-Success) - Successful operation result
   * [`Failure`](./Results-Failure) - Failed operation result
 * **[Exceptions](./Exceptions-README)** - Exception hierarchy for error cases
+
+
+<br />
 
 ### Infrastructure
 
@@ -51,6 +78,9 @@ This documentation provides a complete reference for all classes, interfaces, an
 * **[Observability](./Observability-README)** - Telemetry and monitoring
 * **[Events](./Events-README)** - Event system for cross-cutting concerns
 
+
+<br />
+
 ### Advanced Features
 
 * **[Language](./Language-README)** - DSL parser for human-readable models
@@ -59,11 +89,20 @@ This documentation provides a complete reference for all classes, interfaces, an
   * [`Messages`](.-Messages) - All translatable messages in the SDK
 * **[Integration](./Integration-README)** - Framework integration helpers
 
+
+<br />
+
 ### Validation & Schemas
 
 * **[Schemas](./Schemas-README)** - JSON schema validation system
 
+
+<p><br /></p>
+
 ## Component Index
+
+
+<br />
 
 ### All Interfaces
 
@@ -208,6 +247,9 @@ This documentation provides a complete reference for all classes, interfaces, an
 | [`WriteAssertionsResponseInterface`](./Responses-WriteAssertionsResponseInterface)                   | `Responses`          | Interface for assertions writing response objects. This interface defines the contract for responses returned when wr...           |
 | [`WriteTuplesRequestInterface`](./Requests-WriteTuplesRequestInterface)                              | `Requests`           | Interface for writing relationship tuples to an OpenFGA store. This interface defines the contract for requests that ...           |
 | [`WriteTuplesResponseInterface`](./Responses-WriteTuplesResponseInterface)                           | `Responses`          | Interface for tuple writing response objects. This interface defines the contract for responses returned when writing...           |
+
+
+<br />
 
 ### All Classes
 
@@ -362,6 +404,9 @@ This documentation provides a complete reference for all classes, interfaces, an
 | [`WriteTuplesRequest`](./Requests-WriteTuplesRequest)                               | `Requests`           | Request for writing and deleting relationship tuples in OpenFGA. This request enables batch creation and deletion of ...                |
 | [`WriteTuplesResponse`](./Responses-WriteTuplesResponse)                            | `Responses`          | Response for tuple writing operations supporting both transactional and non-transactional modes. This response handle...                |
 | [`YamlParser`](./Translation-YamlParser)                                            | `Translation`        | Simple YAML parser for translation files. This lightweight YAML parser handles the specific structure used by OpenFGA...                |
+
+
+<br />
 
 ### All Enumerations
 

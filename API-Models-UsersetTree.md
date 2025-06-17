@@ -17,13 +17,22 @@ Represents the evaluation tree for determining user access. When OpenFGA evaluat
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTree.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -31,9 +40,15 @@ Represents the evaluation tree for determining user access. When OpenFGA evaluat
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UsersetTreeInterface](Models-UsersetTreeInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -41,7 +56,13 @@ Represents the evaluation tree for determining user access. When OpenFGA evaluat
 | --------------- | ------------- | ----------- |
 | `OPENAPI_MODEL` | `UsersetTree` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getRoot
 
@@ -54,9 +75,15 @@ Get the root node of the userset tree structure. This returns the top-level node
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTree.php#L53)
 
+
+<br />
+
 #### Returns
 
 [`NodeInterface`](NodeInterface) — The root node of the userset tree
+
+
+<br />
 
 ### jsonSerialize
 
@@ -67,9 +94,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTree.php#L62)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -83,6 +116,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

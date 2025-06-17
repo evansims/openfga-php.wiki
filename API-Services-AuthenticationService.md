@@ -15,23 +15,41 @@ Service implementation for managing authentication in OpenFGA operations. This s
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Services`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthenticationService.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`AuthenticationServiceInterface`](AuthenticationServiceInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [AuthenticationServiceInterface](Services-AuthenticationServiceInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getAuthorizationHeader
 
@@ -47,6 +65,9 @@ Get the authorization header for API requests. Retrieves the current authorizati
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthenticationService.php#L48)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                         |
@@ -54,9 +75,15 @@ Get the authorization header for API requests. Retrieves the current authorizati
 | `$streamFactory` | `StreamFactoryInterface` | Stream factory for building authentication requests |
 | `$requestSender` | `callable` &#124; `null` |                                                     |
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The authorization header value, or null if no authentication configured
+
+
+<br />
 
 ### sendAuthenticationRequest
 
@@ -72,12 +99,18 @@ Send an authentication request using a pre-built RequestContext. Handles the com
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthenticationService.php#L137)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                                          | Description                        |
 | ---------------- | --------------------------------------------- | ---------------------------------- |
 | `$context`       | [`RequestContext`](Network-RequestContext) | The authentication request context |
 | `$requestSender` | `callable`                                    |                                    |
+
+
+<br />
 
 #### Returns
 

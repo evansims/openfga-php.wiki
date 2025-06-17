@@ -14,25 +14,43 @@ Response confirming successful deletion of a store. This response is returned wh
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-DeleteStoreResponse.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`DeleteStoreResponseInterface`](DeleteStoreResponseInterface)
 - [`ResponseInterface`](ResponseInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [DeleteStoreResponseInterface](Responses-DeleteStoreResponseInterface) (interface)
 - [DeleteStoreRequest](Requests-DeleteStoreRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -51,6 +69,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                               |
@@ -58,6 +79,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 | `$response`  | `HttpResponseInterface`    | The raw HTTP response from the OpenFGA API                |
 | `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
+
+
+<br />
 
 #### Returns
 

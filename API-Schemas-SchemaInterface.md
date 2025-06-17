@@ -15,19 +15,34 @@ Base interface for schema definitions in the OpenFGA system. This interface defi
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Schemas`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [Schema](Schemas-Schema) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getClassName
 
@@ -40,9 +55,15 @@ Get the fully qualified class name this schema defines. This method returns the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaInterface.php#L38)
 
+
+<br />
+
 #### Returns
 
 `string` — The fully qualified class name for the model this schema defines
+
+
+<br />
 
 ### getProperties
 
@@ -55,9 +76,15 @@ Get all properties defined in this schema. This method returns a comprehensive c
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaInterface.php#L49)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, [`SchemaProperty`](SchemaProperty)&gt;` — An associative array of property names to their schema property definitions
+
+
+<br />
 
 ### getProperty
 
@@ -70,11 +97,17 @@ Get a specific property definition by name. This method retrieves the schema def
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaInterface.php#L60)
 
+
+<br />
+
 #### Parameters
 
 | Name    | Type     | Description                          |
 | ------- | -------- | ------------------------------------ |
 | `$name` | `string` | The name of the property to retrieve |
+
+
+<br />
 
 #### Returns
 

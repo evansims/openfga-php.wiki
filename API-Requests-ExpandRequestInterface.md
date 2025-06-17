@@ -19,24 +19,42 @@ Interface for expanding relationship graphs in OpenFGA. This interface defines t
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-ExpandRequestInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RequestInterface`](RequestInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ExpandResponseInterface](Responses-ExpandResponseInterface) (response)
 - [ExpandRequest](Requests-ExpandRequest) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getConsistency
 
@@ -49,9 +67,15 @@ Get the read consistency level for the expand operation. Determines the consiste
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ExpandRequestInterface.php#L46)
 
+
+<br />
+
 #### Returns
 
 [`Consistency`](Models/Enums-Consistency) &#124; `null` — The consistency level for the operation, or null to use the default consistency setting
+
+
+<br />
 
 ### getContextualTuples
 
@@ -64,9 +88,15 @@ Get additional tuples to consider during the expansion. Returns a collection of 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ExpandRequestInterface.php#L58)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — Additional relationship tuples for evaluation, or null if none provided
+
+
+<br />
 
 ### getModel
 
@@ -79,9 +109,15 @@ Get the authorization model ID to use for the expansion. Specifies which version
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ExpandRequestInterface.php#L70)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The authorization model ID for evaluation, or null to use the latest model version
+
+
+<br />
 
 ### getRequest
 
@@ -94,15 +130,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 `RequestContext` — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStore
 
@@ -115,9 +160,15 @@ Get the store ID containing the authorization data. Identifies which OpenFGA sto
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ExpandRequestInterface.php#L81)
 
+
+<br />
+
 #### Returns
 
 `string` — The store ID containing the authorization data
+
+
+<br />
 
 ### getTupleKey
 
@@ -129,6 +180,9 @@ public function getTupleKey(): TupleKeyInterface
 Get the relationship tuple to expand. Specifies the starting point for the relationship expansion. This defines the object and relation for which the authorization graph should be expanded. The expansion will show all users and user sets that have the specified relation to the specified object.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ExpandRequestInterface.php#L93)
+
+
+<br />
 
 #### Returns
 

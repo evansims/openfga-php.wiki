@@ -34,13 +34,22 @@
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models\Collections`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-ConditionParameters.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -52,11 +61,20 @@
 - `ArrayAccess`
 - [`ConditionParametersInterface`](ConditionParametersInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ConditionParametersInterface](../Models/Collections-ConditionParametersInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### add
 
@@ -69,15 +87,24 @@ Add an item to the end of the collection. This method appends a new model object
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L142)
 
+
+<br />
+
 #### Parameters
 
 | Name    | Type  | Description                                       |
 | ------- | ----- | ------------------------------------------------- |
 | `$item` | mixed | The OpenFGA model object to add to the collection |
 
+
+<br />
+
 #### Returns
 
 `static`
+
+
+<br />
 
 ### clear
 
@@ -90,9 +117,15 @@ Remove all items from the collection. This method empties the collection, resett
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L157)
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### count
 
@@ -103,9 +136,15 @@ public function count(): int<0, max>
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L169)
 
+
+<br />
+
 #### Returns
 
 `int&lt;`0`, `max`&gt;`
+
+
+<br />
 
 ### current
 
@@ -116,9 +155,15 @@ public function current(): OpenFGA\Models\ModelInterface
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L182)
 
+
+<br />
+
 #### Returns
 
 [`ModelInterface`](../Models-ModelInterface)
+
+
+<br />
 
 ### every
 
@@ -131,15 +176,24 @@ Check if all items in the collection match the given condition. This method test
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L193)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type       | Description |
 | ----------- | ---------- | ----------- |
 | `$callback` | `callable` |             |
 
+
+<br />
+
 #### Returns
 
 `bool` — True if all items match the condition, false otherwise
+
+
+<br />
 
 ### filter
 
@@ -152,15 +206,24 @@ Create a new collection containing only items that match the condition. This met
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L214)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type       | Description |
 | ----------- | ---------- | ----------- |
 | `$callback` | `callable` |             |
 
+
+<br />
+
 #### Returns
 
 `static` — A new collection containing only the matching items
+
+
+<br />
 
 ### first
 
@@ -173,11 +236,17 @@ Get the first item in the collection, optionally matching a condition. When call
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L232)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                     | Description |
 | ----------- | ------------------------ | ----------- |
 | `$callback` | `callable` &#124; `null` |             |
+
+
+<br />
 
 ### get
 
@@ -190,11 +259,17 @@ Get an item by its position in the collection. This method retrieves the item at
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L251)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type  | Description                                |
 | --------- | ----- | ------------------------------------------ |
 | `$offset` | `int` | The index position of the item to retrieve |
+
+
+<br />
 
 ### isEmpty
 
@@ -207,9 +282,15 @@ Check if the collection contains no items. This method provides a convenient way
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L260)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the collection is empty, false otherwise
+
+
+<br />
 
 ### jsonSerialize
 
@@ -220,9 +301,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L269)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### key
 
@@ -235,9 +322,15 @@ Get the current iterator key. This method returns the current position in the co
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L285)
 
+
+<br />
+
 #### Returns
 
 `int` — The current iterator position
+
+
+<br />
 
 ### next
 
@@ -250,9 +343,15 @@ Move the iterator to the next position. This method advances the internal iterat
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L300)
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### offsetExists
 
@@ -265,15 +364,24 @@ Check if an offset exists in the collection. This method determines whether the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L309)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type    | Description                       |
 | --------- | ------- | --------------------------------- |
 | `$offset` | `mixed` | The offset to check for existence |
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the offset exists, false otherwise
+
+
+<br />
 
 ### offsetGet
 
@@ -284,15 +392,24 @@ public function offsetGet(mixed $offset): ?OpenFGA\Models\ModelInterface
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L322)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type    | Description |
 | --------- | ------- | ----------- |
 | `$offset` | `mixed` |             |
 
+
+<br />
+
 #### Returns
 
 [`ModelInterface`](../Models-ModelInterface) &#124; `null`
+
+
+<br />
 
 ### offsetSet
 
@@ -303,6 +420,9 @@ public function offsetSet(mixed $offset, mixed $value): void
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L339)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type    | Description |
@@ -310,9 +430,15 @@ public function offsetSet(mixed $offset, mixed $value): void
 | `$offset` | `mixed` |             |
 | `$value`  | `mixed` |             |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### offsetUnset
 
@@ -323,15 +449,24 @@ public function offsetUnset(mixed $offset): void
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L356)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type    | Description |
 | --------- | ------- | ----------- |
 | `$offset` | `mixed` |             |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### reduce
 
@@ -344,6 +479,9 @@ Reduce the collection to a single value using a callback function. This method i
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L373)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type       | Description                              |
@@ -351,9 +489,15 @@ Reduce the collection to a single value using a callback function. This method i
 | `$initial`  | `mixed`    | The initial value to start the reduction |
 | `$callback` | `callable` |                                          |
 
+
+<br />
+
 #### Returns
 
 `mixed` — The final accumulated value
+
+
+<br />
 
 ### rewind
 
@@ -366,9 +510,15 @@ Reset the iterator to the beginning of the collection. This method moves the int
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L388)
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### schema
 
@@ -383,9 +533,15 @@ Get the schema definition for this collection type. Returns the schema that defi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L74)
 
+
+<br />
+
 #### Returns
 
 `CollectionSchemaInterface` — The schema definition containing validation rules and type constraints for this collection
+
+
+<br />
 
 ### some
 
@@ -398,15 +554,24 @@ Check if at least one item in the collection matches the given condition. This m
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L397)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type       | Description |
 | ----------- | ---------- | ----------- |
 | `$callback` | `callable` |             |
 
+
+<br />
+
 #### Returns
 
 `bool` — True if any item matches the condition, false otherwise
+
+
+<br />
 
 ### toArray
 
@@ -419,9 +584,15 @@ Convert the collection to a standard PHP array. This method creates a native PHP
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L412)
 
+
+<br />
+
 #### Returns
 
 `array` — A standard PHP array containing all collection items
+
+
+<br />
 
 ### valid
 
@@ -434,9 +605,15 @@ Check if the current iterator position is valid. This method determines whether 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L421)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the current position is valid, false otherwise
+
+
+<br />
 
 ### withItems
 
@@ -449,11 +626,17 @@ Create a new collection with the specified items. This method creates a fresh co
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollection.php#L436)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type  | Description |
 | -------- | ----- | ----------- |
 | `$items` | mixed |             |
+
+
+<br />
 
 #### Returns
 

@@ -18,23 +18,41 @@ Circuit breaker implementation for preventing cascade failures in distributed sy
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-CircuitBreaker.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`CircuitBreakerInterface`](CircuitBreakerInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [CircuitBreakerInterface](Network-CircuitBreakerInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getFailureCount
 
@@ -47,15 +65,24 @@ Get the current failure count for an endpoint. Returns the number of consecutive
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-CircuitBreaker.php#L54)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type     | Description                             |
 | ----------- | -------- | --------------------------------------- |
 | `$endpoint` | `string` | The endpoint URL or identifier to check |
 
+
+<br />
+
 #### Returns
 
 `int` — The current failure count (0 if no failures recorded)
+
+
+<br />
 
 ### isOpen
 
@@ -68,15 +95,24 @@ Check if the circuit is currently open for an endpoint. Returns true if the circ
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-CircuitBreaker.php#L65)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type     | Description                             |
 | ----------- | -------- | --------------------------------------- |
 | `$endpoint` | `string` | The endpoint URL or identifier to check |
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the circuit is open (blocking requests), false otherwise
+
+
+<br />
 
 ### recordFailure
 
@@ -89,15 +125,24 @@ Record a failure for the specified endpoint. Increments the failure count for th
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-CircuitBreaker.php#L74)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type     | Description                                |
 | ----------- | -------- | ------------------------------------------ |
 | `$endpoint` | `string` | The endpoint URL or identifier that failed |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### recordSuccess
 
@@ -110,15 +155,24 @@ Record a successful request for the specified endpoint. Resets the failure state
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-CircuitBreaker.php#L85)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type     | Description                                   |
 | ----------- | -------- | --------------------------------------------- |
 | `$endpoint` | `string` | The endpoint URL or identifier that succeeded |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### shouldRetry
 
@@ -131,11 +185,17 @@ Check if the circuit breaker should allow a request to the specified endpoint. E
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-CircuitBreaker.php#L95)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type     | Description                             |
 | ----------- | -------- | --------------------------------------- |
 | `$endpoint` | `string` | The endpoint URL or identifier to check |
+
+
+<br />
 
 #### Returns
 

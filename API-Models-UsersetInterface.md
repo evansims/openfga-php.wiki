@@ -20,24 +20,42 @@ Defines the contract for userset specifications in authorization models. A users
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [Userset](Models-Userset) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getComputedUserset
 
@@ -50,9 +68,15 @@ Get the computed userset specification for this userset. A computed userset defi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L32)
 
+
+<br />
+
 #### Returns
 
 [`ObjectRelationInterface`](ObjectRelationInterface) &#124; `null` — The computed userset specification, or null if not used
+
+
+<br />
 
 ### getDifference
 
@@ -65,9 +89,15 @@ Get the difference operation specification for this userset. A difference operat
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L43)
 
+
+<br />
+
 #### Returns
 
 [`DifferenceV1Interface`](DifferenceV1Interface) &#124; `null` — The difference operation specification, or null if not used
+
+
+<br />
 
 ### getDirect
 
@@ -80,9 +110,15 @@ Get the direct userset value for this userset. A direct userset represents an im
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L54)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null` — The direct userset value, or null if not used
+
+
+<br />
 
 ### getIntersection
 
@@ -95,9 +131,15 @@ Get the intersection operation specification for this userset. An intersection o
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L65)
 
+
+<br />
+
 #### Returns
 
 [`UsersetsInterface`](Models/Collections-UsersetsInterface) &#124; `null` — The collection of usersets to intersect, or null if not used
+
+
+<br />
 
 ### getTupleToUserset
 
@@ -110,9 +152,15 @@ Get the tuple-to-userset operation specification for this userset. A tuple-to-us
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L76)
 
+
+<br />
+
 #### Returns
 
 [`TupleToUsersetV1Interface`](TupleToUsersetV1Interface) &#124; `null` — The tuple-to-userset operation specification, or null if not used
+
+
+<br />
 
 ### getUnion
 
@@ -125,9 +173,15 @@ Get the union operation specification for this userset. A union operation repres
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L87)
 
+
+<br />
+
 #### Returns
 
 [`UsersetsInterface`](Models/Collections-UsersetsInterface) &#124; `null` — The collection of usersets to unite, or null if not used
+
+
+<br />
 
 ### jsonSerialize
 
@@ -137,6 +191,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L100)
+
+
+<br />
 
 #### Returns
 

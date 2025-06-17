@@ -17,13 +17,22 @@ Represents a user entry in a users list response. UsersListUser provides a simpl
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersListUser.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -32,9 +41,15 @@ Represents a user entry in a users list response. UsersListUser provides a simpl
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UsersListUserInterface](Models-UsersListUserInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -42,7 +57,13 @@ Represents a user entry in a users list response. UsersListUser provides a simpl
 | --------------- | --------------- | ----------- |
 | `OPENAPI_MODEL` | `UsersListUser` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getUser
 
@@ -55,9 +76,15 @@ Get the user identifier string. This returns the user identifier in the format e
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersListUser.php#L65)
 
+
+<br />
+
 #### Returns
 
 `string` — The user identifier string
+
+
+<br />
 
 ### jsonSerialize
 
@@ -70,9 +97,15 @@ Serialize the user to its JSON representation. Returns the user identifier as a 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersListUser.php#L74)
 
+
+<br />
+
 #### Returns
 
 `string` — The user identifier string
+
+
+<br />
 
 ### schema
 
@@ -86,6 +119,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

@@ -1,5 +1,8 @@
 This guide walks you through installing the OpenFGA PHP SDK and setting up the necessary dependencies for your application.
 
+
+<p><br /></p>
+
 ## Requirements
 
 Before installing the SDK, ensure your environment meets these requirements:
@@ -8,6 +11,9 @@ Before installing the SDK, ensure your environment meets these requirements:
 - **Composer** (PHP dependency manager)
 - **JSON extension** (usually enabled by default)
 - **OpenSSL extension** (for HTTPS connections)
+
+
+<p><br /></p>
 
 ## Installing the SDK
 
@@ -19,6 +25,9 @@ composer require evansims/openfga-php
 
 This command installs the SDK and its core dependencies. However, the SDK relies on [PSR standards](https://www.php-fig.org/psr-) for HTTP communication, which you'll need to provide.
 
+
+<p><br /></p>
+
 ## PSR Dependencies
 
 The OpenFGA SDK is built on [PHP Standards Recommendations (PSRs)](https://www.php-fig.org/psr-) for maximum compatibility with your existing application stack. It requires implementations of:
@@ -29,6 +38,9 @@ The OpenFGA SDK is built on [PHP Standards Recommendations (PSRs)](https://www.p
 
 If your application already uses a framework like Laravel, Symfony, or Slim, you likely have these implementations installed. If not, you'll need to install them.
 
+
+<br />
+
 ### Installing PSR Implementations
 
 If your application is missing one or more of these implementations, you'll need to install dependencies to fill those gaps. [Guzzle](https://github.com/guzzle-guzzle) is a popular choice, and provides all three PSR implementations you'll need:
@@ -37,9 +49,15 @@ If your application is missing one or more of these implementations, you'll need
 composer require guzzlehttp/guzzle guzzlehttp/psr7
 ```
 
+
+<br />
+
 ### Alternative PSR Implementations
 
 You can choose different implementations based on your needs:
+
+
+<br />
 
 #### Lightweight Option: Nyholm
 
@@ -49,6 +67,9 @@ For a more lightweight solution:
 composer require nyholm/psr7 php-http/curl-client
 ```
 
+
+<br />
+
 #### Symfony Components
 
 If you're using Symfony or prefer Symfony components:
@@ -56,6 +77,9 @@ If you're using Symfony or prefer Symfony components:
 ```bash
 composer require symfony/http-client nyholm/psr7
 ```
+
+
+<br />
 
 #### Laravel Projects
 
@@ -65,7 +89,13 @@ Laravel projects typically have Guzzle pre-installed. If not:
 composer require guzzlehttp/guzzle
 ```
 
+
+<p><br /></p>
+
 ## Common Installation Issues
+
+
+<br />
 
 ### Missing PSR Implementation
 
@@ -76,6 +106,9 @@ composer require guzzlehttp/guzzle
 ```bash
 composer require guzzlehttp/guzzle
 ```
+
+
+<br />
 
 ### PHP Version Too Old
 
@@ -92,6 +125,9 @@ sudo apt install php8.3
 brew install php@8.3
 ```
 
+
+<br />
+
 ### Memory Limit Exceeded
 
 **Error:** `Allowed memory size exhausted`
@@ -101,6 +137,9 @@ brew install php@8.3
 ```bash
 COMPOSER_MEMORY_LIMIT=-1 composer require evansims/openfga-php
 ```
+
+
+<p><br /></p>
 
 ## Development Installation
 
@@ -117,6 +156,9 @@ composer install
 # Run tests to verify everything works
 composer test
 ```
+
+
+<p><br /></p>
 
 ## Docker Installation
 
@@ -162,6 +204,9 @@ docker build -t openfga-php-app .
 docker run --rm openfga-php-app
 ```
 
+
+<p><br /></p>
+
 ## Production Considerations
 
 When installing for production use:
@@ -178,6 +223,9 @@ composer install --no-dev --optimize-autoloader
 composer require symfony/cache
 ```
 
+
+<p><br /></p>
+
 ## Next Steps
 
 Now that you have the SDK installed:
@@ -185,6 +233,9 @@ Now that you have the SDK installed:
 1. [Set up authentication](Authentication) for secure API access
 2. [Read the introduction](Introduction) to understand core concepts
 3. [Create your first store](Introduction) to begin using OpenFGA
+
+
+<p><br /></p>
 
 ## Troubleshooting
 

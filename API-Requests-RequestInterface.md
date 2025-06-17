@@ -13,19 +13,34 @@ Base interface for all OpenFGA API request objects. This interface defines the c
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ResponseInterface](Responses-ResponseInterface) (response)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getRequest
 
@@ -38,11 +53,17 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
+
+
+<br />
 
 #### Returns
 

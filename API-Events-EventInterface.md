@@ -17,15 +17,27 @@ Base interface for all domain events. Events represent something significant tha
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Events`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getEventId
 
@@ -38,9 +50,15 @@ Get the unique identifier for this event.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L22)
 
+
+<br />
+
 #### Returns
 
 `string` — A unique identifier for the event instance
+
+
+<br />
 
 ### getEventType
 
@@ -53,9 +71,15 @@ Get the name/type of this event.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L29)
 
+
+<br />
+
 #### Returns
 
 `string` — The event type identifier
+
+
+<br />
 
 ### getOccurredAt
 
@@ -68,9 +92,15 @@ Get when this event occurred.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L36)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` — The timestamp when the event was created
+
+
+<br />
 
 ### getPayload
 
@@ -83,9 +113,15 @@ Get the event payload data.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L43)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, `mixed`&gt;` — The event data
+
+
+<br />
 
 ### isPropagationStopped
 
@@ -98,9 +134,15 @@ Check if event propagation should be stopped.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L50)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if propagation should be stopped
+
+
+<br />
 
 ### stopPropagation
 
@@ -112,6 +154,9 @@ public function stopPropagation(): void
 Stop event propagation to remaining listeners.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L55)
+
+
+<br />
 
 #### Returns
 

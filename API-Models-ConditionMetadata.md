@@ -18,13 +18,22 @@ Contains metadata information about conditions in your authorization model. Cond
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionMetadata.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -32,9 +41,15 @@ Contains metadata information about conditions in your authorization model. Cond
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ConditionMetadataInterface](Models-ConditionMetadataInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -42,7 +57,13 @@ Contains metadata information about conditions in your authorization model. Cond
 | --------------- | ------------------- | ----------- |
 | `OPENAPI_MODEL` | `ConditionMetadata` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getModule
 
@@ -55,9 +76,15 @@ Get the module name where the condition is defined. This provides organizational
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionMetadata.php#L56)
 
+
+<br />
+
 #### Returns
 
 `string` — The module name containing the condition
+
+
+<br />
 
 ### getSourceInfo
 
@@ -70,9 +97,15 @@ Get source file information for debugging and tooling. This provides information
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionMetadata.php#L65)
 
+
+<br />
+
 #### Returns
 
 [`SourceInfoInterface`](SourceInfoInterface) — The source file information
+
+
+<br />
 
 ### jsonSerialize
 
@@ -83,9 +116,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionMetadata.php#L74)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -99,6 +138,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

@@ -14,23 +14,41 @@ Concrete implementation of the retry handler using standard sleep delays. This f
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryHandler.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RetryHandlerInterface`](RetryHandlerInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [RetryHandlerInterface](Network-RetryHandlerInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### executeWithRetry
 
@@ -47,6 +65,9 @@ Execute an HTTP request with automatic retry logic. Performs the HTTP request wi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-AbstractRetryHandler.php#L104)
 
+
+<br />
+
 #### Parameters
 
 | Name               | Type                                | Description                                   |
@@ -54,6 +75,9 @@ Execute an HTTP request with automatic retry logic. Performs the HTTP request wi
 | `$requestExecutor` | `callable`                          |                                               |
 | `$request`         | `Psr\Http\Message\RequestInterface` | The original HTTP request for context         |
 | `$endpoint`        | `string`                            | The endpoint URL for circuit breaker tracking |
+
+
+<br />
 
 #### Returns
 

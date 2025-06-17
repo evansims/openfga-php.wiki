@@ -21,13 +21,22 @@ Represents a node in the authorization evaluation tree structure. When OpenFGA e
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-Node.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -35,10 +44,16 @@ Represents a node in the authorization evaluation tree structure. When OpenFGA e
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [NodeInterface](Models-NodeInterface) (interface)
 - [Nodes](Models/Collections-Nodes) (collection)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -46,7 +61,13 @@ Represents a node in the authorization evaluation tree structure. When OpenFGA e
 | --------------- | ------ | ----------- |
 | `OPENAPI_MODEL` | `Node` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getDifference
 
@@ -59,9 +80,15 @@ Get the difference operation for this node. The difference operation represents 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Node.php#L64)
 
+
+<br />
+
 #### Returns
 
 [`UsersetTreeDifferenceInterface`](UsersetTreeDifferenceInterface) &#124; `null`
+
+
+<br />
 
 ### getIntersection
 
@@ -74,9 +101,15 @@ Get the intersection operation for this node. The intersection operation represe
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Node.php#L73)
 
+
+<br />
+
 #### Returns
 
 [`NodeInterface`](NodeInterface) &#124; `null` &#124; [`NodeUnionInterface`](NodeUnionInterface) &#124; `null` — The intersection node or null if not applicable
+
+
+<br />
 
 ### getLeaf
 
@@ -89,9 +122,15 @@ Get the leaf node if this is a terminal node. Leaf nodes represent the actual us
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Node.php#L82)
 
+
+<br />
+
 #### Returns
 
 [`LeafInterface`](LeafInterface) &#124; `null`
+
+
+<br />
 
 ### getName
 
@@ -104,9 +143,15 @@ Get the name identifier for this node. The name is used to identify the node wit
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Node.php#L91)
 
+
+<br />
+
 #### Returns
 
 `string` — The node name
+
+
+<br />
 
 ### getUnion
 
@@ -119,9 +164,15 @@ Get the union operation for this node. The union operation represents the combin
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Node.php#L100)
 
+
+<br />
+
 #### Returns
 
 [`NodeInterface`](NodeInterface) &#124; `null` &#124; [`NodeUnionInterface`](NodeUnionInterface) &#124; `null` — The union node or null if not applicable
+
+
+<br />
 
 ### jsonSerialize
 
@@ -134,9 +185,15 @@ Serialize the node to its JSON representation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Node.php#L109)
 
+
+<br />
+
 #### Returns
 
 `array` — The serialized node data
+
+
+<br />
 
 ### schema
 
@@ -150,6 +207,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

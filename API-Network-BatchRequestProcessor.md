@@ -14,15 +14,27 @@ Handles batch processing of write tuple requests. This class encapsulates the lo
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-BatchRequestProcessor.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getLastRequest
 
@@ -35,9 +47,15 @@ Get the last HTTP request made.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-BatchRequestProcessor.php#L42)
 
+
+<br />
+
 #### Returns
 
 `Psr\Http\Message\RequestInterface` &#124; `null`
+
+
+<br />
 
 ### getLastResponse
 
@@ -50,9 +68,15 @@ Get the last HTTP response received.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-BatchRequestProcessor.php#L50)
 
+
+<br />
+
 #### Returns
 
 `Psr\Http\Message\ResponseInterface` &#124; `null`
+
+
+<br />
 
 ### process
 
@@ -65,11 +89,17 @@ Process a write tuples request.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-BatchRequestProcessor.php#L64)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type                                                   | Description            |
 | ---------- | ------------------------------------------------------ | ---------------------- |
 | `$request` | [`WriteTuplesRequest`](Requests-WriteTuplesRequest) | The request to process |
+
+
+<br />
 
 #### Returns
 

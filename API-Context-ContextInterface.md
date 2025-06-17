@@ -8,13 +8,22 @@
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Context`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php)
+
+
+<p><br /></p>
 
 ## Related Classes
 

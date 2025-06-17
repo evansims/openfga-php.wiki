@@ -15,25 +15,43 @@ Request for permanently deleting a store and all its data. This request removes 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-DeleteStoreRequest.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`DeleteStoreRequestInterface`](DeleteStoreRequestInterface)
 - [`RequestInterface`](RequestInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [DeleteStoreResponse](Responses-DeleteStoreResponse) (response)
 - [DeleteStoreRequestInterface](Requests-DeleteStoreRequestInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getRequest
 
@@ -46,15 +64,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-DeleteStoreRequest.php#L49)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 [`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStore
 
@@ -66,6 +93,9 @@ public function getStore(): string
 Get the ID of the store to delete. Returns the unique identifier of the store that will be permanently removed from OpenFGA. This operation will delete all data associated with the store, including relationship tuples, authorization models, and configuration settings. Important:** This is a destructive operation that cannot be reversed. Ensure you have the correct store ID and proper authorization before proceeding with the deletion.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-DeleteStoreRequest.php#L61)
+
+
+<br />
 
 #### Returns
 

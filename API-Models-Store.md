@@ -21,13 +21,22 @@ Represents an OpenFGA authorization store that contains your permission data. A 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-Store.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -35,10 +44,16 @@ Represents an OpenFGA authorization store that contains your permission data. A 
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [StoreInterface](Models-StoreInterface) (interface)
 - [Stores](Models/Collections-Stores) (collection)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -46,7 +61,13 @@ Represents an OpenFGA authorization store that contains your permission data. A 
 | --------------- | ------- | ----------- |
 | `OPENAPI_MODEL` | `Store` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getCreatedAt
 
@@ -59,9 +80,15 @@ Get the timestamp when the store was created. The creation timestamp provides es
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Store.php#L68)
 
+
+<br />
+
 #### Returns
 
 `DateTimeInterface` — The creation timestamp in UTC timezone
+
+
+<br />
 
 ### getDeletedAt
 
@@ -74,9 +101,15 @@ Get the timestamp when the store was deleted, if applicable. OpenFGA supports so
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Store.php#L77)
 
+
+<br />
+
 #### Returns
 
 `DateTimeInterface` &#124; `null` — The deletion timestamp in UTC timezone, or null if the store is active
+
+
+<br />
 
 ### getId
 
@@ -89,9 +122,15 @@ Get the unique identifier of the store. The store ID is a globally unique identi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Store.php#L86)
 
+
+<br />
+
 #### Returns
 
 `string` — The store&#039;s unique identifier
+
+
+<br />
 
 ### getName
 
@@ -104,9 +143,15 @@ Get the human-readable name of the store. The store name provides a user-friendl
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Store.php#L95)
 
+
+<br />
+
 #### Returns
 
 `string` — The store&#039;s display name
+
+
+<br />
 
 ### getUpdatedAt
 
@@ -119,9 +164,15 @@ Get the timestamp when the store was last updated. The update timestamp tracks w
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Store.php#L104)
 
+
+<br />
+
 #### Returns
 
 `DateTimeInterface` — The last update timestamp in UTC timezone
+
+
+<br />
 
 ### jsonSerialize
 
@@ -134,9 +185,15 @@ Serialize the store for JSON encoding. This method prepares the store data for A
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Store.php#L113)
 
+
+<br />
+
 #### Returns
 
 `array` — Store data formatted for JSON encoding with API-compatible field names
+
+
+<br />
 
 ### schema
 
@@ -150,6 +207,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

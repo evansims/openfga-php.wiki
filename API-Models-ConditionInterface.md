@@ -19,24 +19,42 @@ Represents a condition that enables dynamic authorization in OpenFGA. Conditions
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [Condition](Models-Condition) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getContext
 
@@ -49,9 +67,15 @@ Get the context for the condition. This provides additional runtime data that ca
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L54)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, `mixed`&gt;` &#124; `null` — the context data, or null if not provided
+
+
+<br />
 
 ### getExpression
 
@@ -64,9 +88,15 @@ Get the condition expression. This returns the logical expression that defines w
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L65)
 
+
+<br />
+
 #### Returns
 
 `string` — The condition expression defining the evaluation logic
+
+
+<br />
 
 ### getMetadata
 
@@ -79,9 +109,15 @@ Get metadata about the condition definition. This provides additional informatio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L75)
 
+
+<br />
+
 #### Returns
 
 [`ConditionMetadataInterface`](ConditionMetadataInterface) &#124; `null` — The condition metadata, or null if not provided
+
+
+<br />
 
 ### getName
 
@@ -94,9 +130,15 @@ Get the name of the condition. This is a unique identifier for the condition wit
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L85)
 
+
+<br />
+
 #### Returns
 
 `string` — The unique name identifying this condition
+
+
+<br />
 
 ### getParameters
 
@@ -109,9 +151,15 @@ Get the parameters available to the condition expression. These parameters defin
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L96)
 
+
+<br />
+
 #### Returns
 
 [`ConditionParametersInterface`](Models/Collections-ConditionParametersInterface) &#124; `null` — The condition parameters, or null if the condition uses no parameters
+
+
+<br />
 
 ### jsonSerialize
 
@@ -123,6 +171,9 @@ public function jsonSerialize(): array<string, mixed>
 Serialize the condition for JSON encoding. This method prepares the condition data for API requests or storage, ensuring all components are properly formatted according to the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L107)
+
+
+<br />
 
 #### Returns
 

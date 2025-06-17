@@ -1,5 +1,8 @@
 **Relationship tuples are where the rubber meets the road.** They're the actual permissions in your system - they define who can do what to which resource.
 
+
+<p><br /></p>
+
 ## Prerequisites
 
 The examples in this guide assume you have the following setup:
@@ -14,6 +17,9 @@ $client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
 $storeId = 'your-store-id';
 $modelId = 'your-model-id';
 ```
+
+
+<p><br /></p>
 
 ## Granting Permissions
 
@@ -31,6 +37,9 @@ write(
 );
 ```
 
+
+<p><br /></p>
+
 ## Removing Permissions
 
 Use the `delete` helper to take away access:
@@ -46,6 +55,9 @@ delete(
     tuples: tuple('user:anne', 'editor', 'document:roadmap')
 );
 ```
+
+
+<p><br /></p>
 
 ## Bulk Operations
 
@@ -68,6 +80,9 @@ writes(
     )
 );
 ```
+
+
+<p><br /></p>
 
 ## Reading Existing Permissions
 
@@ -107,7 +122,13 @@ foreach ($tuples as $tuple) {
 }
 ```
 
+
+<p><br /></p>
+
 ## Advanced Patterns
+
+
+<br />
 
 ### Conditional Tuples
 
@@ -138,6 +159,9 @@ write(
 );
 ```
 
+
+<br />
+
 ### Auditing Changes
 
 Monitor permission changes over time for auditing:
@@ -164,6 +188,9 @@ foreach ($changes as $change) {
 }
 ```
 
+
+<br />
+
 ### Working with Groups
 
 Use the `write` helper to grant permissions to groups instead of individual users:
@@ -185,6 +212,9 @@ write(
 Now Anne can edit the technical specs because she's a member of the engineering team.
 
 For checking permissions and querying relationships, see [Queries](Queries).
+
+
+<p><br /></p>
 
 ## Error Handling with Tuples
 
@@ -250,6 +280,9 @@ function addUserToDocument(string $userId, string $documentId, string $role = 'v
 }
 ```
 
+
+<br />
+
 ### Supporting Multiple Languages
 
 The error messages from tuple operations will automatically use the language configured in your client:
@@ -282,6 +315,9 @@ try {
     }
 }
 ```
+
+
+<p><br /></p>
 
 ## What's Next?
 

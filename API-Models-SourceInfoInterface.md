@@ -15,24 +15,42 @@ Represents source file information for OpenFGA model elements. Source informatio
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-SourceInfoInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [SourceInfo](Models-SourceInfo) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getFile
 
@@ -45,9 +63,15 @@ Get the source file path where the model element was defined. This provides debu
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-SourceInfoInterface.php#L39)
 
+
+<br />
+
 #### Returns
 
 `string` — The source file path where the element was defined
+
+
+<br />
 
 ### jsonSerialize
 
@@ -57,6 +81,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-SourceInfoInterface.php#L45)
+
+
+<br />
 
 #### Returns
 

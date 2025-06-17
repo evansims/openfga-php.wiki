@@ -15,19 +15,34 @@ Interface for schema validation and object transformation in the OpenFGA system.
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Schemas`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaValidatorInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [SchemaValidator](Schemas-SchemaValidator) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getSchemas
 
@@ -40,9 +55,15 @@ Get all currently registered schemas. Returns a comprehensive map of all schemas
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaValidatorInterface.php#L39)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, [`SchemaInterface`](SchemaInterface)&gt;` — Map of class names to their schema definitions
+
+
+<br />
 
 ### registerSchema
 
@@ -55,15 +76,24 @@ Register a schema for validation use. Adds a schema to the validator&#039;s regi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaValidatorInterface.php#L51)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type                                    | Description                       |
 | --------- | --------------------------------------- | --------------------------------- |
 | `$schema` | [`SchemaInterface`](SchemaInterface) | The schema definition to register |
 
+
+<br />
+
 #### Returns
 
 `self` — Returns the validator instance for method chaining
+
+
+<br />
 
 ### validateAndTransform
 
@@ -76,12 +106,18 @@ Validate data against a registered schema and transform it into the target class
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaValidatorInterface.php#L78)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description                                             |
 | ------------ | -------- | ------------------------------------------------------- |
 | `$data`      | `mixed`  | The raw data to validate (typically an array from JSON) |
 | `$className` | `string` | The fully qualified class name to validate against      |
+
+
+<br />
 
 #### Returns
 

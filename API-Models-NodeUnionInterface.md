@@ -15,24 +15,42 @@ Represents a union operation between multiple nodes in a userset tree. A node un
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnionInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [NodeUnion](Models-NodeUnion) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getNodes
 
@@ -45,9 +63,15 @@ Get the collection of nodes that participate in this union. Returns all the node
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnionInterface.php#L26)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`int`, [`NodeInterface`](NodeInterface)&gt;` — The array of nodes in the union
+
+
+<br />
 
 ### jsonSerialize
 
@@ -59,6 +83,9 @@ public function jsonSerialize(): array
 Serialize the node union to its JSON representation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnionInterface.php#L34)
+
+
+<br />
 
 #### Returns
 

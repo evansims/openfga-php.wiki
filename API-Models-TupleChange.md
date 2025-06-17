@@ -19,13 +19,22 @@ Represents a change to a relationship tuple in your authorization store. When yo
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChange.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -33,10 +42,16 @@ Represents a change to a relationship tuple in your authorization store. When yo
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [TupleChangeInterface](Models-TupleChangeInterface) (interface)
 - [TupleChanges](Models/Collections-TupleChanges) (collection)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -44,7 +59,13 @@ Represents a change to a relationship tuple in your authorization store. When yo
 | --------------- | ------------- | ----------- |
 | `OPENAPI_MODEL` | `TupleChange` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getOperation
 
@@ -57,9 +78,15 @@ Get the type of operation performed on the tuple. Operations indicate whether th
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChange.php#L80)
 
+
+<br />
+
 #### Returns
 
 [`TupleOperation`](Models/Enums-TupleOperation) — The operation type (write or delete)
+
+
+<br />
 
 ### getTimestamp
 
@@ -72,9 +99,15 @@ Get the timestamp when this tuple change occurred. Timestamps help track the chr
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChange.php#L89)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` — The change timestamp
+
+
+<br />
 
 ### getTupleKey
 
@@ -87,9 +120,15 @@ Get the tuple key that was affected by this change. The tuple key identifies whi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChange.php#L98)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeyInterface`](TupleKeyInterface) — The tuple key that was modified
+
+
+<br />
 
 ### jsonSerialize
 
@@ -100,9 +139,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChange.php#L107)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -116,6 +161,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

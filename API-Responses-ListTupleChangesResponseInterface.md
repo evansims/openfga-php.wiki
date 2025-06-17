@@ -15,24 +15,42 @@ Interface for tuple changes listing response objects. This interface defines the
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListTupleChangesResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ListTupleChangesResponse](Responses-ListTupleChangesResponse) (implementation)
 - [ListTupleChangesRequestInterface](Requests-ListTupleChangesRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getChanges
 
@@ -45,9 +63,15 @@ Get the collection of tuple changes. Returns a type-safe collection containing t
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListTupleChangesResponseInterface.php#L45)
 
+
+<br />
+
 #### Returns
 
 [`TupleChangesInterface`](Models/Collections-TupleChangesInterface) — The collection of tuple changes
+
+
+<br />
 
 ### getContinuationToken
 
@@ -59,6 +83,9 @@ public function getContinuationToken(): string|null
 Get the continuation token for pagination. Returns a token that can be used to retrieve the next page of results when the total number of tuple changes exceeds the page size limit. If null, there are no more results to fetch.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListTupleChangesResponseInterface.php#L56)
+
+
+<br />
 
 #### Returns
 

@@ -18,19 +18,34 @@ Service interface for managing OpenFGA authorization models. This service provid
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Services`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelServiceInterface.php)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ModelService](Services-ModelService) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### cloneModel
 
@@ -43,15 +58,24 @@ Clone an authorization model to another store. Copies a model from one store to 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelServiceInterface.php#L73)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type     | Description                  |
 | ---------- | -------- | ---------------------------- |
 | `$modelId` | `string` | The ID of the model to clone |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the cloned model, or Failure with error details
+
+
+<br />
 
 ### createModel
 
@@ -68,6 +92,9 @@ Create a new authorization model with validation. Creates an immutable authoriza
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelServiceInterface.php#L89)
 
+
+<br />
+
 #### Parameters
 
 | Name               | Type                                                                             | Description                                            |
@@ -76,9 +103,15 @@ Create a new authorization model with validation. Creates an immutable authoriza
 | `$conditions`      | [`ConditionsInterface`](Models/Collections-ConditionsInterface) &#124; `null` | Optional conditions for attribute-based access control |
 | `$schemaVersion`   | [`SchemaVersion`](Models/Enums-SchemaVersion)                                 | The OpenFGA schema version to use                      |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the created model, or Failure with validation/creation errors
+
+
+<br />
 
 ### findModel
 
@@ -91,15 +124,24 @@ Find a specific authorization model by ID. Retrieves a model with enhanced error
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelServiceInterface.php#L104)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type     | Description                        |
 | ---------- | -------- | ---------------------------------- |
 | `$modelId` | `string` | The unique identifier of the model |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the model, or Failure with detailed error information
+
+
+<br />
 
 ### getLatestModel
 
@@ -112,15 +154,24 @@ Get the most recent authorization model for a store. Retrieves the latest model 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelServiceInterface.php#L118)
 
+
+<br />
+
 #### Parameters
 
 | Name     | Type                                                         | Description                            |
 | -------- | ------------------------------------------------------------ | -------------------------------------- |
 | `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to get the latest model from |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the latest model, or Failure if no models exist
+
+
+<br />
 
 ### listAllModels
 
@@ -136,6 +187,9 @@ List all authorization models for a store. Retrieves all models with automatic p
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelServiceInterface.php#L132)
 
+
+<br />
+
 #### Parameters
 
 | Name                 | Type                   | Description                                                    |
@@ -143,9 +197,15 @@ List all authorization models for a store. Retrieves all models with automatic p
 | `$continuationToken` | `string` &#124; `null` | Pagination token from a previous response                      |
 | `$pageSize`          | `int` &#124; `null`    | Maximum number of models to retrieve (null for server default) |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the models collection, or Failure with error details
+
+
+<br />
 
 ### validateModel
 
@@ -161,12 +221,18 @@ Validate type definitions before creating a model. Performs validation on type d
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelServiceInterface.php#L148)
 
+
+<br />
+
 #### Parameters
 
 | Name               | Type                                                                         | Description                            |
 | ------------------ | ---------------------------------------------------------------------------- | -------------------------------------- |
 | `$typeDefinitions` | [`TypeDefinitionsInterface`](Models/Collections-TypeDefinitionsInterface) | The type definitions to validate       |
 | `$schemaVersion`   | [`SchemaVersion`](Models/Enums-SchemaVersion)                             | The schema version to validate against |
+
+
+<br />
 
 #### Returns
 

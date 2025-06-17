@@ -5,6 +5,9 @@ Request objects for all OpenFGA API operations.
 
 **Total Components:** 37
 
+
+<p><br /></p>
+
 ## Interfaces
 
 | Name | Description |
@@ -28,6 +31,9 @@ Request objects for all OpenFGA API operations.
 | [`StreamedListObjectsRequestInterface`](.-StreamedListObjectsRequestInterface) | Request interface for streaming objects that a user has a specific relationship with. This reques... |
 | [`WriteAssertionsRequestInterface`](.-WriteAssertionsRequestInterface) | Interface for writing test assertions to an authorization model. This interface defines the contr... |
 | [`WriteTuplesRequestInterface`](.-WriteTuplesRequestInterface) | Interface for writing relationship tuples to an OpenFGA store. This interface defines the contrac... |
+
+
+<p><br /></p>
 
 ## Classes
 

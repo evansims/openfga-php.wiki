@@ -14,24 +14,42 @@ Interface for user listing response objects. This interface defines the contract
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListUsersResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ListUsersResponse](Responses-ListUsersResponse) (implementation)
 - [ListUsersRequestInterface](Requests-ListUsersRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getUsers
 
@@ -43,6 +61,9 @@ public function getUsers(): UsersInterface
 Get the collection of users with the specified relationship. Returns a type-safe collection containing the user objects that have the queried relationship with the specified object. Each user represents an entity that has been granted the specified permission or relationship.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListUsersResponseInterface.php#L46)
+
+
+<br />
 
 #### Returns
 

@@ -19,13 +19,22 @@ Represents a tuple key used for testing authorization model assertions. An Asser
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionTupleKey.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -33,9 +42,15 @@ Represents a tuple key used for testing authorization model assertions. An Asser
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [AssertionTupleKeyInterface](Models-AssertionTupleKeyInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -43,7 +58,13 @@ Represents a tuple key used for testing authorization model assertions. An Asser
 | --------------- | ------------------- | ----------- |
 | `OPENAPI_MODEL` | `AssertionTupleKey` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getObject
 
@@ -56,9 +77,15 @@ Get the object being tested in the assertion. This represents the resource or en
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionTupleKey.php#L59)
 
+
+<br />
+
 #### Returns
 
 `string` — The object identifier being tested
+
+
+<br />
 
 ### getRelation
 
@@ -71,9 +98,15 @@ Get the relation being tested in the assertion. This represents the type of rela
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionTupleKey.php#L68)
 
+
+<br />
+
 #### Returns
 
 `string` — The relation name being tested
+
+
+<br />
 
 ### getUser
 
@@ -86,9 +119,15 @@ Get the user being tested in the assertion. This represents the subject (user, g
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionTupleKey.php#L77)
 
+
+<br />
+
 #### Returns
 
 `string` — The user identifier being tested
+
+
+<br />
 
 ### jsonSerialize
 
@@ -99,9 +138,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionTupleKey.php#L86)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -115,6 +160,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

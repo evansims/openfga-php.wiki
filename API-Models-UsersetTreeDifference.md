@@ -18,13 +18,22 @@ Represents a difference operation node in authorization evaluation trees. Userse
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifference.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -32,9 +41,15 @@ Represents a difference operation node in authorization evaluation trees. Userse
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [UsersetTreeDifferenceInterface](Models-UsersetTreeDifferenceInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -42,7 +57,13 @@ Represents a difference operation node in authorization evaluation trees. Userse
 | --------------- | ------------------------ | ----------- |
 | `OPENAPI_MODEL` | `UsersetTree.Difference` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getBase
 
@@ -55,9 +76,15 @@ Get the base node from which the subtract node will be removed. This represents 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifference.php#L56)
 
+
+<br />
+
 #### Returns
 
 [`NodeInterface`](NodeInterface) — The base node for the difference operation
+
+
+<br />
 
 ### getSubtract
 
@@ -70,9 +97,15 @@ Get the node representing users to subtract from the base. This represents the n
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifference.php#L65)
 
+
+<br />
+
 #### Returns
 
 [`NodeInterface`](NodeInterface) — The node to subtract from the base
+
+
+<br />
 
 ### jsonSerialize
 
@@ -83,9 +116,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifference.php#L74)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -99,6 +138,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

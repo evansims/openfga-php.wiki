@@ -16,23 +16,41 @@ Centralized registry for managing schema definitions across the OpenFGA system. 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Schemas`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaRegistry.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`SchemaRegistryInterface`](SchemaRegistryInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [SchemaRegistryInterface](Schemas-SchemaRegistryInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### create
 
@@ -47,15 +65,24 @@ Create a new schema builder for the specified class.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaRegistryInterface.php#L29)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description                    |
 | ------------ | -------- | ------------------------------ |
 | `$className` | `string` | The fully qualified class name |
 
+
+<br />
+
 #### Returns
 
 [`SchemaBuilder`](SchemaBuilder) — A new schema builder instance
+
+
+<br />
 
 ### get
 
@@ -70,15 +97,24 @@ Retrieve a registered schema by class name.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaRegistryInterface.php#L37)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type     | Description                    |
 | ------------ | -------- | ------------------------------ |
 | `$className` | `string` | The fully qualified class name |
 
+
+<br />
+
 #### Returns
 
 [`Schema`](Schema) &#124; `null`
+
+
+<br />
 
 ### register
 
@@ -93,11 +129,17 @@ Register a schema in the registry.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaRegistryInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name      | Type                  | Description                     |
 | --------- | --------------------- | ------------------------------- |
 | `$schema` | [`Schema`](Schema) | The schema instance to register |
+
+
+<br />
 
 #### Returns
 

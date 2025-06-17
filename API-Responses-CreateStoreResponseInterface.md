@@ -17,24 +17,42 @@ Interface for store creation response objects. This interface defines the contra
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-CreateStoreResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [CreateStoreResponse](Responses-CreateStoreResponse) (implementation)
 - [CreateStoreRequestInterface](Requests-CreateStoreRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getCreatedAt
 
@@ -47,9 +65,15 @@ Get the timestamp when the store was created. Returns the exact moment when the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CreateStoreResponseInterface.php#L42)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` — The creation timestamp of the store
+
+
+<br />
 
 ### getId
 
@@ -62,9 +86,15 @@ Get the unique identifier of the created store. Returns the system-generated uni
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CreateStoreResponseInterface.php#L52)
 
+
+<br />
+
 #### Returns
 
 `string` — The unique store identifier
+
+
+<br />
 
 ### getName
 
@@ -77,9 +107,15 @@ Get the human-readable name of the created store. Returns the descriptive name t
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CreateStoreResponseInterface.php#L62)
 
+
+<br />
+
 #### Returns
 
 `string` — The descriptive name of the store
+
+
+<br />
 
 ### getUpdatedAt
 
@@ -91,6 +127,9 @@ public function getUpdatedAt(): DateTimeImmutable
 Get the timestamp when the store was last updated. Returns the timestamp of the most recent modification to the store&#039;s metadata. For newly created stores, this will typically match the creation timestamp.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CreateStoreResponseInterface.php#L72)
+
+
+<br />
 
 #### Returns
 

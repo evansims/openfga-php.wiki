@@ -19,13 +19,22 @@ Contains metadata information about type definitions in your authorization model
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-Metadata.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -33,9 +42,15 @@ Contains metadata information about type definitions in your authorization model
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [MetadataInterface](Models-MetadataInterface) (interface)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -43,7 +58,13 @@ Contains metadata information about type definitions in your authorization model
 | --------------- | ---------- | ----------- |
 | `OPENAPI_MODEL` | `Metadata` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getModule
 
@@ -56,9 +77,15 @@ Get the module name for this metadata. Modules provide a way to organize and nam
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Metadata.php#L62)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The module name, or null if not specified
+
+
+<br />
 
 ### getRelations
 
@@ -71,9 +98,15 @@ Get the collection of relation metadata. Relation metadata provides additional c
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Metadata.php#L71)
 
+
+<br />
+
 #### Returns
 
 [`RelationMetadataCollection`](Models/Collections-RelationMetadataCollection) &#124; `null` — The relation metadata collection, or null if not specified
+
+
+<br />
 
 ### getSourceInfo
 
@@ -86,9 +119,15 @@ Get the source code information for this metadata. Source information provides d
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Metadata.php#L80)
 
+
+<br />
+
 #### Returns
 
 [`SourceInfoInterface`](SourceInfoInterface) &#124; `null` — The source information, or null if not available
+
+
+<br />
 
 ### jsonSerialize
 
@@ -99,9 +138,15 @@ public function jsonSerialize(): array
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Metadata.php#L89)
 
+
+<br />
+
 #### Returns
 
 `array`
+
+
+<br />
 
 ### schema
 
@@ -115,6 +160,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+
+
+<br />
 
 #### Returns
 

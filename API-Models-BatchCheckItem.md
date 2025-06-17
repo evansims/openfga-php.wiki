@@ -21,13 +21,22 @@ Represents a single item in a batch check request. Each batch check item contain
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php)
+
+
+<p><br /></p>
 
 ## Implements
 
@@ -35,10 +44,16 @@ Represents a single item in a batch check request. Each batch check item contain
 - `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [BatchCheckItemInterface](Models-BatchCheckItemInterface) (interface)
 - [BatchCheckItems](Models/Collections-BatchCheckItems) (collection)
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -46,7 +61,13 @@ Represents a single item in a batch check request. Each batch check item contain
 | --------------- | ---------------- | ----------- |
 | `OPENAPI_MODEL` | `BatchCheckItem` |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getContext
 
@@ -59,9 +80,15 @@ Get the context object for this check. This provides additional context data tha
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L195)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null`
+
+
+<br />
 
 ### getContextualTuples
 
@@ -74,9 +101,15 @@ Get the contextual tuples for this check. These are additional tuples that are e
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L204)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`
+
+
+<br />
 
 ### getCorrelationId
 
@@ -89,9 +122,15 @@ Get the correlation ID for this batch check item. This unique identifier maps th
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L213)
 
+
+<br />
+
 #### Returns
 
 `string` — The correlation ID
+
+
+<br />
 
 ### getTupleKey
 
@@ -104,9 +143,15 @@ Get the tuple key to be checked. This defines the user, relation, and object for
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L222)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeyInterface`](TupleKeyInterface) — The tuple key for this check
+
+
+<br />
 
 ### jsonSerialize
 
@@ -117,9 +162,15 @@ public function jsonSerialize(): array<string, mixed>
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L233)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, `mixed`&gt;`
+
+
+<br />
 
 ### schema
 
@@ -134,9 +185,15 @@ Get the schema definition for this model. This method returns the schema that de
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
 
+
+<br />
+
 #### Returns
 
 `SchemaInterface` — The schema definition containing validation rules and property specifications for this model
+
+
+<br />
 
 ### toArray
 
@@ -146,6 +203,9 @@ public function toArray(): array<string, mixed>
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L248)
+
+
+<br />
 
 #### Returns
 

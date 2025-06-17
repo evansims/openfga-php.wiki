@@ -22,24 +22,42 @@ Request interface for streaming objects that a user has a specific relationship 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequestInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RequestInterface`](RequestInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [StreamedListObjectsResponseInterface](Responses-StreamedListObjectsResponseInterface) (response)
 - [StreamedListObjectsRequest](Requests-StreamedListObjectsRequest) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getConsistency
 
@@ -52,9 +70,15 @@ Get the consistency requirement for this request.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequestInterface.php#L27)
 
+
+<br />
+
 #### Returns
 
 [`Consistency`](Models/Enums-Consistency) &#124; `null` — The consistency requirement, or null if not specified
+
+
+<br />
 
 ### getContext
 
@@ -67,9 +91,15 @@ Get the context object for this request.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequestInterface.php#L34)
 
+
+<br />
+
 #### Returns
 
 `object` &#124; `null` — The context object, or null if not specified
+
+
+<br />
 
 ### getContextualTuples
 
@@ -82,9 +112,15 @@ Get the contextual tuples for this request.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequestInterface.php#L41)
 
+
+<br />
+
 #### Returns
 
 [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — The contextual tuples collection, or null if not specified
+
+
+<br />
 
 ### getModel
 
@@ -97,9 +133,15 @@ Get the authorization model ID for this request.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequestInterface.php#L48)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The authorization model ID, or null if not specified
+
+
+<br />
 
 ### getRelation
 
@@ -112,9 +154,15 @@ Get the relation name for this request.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequestInterface.php#L55)
 
+
+<br />
+
 #### Returns
 
 `string` — The relation name to check
+
+
+<br />
 
 ### getRequest
 
@@ -127,15 +175,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 `RequestContext` — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStore
 
@@ -148,9 +205,15 @@ Get the store ID for this request.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequestInterface.php#L62)
 
+
+<br />
+
 #### Returns
 
 `string` — The store ID
+
+
+<br />
 
 ### getType
 
@@ -163,9 +226,15 @@ Get the object type for this request.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequestInterface.php#L69)
 
+
+<br />
+
 #### Returns
 
 `string` — The object type to list
+
+
+<br />
 
 ### getUser
 
@@ -177,6 +246,9 @@ public function getUser(): string
 Get the user identifier for this request.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequestInterface.php#L76)
+
+
+<br />
 
 #### Returns
 

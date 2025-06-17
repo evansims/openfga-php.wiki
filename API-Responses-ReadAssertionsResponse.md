@@ -17,25 +17,43 @@ Response containing test assertions associated with an authorization model. This
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadAssertionsResponse.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ReadAssertionsResponseInterface`](ReadAssertionsResponseInterface)
 - [`ResponseInterface`](ResponseInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ReadAssertionsResponseInterface](Responses-ReadAssertionsResponseInterface) (interface)
 - [ReadAssertionsRequest](Requests-ReadAssertionsRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -54,6 +72,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                               |
@@ -62,9 +83,15 @@ Create a response instance from an HTTP response. This method transforms a raw H
 | `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
 
+
+<br />
+
 #### Returns
 
 `static` — The parsed and validated response instance containing the API response data
+
+
+<br />
 
 ### getAssertions
 
@@ -77,9 +104,15 @@ Get the collection of assertions from the authorization model. Returns a type-sa
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadAssertionsResponse.php#L95)
 
+
+<br />
+
 #### Returns
 
 [`AssertionsInterface`](Models/Collections-AssertionsInterface) &#124; `null` — The collection of assertions, or null if no assertions are defined
+
+
+<br />
 
 ### getModel
 
@@ -92,9 +125,15 @@ Get the authorization model identifier for these assertions. Returns the unique 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadAssertionsResponse.php#L104)
 
+
+<br />
+
 #### Returns
 
 `string` — The authorization model identifier
+
+
+<br />
 
 ### schema
 
@@ -108,6 +147,9 @@ public function schema(): SchemaInterface
 Get the schema definition for this response. Returns the schema that defines the structure and validation rules for assertions reading response data, ensuring consistent parsing and validation of API responses.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ReadAssertionsResponseInterface.php#L34)
+
+
+<br />
 
 #### Returns
 

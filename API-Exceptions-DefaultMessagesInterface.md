@@ -10,13 +10,22 @@ Interface for mapping exception error enums to their default message keys. Provi
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Exceptions`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-DefaultMessagesInterface.php)
+
+
+<p><br /></p>
 
 ## Related Classes
 

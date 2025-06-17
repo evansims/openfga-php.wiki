@@ -19,18 +19,30 @@ Data types supported in OpenFGA condition parameters. This enum defines the avai
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models\Enums`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TypeName.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -49,6 +61,9 @@ Data types supported in OpenFGA condition parameters. This enum defines the avai
 | `UINT`        | `TYPE_NAME_UINT`        | Unsigned integer type for non-negative whole numbers. Used for parameters that represent counts, sizes, or other whole number values that cannot be negative.                                       |
 | `UNSPECIFIED` | `TYPE_NAME_UNSPECIFIED` | Unspecified type - type is not explicitly defined. Used when the parameter type is determined by context or when type checking is deferred to runtime.                                              |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name          | Value                   | Description                                                                                                                                                                                         |
@@ -66,7 +81,13 @@ Data types supported in OpenFGA condition parameters. This enum defines the avai
 | `UINT`        | `TYPE_NAME_UINT`        | Unsigned integer type for non-negative whole numbers. Used for parameters that represent counts, sizes, or other whole number values that cannot be negative.                                       |
 | `UNSPECIFIED` | `TYPE_NAME_UNSPECIFIED` | Unspecified type - type is not explicitly defined. Used when the parameter type is determined by context or when type checking is deferred to runtime.                                              |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getPhpType
 
@@ -79,9 +100,15 @@ Get the corresponding PHP type for this OpenFGA type. Returns the equivalent PHP
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TypeName.php#L122)
 
+
+<br />
+
 #### Returns
 
 `string` — The PHP type name
+
+
+<br />
 
 ### isCollection
 
@@ -94,9 +121,15 @@ Check if this type represents a collection of values. Useful for determining if 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TypeName.php#L148)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the type is a collection, false otherwise
+
+
+<br />
 
 ### isFlexible
 
@@ -109,9 +142,15 @@ Check if this type accepts flexible or dynamic values. Useful for determining if
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TypeName.php#L166)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the type is flexible, false otherwise
+
+
+<br />
 
 ### isNumeric
 
@@ -124,9 +163,15 @@ Check if this type represents a numeric value. Useful for validation and type ch
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TypeName.php#L184)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the type is numeric, false otherwise
+
+
+<br />
 
 ### isTemporal
 
@@ -138,6 +183,9 @@ public function isTemporal(): bool
 Check if this type represents a temporal value. Useful for determining if time-based operations can be performed on parameters of this type.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TypeName.php#L202)
+
+
+<br />
 
 #### Returns
 

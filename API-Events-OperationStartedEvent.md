@@ -22,19 +22,34 @@ Event fired when a high-level operation starts. This event tracks business opera
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Events`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationStartedEvent.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`EventInterface`](EventInterface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getContext
 
@@ -45,9 +60,15 @@ public function getContext(): array<string, mixed>
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationStartedEvent.php#L37)
 
+
+<br />
+
 #### Returns
 
 `array&lt;`string`, `mixed`&gt;`
+
+
+<br />
 
 ### getEventId
 
@@ -60,9 +81,15 @@ Get the unique identifier for this event.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L37)
 
+
+<br />
+
 #### Returns
 
 `string` — A unique identifier for the event instance
+
+
+<br />
 
 ### getEventType
 
@@ -75,9 +102,15 @@ Get the name/type of this event.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L43)
 
+
+<br />
+
 #### Returns
 
 `string` — The event type identifier
+
+
+<br />
 
 ### getModelId
 
@@ -88,9 +121,15 @@ public function getModelId(): ?string
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationStartedEvent.php#L42)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null`
+
+
+<br />
 
 ### getOccurredAt
 
@@ -103,9 +142,15 @@ Get when this event occurred.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L49)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` — The timestamp when the event was created
+
+
+<br />
 
 ### getOperation
 
@@ -116,9 +161,15 @@ public function getOperation(): string
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationStartedEvent.php#L47)
 
+
+<br />
+
 #### Returns
 
 `string`
+
+
+<br />
 
 ### getPayload
 
@@ -131,9 +182,15 @@ Get the event payload data.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L55)
 
+
+<br />
+
 #### Returns
 
 `array` — The event data
+
+
+<br />
 
 ### getStoreId
 
@@ -144,9 +201,15 @@ public function getStoreId(): ?string
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationStartedEvent.php#L52)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null`
+
+
+<br />
 
 ### isPropagationStopped
 
@@ -159,9 +222,15 @@ Check if event propagation should be stopped.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L61)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if propagation should be stopped
+
+
+<br />
 
 ### stopPropagation
 
@@ -173,6 +242,9 @@ public function stopPropagation(): void
 Stop event propagation to remaining listeners.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L67)
+
+
+<br />
 
 #### Returns
 

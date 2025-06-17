@@ -12,15 +12,27 @@ Executes tasks in parallel using the RequestManager infrastructure. This class p
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-ParallelTaskExecutor.php)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### execute
 
@@ -37,6 +49,9 @@ Execute tasks with specified parallelism.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-ParallelTaskExecutor.php#L34)
 
+
+<br />
+
 #### Parameters
 
 | Name                   | Type                                                                    | Description                    |
@@ -44,6 +59,9 @@ Execute tasks with specified parallelism.
 | `$tasks`               | `array&lt;callable(): (FailureInterface` &#124; `SuccessInterface)&gt;` |                                |
 | `$maxParallelRequests` | `int`                                                                   | Maximum concurrent requests    |
 | `$stopOnFirstError`    | `bool`                                                                  | Whether to stop on first error |
+
+
+<br />
 
 #### Returns
 

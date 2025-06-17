@@ -17,24 +17,42 @@ Represents a type definition in an OpenFGA authorization model. Type definitions
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-TypeDefinitionInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [TypeDefinition](Models-TypeDefinition) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getMetadata
 
@@ -47,9 +65,15 @@ Get the metadata associated with this type definition. Metadata provides additio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TypeDefinitionInterface.php#L39)
 
+
+<br />
+
 #### Returns
 
 [`MetadataInterface`](MetadataInterface) &#124; `null` — The metadata, or null if not specified
+
+
+<br />
 
 ### getRelations
 
@@ -62,9 +86,15 @@ Get the collection of relations defined for this type. Relations define the auth
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TypeDefinitionInterface.php#L47)
 
+
+<br />
+
 #### Returns
 
 [`TypeDefinitionRelationsInterface`](Models/Collections-TypeDefinitionRelationsInterface) &#124; `null`
+
+
+<br />
 
 ### getType
 
@@ -77,9 +107,15 @@ Get the name of this type. The type name uniquely identifies this type definitio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TypeDefinitionInterface.php#L58)
 
+
+<br />
+
 #### Returns
 
 `string` — The unique type name
+
+
+<br />
 
 ### jsonSerialize
 
@@ -89,6 +125,9 @@ public function jsonSerialize(): array<string, mixed>
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TypeDefinitionInterface.php#L64)
+
+
+<br />
 
 #### Returns
 

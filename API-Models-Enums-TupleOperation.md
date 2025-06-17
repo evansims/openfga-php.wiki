@@ -18,18 +18,30 @@ Operations that can be performed on relationship tuples in OpenFGA. This enum de
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models\Enums`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TupleOperation.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -38,6 +50,9 @@ Operations that can be performed on relationship tuples in OpenFGA. This enum de
 | `TUPLE_OPERATION_DELETE` | `TUPLE_OPERATION_DELETE` | Delete operation for removing existing relationship tuples. This operation removes an existing relationship tuple from the authorization store, effectively revoking the relationship between the specified user, object, and relation. The deletion is immediate and will affect subsequent authorization checks that depend on this relationship. Use cases for delete operations: - Revoking user permissions when access should be removed - User offboarding and access cleanup - Removing temporary access grants that have expired - Correcting incorrectly assigned permissions - Organizational changes that require permission updates Delete operations are idempotent - attempting to delete a non-existent tuple will not cause an error, making them safe for cleanup operations and ensuring consistent behavior in distributed environments. |
 | `TUPLE_OPERATION_WRITE`  | `TUPLE_OPERATION_WRITE`  | Write operation for adding new relationship tuples. This operation adds a new relationship tuple to the authorization store, establishing a relationship between the specified user, object, and relation. The new relationship becomes immediately available for authorization checks and will be considered in all relevant permission evaluations. Use cases for write operations: - Granting users new permissions on resources - User onboarding and initial access setup - Dynamic role assignments and promotions - Sharing permissions and delegation scenarios - Creating group memberships and organizational relationships Write operations will overwrite existing tuples with the same key, ensuring that permission grants are idempotent and can be safely repeated without creating duplicate relationships.                                 |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name                     | Value                    | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
@@ -45,7 +60,13 @@ Operations that can be performed on relationship tuples in OpenFGA. This enum de
 | `TUPLE_OPERATION_DELETE` | `TUPLE_OPERATION_DELETE` | Delete operation for removing existing relationship tuples. This operation removes an existing relationship tuple from the authorization store, effectively revoking the relationship between the specified user, object, and relation. The deletion is immediate and will affect subsequent authorization checks that depend on this relationship. Use cases for delete operations: - Revoking user permissions when access should be removed - User offboarding and access cleanup - Removing temporary access grants that have expired - Correcting incorrectly assigned permissions - Organizational changes that require permission updates Delete operations are idempotent - attempting to delete a non-existent tuple will not cause an error, making them safe for cleanup operations and ensuring consistent behavior in distributed environments. |
 | `TUPLE_OPERATION_WRITE`  | `TUPLE_OPERATION_WRITE`  | Write operation for adding new relationship tuples. This operation adds a new relationship tuple to the authorization store, establishing a relationship between the specified user, object, and relation. The new relationship becomes immediately available for authorization checks and will be considered in all relevant permission evaluations. Use cases for write operations: - Granting users new permissions on resources - User onboarding and initial access setup - Dynamic role assignments and promotions - Sharing permissions and delegation scenarios - Creating group memberships and organizational relationships Write operations will overwrite existing tuples with the same key, ensuring that permission grants are idempotent and can be safely repeated without creating duplicate relationships.                                 |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getDescription
 
@@ -58,9 +79,15 @@ Get a user-friendly description of what this operation does. Provides a clear ex
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TupleOperation.php#L84)
 
+
+<br />
+
 #### Returns
 
 `string` — A descriptive explanation of the operation
+
+
+<br />
 
 ### grantsPermissions
 
@@ -73,9 +100,15 @@ Check if this operation adds permissions to the authorization store. Useful for 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TupleOperation.php#L100)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if the operation adds permissions, false otherwise
+
+
+<br />
 
 ### isIdempotent
 
@@ -88,9 +121,15 @@ Check if this operation is safe to retry in case of failures. Idempotent operati
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TupleOperation.php#L116)
 
+
+<br />
+
 #### Returns
 
 `true` — True if the operation is idempotent, false otherwise
+
+
+<br />
 
 ### revokesPermissions
 
@@ -102,6 +141,9 @@ public function revokesPermissions(): bool
 Check if this operation removes permissions from the authorization store. Useful for understanding whether an operation will revoke existing access or capabilities from users within the system.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TupleOperation.php#L129)
+
+
+<br />
 
 #### Returns
 

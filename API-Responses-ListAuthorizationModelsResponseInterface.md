@@ -15,24 +15,42 @@ Interface for authorization models listing response objects. This interface defi
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListAuthorizationModelsResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ListAuthorizationModelsResponse](Responses-ListAuthorizationModelsResponse) (implementation)
 - [ListAuthorizationModelsRequestInterface](Requests-ListAuthorizationModelsRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getContinuationToken
 
@@ -45,9 +63,15 @@ Get the continuation token for pagination. Returns a token that can be used to r
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListAuthorizationModelsResponseInterface.php#L44)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The continuation token for fetching more results, or null if no more pages exist
+
+
+<br />
 
 ### getModels
 
@@ -59,6 +83,9 @@ public function getModels(): AuthorizationModelsInterface
 Get the collection of authorization models. Returns a type-safe collection containing the authorization model objects from the current page of results. Each model includes its ID, type definitions, schema version, and any conditions.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListAuthorizationModelsResponseInterface.php#L55)
+
+
+<br />
 
 #### Returns
 

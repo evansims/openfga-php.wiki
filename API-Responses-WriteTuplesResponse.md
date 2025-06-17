@@ -26,25 +26,43 @@ Response for tuple writing operations supporting both transactional and non-tran
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`WriteTuplesResponseInterface`](WriteTuplesResponseInterface)
 - [`ResponseInterface`](ResponseInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [WriteTuplesResponseInterface](Responses-WriteTuplesResponseInterface) (interface)
 - [WriteTuplesRequest](Requests-WriteTuplesRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -63,6 +81,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                               |
@@ -71,9 +92,15 @@ Create a response instance from an HTTP response. This method transforms a raw H
 | `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
 
+
+<br />
+
 #### Returns
 
 `static` — The parsed and validated response instance containing the API response data
+
+
+<br />
 
 ### getErrors
 
@@ -86,9 +113,15 @@ Get all errors that occurred during processing.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L80)
 
+
+<br />
+
 #### Returns
 
 `array` — Array of exceptions from failed operations
+
+
+<br />
 
 ### getFailedChunks
 
@@ -101,9 +134,15 @@ Get the number of failed chunks.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L89)
 
+
+<br />
+
 #### Returns
 
 `int` — The number of failed chunks
+
+
+<br />
 
 ### getFirstError
 
@@ -116,9 +155,15 @@ Get the first error that occurred.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L98)
 
+
+<br />
+
 #### Returns
 
 `Throwable` &#124; `null` — The first error, or null if no errors
+
+
+<br />
 
 ### getSuccessRate
 
@@ -131,9 +176,15 @@ Calculate the success rate of the operation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L116)
 
+
+<br />
+
 #### Returns
 
 `float` — Success rate between 0.0 and 1.0
+
+
+<br />
 
 ### getSuccessfulChunks
 
@@ -146,9 +197,15 @@ Get the number of successfully processed chunks.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L107)
 
+
+<br />
+
 #### Returns
 
 `int` — The number of successful chunks
+
+
+<br />
 
 ### getTotalChunks
 
@@ -161,9 +218,15 @@ Get the total number of chunks processed (non-transactional mode).
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L129)
 
+
+<br />
+
 #### Returns
 
 `int` — The number of chunks, or 1 for transactional mode
+
+
+<br />
 
 ### getTotalOperations
 
@@ -176,9 +239,15 @@ Get the total number of tuple operations processed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L138)
 
+
+<br />
+
 #### Returns
 
 `int` — The total number of write and delete operations
+
+
+<br />
 
 ### isCompleteFailure
 
@@ -191,9 +260,15 @@ Check if all operations failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L147)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if all operations failed
+
+
+<br />
 
 ### isCompleteSuccess
 
@@ -206,9 +281,15 @@ Check if all operations completed successfully.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L156)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if all operations succeeded
+
+
+<br />
 
 ### isPartialSuccess
 
@@ -221,9 +302,15 @@ Check if some operations succeeded and some failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L165)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if partial success (non-transactional mode only)
+
+
+<br />
 
 ### isTransactional
 
@@ -236,9 +323,15 @@ Check if the operation was executed in transactional mode.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L174)
 
+
+<br />
+
 #### Returns
 
 `bool` — True if transactional, false if non-transactional
+
+
+<br />
 
 ### throwOnFailure
 
@@ -250,6 +343,9 @@ public function throwOnFailure(): void
 Throw an exception if any operations failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteTuplesResponse.php#L183)
+
+
+<br />
 
 #### Returns
 

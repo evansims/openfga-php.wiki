@@ -18,24 +18,42 @@ Immutable access token implementation for OpenFGA API authentication. This class
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Authentication`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessToken.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`AccessTokenInterface`](AccessTokenInterface)
 - `Stringable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [AccessTokenInterface](Authentication-AccessTokenInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -54,6 +72,9 @@ Create an access token instance from an OAuth server response. This factory meth
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php#L68)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type                                                  | Description                                     |
@@ -62,9 +83,15 @@ Create an access token instance from an OAuth server response. This factory meth
 | `$expectedIssuer`   | `string` &#124; `null`                                | Optional expected issuer for JWT validation     |
 | `$expectedAudience` | `string` &#124; `null`                                | Optional expected audience for JWT validation   |
 
+
+<br />
+
 #### Returns
 
 `self` — A new access token instance created from the response data
+
+
+<br />
 
 ### getExpires
 
@@ -77,9 +104,15 @@ Get the Unix timestamp when this access token expires. The expiration timestamp 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessToken.php#L116)
 
+
+<br />
+
 #### Returns
 
 `int` — Unix timestamp representing when the token expires
+
+
+<br />
 
 ### getScope
 
@@ -92,9 +125,15 @@ Get the scope that defines the permissions granted by this access token. The sco
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessToken.php#L125)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The token scope defining granted permissions, or null if no scope is specified
+
+
+<br />
 
 ### getToken
 
@@ -107,9 +146,15 @@ Get the raw access token value. This method returns the actual token string that
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessToken.php#L134)
 
+
+<br />
+
 #### Returns
 
 `string` — The raw access token value
+
+
+<br />
 
 ### isExpired
 
@@ -121,6 +166,9 @@ public function isExpired(): bool
 Check whether this access token has expired and needs to be refreshed. This method compares the token&#039;s expiration time against the current time to determine if the token is still valid. Expired tokens cannot be used for API requests as they result in authentication failures.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessToken.php#L143)
+
+
+<br />
 
 #### Returns
 

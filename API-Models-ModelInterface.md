@@ -13,19 +13,34 @@ Base interface for all OpenFGA model objects. This interface establishes the fou
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### jsonSerialize
 

@@ -5,6 +5,9 @@ HTTP client abstractions, retry strategies, and low-level networking components.
 
 **Total Components:** 19
 
+
+<p><br /></p>
+
 ## Interfaces
 
 | Name | Description |
@@ -16,6 +19,9 @@ HTTP client abstractions, retry strategies, and low-level networking components.
 | [`RequestManagerInterface`](.-RequestManagerInterface) | Manages HTTP requests and responses for OpenFGA API communication. This interface defines the cor... |
 | [`RetryHandlerInterface`](.-RetryHandlerInterface) | Retry handler interface for advanced HTTP request retry strategies. This interface defines the co... |
 | [`RetryStrategyInterface`](.-RetryStrategyInterface) | Interface for implementing retry strategies. This interface defines the contract for different re... |
+
+
+<p><br /></p>
 
 ## Classes
 
@@ -32,6 +38,9 @@ HTTP client abstractions, retry strategies, and low-level networking components.
 | [`RequestManagerFactory`](.-RequestManagerFactory) | Factory for creating RequestManager instances. This factory encapsulates the creation of RequestM... |
 | [`RetryHandler`](.-RetryHandler) | Concrete implementation of the retry handler using standard sleep delays. This final class provid... |
 | [`SimpleConcurrentExecutor`](.-SimpleConcurrentExecutor) | Simple concurrent executor implementation. This implementation provides a fallback for environmen... |
+
+
+<p><br /></p>
 
 ## Enumerations
 

@@ -19,25 +19,43 @@ Request for listing changes to relationship tuples over time. This request retri
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListTupleChangesRequest.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ListTupleChangesRequestInterface`](ListTupleChangesRequestInterface)
 - [`RequestInterface`](RequestInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ListTupleChangesResponse](Responses-ListTupleChangesResponse) (response)
 - [ListTupleChangesRequestInterface](Requests-ListTupleChangesRequestInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getContinuationToken
 
@@ -50,9 +68,15 @@ Get the continuation token for paginated results. Returns the pagination token f
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListTupleChangesRequest.php#L64)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The continuation token from a previous operation, or null for the first page
+
+
+<br />
 
 ### getPageSize
 
@@ -65,9 +89,15 @@ Get the maximum number of changes to return per page. Specifies the page size fo
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListTupleChangesRequest.php#L73)
 
+
+<br />
+
 #### Returns
 
 `int` &#124; `null` — The maximum number of changes to return per page, or null to use the default page size
+
+
+<br />
 
 ### getRequest
 
@@ -80,15 +110,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListTupleChangesRequest.php#L82)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 [`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStartTime
 
@@ -101,9 +140,15 @@ Get the earliest time to include in the change history. Specifies the starting p
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListTupleChangesRequest.php#L103)
 
+
+<br />
+
 #### Returns
 
 `DateTimeImmutable` &#124; `null` — The earliest timestamp to include in results, or null to include all changes from the beginning
+
+
+<br />
 
 ### getStore
 
@@ -116,9 +161,15 @@ Get the store ID containing the tuple changes to list. Identifies which OpenFGA 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListTupleChangesRequest.php#L112)
 
+
+<br />
+
 #### Returns
 
 `string` — The store ID containing the tuple change history to retrieve
+
+
+<br />
 
 ### getType
 
@@ -130,6 +181,9 @@ public function getType(): ?string
 Get the object type filter for changes. Specifies an optional filter to only include changes affecting tuples of a specific object type. This helps narrow the results to changes relevant to particular resource types, such as &quot;document,&quot; &quot;folder,&quot; or &quot;organization.&quot;
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListTupleChangesRequest.php#L121)
+
+
+<br />
 
 #### Returns
 

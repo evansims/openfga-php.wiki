@@ -16,24 +16,42 @@ Defines a tuple-to-userset operation in authorization models. TupleToUsersetV1 r
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleToUsersetV1Interface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [TupleToUsersetV1](Models-TupleToUsersetV1) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getComputedUserset
 
@@ -46,9 +64,15 @@ Get the userset that will be computed based on the tupleset. This represents the
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleToUsersetV1Interface.php#L32)
 
+
+<br />
+
 #### Returns
 
 [`ObjectRelationInterface`](ObjectRelationInterface) — The object-relation pair defining the computed userset
+
+
+<br />
 
 ### getTupleset
 
@@ -61,9 +85,15 @@ Get the tupleset (object-relation pair) that defines which tuples to use for com
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleToUsersetV1Interface.php#L43)
 
+
+<br />
+
 #### Returns
 
 [`ObjectRelationInterface`](ObjectRelationInterface) — The object-relation pair defining the tupleset
+
+
+<br />
 
 ### jsonSerialize
 
@@ -73,6 +103,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleToUsersetV1Interface.php#L49)
+
+
+<br />
 
 #### Returns
 

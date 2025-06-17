@@ -17,18 +17,30 @@ Configuration error types for the OpenFGA SDK. Defines specific configuration-re
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Exceptions`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ConfigurationError.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -42,6 +54,9 @@ Configuration error types for the OpenFGA SDK. Defines specific configuration-re
 | `InvalidRetryCount`          | `invalid_retry_count`           |             |
 | `InvalidUrl`                 | `invalid_url`                   |             |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name                         | Value                           | Description |
@@ -54,7 +69,13 @@ Configuration error types for the OpenFGA SDK. Defines specific configuration-re
 | `InvalidRetryCount`          | `invalid_retry_count`           |             |
 | `InvalidUrl`                 | `invalid_url`                   |             |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### exception
 
@@ -72,6 +93,9 @@ Create a new ConfigurationException for this error type. Factory method that cre
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ConfigurationError.php#L68)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                                                | Description                                                                             |
@@ -81,9 +105,15 @@ Create a new ConfigurationException for this error type. Factory method that cre
 | `$context`  | `array&lt;`string`, `mixed`&gt;`                                    |                                                                                         |
 | `$prev`     | `Throwable` &#124; `null`                                           | The previous throwable used for exception chaining, if any                              |
 
+
+<br />
+
 #### Returns
 
 [`ConfigurationException`](ConfigurationException) — The newly created ConfigurationException instance with comprehensive error context
+
+
+<br />
 
 ### getRequiredPsrInterface
 
@@ -96,9 +126,15 @@ Get the recommended PSR interface for this configuration error. Provides the spe
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ConfigurationError.php#L88)
 
+
+<br />
+
 #### Returns
 
 `string` — The PSR interface name
+
+
+<br />
 
 ### isHttpComponentMissing
 
@@ -110,6 +146,9 @@ public function isHttpComponentMissing(): bool
 Check if this configuration error is related to missing PSR HTTP components. Useful for providing specific error handling and setup guidance when PSR HTTP dependencies are not properly configured.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ConfigurationError.php#L109)
+
+
+<br />
 
 #### Returns
 

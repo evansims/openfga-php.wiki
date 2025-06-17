@@ -22,23 +22,41 @@ Represents a single property definition within a schema. This class defines the 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Schemas`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`SchemaPropertyInterface`](SchemaPropertyInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [SchemaPropertyInterface](Schemas-SchemaPropertyInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getClassName
 
@@ -51,9 +69,15 @@ Get the fully qualified class name for object types.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L53)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null`
+
+
+<br />
 
 ### getDefault
 
@@ -66,9 +90,15 @@ Get the default value to use when property is missing.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L62)
 
+
+<br />
+
 #### Returns
 
 `mixed` — Default value for optional properties
+
+
+<br />
 
 ### getEnum
 
@@ -81,9 +111,15 @@ Get the array of allowed values for enumeration validation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L71)
 
+
+<br />
+
 #### Returns
 
 `array` &#124; `null` — Array of allowed values or null if not an enumeration
+
+
+<br />
 
 ### getFormat
 
@@ -96,9 +132,15 @@ Get the additional format constraint for this property.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L80)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — Format constraint (for example &#039;date&#039;, &#039;datetime&#039;) or null if none
+
+
+<br />
 
 ### getItems
 
@@ -111,9 +153,15 @@ Get the type specification for array items.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L89)
 
+
+<br />
+
 #### Returns
 
 `array` &#124; `null`
+
+
+<br />
 
 ### getName
 
@@ -126,9 +174,15 @@ Get the property name as it appears in the data.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L98)
 
+
+<br />
+
 #### Returns
 
 `string` — The property name
+
+
+<br />
 
 ### getParameterName
 
@@ -141,9 +195,15 @@ Get the alternative parameter name for constructor mapping.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L107)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — Alternative parameter name or null if using default mapping
+
+
+<br />
 
 ### getType
 
@@ -156,9 +216,15 @@ Get the data type for this property.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L116)
 
+
+<br />
+
 #### Returns
 
 `string` — The data type (string, integer, boolean, array, object, etc.)
+
+
+<br />
 
 ### isRequired
 
@@ -170,6 +236,9 @@ public function isRequired(): bool
 Check if this property is required for validation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L125)
+
+
+<br />
 
 #### Returns
 

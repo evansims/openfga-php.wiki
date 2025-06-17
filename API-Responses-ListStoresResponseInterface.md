@@ -15,24 +15,42 @@ Interface for stores listing response objects. This interface defines the contra
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListStoresResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [ListStoresResponse](Responses-ListStoresResponse) (implementation)
 - [ListStoresRequestInterface](Requests-ListStoresRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getContinuationToken
 
@@ -45,9 +63,15 @@ Get the continuation token for pagination. Returns a token that can be used to r
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListStoresResponseInterface.php#L44)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The continuation token for fetching more results, or null if no more pages exist
+
+
+<br />
 
 ### getStores
 
@@ -59,6 +83,9 @@ public function getStores(): StoresInterface
 Get the collection of stores. Returns a type-safe collection containing the store objects from the current page of results. Each store includes its metadata such as ID, name, and timestamps.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListStoresResponseInterface.php#L54)
+
+
+<br />
 
 #### Returns
 

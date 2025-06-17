@@ -15,24 +15,42 @@ Represents a computed userset in OpenFGA authorization models. Computed usersets
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ComputedInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [Computed](Models-Computed) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getUserset
 
@@ -45,9 +63,15 @@ Get the userset reference string that defines a computed relationship. This repr
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ComputedInterface.php#L39)
 
+
+<br />
+
 #### Returns
 
 `string` — The userset reference string defining the computed relationship
+
+
+<br />
 
 ### jsonSerialize
 
@@ -57,6 +81,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ComputedInterface.php#L45)
+
+
+<br />
 
 #### Returns
 

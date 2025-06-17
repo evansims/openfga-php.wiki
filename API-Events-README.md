@@ -5,12 +5,18 @@ Event system for cross-cutting concerns like logging and metrics collection.
 
 **Total Components:** 7
 
+
+<p><br /></p>
+
 ## Interfaces
 
 | Name | Description |
 |------|-------------|
 | [`EventDispatcherInterface`](.-EventDispatcherInterface) | Event dispatcher interface for handling domain events. The event dispatcher decouples event publi... |
 | [`EventInterface`](.-EventInterface) | Base interface for all domain events. Events represent something significant that happened in the... |
+
+
+<p><br /></p>
 
 ## Classes
 

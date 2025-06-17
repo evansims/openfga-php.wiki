@@ -1,5 +1,8 @@
 This guide explains how to properly handle errors in the OpenFGA PHP SDK using our Result type system and enum-based exceptions.
 
+
+<p><br /></p>
+
 ## Prerequisites
 
 The examples in this guide assume you have the following imports and setup:
@@ -32,9 +35,15 @@ $client = new Client([
 ]);
 ```
 
+
+<p><br /></p>
+
 ## Overview
 
 The OpenFGA PHP SDK uses a modern approach to error handling that emphasizes type safety, predictability, and internationalization support. Instead of throwing exceptions for expected error cases, we return `Result` types that explicitly model success and failure states.
+
+
+<br />
 
 ### Philosophy
 
@@ -43,6 +52,9 @@ Our error handling philosophy is built on three core principles:
 1. **Explicit over implicit** - Errors are part of the return type, not hidden exceptions
 2. **Type-safe over dynamic** - Use enums for error types, not string comparisons
 3. **Composable over nested** - Chain operations with Result methods, not try/catch blocks
+
+
+<br />
 
 ### Why Result Types?
 
@@ -71,9 +83,15 @@ $result = $client->check(
 // The type system tells us this returns Result<CheckResponse, ClientThrowable>
 ```
 
+
+<p><br /></p>
+
 ## Using the Result Type
 
 The `Result` type represents either a successful value or a failure. It provides a rich API for handling both cases elegantly.
+
+
+<br />
 
 ### Basic Usage
 
@@ -95,6 +113,9 @@ if ($result->failed()) {
     echo "Operation failed: " . $error->getMessage();
 }
 ```
+
+
+<br />
 
 ### Chaining Operations
 
@@ -130,6 +151,9 @@ $result = $client->check(/* ... */)
 $accessStatus = $result->unwrap(); // 'GRANTED', 'DENIED', or 'UNKNOWN'
 ```
 
+
+<br />
+
 ### Unwrapping Patterns
 
 There are several ways to extract values from Results:
@@ -148,6 +172,9 @@ $allowed = match(true) {
 };
 ```
 
+
+<br />
+
 ### Error Propagation
 
 Use `rethrow()` to convert Result failures back to exceptions when needed:
@@ -164,9 +191,15 @@ public function canUserRead(string $userId, string $documentId): bool
 }
 ```
 
+
+<p><br /></p>
+
 ## Enum-Based Exception System
 
 The SDK uses enum-backed exceptions for type-safe error handling. Each exception type extends from specific enum cases:
+
+
+<br />
 
 ### Exception Hierarchy
 
@@ -210,7 +243,13 @@ ClientThrowable (interface)
         └── CouldNotAddItems
 ```
 
+
+<br />
+
 ### When to Use Each Exception Type
+
+
+<br />
 
 #### ClientException
 
@@ -227,6 +266,9 @@ throw ClientError::Network->exception(context: [
     'message' => 'Unable to connect to OpenFGA'
 ]);
 ```
+
+
+<br />
 
 #### NetworkException
 
@@ -251,6 +293,9 @@ throw $error->exception(
 );
 ```
 
+
+<br />
+
 #### AuthenticationException
 
 OAuth/token-related errors:
@@ -266,6 +311,9 @@ if (!$token->isValid()) {
 }
 ```
 
+
+<br />
+
 #### ConfigurationException
 
 Setup and configuration errors:
@@ -276,6 +324,9 @@ if ($httpClient === null) {
     throw ConfigurationError::HttpClientMissing->exception();
 }
 ```
+
+
+<br />
 
 #### SerializationException
 
@@ -290,9 +341,15 @@ if (!is_array($data)) {
 }
 ```
 
+
+<p><br /></p>
+
 ## Pattern Matching with `match`
 
 PHP 8.3's match expression provides elegant error handling:
+
+
+<br />
 
 ### Basic Pattern Matching
 
@@ -306,6 +363,9 @@ $accessLevel = match(true) {
 };
 ```
 
+
+<br />
+
 ### Matching on Exception Types
 
 ```php
@@ -318,6 +378,9 @@ $result->failure(function ($error) {
     };
 });
 ```
+
+
+<br />
 
 ### Matching on Error Enums
 
@@ -334,6 +397,9 @@ $result->failure(function ($error) {
     }
 });
 ```
+
+
+<br />
 
 ### Exhaustive Matching
 
@@ -352,6 +418,9 @@ public function translateError(ClientException $error): string
     };
 }
 ```
+
+
+<br />
 
 ### Benefits Over if/else
 
@@ -376,7 +445,13 @@ return match([$error::class, $error->kind ?? null]) {
 };
 ```
 
+
+<p><br /></p>
+
 ## Anti-Patterns to Avoid
+
+
+<br />
 
 ### ❌ String Comparison
 
@@ -402,6 +477,9 @@ $result->failure(function ($error) {
 });
 ```
 
+
+<br />
+
 ### ❌ Catching Generic Exception
 
 Avoid catching overly broad exception types:
@@ -425,6 +503,9 @@ $client->check(/* ... */)
     });
 ```
 
+
+<br />
+
 ### ❌ Ignoring Result Types
 
 Never ignore the Result wrapper:
@@ -443,6 +524,9 @@ if ($result->succeeded()) {
 }
 ```
 
+
+<br />
+
 ### ❌ String-Based Error Handling
 
 Avoid string-based error detection due to i18n:
@@ -460,9 +544,15 @@ if ($error instanceof AuthenticationException &&
 }
 ```
 
+
+<p><br /></p>
+
 ## Internationalization (i18n) Support
 
 The OpenFGA PHP SDK fully supports internationalization of error messages. This means your application can display error messages in multiple languages without changing your error handling logic.
+
+
+<br />
 
 ### How i18n Works
 
@@ -470,6 +560,9 @@ The OpenFGA PHP SDK fully supports internationalization of error messages. This 
 2. Exceptions use translation keys instead of hardcoded messages
 3. The Client's language setting determines which translations are used
 4. Error enum cases remain the same regardless of language
+
+
+<br />
 
 ### Setting the Language
 
@@ -483,6 +576,9 @@ $client = new Client(
 // Or set the language later
 $client->setLanguage('fr'); // Switch to French
 ```
+
+
+<br />
 
 ### Example: Same Error in Multiple Languages
 
@@ -512,6 +608,9 @@ try {
 }
 ```
 
+
+<br />
+
 ### Type-Safe Error Handling With i18n
 
 The enum-based approach ensures that error handling remains consistent regardless of language:
@@ -532,7 +631,13 @@ $result->failure(function ($error) {
 });
 ```
 
+
+<p><br /></p>
+
 ## Code Examples
+
+
+<br />
 
 ### Complete Error Handling Flow
 
@@ -617,6 +722,9 @@ class AuthorizationService
 }
 ```
 
+
+<br />
+
 ### Testing Error Conditions
 
 ```php
@@ -663,6 +771,9 @@ class AuthorizationServiceTest extends TestCase
     }
 }
 ```
+
+
+<br />
 
 ### Real SDK Method Example
 
@@ -717,6 +828,9 @@ class Client implements ClientInterface
     }
 }
 ```
+
+
+<p><br /></p>
 
 ## Best Practices Summary
 

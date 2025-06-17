@@ -16,25 +16,43 @@ Response containing the results of a batch authorization check. This response co
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-BatchCheckResponse.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`BatchCheckResponseInterface`](BatchCheckResponseInterface)
 - [`ResponseInterface`](ResponseInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [BatchCheckResponseInterface](Responses-BatchCheckResponseInterface) (interface)
 - [BatchCheckRequest](Requests-BatchCheckRequest) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### fromResponse
 
@@ -53,6 +71,9 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                       | Description                                               |
@@ -61,9 +82,15 @@ Create a response instance from an HTTP response. This method transforms a raw H
 | `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
 | `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
 
+
+<br />
+
 #### Returns
 
 `static` — The parsed and validated response instance containing the API response data
+
+
+<br />
 
 ### getResult
 
@@ -76,9 +103,15 @@ Get the results map from correlation IDs to check results. Each key in the map i
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-BatchCheckResponse.php#L102)
 
+
+<br />
+
 #### Returns
 
 `array` — Map of correlation ID to check result
+
+
+<br />
 
 ### getResultForCorrelationId
 
@@ -91,11 +124,17 @@ Get the result for a specific correlation ID. Returns the check result for the g
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-BatchCheckResponse.php#L111)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type     | Description                   |
 | ---------------- | -------- | ----------------------------- |
 | `$correlationId` | `string` | The correlation ID to look up |
+
+
+<br />
 
 #### Returns
 

@@ -16,24 +16,42 @@ Defines a difference operation between two usersets in authorization models. Dif
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-DifferenceV1Interface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [DifferenceV1](Models-DifferenceV1) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getBase
 
@@ -46,9 +64,15 @@ Get the base userset from which users will be subtracted. This represents the in
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-DifferenceV1Interface.php#L31)
 
+
+<br />
+
 #### Returns
 
 [`UsersetInterface`](UsersetInterface) — The base userset for the difference operation
+
+
+<br />
 
 ### getSubtract
 
@@ -61,9 +85,15 @@ Get the userset of users to subtract from the base userset. This represents the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-DifferenceV1Interface.php#L41)
 
+
+<br />
+
 #### Returns
 
 [`UsersetInterface`](UsersetInterface) — The userset to subtract from the base
+
+
+<br />
 
 ### jsonSerialize
 
@@ -73,6 +103,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-DifferenceV1Interface.php#L61)
+
+
+<br />
 
 #### Returns
 

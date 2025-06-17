@@ -15,25 +15,43 @@ Request for retrieving store information by its ID. This request fetches the det
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Requests`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-GetStoreRequest.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`GetStoreRequestInterface`](GetStoreRequestInterface)
 - [`RequestInterface`](RequestInterface)
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [GetStoreResponse](Responses-GetStoreResponse) (response)
 - [GetStoreRequestInterface](Requests-GetStoreRequestInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getRequest
 
@@ -46,15 +64,24 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-GetStoreRequest.php#L49)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                                                                 |
 | ---------------- | ------------------------ | --------------------------------------------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
+
+<br />
+
 #### Returns
 
 [`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
 
 ### getStore
 
@@ -66,6 +93,9 @@ public function getStore(): string
 Get the ID of the store to retrieve. Returns the unique identifier of the store whose information should be fetched. This will return metadata about the store including its name, creation timestamp, and other administrative details.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-GetStoreRequest.php#L61)
+
+
+<br />
 
 #### Returns
 

@@ -19,23 +19,41 @@ Service implementation for managing telemetry and observability in OpenFGA opera
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Services`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-TelemetryService.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`TelemetryServiceInterface`](TelemetryServiceInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [TelemetryServiceInterface](Services-TelemetryServiceInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### recordAuthenticationEvent
 
@@ -53,6 +71,9 @@ Record an authentication event with duration and outcome. Tracks authentication-
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TelemetryService.php#L40)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type     | Description                      |
@@ -62,9 +83,15 @@ Record an authentication event with duration and outcome. Tracks authentication-
 | `$duration`   | `float`  | Event duration in seconds        |
 | `$attributes` | `array`  |                                  |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### recordFailure
 
@@ -81,6 +108,9 @@ Record a failed operation with error details. Completes an operation context wit
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TelemetryService.php#L53)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type               | Description                                 |
@@ -89,9 +119,15 @@ Record a failed operation with error details. Completes an operation context wit
 | `$exception` | `Throwable`        | The exception that caused the failure       |
 | `$result`    | `mixed`            | Optional partial result data                |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### recordHttpRequest
 
@@ -109,6 +145,9 @@ Record an HTTP request/response pair with automatic span management. Handles the
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TelemetryService.php#L95)
 
+
+<br />
+
 #### Parameters
 
 | Name         | Type                                               | Description                       |
@@ -118,9 +157,15 @@ Record an HTTP request/response pair with automatic span management. Handles the
 | `$exception` | `Throwable` &#124; `null`                          | Optional exception that occurred  |
 | `$duration`  | `float` &#124; `null`                              | Optional manual duration override |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### recordOperationMetrics
 
@@ -139,6 +184,9 @@ Record operational metrics for performance monitoring. Tracks operation-level me
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TelemetryService.php#L112)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type                                                                                                               | Description                   |
@@ -149,9 +197,15 @@ Record operational metrics for performance monitoring. Tracks operation-level me
 | `$model`      | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | Optional model context        |
 | `$attributes` | `array`                                                                                                            |                               |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### recordSuccess
 
@@ -164,6 +218,9 @@ Record a successful operation with results. Completes an operation context with 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TelemetryService.php#L126)
 
+
+<br />
+
 #### Parameters
 
 | Name       | Type               | Description                                 |
@@ -171,9 +228,15 @@ Record a successful operation with results. Completes an operation context with 
 | `$context` | `TelemetryContext` | The operation context from startOperation() |
 | `$result`  | `mixed`            | The operation result data                   |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### startOperation
 
@@ -191,6 +254,9 @@ Start tracking a business operation. Creates a new telemetry context for trackin
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TelemetryService.php#L159)
 
+
+<br />
+
 #### Parameters
 
 | Name          | Type                                                                                                               | Description            |
@@ -199,6 +265,9 @@ Start tracking a business operation. Creates a new telemetry context for trackin
 | `$store`      | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store context      |
 | `$model`      | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | Optional model context |
 | `$attributes` | `array`                                                                                                            |                        |
+
+
+<br />
 
 #### Returns
 

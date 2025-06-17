@@ -15,19 +15,34 @@ Simple concurrent executor implementation. This implementation provides a fallba
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-SimpleConcurrentExecutor.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ConcurrentExecutorInterface`](ConcurrentExecutorInterface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### executeParallel
 
@@ -40,6 +55,9 @@ Execute multiple tasks in parallel. Executes the provided tasks concurrently up 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-SimpleConcurrentExecutor.php#L24)
 
+
+<br />
+
 #### Parameters
 
 | Name                | Type    | Description                                    |
@@ -48,9 +66,15 @@ Execute multiple tasks in parallel. Executes the provided tasks concurrently up 
 | `$maxConcurrent`    | `int`   | Maximum number of concurrent executions        |
 | `$stopOnFirstError` | `bool`  | Stop all tasks when first error is encountered |
 
+
+<br />
+
 #### Returns
 
 `array` — Array of results or exceptions in the same order as tasks
+
+
+<br />
 
 ### getMaxRecommendedConcurrency
 
@@ -63,9 +87,15 @@ Get the maximum recommended concurrency for the current environment. This provid
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-SimpleConcurrentExecutor.php#L52)
 
+
+<br />
+
 #### Returns
 
 `int` — Maximum recommended concurrent tasks
+
+
+<br />
 
 ### supportsConcurrency
 
@@ -77,6 +107,9 @@ public function supportsConcurrency(): bool
 Check if the executor supports concurrent execution. Some environments may not support true concurrency (for example missing Fiber support in PHP &lt; 8.1). This method allows checking if the executor can actually run tasks concurrently or will fall back to sequential execution.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-SimpleConcurrentExecutor.php#L61)
+
+
+<br />
 
 #### Returns
 

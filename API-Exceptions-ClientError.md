@@ -15,18 +15,30 @@ General client error types for the OpenFGA SDK. Defines high-level error categor
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Exceptions`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientError.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - `UnitEnum`
 - `BackedEnum`
+
+
+<p><br /></p>
 
 ## Constants
 
@@ -38,6 +50,9 @@ General client error types for the OpenFGA SDK. Defines high-level error categor
 | `Serialization`  | `serialization`  | Data serialization and deserialization failures. Includes JSON parsing errors, schema validation failures, data type conversion issues, or other data format problems.                   |
 | `Validation`     | `validation`     | Parameter validation and API usage errors. Includes invalid parameter values, constraint violations, improper API usage, or other validation failures before sending requests.           |
 
+
+<p><br /></p>
+
 ## Cases
 
 | Name             | Value            | Description                                                                                                                                                                              |
@@ -48,7 +63,13 @@ General client error types for the OpenFGA SDK. Defines high-level error categor
 | `Serialization`  | `serialization`  | Data serialization and deserialization failures. Includes JSON parsing errors, schema validation failures, data type conversion issues, or other data format problems.                   |
 | `Validation`     | `validation`     | Parameter validation and API usage errors. Includes invalid parameter values, constraint violations, improper API usage, or other validation failures before sending requests.           |
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### exception
 
@@ -66,6 +87,9 @@ Create a new ClientException for this error type. Factory method that creates a 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientError.php#L98)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                                                | Description                                                        |
@@ -74,6 +98,9 @@ Create a new ClientException for this error type. Factory method that creates a 
 | `$response` | [`ResponseInterface`](Responses-ResponseInterface) &#124; `null` | The PSR-7 HTTP response received, if applicable                    |
 | `$context`  | `array&lt;`string`, `mixed`&gt;`                                    |                                                                    |
 | `$prev`     | `Throwable` &#124; `null`                                           | The previous throwable used for exception chaining, if any         |
+
+
+<br />
 
 #### Returns
 

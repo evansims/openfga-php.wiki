@@ -19,24 +19,42 @@ Represents an OpenFGA store that contains authorization models and relationship 
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-StoreInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [Store](Models-Store) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getCreatedAt
 
@@ -49,9 +67,15 @@ Get the timestamp when the store was created. The creation timestamp provides es
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-StoreInterface.php#L44)
 
+
+<br />
+
 #### Returns
 
 `DateTimeInterface` — The creation timestamp in UTC timezone
+
+
+<br />
 
 ### getDeletedAt
 
@@ -64,9 +88,15 @@ Get the timestamp when the store was deleted, if applicable. OpenFGA supports so
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-StoreInterface.php#L56)
 
+
+<br />
+
 #### Returns
 
 `DateTimeInterface` &#124; `null` — The deletion timestamp in UTC timezone, or null if the store is active
+
+
+<br />
 
 ### getId
 
@@ -79,9 +109,15 @@ Get the unique identifier of the store. The store ID is a globally unique identi
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-StoreInterface.php#L68)
 
+
+<br />
+
 #### Returns
 
 `string` — The store&#039;s unique identifier
+
+
+<br />
 
 ### getName
 
@@ -94,9 +130,15 @@ Get the human-readable name of the store. The store name provides a user-friendl
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-StoreInterface.php#L80)
 
+
+<br />
+
 #### Returns
 
 `string` — The store&#039;s display name
+
+
+<br />
 
 ### getUpdatedAt
 
@@ -109,9 +151,15 @@ Get the timestamp when the store was last updated. The update timestamp tracks w
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-StoreInterface.php#L92)
 
+
+<br />
+
 #### Returns
 
 `DateTimeInterface` — The last update timestamp in UTC timezone
+
+
+<br />
 
 ### jsonSerialize
 
@@ -123,6 +171,9 @@ public function jsonSerialize(): array<'created_at'|'deleted_at'|'id'|'name'|'up
 Serialize the store for JSON encoding. This method prepares the store data for API communication, converting all properties into a format compatible with the OpenFGA API specification. Timestamps are converted to RFC3339 format in UTC timezone, ensuring consistent date handling across different systems and timezones. The resulting array contains all store properties with their API-compatible names and values, ready for transmission to the OpenFGA service or storage in JSON format.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-StoreInterface.php#L109)
+
+
+<br />
 
 #### Returns
 

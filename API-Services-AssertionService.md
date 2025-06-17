@@ -19,23 +19,41 @@ Service implementation for managing OpenFGA authorization model assertions. Prov
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Services`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-AssertionService.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`AssertionServiceInterface`](AssertionServiceInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [AssertionServiceInterface](Services-AssertionServiceInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### clearAssertions
 
@@ -50,15 +68,24 @@ Clear all assertions from an authorization model. Removes all test assertions fr
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AssertionService.php#L49)
 
+
+<br />
+
 #### Parameters
 
 | Name                    | Type     | Description                      |
 | ----------------------- | -------- | -------------------------------- |
 | `$authorizationModelId` | `string` | The authorization model to clear |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success if cleared, or Failure with error details
+
+
+<br />
 
 ### executeAssertions
 
@@ -74,6 +101,9 @@ Execute assertions against the authorization model. Runs the specified assertion
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AssertionService.php#L64)
 
+
+<br />
+
 #### Parameters
 
 | Name                    | Type                                                               | Description                     |
@@ -81,9 +111,15 @@ Execute assertions against the authorization model. Runs the specified assertion
 | `$authorizationModelId` | `string`                                                           | The authorization model to test |
 | `$assertions`           | [`AssertionsInterface`](Models/Collections-AssertionsInterface) | The assertions to execute       |
 
+
+<br />
+
 #### Returns
 
 [`Failure`](Results-Failure) &#124; [`Success`](Results-Success) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with test results, or Failure with execution errors
+
+
+<br />
 
 ### getAssertionStatistics
 
@@ -99,6 +135,9 @@ Get assertion execution statistics. Provides insights into assertion test result
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AssertionService.php#L114)
 
+
+<br />
+
 #### Parameters
 
 | Name                    | Type                                                         | Description                        |
@@ -106,9 +145,15 @@ Get assertion execution statistics. Provides insights into assertion test result
 | `$store`                | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to analyze               |
 | `$authorizationModelId` | `string`                                                     | The authorization model to analyze |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with statistics, or Failure with error details
+
+
+<br />
 
 ### readAssertions
 
@@ -123,15 +168,24 @@ Read assertions from an authorization model. Retrieves all test assertions defin
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AssertionService.php#L152)
 
+
+<br />
+
 #### Parameters
 
 | Name                    | Type     | Description                                      |
 | ----------------------- | -------- | ------------------------------------------------ |
 | `$authorizationModelId` | `string` | The authorization model ID containing assertions |
 
+
+<br />
+
 #### Returns
 
 [`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with assertions collection, or Failure with error details
+
+
+<br />
 
 ### validateAssertions
 
@@ -147,6 +201,9 @@ Validate assertion syntax and logic. Checks that assertions are properly formatt
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AssertionService.php#L167)
 
+
+<br />
+
 #### Parameters
 
 | Name                    | Type                                                               | Description                                 |
@@ -154,9 +211,15 @@ Validate assertion syntax and logic. Checks that assertions are properly formatt
 | `$assertions`           | [`AssertionsInterface`](Models/Collections-AssertionsInterface) | The assertions to validate                  |
 | `$authorizationModelId` | `string`                                                           | The authorization model to validate against |
 
+
+<br />
+
 #### Returns
 
 [`Failure`](Results-Failure) &#124; [`Success`](Results-Success) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success if valid, or Failure with validation errors
+
+
+<br />
 
 ### writeAssertions
 
@@ -172,12 +235,18 @@ Write assertions to an authorization model. Updates the test assertions for the 
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AssertionService.php#L202)
 
+
+<br />
+
 #### Parameters
 
 | Name                    | Type                                                               | Description                          |
 | ----------------------- | ------------------------------------------------------------------ | ------------------------------------ |
 | `$authorizationModelId` | `string`                                                           | The authorization model ID to update |
 | `$assertions`           | [`AssertionsInterface`](Models/Collections-AssertionsInterface) | The assertions to write              |
+
+
+<br />
 
 #### Returns
 

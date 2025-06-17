@@ -9,9 +9,15 @@ Factory for creating telemetry providers with OpenTelemetry integration. This fa
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Observability`
+
+
+<p><br /></p>
 
 ## Source
 

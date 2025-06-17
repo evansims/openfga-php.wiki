@@ -14,24 +14,42 @@ Interface for authorization model retrieval response objects. This interface def
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Responses`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetAuthorizationModelResponseInterface.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`ResponseInterface`](ResponseInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [GetAuthorizationModelResponse](Responses-GetAuthorizationModelResponse) (implementation)
 - [GetAuthorizationModelRequestInterface](Requests-GetAuthorizationModelRequestInterface) (request)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getModel
 
@@ -43,6 +61,9 @@ public function getModel(): AuthorizationModelInterface|null
 Get the retrieved authorization model. Returns the complete authorization model including its type definitions, schema version, and any conditions. The model defines the relationship types and permission logic that govern authorization decisions within the store.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetAuthorizationModelResponseInterface.php#L44)
+
+
+<br />
 
 #### Returns
 

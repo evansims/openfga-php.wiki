@@ -16,24 +16,42 @@ Defines a parameter type for use in authorization conditions. ConditionParameter
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Models`
 
+
+<p><br /></p>
+
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameterInterface.php)
+
+
+<p><br /></p>
 
 ## Implements
 
 - [`ModelInterface`](ModelInterface)
 - `JsonSerializable`
 
+
+<p><br /></p>
+
 ## Related Classes
 
 - [ConditionParameter](Models-ConditionParameter) (implementation)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getGenericTypes
 
@@ -46,9 +64,15 @@ Get the generic type parameters for complex types like maps and lists. This prov
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameterInterface.php#L33)
 
+
+<br />
+
 #### Returns
 
 [`ConditionParametersInterface`](Models/Collections-ConditionParametersInterface) &#124; `null`
+
+
+<br />
 
 ### getTypeName
 
@@ -61,9 +85,15 @@ Get the primary type name of the parameter. This returns the fundamental type of
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameterInterface.php#L44)
 
+
+<br />
+
 #### Returns
 
 [`TypeName`](Models/Enums-TypeName) — The type name enum value for this parameter
+
+
+<br />
 
 ### jsonSerialize
 
@@ -73,6 +103,9 @@ public function jsonSerialize(): array
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameterInterface.php#L50)
+
+
+<br />
 
 #### Returns
 

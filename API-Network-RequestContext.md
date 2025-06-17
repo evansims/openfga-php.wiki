@@ -18,23 +18,41 @@ Implementation of request context for OpenFGA API operations. This class provide
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Network`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestContext.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`RequestContextInterface`](RequestContextInterface)
+
+
+<p><br /></p>
 
 ## Related Classes
 
 - [RequestContextInterface](Network-RequestContextInterface) (interface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### getBody
 
@@ -47,9 +65,15 @@ Get the request body stream. Returns the PSR-7 stream containing the request bod
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestContext.php#L54)
 
+
+<br />
+
 #### Returns
 
 `Psr\Http\Message\StreamInterface` &#124; `null` — The request body stream containing JSON data, or null for operations without body content
+
+
+<br />
 
 ### getHeaders
 
@@ -62,9 +86,15 @@ Get the request headers. Returns an associative array of HTTP headers that shoul
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestContext.php#L63)
 
+
+<br />
+
 #### Returns
 
 `array` — Associative array mapping header names to their values
+
+
+<br />
 
 ### getMethod
 
@@ -77,9 +107,15 @@ Get the HTTP method for the request. Returns the HTTP method that should be used
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestContext.php#L72)
 
+
+<br />
+
 #### Returns
 
 [`RequestMethod`](RequestMethod) — The HTTP method enum value indicating the request type
+
+
+<br />
 
 ### getUrl
 
@@ -92,9 +128,15 @@ Get the URL for the request. Returns the target URL path for this API operation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestContext.php#L81)
 
+
+<br />
+
 #### Returns
 
 `string` — The target URL path for the API operation
+
+
+<br />
 
 ### useApiUrl
 
@@ -106,6 +148,9 @@ public function useApiUrl(): bool
 Determine if the API URL should be used as a prefix. Controls whether the base API URL should be prepended to the request URL. Most OpenFGA API operations use the standard API base URL, but some operations (like health checks or custom endpoints) might use alternative base URLs or absolute URLs. When true, the RequestManager will prepend the configured API base URL to the request URL. When false, the URL is used as-is, allowing for complete URL override when necessary.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestContext.php#L90)
+
+
+<br />
 
 #### Returns
 

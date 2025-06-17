@@ -1,6 +1,12 @@
 This guide shows you how to configure the SDK for various authentication methods and use cases.
 
+
+<p><br /></p>
+
 ## Configurations
+
+
+<br />
 
 ### Client Credentials (OIDC)
 
@@ -33,6 +39,9 @@ FGA_ISSUER=https://your-tenant.us.auth0.com/oauth/token
 FGA_AUDIENCE=https://api.us1.fga.dev/
 ```
 
+
+<br />
+
 ### Pre-Shared Keys (API Tokens)
 
 For simpler setups or self-hosted OpenFGA instances that support API tokens:
@@ -56,13 +65,22 @@ FGA_API_URL=https://your-openfga-server.com
 FGA_API_TOKEN=your_api_token
 ```
 
+
+<p><br /></p>
+
 ## Troubleshooting
+
+
+<br />
 
 ### Authentication failed
 
 - Verify your environment variables are set correctly
 - Check that your client ID and secret are valid
 - Ensure the issuer URL includes the full path (for example `/oauth/token`)
+
+
+<br />
 
 ### Token expired errors
 
@@ -71,6 +89,9 @@ The SDK automatically refreshes tokens for Client Credentials authentication. If
 - Check your system clock is accurate
 - Verify the audience URL matches your OpenFGA API endpoint exactly
 
+
+<br />
+
 ### Local development issues
 
 If authentication isn't working locally:
@@ -78,9 +99,15 @@ If authentication isn't working locally:
 - Confirm your OpenFGA server allows unauthenticated requests
 - Check the server logs for authentication requirements
 
+
+<br />
+
 ### Handling authentication errors
 
 For comprehensive error handling patterns including authentication failures, see the **Results** guide which covers specific error handling for authentication errors.
+
+
+<br />
 
 ### Environment variable loading
 

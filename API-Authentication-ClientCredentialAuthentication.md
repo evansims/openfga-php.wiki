@@ -18,19 +18,34 @@ OAuth 2.0 Client Credentials authentication strategy for OpenFGA client. This au
 
 </details>
 
+
+<p><br /></p>
+
 ## Namespace
 
 `OpenFGA\Authentication`
+
+
+<p><br /></p>
 
 ## Source
 
 [View source code](https://github.com/evansims/openfga-php/blob/main/src/Authentication-ClientCredentialAuthentication.php)
 
+
+<p><br /></p>
+
 ## Implements
 
 - [`AuthenticationInterface`](AuthenticationInterface)
 
+
+<p><br /></p>
+
 ## Methods
+
+
+<br />
 
 ### clearToken
 
@@ -43,9 +58,15 @@ Clear the current access token and force re-authentication. Removes the stored a
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-ClientCredentialAuthentication.php#L75)
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### getAuthenticationRequest
 
@@ -60,15 +81,24 @@ Get an authentication request context if this strategy requires token acquisitio
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-ClientCredentialAuthentication.php#L86)
 
+
+<br />
+
 #### Parameters
 
 | Name             | Type                     | Description                               |
 | ---------------- | ------------------------ | ----------------------------------------- |
 | `$streamFactory` | `StreamFactoryInterface` | Factory for creating request body streams |
 
+
+<br />
+
 #### Returns
 
 [`RequestContext`](Network-RequestContext) &#124; `null` — The authentication request context, or null if not needed
+
+
+<br />
 
 ### getAuthorizationHeader
 
@@ -81,9 +111,15 @@ Get the authorization header value for API requests. Returns the authorization h
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-ClientCredentialAuthentication.php#L107)
 
+
+<br />
+
 #### Returns
 
 `string` &#124; `null` — The authorization header value, or null if no authentication is needed
+
+
+<br />
 
 ### getToken
 
@@ -96,9 +132,15 @@ Get the current access token if available. Returns the stored access token, whic
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-ClientCredentialAuthentication.php#L126)
 
+
+<br />
+
 #### Returns
 
 [`AccessTokenInterface`](AccessTokenInterface) &#124; `null` — The current access token, or null if not authenticated
+
+
+<br />
 
 ### handleAuthenticationResponse
 
@@ -111,15 +153,24 @@ Handle the authentication response and update the stored token. Processes the OA
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-ClientCredentialAuthentication.php#L153)
 
+
+<br />
+
 #### Parameters
 
 | Name        | Type                                                  | Description                                       |
 | ----------- | ----------------------------------------------------- | ------------------------------------------------- |
 | `$response` | [`ResponseInterface`](Responses-ResponseInterface) | The authentication response from the OAuth server |
 
+
+<br />
+
 #### Returns
 
 `void`
+
+
+<br />
 
 ### requiresAuthentication
 
@@ -131,6 +182,9 @@ public function requiresAuthentication(): bool
 Check if authentication is required for this strategy.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-ClientCredentialAuthentication.php#L166)
+
+
+<br />
 
 #### Returns
 
