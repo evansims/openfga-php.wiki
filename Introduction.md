@@ -49,6 +49,8 @@ Begin integrating the SDK by initializing an SDK Client in your application:
 
 use OpenFGA\Client;
 
+use function OpenFGA\{store};
+
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080'
 );
@@ -59,9 +61,11 @@ In a production environment you'll want [authentication](Authentication) and [er
 #### 3.2. Create a Store
 
 ```php
-use function OpenFGA\store;
+$storeId = store(
+    name: 'example-document-system',
+    client: $client
+);
 
-$storeId = store($client, 'example-document-system');
 echo "Created store: {$storeId}\n";
 ```
 
