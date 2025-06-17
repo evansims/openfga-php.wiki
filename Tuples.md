@@ -15,7 +15,6 @@ $storeId = 'your-store-id';
 $modelId = 'your-model-id';
 ```
 
-<p><br /></p>
 ## Granting Permissions
 
 Use the `write` helper to give someone access:
@@ -32,7 +31,6 @@ write(
 );
 ```
 
-<p><br /></p>
 ## Removing Permissions
 
 Use the `delete` helper to take away access:
@@ -49,7 +47,6 @@ delete(
 );
 ```
 
-<p><br /></p>
 ## Bulk Operations
 
 Use the `writes` helper to handle multiple permission changes in one transaction:
@@ -72,7 +69,6 @@ writes(
 );
 ```
 
-<p><br /></p>
 ## Reading Existing Permissions
 
 Use the `read` helper to check what permissions exist:
@@ -111,7 +107,6 @@ foreach ($tuples as $tuple) {
 }
 ```
 
-<p><br /></p>
 ## Advanced Patterns
 
 ### Conditional Tuples
@@ -191,7 +186,6 @@ Now Anne can edit the technical specs because she's a member of the engineering 
 
 For checking permissions and querying relationships, see [Queries](Queries).
 
-<p><br /></p>
 ## Error Handling with Tuples
 
 The SDK has a powerful enum-based exception handling system that allows you to handle errors in a type-safe way.
@@ -289,7 +283,6 @@ try {
 }
 ```
 
-<p><br /></p>
 ## What's Next?
 
 After writing tuples to grant permissions, you'll want to verify those permissions are working correctly. The [Queries](Queries) guide covers how to check permissions, list user access, and discover relationships using the tuples you've created.

@@ -15,7 +15,6 @@ $storeId = 'your-store-id';
 $modelId = 'your-model-id';
 ```
 
-<p><br /></p>
 ## Building your first model
 
 Let's jump right into building a document sharing system. Here's what we want:
@@ -42,7 +41,6 @@ type document
 
 The `or` keyword creates inheritance - owners automatically become editors, and editors automatically become viewers.
 
-<p><br /></p>
 ## Creating your model
 
 Use the SDK's `dsl` [helper](../Features-Helpers) to create a model, then use the `model` [helper](../Features-Helpers) to commit the model to the OpenFGA server:
@@ -79,7 +77,6 @@ $modelId = model(
 
 Save that returned `$modelId` — you'll need it for future API calls.
 
-<p><br /></p>
 ## Common patterns
 
 ### Direct assignment
@@ -156,7 +153,6 @@ type document
 
 The `group#member` syntax means "users who are members of the group".
 
-<p><br /></p>
 ## Working with conditions
 
 Add context-aware permissions using conditions:
@@ -197,7 +193,6 @@ $modelId = $client->createAuthorizationModel(
   ->unwrap(fn(CreateAuthorizationModelResponse $response) => $response->getModel());
 ```
 
-<p><br /></p>
 ## Using models in your application
 
 ### Check permissions
@@ -304,7 +299,6 @@ foreach ($objects as $object) {
 }
 ```
 
-<p><br /></p>
 ## Advanced patterns
 
 ### Multi-tenant systems
@@ -374,7 +368,6 @@ type document
     define viewer: [user] or member from project
 ```
 
-<p><br /></p>
 ## Managing models
 
 ### List all models
@@ -427,7 +420,6 @@ $model = $client->getAuthorizationModel(
 echo $model->dsl();
 ```
 
-<p><br /></p>
 ## Troubleshooting Common Issues
 
 ### "My permissions aren't working as expected"
@@ -448,7 +440,6 @@ echo $model->dsl();
 - Check if you're [querying](Queries) with the right object/relation names
 - Use [`readTuples()`](Tuples#reading-existing-permissions) to see what permissions exist
 
-<p><br /></p>
 ## What's Next?
 
 Once you've created your authorization model, it's crucial to test it thoroughly. The [Assertions guide](Assertions) shows you how to write comprehensive tests for your authorization models, ensuring they behave exactly as expected before deploying to production.

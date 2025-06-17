@@ -11,7 +11,6 @@ use OpenFGA\Client;
 $client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
 ```
 
-<p><br /></p>
 ## What are stores
 
 A store holds three things:
@@ -20,7 +19,6 @@ A store holds three things:
 - [Relationship tuples](Tuples) - who can do what
 - [Assertions](Assertions) - tests to verify everything works
 
-<p><br /></p>
 ## Single application setup
 
 For a typical application, create one store per environment:
@@ -37,7 +35,6 @@ $client = $client->withStore(store: $storeId);
 
 Save that `$storeId` in your environment configuration. You'll need it for future API calls.
 
-<p><br /></p>
 ## Multi-tenant patterns
 
 For SaaS applications, create a store per customer to ensure complete data isolation:
@@ -68,7 +65,6 @@ $manager = new TenantStoreManager($client);
 $storeId = $manager->createTenantStore('acme-corp');
 ```
 
-<p><br /></p>
 ## Environment separation
 
 Keep your environments completely isolated:
@@ -92,7 +88,6 @@ $devStoreId = createEnvironmentStore($client, Environment::Development, 'myapp')
 $prodStoreId = createEnvironmentStore($client, Environment::Production, 'myapp');
 ```
 
-<p><br /></p>
 ## Store management
 
 Finding and managing existing stores:
@@ -131,7 +126,6 @@ do {
 } while ($continuationToken !== null);
 ```
 
-<p><br /></p>
 ## Best practices
 
 **When to use multiple stores:**

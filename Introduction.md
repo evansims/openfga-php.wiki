@@ -6,7 +6,6 @@ This guide takes you through building your first authorization. You'll install t
 - An [OpenFGA](https:/-openfga.dev) server (local or remote)
 - [PSR-7](https://packagist.org/providers/psr-http-message-implementation), [PSR-17](https://packagist.org/providers/psr-http-factory-implementation) and [PSR-18](https://packagist.org/providers/psr-http-client-implementation) implementations
 
-<p><br /></p>
 ## Anatomy of Authorization
 
 Authorization with OpenFGA boils down to three things:
@@ -17,7 +16,6 @@ Authorization with OpenFGA boils down to three things:
 
 With those elements in place, you can then use [permission queries](..%2FEssentials%2FQueries) to have OpenFGA answer questions like "can Alice edit this document?"
 
-<p><br /></p>
 ## Quickstart
 
 ### 1. Start OpenFGA
