@@ -118,8 +118,6 @@ echo "Granted alice viewer permission on readme\n";
 #### 3.6 Check Permission
 
 ```php
-use function OpenFGA\{allowed, tuple};
-
 $canView = allowed(
     client: $client,
     store: $storeId,
