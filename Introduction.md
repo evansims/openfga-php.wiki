@@ -49,7 +49,7 @@ Begin integrating the SDK by initializing an SDK Client in your application:
 
 use OpenFGA\Client;
 
-use function OpenFGA\{dsl, store};
+use function OpenFGA\{dsl, model, store};
 
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080'
@@ -93,9 +93,11 @@ $model = dsl(
 #### 3.4 Create a Model
 
 ```php
-use function OpenFGA\model;
-
-$modelId = model($client, $storeId, $model);
+$modelId = model(
+    model: $model,
+    store: $storeId,
+    client: $client
+);
 
 echo "Created model: {$modelId}\n";
 ```
