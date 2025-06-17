@@ -45,6 +45,12 @@ In some cases you may need to [install additional dependencies](Installation) fo
 Begin integrating the SDK by initializing an SDK Client in your application:
 
 ```php
+<?php
+
+use OpenFGA\Client;
+
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080'
 ```
 
 In a production environment you'll want [authentication](Authentication) and [error handling](Results).
