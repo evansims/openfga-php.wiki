@@ -56,6 +56,7 @@ FGA_API_URL=https://your-openfga-server.com
 FGA_API_TOKEN=your_api_token
 ```
 
+<p><br /></p>
 ## Troubleshooting
 
 ### Authentication failed

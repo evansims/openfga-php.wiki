@@ -15,6 +15,7 @@ $storeId = 'your-store-id';
 $modelId = 'your-model-id';
 ```
 
+<p><br /></p>
 ## Queries
 
 Queries let you ask OpenFGA about permissions. There are four types:
@@ -318,6 +319,7 @@ print_r($tree);
 
 </details>
 
+<p><br /></p>
 ## Advanced patterns
 
 ### Contextual tuples
@@ -466,6 +468,7 @@ class PermissionService
 }
 ```
 
+<p><br /></p>
 ## Common Query Patterns
 
 ### Permission gates for routes

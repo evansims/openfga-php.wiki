@@ -15,10 +15,12 @@ $storeId = 'your-store-id';
 $modelId = 'your-model-id';
 ```
 
+<p><br /></p>
 ## What are assertions
 
 Assertions are test cases that specify expected outcomes for permission checks. Each assertion says "user X should (or shouldn't) have permission Y on resource Z" and verifies this against your authorization model.
 
+<p><br /></p>
 ## Writing your first test
 
 Let's say you're building a document management system. You want to test that owners can edit documents but viewers cannot:
@@ -57,6 +59,7 @@ $client->writeAssertions(
 );
 ```
 
+<p><br /></p>
 ## Testing permission inheritance
 
 Complex authorization models often have inherited permissions. Test these relationships to ensure they work as expected:
@@ -88,6 +91,7 @@ $teamFolderAccess = new Assertions(
 );
 ```
 
+<p><br /></p>
 ## Testing edge cases
 
 Test boundary conditions and special cases in your permission model:
@@ -124,6 +128,7 @@ $edgeCases = new Assertions(
 );
 ```
 
+<p><br /></p>
 ## Managing test data
 
 Organize your assertions logically and keep them maintainable:
@@ -176,6 +181,7 @@ $client->writeAssertions(
 );
 ```
 
+<p><br /></p>
 ## Best practices
 
 **Start with critical paths**: test the most important permission checks first - admin access, user data privacy, billing permissions.
@@ -203,6 +209,7 @@ foreach ($response->getAssertions() as $assertion) {
 }
 ```
 
+<p><br /></p>
 ## CI/CD Integration
 
 Integrate assertion testing into your deployment pipeline to catch permission regressions before they reach production.

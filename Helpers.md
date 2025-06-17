@@ -20,6 +20,7 @@ use function OpenFGA\{allowed, check, checks, delete, dsl, err, failure, model, 
 $client = new Client(url: 'http://localhost:8080');
 ```
 
+<p><br /></p>
 ## Model helpers
 
 ### Creating tuples
@@ -207,6 +208,7 @@ $response = $client->createAuthorizationModel(
 $modelId = $response->getModel();
 ```
 
+<p><br /></p>
 ## Request helpers
 
 ### Writing tuples
@@ -676,6 +678,7 @@ foreach ($response->getResult() as $correlationId => $result) {
 }
 ```
 
+<p><br /></p>
 ## Result helpers
 
 ### Creating results
@@ -773,6 +776,7 @@ if ($result->failed()) {
 $value = $result->unwrap(fn() => 'default value');
 ```
 
+<p><br /></p>
 ## Complete example: Building an authorization system
 
 Here's how helpers simplify building a complete authorization system:
@@ -903,6 +907,7 @@ foreach ($users as $user) {
 }
 ```
 
+<p><br /></p>
 ## When to use helpers vs standard methods
 
 ### Use helpers when:
@@ -925,6 +930,7 @@ foreach ($users as $user) {
 - Your team prefers explicit object construction
 - You want to handle different types of errors differently
 
+<p><br /></p>
 ## Benefits of using helpers
 
 1. **Reduced Boilerplate**: Helpers eliminate repetitive code patterns
@@ -933,6 +939,7 @@ foreach ($users as $user) {
 4. **Fewer Errors**: Less code means fewer opportunities for mistakes
 5. **Consistent Patterns**: Helpers enforce best practices by default
 
+<p><br /></p>
 ## Performance considerations
 
 Helpers have minimal overhead - they're thin wrappers around the standard methods:
@@ -947,6 +954,7 @@ For performance-critical paths, both approaches perform identically after PHP's 
 
 **Note**: The `allowed()` and `objects()` helpers' error-safe behavior does add a try-catch block, but this has no performance impact when no exceptions occur, which is the common case.
 
+<p><br /></p>
 ## Next steps
 
 - Explore the Tuples Guide for more details on relationship tuples

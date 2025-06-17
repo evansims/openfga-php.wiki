@@ -9,6 +9,7 @@ Before installing the SDK, ensure your environment meets these requirements:
 - **JSON extension** (usually enabled by default)
 - **OpenSSL extension** (for HTTPS connections)
 
+<p><br /></p>
 ## Installing the SDK
 
 Install the OpenFGA PHP SDK using [Composer](https://getcomposer.org-):
@@ -19,6 +20,7 @@ composer require evansims/openfga-php
 
 This command installs the SDK and its core dependencies. However, the SDK relies on [PSR standards](https://www.php-fig.org/psr-) for HTTP communication, which you'll need to provide.
 
+<p><br /></p>
 ## PSR Dependencies
 
 The OpenFGA SDK is built on [PHP Standards Recommendations (PSRs)](https://www.php-fig.org/psr-) for maximum compatibility with your existing application stack. It requires implementations of:
@@ -65,6 +67,7 @@ Laravel projects typically have Guzzle pre-installed. If not:
 composer require guzzlehttp/guzzle
 ```
 
+<p><br /></p>
 ## Common Installation Issues
 
 ### Missing PSR Implementation
@@ -102,6 +105,7 @@ brew install php@8.3
 COMPOSER_MEMORY_LIMIT=-1 composer require evansims/openfga-php
 ```
 
+<p><br /></p>
 ## Development Installation
 
 For contributing to the SDK or running tests:
@@ -118,6 +122,7 @@ composer install
 composer test
 ```
 
+<p><br /></p>
 ## Docker Installation
 
 If you prefer using Docker, create a `Dockerfile`:
@@ -162,6 +167,7 @@ docker build -t openfga-php-app .
 docker run --rm openfga-php-app
 ```
 
+<p><br /></p>
 ## Production Considerations
 
 When installing for production use:
@@ -178,6 +184,7 @@ composer install --no-dev --optimize-autoloader
 composer require symfony/cache
 ```
 
+<p><br /></p>
 ## Next Steps
 
 Now that you have the SDK installed:
@@ -186,6 +193,7 @@ Now that you have the SDK installed:
 2. [Read the introduction](Introduction) to understand core concepts
 3. [Create your first store](Introduction) to begin using OpenFGA
 
+<p><br /></p>
 ## Troubleshooting
 
 If you encounter issues during installation:

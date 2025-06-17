@@ -18,6 +18,7 @@ $modelId = 'your-model-id';  // or: $modelId = model($client, $storeId, $authori
 
 With this setup established, the examples below focus on the concurrency features without repetitive boilerplate.
 
+<p><br /></p>
 ## Table of Contents
 
 - Quick Start
@@ -30,6 +31,7 @@ With this setup established, the examples below focus on the concurrency feature
 - Monitoring and Debugging
 - Best Practices
 
+<p><br /></p>
 ## Quick Start
 
 Transform slow sequential operations into blazing-fast parallel executions with just a few configuration changes:
@@ -61,6 +63,7 @@ $result = writes(
 );
 ```
 
+<p><br /></p>
 ## Core Concepts
 
 ### Why Concurrency Matters
@@ -76,6 +79,7 @@ When managing thousands or millions of authorization tuples, sequential processi
 
 The SDK uses PHP 8.1+ Fibers to provide true concurrency without the complexity of promises or callbacks. Fibers allow cooperative multitasking where operations yield control when waiting for I/O, enabling other operations to proceed.
 
+<p><br /></p>
 ## Bulk Write Operations
 
 ### Basic Bulk Usage
@@ -163,6 +167,7 @@ foreach ($result->getErrors() as $error) {
 }
 ```
 
+<p><br /></p>
 ## Parallel Processing Patterns
 
 ### Optimal Parallelism Levels
@@ -237,6 +242,7 @@ echo "Parallel: {$parallelTime}s\n";
 echo "Speedup: " . round($sequentialTime / $parallelTime, 2) . "x faster\n";
 ```
 
+<p><br /></p>
 ## Error Handling and Resilience
 
 ### Partial Success Handling
@@ -288,6 +294,7 @@ $result = writes(
 // - Third retry: 4 second delay
 ```
 
+<p><br /></p>
 ## Integration with Async Frameworks
 
 ### Using with ReactPHP
@@ -352,6 +359,7 @@ Coroutine\run(function () use ($client, $storeId, $modelId, $tuplesToWrite) {
 });
 ```
 
+<p><br /></p>
 ## Performance Optimization
 
 ### Chunk Size Optimization
@@ -445,6 +453,7 @@ function processLargeTupleSet($client, $storeId, $modelId, $totalTuples) {
 }
 ```
 
+<p><br /></p>
 ## Monitoring and Debugging
 
 ### Performance Metrics
@@ -519,6 +528,7 @@ class BatchLogger {
 }
 ```
 
+<p><br /></p>
 ## Best Practices
 
 ### 1. Start Conservative, Scale Up

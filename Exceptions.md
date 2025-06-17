@@ -32,6 +32,7 @@ $client = new Client([
 ]);
 ```
 
+<p><br /></p>
 ## Overview
 
 The OpenFGA PHP SDK uses a modern approach to error handling that emphasizes type safety, predictability, and internationalization support. Instead of throwing exceptions for expected error cases, we return `Result` types that explicitly model success and failure states.
@@ -71,6 +72,7 @@ $result = $client->check(
 // The type system tells us this returns Result<CheckResponse, ClientThrowable>
 ```
 
+<p><br /></p>
 ## Using the Result Type
 
 The `Result` type represents either a successful value or a failure. It provides a rich API for handling both cases elegantly.
@@ -164,6 +166,7 @@ public function canUserRead(string $userId, string $documentId): bool
 }
 ```
 
+<p><br /></p>
 ## Enum-Based Exception System
 
 The SDK uses enum-backed exceptions for type-safe error handling. Each exception type extends from specific enum cases:
@@ -290,6 +293,7 @@ if (!is_array($data)) {
 }
 ```
 
+<p><br /></p>
 ## Pattern Matching with `match`
 
 PHP 8.3's match expression provides elegant error handling:
@@ -376,6 +380,7 @@ return match([$error::class, $error->kind ?? null]) {
 };
 ```
 
+<p><br /></p>
 ## Anti-Patterns to Avoid
 
 ### ❌ String Comparison
@@ -460,6 +465,7 @@ if ($error instanceof AuthenticationException &&
 }
 ```
 
+<p><br /></p>
 ## Internationalization (i18n) Support
 
 The OpenFGA PHP SDK fully supports internationalization of error messages. This means your application can display error messages in multiple languages without changing your error handling logic.
@@ -532,6 +538,7 @@ $result->failure(function ($error) {
 });
 ```
 
+<p><br /></p>
 ## Code Examples
 
 ### Complete Error Handling Flow
@@ -718,6 +725,7 @@ class Client implements ClientInterface
 }
 ```
 
+<p><br /></p>
 ## Best Practices Summary
 
 1. **Always handle Result types** - Never call `unwrap()` without checking success first

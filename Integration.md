@@ -40,6 +40,7 @@ All examples assume these environment variables are configured:
 - `OPENFGA_ISSUER` - Token issuer URL
 - `OPENFGA_AUDIENCE` - Token audience
 
+<p><br /></p>
 ## Laravel Integration
 
 ### Service Provider Setup
@@ -251,6 +252,7 @@ class DocumentController extends Controller
 }
 ```
 
+<p><br /></p>
 ## Symfony Integration
 
 ### Service Configuration
@@ -376,6 +378,7 @@ class DocumentController extends AbstractController
 }
 ```
 
+<p><br /></p>
 ## Generic PHP Integration
 
 ### Simple Authorization Service
@@ -480,6 +483,7 @@ $auth->grant($newUserId, 'viewer', 'document:readme');
 $editableDocuments = $auth->listUserResources($currentUserId, 'editor', 'document');
 ```
 
+<p><br /></p>
 ## Common Integration Patterns
 
 ### Caching Layer
@@ -589,6 +593,7 @@ class AuthorizationMiddlewareFactory
 }
 ```
 
+<p><br /></p>
 ## Testing Integration
 
 ### Mock Service for Tests

@@ -4,6 +4,7 @@ The OpenFGA PHP SDK includes comprehensive OpenTelemetry support for observabili
 
 **Already using OpenTelemetry?** The SDK integrates seamlessly with your existing setup - just configure your telemetry provider and start getting insights into your OpenFGA operations automatically.
 
+<p><br /></p>
 ## Table of Contents
 
 - What You Get
@@ -20,6 +21,7 @@ The OpenFGA PHP SDK includes comprehensive OpenTelemetry support for observabili
 - Advanced Monitoring Patterns
 - Testing Advanced Observability
 
+<p><br /></p>
 ## What You Get
 
 The SDK automatically instruments and provides telemetry for:
@@ -30,6 +32,7 @@ The SDK automatically instruments and provides telemetry for:
 - **Circuit Breaker:** State changes and failure rate tracking
 - **Authentication:** Token requests, refreshes, and authentication events
 
+<p><br /></p>
 ## Prerequisites
 
 All examples in this guide assume the following setup:
@@ -80,6 +83,7 @@ $storeId = 'your-store-id';
 $modelId = 'your-model-id';
 ```
 
+<p><br /></p>
 ## Quick Start
 
 For production use with a telemetry backend, install the OpenTelemetry packages and configure them:
@@ -122,6 +126,7 @@ $result = $client->listObjects(
 );
 ```
 
+<p><br /></p>
 ## Telemetry Data Collected
 
 ### HTTP Request Telemetry
@@ -195,6 +200,7 @@ The SDK automatically tracks retry attempts and circuit breaker behavior:
 - `openfga.auth.events.total` - Counter of authentication events
 - `openfga.auth.duration` - Histogram of authentication operation durations
 
+<p><br /></p>
 ## Configuration Options
 
 ### Service Identification
@@ -226,6 +232,7 @@ $client = new Client(
 );
 ```
 
+<p><br /></p>
 ## Common Integration Patterns
 
 ### Jaeger (Local Development)
@@ -285,6 +292,7 @@ $client = new Client(
 // Traces will be included in your existing observability setup
 ```
 
+<p><br /></p>
 ## Example: Complete Authorization Workflow with Tracing
 
 Here's a complete example showing how telemetry works throughout an authorization workflow:
@@ -350,6 +358,7 @@ try {
 }
 ```
 
+<p><br /></p>
 ## Viewing Your Telemetry Data
 
 ### In Jaeger UI
@@ -379,6 +388,7 @@ try {
 - What types of authorization checks are most common?
 - How often do retries occur?
 
+<p><br /></p>
 ## Troubleshooting
 
 ### No Telemetry Data
@@ -433,6 +443,7 @@ export OTEL_TRACES_SAMPLER="traceidratio"
 export OTEL_TRACES_SAMPLER_ARG="0.1"  # Sample 10% of traces
 ```
 
+<p><br /></p>
 ## Event-Driven Telemetry
 
 The SDK provides a powerful event-driven telemetry system that allows you to create custom observability solutions without tight coupling to the main client functionality. This approach lets you build specialized listeners for different concerns like logging, metrics collection, alerting, or custom analytics.
@@ -739,6 +750,7 @@ $container->singleton(Client::class, function ($container) {
 });
 ```
 
+<p><br /></p>
 ## Advanced OpenTelemetry Integration
 
 ### Custom Attributes
@@ -840,6 +852,7 @@ $tracerProvider = new TracerProvider([
 ], sampler: $customSampler);
 ```
 
+<p><br /></p>
 ## Advanced Monitoring Patterns
 
 ### Circuit Breaker Monitoring
@@ -929,6 +942,7 @@ final class SLAEventListener
 }
 ```
 
+<p><br /></p>
 ## Testing Advanced Observability
 
 ### Unit Testing Event Listeners

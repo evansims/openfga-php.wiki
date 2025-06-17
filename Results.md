@@ -21,6 +21,7 @@ $model = $client->getAuthorizationModel($storeId, $modelId)->unwrap();
 // For non-Laravel users, you can use array_map/array_filter or similar
 ```
 
+<p><br /></p>
 ## Why use Results
 
 Tired of wrapping every API call in try-catch blocks? The OpenFGA SDK uses Results to make error handling explicit and chainable:
@@ -48,6 +49,7 @@ $client->getStore($storeId)
 
 All SDK methods return either `Success` or `Failure` objects instead of throwing exceptions for expected failures like "not found" or validation errors.
 
+<p><br /></p>
 ## Basic usage
 
 The most common patterns you'll need:
@@ -88,6 +90,7 @@ if ($result->failed()) {
 }
 ```
 
+<p><br /></p>
 ## Chaining operations
 
 Results really shine when you need to chain multiple operations:
@@ -120,6 +123,7 @@ $client->writeTuples($store, $model, $tuples)
     ->recover(fn($error) => $this->handleFailure($error));
 ```
 
+<p><br /></p>
 ## Error handling patterns
 
 ### Fail gracefully with helper functions
@@ -230,6 +234,7 @@ $model = $client->getAuthorizationModel($storeId, $modelId)
     ->unwrap();
 ```
 
+<p><br /></p>
 ## Advanced patterns
 
 ### Retry with exponential backoff
@@ -320,6 +325,7 @@ class FgaVoter extends Voter
 }
 ```
 
+<p><br /></p>
 ## When to use what
 
 - **`unwrap()`** **unwrap()** - When you want simple exception-based error handling
