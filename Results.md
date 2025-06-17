@@ -327,4 +327,3 @@ class FgaVoter extends Voter
 - **`then()`** **then()** - To transform success values or chain operations
 - **`recover()`** **recover()** - To provide fallbacks or convert failures to successes
 
-The Result pattern makes error handling explicit and composable. Chain operations confidently knowing failures won't break your pipeline.

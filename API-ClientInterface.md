@@ -707,7 +707,7 @@ Retrieves assertions for an authorization model.
 ```php
 public function readTuples(
     StoreInterface|string $store,
-    TupleKeyInterface $tupleKey,
+    ?OpenFGA\Models\TupleKeyInterface $tupleKey = NULL,
     string|null $continuationToken = NULL,
     ?int $pageSize = NULL,
     Consistency|null $consistency = NULL,
@@ -721,13 +721,13 @@ Reads relationship tuples from a store with optional filtering and pagination.
 
 #### Parameters
 
-| Name                 | Type                                                         | Description                                    |
-| -------------------- | ------------------------------------------------------------ | ---------------------------------------------- |
-| `$store`             | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to read from                         |
-| `$tupleKey`          | [`TupleKeyInterface`](Models-TupleKeyInterface)           | Filter tuples by this key (return all if null) |
-| `$continuationToken` | `string` &#124; `null`                                       | Token for pagination                           |
-| `$pageSize`          | `int` &#124; `null`                                          | Maximum number of tuples to return             |
-| `$consistency`       | [`Consistency`](Models/Enums-Consistency) &#124; `null`   | Override the default consistency level         |
+| Name                 | Type                                                             | Description                                    |
+| -------------------- | ---------------------------------------------------------------- | ---------------------------------------------- |
+| `$store`             | [`StoreInterface`](Models-StoreInterface) &#124; `string`     | The store to read from                         |
+| `$tupleKey`          | [`TupleKeyInterface`](Models-TupleKeyInterface) &#124; `null` | Filter tuples by this key (return all if null) |
+| `$continuationToken` | `string` &#124; `null`                                           | Token for pagination                           |
+| `$pageSize`          | `int` &#124; `null`                                              | Maximum number of tuples to return             |
+| `$consistency`       | [`Consistency`](Models/Enums-Consistency) &#124; `null`       | Override the default consistency level         |
 
 #### Returns
 
