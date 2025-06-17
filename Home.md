@@ -1,30 +1,54 @@
-This directory contains code snippets used in the documentation.
+<div align="center">
+  <p><a href="https://openfga.dev"><img src="https://raw.githubusercontent.com/evansims/openfga-php/main/.github/openfga.png" width="100" /></a></p>
 
-## Usage
+  <h1>OpenFGA PHP SDK</h1>
 
-To use a snippet, add the following to the documentation:
+  <p>Stop writing authorization logic. Start asking questions.</p>
 
-```markdown
-<!-- ERROR: Snippet file not found: docs/Snippets/filename.php -->
-```php
-// Snippet file not found: filename.php
-```
-```
+  <p><code>composer require evansims/openfga-php</code></p>
+</div>
 
-To include a specific line range, add the following to the documentation:
+<p><br /></p>
 
-```markdown
-<!-- ERROR: Snippet file not found: docs/Snippets/filename.php -->
-```php
-// Snippet file not found: filename.php
-```
-```
+## Getting Started
 
-To include a specific line, add the following to the documentation:
+Build your authorization integration
 
-```markdown
-<!-- ERROR: Snippet file not found: docs/Snippets/filename.php -->
-```php
-// Snippet file not found: filename.php
-```
-```
+- [Introduction](Introduction)<br />
+  Start here to get your first authorization check working.
+- [Installation](Installation)<br />
+  Install the SDK and set up required dependencies for your environment.
+- [Authentication](Authentication)<br />
+  Set up authentication for production environments and managed services.
+
+## Essentials
+
+Learn the core concepts and patterns
+
+- [Stores](Stores)<br />
+  Manage authorization stores for multi-tenant applications and environment separation.
+- [Authorization Models](Models)<br />
+  Learn how to define your permission rules using OpenFGA's intuitive DSL.
+- [Relationship Tuples](Tuples)<br />
+  Understand how to grant and revoke specific permissions between users and resources.
+- [Permission Queries](Queries)<br />
+  Master the four types of queries: check permissions, list objects, find users, and expand relationships.
+- [Assertions](Assertions)<br />
+  Define test cases to verify your authorization model.
+
+## Features
+
+Explore advanced features and patterns
+
+- [Helper Functions](Helpers)<br />
+  Simplify your code with convenient helper functions for common authorization operations.
+- [Concurrency](Concurrency)<br />
+  Leveraging the SDK's powerful concurrency features to improve performance when working with large-scale authorization operations.
+- [Exceptions](Exceptions)<br />
+  Handling errors and exceptions in your authorization system.
+- [Integration](Integration)<br />
+  Integrating OpenFGA with your existing systems and frameworks.
+- [Observability](Observability)<br />
+  Essential tracing and metrics to monitor your authorization system, including advanced event-driven telemetry and custom monitoring patterns.
+- [Results](Results)<br />
+  Building robust applications with proper response handling using the SDK's Result pattern.

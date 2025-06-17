@@ -56,18 +56,6 @@ FGA_API_URL=https://your-openfga-server.com
 FGA_API_TOKEN=your_api_token
 ```
 
-### No Authentication
-
-Unless configured, the SDK will fallback to operating without any authentication method. This is suiable for local development against a Docker container or development server:
-
-```php
-use OpenFGA\Client;
-
-$client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
-);
-```
-
 ## Troubleshooting
 
 ### Authentication failed
@@ -96,7 +84,7 @@ For comprehensive error handling patterns including authentication failures, see
 
 ### Environment variable loading
 
-Use a package like `vlucas/phpdotenv` for development:
+Use a package like [vlucas/phpdotenv](https://github.com/vlucas-phpdotenv) for development:
 
 ```php
 if (file_exists(__DIR__ . '/.env')) {
