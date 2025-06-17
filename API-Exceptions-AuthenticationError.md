@@ -64,9 +64,6 @@ Authentication error types for the OpenFGA SDK. Defines specific authentication 
 
 ## Methods
 
-
-<br />
-
 ### exception
 
 ```php

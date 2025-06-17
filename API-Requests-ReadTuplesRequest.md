@@ -54,9 +54,6 @@ Request for reading relationship tuples that match specified criteria. This requ
 
 ## Methods
 
-
-<br />
-
 ### getConsistency
 
 ```php

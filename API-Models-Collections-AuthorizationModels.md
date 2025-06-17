@@ -75,9 +75,6 @@ Collection implementation for OpenFGA authorization model objects. This class pr
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

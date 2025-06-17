@@ -51,9 +51,6 @@ Represents a change event for a relationship tuple in OpenFGA. Tuple changes cap
 
 ## Methods
 
-
-<br />
-
 ### getOperation
 
 ```php

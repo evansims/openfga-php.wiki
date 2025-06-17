@@ -61,9 +61,6 @@ Represents a union of multiple nodes in an authorization model tree. When OpenFG
 
 ## Methods
 
-
-<br />
-
 ### getNodes
 
 ```php

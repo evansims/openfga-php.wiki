@@ -51,9 +51,6 @@ Response confirming successful creation of a new authorization model. This respo
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\CreateAuthorizationModelResponseInterface</small>*

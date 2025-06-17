@@ -64,9 +64,6 @@ Tests whether your authorization model behaves correctly for specific scenarios.
 
 ## Methods
 
-
-<br />
-
 ### getContext
 
 ```php

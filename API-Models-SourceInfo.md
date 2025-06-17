@@ -61,9 +61,6 @@ Represents source file information for debugging and development tools. SourceIn
 
 ## Methods
 
-
-<br />
-
 ### getFile
 
 ```php

@@ -57,9 +57,6 @@ Concrete implementation of a failed result containing an error. This class repre
 
 ## Methods
 
-
-<br />
-
 ### err
 
 ```php

@@ -48,9 +48,6 @@ Event fired when a high-level operation starts. This event tracks business opera
 
 ## Methods
 
-
-<br />
-
 ### getContext
 
 ```php

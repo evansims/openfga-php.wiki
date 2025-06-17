@@ -73,9 +73,6 @@ Collection interface for OpenFGA condition objects. This interface defines a col
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

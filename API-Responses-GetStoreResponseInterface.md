@@ -53,9 +53,6 @@ Interface for store retrieval response objects. This interface defines the contr
 
 ## Methods
 
-
-<br />
-
 ### getCreatedAt
 
 ```php

@@ -51,9 +51,6 @@ Represents a leaf node in OpenFGA&#039;s userset tree structure. Leaf nodes are 
 
 ## Methods
 
-
-<br />
-
 ### getComputed
 
 ```php

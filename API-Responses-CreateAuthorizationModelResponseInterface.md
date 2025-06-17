@@ -48,9 +48,6 @@ Interface for authorization model creation response objects. This interface defi
 
 ## Methods
 
-
-<br />
-
 ### getModel
 
 ```php

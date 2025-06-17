@@ -44,9 +44,6 @@ Service interface for managing OpenFGA authorization models. This service provid
 
 ## Methods
 
-
-<br />
-
 ### cloneModel
 
 ```php

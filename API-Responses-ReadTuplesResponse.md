@@ -52,9 +52,6 @@ Response containing a paginated list of relationship tuples. This response provi
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\ReadTuplesResponseInterface</small>*

@@ -56,9 +56,6 @@ Represents a successful result containing a value. Success results indicate that
 
 ## Methods
 
-
-<br />
-
 ### err
 
 ```php

@@ -62,9 +62,6 @@ Request for writing and deleting relationship tuples in OpenFGA. This request en
 
 ## Methods
 
-
-<br />
-
 ### chunk
 
 ```php

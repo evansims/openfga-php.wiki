@@ -43,9 +43,6 @@ Circuit breaker interface for preventing cascade failures in distributed systems
 
 ## Methods
 
-
-<br />
-
 ### getFailureCount
 
 ```php

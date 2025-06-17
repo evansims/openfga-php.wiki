@@ -40,9 +40,6 @@ HTTP implementation of assertion repository for OpenFGA API communication. This 
 
 ## Methods
 
-
-<br />
-
 ### read
 
 ```php

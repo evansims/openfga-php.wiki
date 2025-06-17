@@ -39,9 +39,6 @@ Service for filtering and deduplicating tuple operations. This service encapsula
 
 ## Methods
 
-
-<br />
-
 ### filterDuplicates
 
 ```php

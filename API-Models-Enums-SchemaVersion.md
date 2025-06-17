@@ -66,9 +66,6 @@ OpenFGA authorization model schema versions. This enum defines the supported sch
 
 ## Methods
 
-
-<br />
-
 ### compareTo
 
 ```php

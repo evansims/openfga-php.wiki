@@ -41,9 +41,6 @@ Exponential backoff retry strategy implementation. This strategy implements expo
 
 ## Methods
 
-
-<br />
-
 ### execute
 
 ```php

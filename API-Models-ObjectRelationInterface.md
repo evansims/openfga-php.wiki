@@ -50,9 +50,6 @@ Represents an object-relation pair in OpenFGA authorization models. Object-relat
 
 ## Methods
 
-
-<br />
-
 ### getObject
 
 ```php

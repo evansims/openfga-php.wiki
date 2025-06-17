@@ -51,9 +51,6 @@ Response containing a specific authorization model from the store. This response
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\GetAuthorizationModelResponseInterface</small>*

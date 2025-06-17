@@ -51,9 +51,6 @@ Event fired when an HTTP response is received from the OpenFGA API. This event c
 
 ## Methods
 
-
-<br />
-
 ### getEventId
 
 ```php

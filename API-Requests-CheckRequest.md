@@ -56,9 +56,6 @@ Request for performing authorization checks in OpenFGA. This request determines 
 
 ## Methods
 
-
-<br />
-
 ### getAuthorizationModel
 
 ```php

@@ -59,9 +59,6 @@ Interface for tuple writing response objects. This interface defines the contrac
 
 ## Methods
 
-
-<br />
-
 ### getErrors
 
 ```php

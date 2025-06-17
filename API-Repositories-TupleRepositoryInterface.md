@@ -35,9 +35,6 @@ Repository contract for relationship tuple operations. This interface defines th
 
 ## Methods
 
-
-<br />
-
 ### delete
 
 ```php

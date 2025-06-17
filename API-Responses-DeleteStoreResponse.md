@@ -49,9 +49,6 @@ Response confirming successful deletion of a store. This response is returned wh
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\DeleteStoreResponseInterface</small>*

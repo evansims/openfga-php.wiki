@@ -63,9 +63,6 @@ Represents a leaf node in authorization evaluation trees containing specific use
 
 ## Methods
 
-
-<br />
-
 ### getComputed
 
 ```php

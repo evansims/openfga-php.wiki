@@ -54,9 +54,6 @@ Response confirming successful creation of a new store. This response provides t
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\CreateStoreResponseInterface</small>*

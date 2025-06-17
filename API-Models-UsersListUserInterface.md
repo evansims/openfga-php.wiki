@@ -50,9 +50,6 @@ Represents a user in a list context for authorization operations. UsersListUser 
 
 ## Methods
 
-
-<br />
-
 ### getUser
 
 ```php

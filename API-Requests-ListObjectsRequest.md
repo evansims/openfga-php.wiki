@@ -57,9 +57,6 @@ Request for listing objects that a user has a specific relationship with. This r
 
 ## Methods
 
-
-<br />
-
 ### getConsistency
 
 ```php

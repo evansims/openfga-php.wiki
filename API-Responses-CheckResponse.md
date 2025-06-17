@@ -52,9 +52,6 @@ Response containing the result of an authorization check. This response indicate
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\CheckResponseInterface</small>*

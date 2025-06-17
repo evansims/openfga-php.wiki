@@ -65,9 +65,6 @@ Represents a relationship tuple key defining a connection between user, relation
 
 ## Methods
 
-
-<br />
-
 ### getCondition
 
 ```php

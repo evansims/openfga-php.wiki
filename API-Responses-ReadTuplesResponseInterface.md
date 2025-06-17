@@ -49,9 +49,6 @@ Interface for tuple reading response objects. This interface defines the contrac
 
 ## Methods
 
-
-<br />
-
 ### getContinuationToken
 
 ```php

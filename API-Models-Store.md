@@ -66,9 +66,6 @@ Represents an OpenFGA authorization store that contains your permission data. A 
 
 ## Methods
 
-
-<br />
-
 ### getCreatedAt
 
 ```php

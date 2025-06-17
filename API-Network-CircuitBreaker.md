@@ -51,9 +51,6 @@ Circuit breaker implementation for preventing cascade failures in distributed sy
 
 ## Methods
 
-
-<br />
-
 ### getFailureCount
 
 ```php

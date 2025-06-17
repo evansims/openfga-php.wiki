@@ -51,9 +51,6 @@ Represents a user object in OpenFGA authorization model. User objects are typed 
 
 ## Methods
 
-
-<br />
-
 ### getId
 
 ```php

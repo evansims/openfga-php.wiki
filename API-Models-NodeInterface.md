@@ -53,9 +53,6 @@ Represents a node in a userset tree structure. Nodes are fundamental building bl
 
 ## Methods
 
-
-<br />
-
 ### getDifference
 
 ```php

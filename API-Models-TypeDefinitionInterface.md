@@ -51,9 +51,6 @@ Represents a type definition in an OpenFGA authorization model. Type definitions
 
 ## Methods
 
-
-<br />
-
 ### getMetadata
 
 ```php

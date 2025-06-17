@@ -66,9 +66,6 @@ Represents a userset specification for computing groups of users. A Userset defi
 
 ## Methods
 
-
-<br />
-
 ### getComputedUserset
 
 ```php

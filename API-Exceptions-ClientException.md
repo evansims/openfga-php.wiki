@@ -52,9 +52,6 @@ General client exception for the OpenFGA SDK. Thrown for high-level client error
 
 ## Methods
 
-
-<br />
-
 ### context
 
 ```php

@@ -49,9 +49,6 @@ Interface for permission check response objects. This interface defines the cont
 
 ## Methods
 
-
-<br />
-
 ### getAllowed
 
 ```php

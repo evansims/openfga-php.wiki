@@ -54,9 +54,6 @@ Schema definition specifically for validating and transforming collection data s
 
 ## Methods
 
-
-<br />
-
 ### getClassName
 
 ```php

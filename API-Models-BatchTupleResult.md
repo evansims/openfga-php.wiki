@@ -72,9 +72,6 @@ Represents the result of a batch tuple operation. This model tracks the results 
 
 ## Methods
 
-
-<br />
-
 ### getErrors
 
 ```php

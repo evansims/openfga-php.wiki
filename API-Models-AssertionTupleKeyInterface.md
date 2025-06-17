@@ -51,9 +51,6 @@ Defines the contract for assertion tuple keys used in authorization model testin
 
 ## Methods
 
-
-<br />
-
 ### getObject
 
 ```php

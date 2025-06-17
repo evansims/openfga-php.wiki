@@ -49,9 +49,6 @@ Represents source file information for OpenFGA model elements. Source informatio
 
 ## Methods
 
-
-<br />
-
 ### getFile
 
 ```php

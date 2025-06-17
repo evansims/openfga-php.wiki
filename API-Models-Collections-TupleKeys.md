@@ -75,9 +75,6 @@ Collection implementation for OpenFGA tuple key objects. This class provides a c
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

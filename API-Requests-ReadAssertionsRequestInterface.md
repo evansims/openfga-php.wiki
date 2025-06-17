@@ -50,9 +50,6 @@ Interface for reading test assertions from an authorization model. This interfac
 
 ## Methods
 
-
-<br />
-
 ### getModel
 
 ```php

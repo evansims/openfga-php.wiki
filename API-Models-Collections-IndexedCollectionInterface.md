@@ -72,9 +72,6 @@ Represents a type-safe collection indexed by integers, similar to a JSON array. 
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

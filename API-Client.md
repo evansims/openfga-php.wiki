@@ -79,9 +79,6 @@ OpenFGA Client implementation for relationship-based access control operations. 
 
 ## Methods
 
-
-<br />
-
 ### batchCheck
 
 ```php

@@ -65,9 +65,6 @@ Represents a reference to a specific relation with optional conditions. A Relati
 
 ## Methods
 
-
-<br />
-
 ### getCondition
 
 ```php

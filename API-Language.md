@@ -94,9 +94,6 @@ Supported languages for OpenFGA SDK internationalization. This enum represents a
 
 ## Methods
 
-
-<br />
-
 ### apply
 
 ```php

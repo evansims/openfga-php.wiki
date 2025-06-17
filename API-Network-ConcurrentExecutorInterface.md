@@ -33,9 +33,6 @@ Interface for concurrent task execution. This interface defines the contract for
 
 ## Methods
 
-
-<br />
-
 ### executeParallel
 
 ```php

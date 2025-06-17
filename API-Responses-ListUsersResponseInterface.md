@@ -48,9 +48,6 @@ Interface for user listing response objects. This interface defines the contract
 
 ## Methods
 
-
-<br />
-
 ### getUsers
 
 ```php

@@ -94,9 +94,6 @@ composer require guzzlehttp/guzzle
 
 ## Common Installation Issues
 
-
-<br />
-
 ### Missing PSR Implementation
 
 **Error:** `No PSR-18 HTTP Client implementation found`

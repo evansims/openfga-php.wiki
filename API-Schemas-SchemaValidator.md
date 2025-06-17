@@ -49,9 +49,6 @@ Validates and transforms data according to registered JSON schemas. This validat
 
 ## Methods
 
-
-<br />
-
 ### getSchemas
 
 ```php

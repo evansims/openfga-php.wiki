@@ -75,9 +75,6 @@ Collection implementation for OpenFGA type definition objects. This class provid
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

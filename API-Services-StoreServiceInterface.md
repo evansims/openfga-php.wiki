@@ -45,9 +45,6 @@ Service interface for high-level store operations. This interface provides a bus
 
 ## Methods
 
-
-<br />
-
 ### createStore
 
 ```php

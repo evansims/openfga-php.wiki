@@ -53,9 +53,6 @@ Interface for reading relationship tuples from an OpenFGA store. This interface 
 
 ## Methods
 
-
-<br />
-
 ### getConsistency
 
 ```php

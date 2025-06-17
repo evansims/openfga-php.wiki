@@ -39,9 +39,6 @@ Interface for OpenTelemetry integration in the OpenFGA SDK. This interface provi
 
 ## Methods
 
-
-<br />
-
 ### endHttpRequest
 
 ```php

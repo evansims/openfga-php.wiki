@@ -52,9 +52,6 @@ Response containing test assertions associated with an authorization model. This
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\ReadAssertionsResponseInterface</small>*

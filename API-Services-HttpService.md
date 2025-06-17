@@ -49,9 +49,6 @@ Default implementation of HttpServiceInterface. This implementation delegates to
 
 ## Methods
 
-
-<br />
-
 ### getLastRequest
 
 ```php

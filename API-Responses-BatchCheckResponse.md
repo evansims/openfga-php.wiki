@@ -51,9 +51,6 @@ Response containing the results of a batch authorization check. This response co
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\BatchCheckResponseInterface</small>*

@@ -47,9 +47,6 @@ Concrete implementation of the retry handler using standard sleep delays. This f
 
 ## Methods
 
-
-<br />
-
 ### executeWithRetry
 
 ```php

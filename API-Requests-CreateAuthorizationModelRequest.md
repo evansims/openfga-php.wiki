@@ -53,9 +53,6 @@ Request for creating a new authorization model in OpenFGA. Authorization models 
 
 ## Methods
 
-
-<br />
-
 ### getConditions
 
 ```php

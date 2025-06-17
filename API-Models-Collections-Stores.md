@@ -75,9 +75,6 @@ Collection implementation for OpenFGA store objects. This class provides a concr
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

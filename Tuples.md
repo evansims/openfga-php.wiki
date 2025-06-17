@@ -127,9 +127,6 @@ foreach ($tuples as $tuple) {
 
 ## Advanced Patterns
 
-
-<br />
-
 ### Conditional Tuples
 
 Use conditions to make permissions context-dependent:

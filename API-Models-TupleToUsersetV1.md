@@ -62,9 +62,6 @@ Represents a tuple-to-userset relationship that derives permissions from related
 
 ## Methods
 
-
-<br />
-
 ### getComputedUserset
 
 ```php

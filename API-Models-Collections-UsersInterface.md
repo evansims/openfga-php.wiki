@@ -73,9 +73,6 @@ Represents a collection of users in authorization contexts. This collection mana
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

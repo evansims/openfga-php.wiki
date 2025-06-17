@@ -39,9 +39,6 @@ Base interface for all OpenFGA model objects. This interface establishes the fou
 
 ## Methods
 
-
-<br />
-
 ### jsonSerialize
 
 ```php

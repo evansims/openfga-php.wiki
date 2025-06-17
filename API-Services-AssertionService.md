@@ -52,9 +52,6 @@ Service implementation for managing OpenFGA authorization model assertions. Prov
 
 ## Methods
 
-
-<br />
-
 ### clearAssertions
 
 ```php

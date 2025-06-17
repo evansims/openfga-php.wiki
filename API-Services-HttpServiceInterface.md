@@ -41,9 +41,6 @@ Service for handling HTTP communication. This service abstracts HTTP operations 
 
 ## Methods
 
-
-<br />
-
 ### getLastRequest
 
 ```php

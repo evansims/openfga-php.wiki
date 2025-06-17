@@ -50,9 +50,6 @@ Interface for retrieving a specific authorization model. This interface defines 
 
 ## Methods
 
-
-<br />
-
 ### getModel
 
 ```php

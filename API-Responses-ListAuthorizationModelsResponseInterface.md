@@ -49,9 +49,6 @@ Interface for authorization models listing response objects. This interface defi
 
 ## Methods
 
-
-<br />
-
 ### getContinuationToken
 
 ```php

@@ -139,9 +139,6 @@ $result = $client->listObjects(
 
 ## Telemetry Data Collected
 
-
-<br />
-
 ### HTTP Request Telemetry
 
 Every HTTP request to the OpenFGA API is automatically instrumented:
@@ -224,9 +221,6 @@ The SDK automatically tracks retry attempts and circuit breaker behavior:
 
 ## Configuration Options
 
-
-<br />
-
 ### Service Identification
 
 Configure your service information for better observability:
@@ -263,9 +257,6 @@ $client = new Client(
 <p><br /></p>
 
 ## Common Integration Patterns
-
-
-<br />
 
 ### Jaeger (Local Development)
 
@@ -403,9 +394,6 @@ try {
 
 ## Viewing Your Telemetry Data
 
-
-<br />
-
 ### In Jaeger UI
 
 1. Open http://localhost:16686 in your browser
@@ -440,9 +428,6 @@ try {
 <p><br /></p>
 
 ## Troubleshooting
-
-
-<br />
 
 ### No Telemetry Data
 
@@ -837,9 +822,6 @@ $container->singleton(Client::class, function ($container) {
 
 ## Advanced OpenTelemetry Integration
 
-
-<br />
-
 ### Custom Attributes
 
 Add custom context to your authorization operations:
@@ -956,9 +938,6 @@ $tracerProvider = new TracerProvider([
 
 ## Advanced Monitoring Patterns
 
-
-<br />
-
 ### Circuit Breaker Monitoring
 
 Monitor and alert on circuit breaker state changes:
@@ -1056,9 +1035,6 @@ final class SLAEventListener
 <p><br /></p>
 
 ## Testing Advanced Observability
-
-
-<br />
 
 ### Unit Testing Event Listeners
 

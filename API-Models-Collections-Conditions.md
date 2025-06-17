@@ -75,9 +75,6 @@ Collection implementation for OpenFGA condition objects. This class provides a c
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

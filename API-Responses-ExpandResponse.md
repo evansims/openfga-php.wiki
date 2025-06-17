@@ -51,9 +51,6 @@ Response containing the expanded userset tree for a relationship query. This res
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\ExpandResponseInterface</small>*

@@ -2754,9 +2754,6 @@ The following tables show all available translations for each message key used t
 
 ## Methods
 
-
-<br />
-
 ### key
 
 ```php

@@ -42,9 +42,6 @@ HTTP implementation of the store repository. This repository provides a domain-f
 
 ## Methods
 
-
-<br />
-
 ### create
 
 ```php

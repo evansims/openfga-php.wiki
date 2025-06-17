@@ -49,9 +49,6 @@ JSON schema definition for validating and transforming data structures. This sch
 
 ## Methods
 
-
-<br />
-
 ### getClassName
 
 ```php

@@ -63,9 +63,6 @@ Represents a specific user object with type and identifier. A UserObject provide
 
 ## Methods
 
-
-<br />
-
 ### getId
 
 ```php

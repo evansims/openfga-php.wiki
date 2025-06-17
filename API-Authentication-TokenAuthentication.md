@@ -43,9 +43,6 @@ Token-based authentication strategy for OpenFGA client. This authentication stra
 
 ## Methods
 
-
-<br />
-
 ### getAuthenticationRequest
 
 ```php

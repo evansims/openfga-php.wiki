@@ -51,9 +51,6 @@ Base interface for all OpenFGA SDK exceptions. Extends the standard PHP Throwabl
 
 ## Methods
 
-
-<br />
-
 ### context
 
 ```php

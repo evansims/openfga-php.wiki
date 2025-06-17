@@ -50,9 +50,6 @@ Represents an access token for OpenFGA API authentication. Access tokens are cre
 
 ## Methods
 
-
-<br />
-
 ### getExpires
 
 ```php

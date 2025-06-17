@@ -50,9 +50,6 @@ Defines the contract for typed wildcard specifications. A typed wildcard represe
 
 ## Methods
 
-
-<br />
-
 ### getType
 
 ```php

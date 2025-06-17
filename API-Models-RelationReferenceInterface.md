@@ -52,9 +52,6 @@ Defines the contract for relation references with optional conditions. A relatio
 
 ## Methods
 
-
-<br />
-
 ### getCondition
 
 ```php

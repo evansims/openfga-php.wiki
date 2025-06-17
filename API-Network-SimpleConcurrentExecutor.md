@@ -41,9 +41,6 @@ Simple concurrent executor implementation. This implementation provides a fallba
 
 ## Methods
 
-
-<br />
-
 ### executeParallel
 
 ```php

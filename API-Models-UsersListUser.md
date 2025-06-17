@@ -62,9 +62,6 @@ Represents a user entry in a users list response. UsersListUser provides a simpl
 
 ## Methods
 
-
-<br />
-
 ### getUser
 
 ```php

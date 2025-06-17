@@ -66,9 +66,6 @@ Represents a node in the authorization evaluation tree structure. When OpenFGA e
 
 ## Methods
 
-
-<br />
-
 ### getDifference
 
 ```php

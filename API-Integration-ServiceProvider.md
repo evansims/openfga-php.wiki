@@ -31,9 +31,6 @@ Service provider for automatic dependency injection container registration. This
 
 ## Methods
 
-
-<br />
-
 ### register
 
 ```php

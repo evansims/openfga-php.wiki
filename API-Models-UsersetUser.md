@@ -63,9 +63,6 @@ Represents a user reference through a userset relationship. UsersetUser defines 
 
 ## Methods
 
-
-<br />
-
 ### getId
 
 ```php

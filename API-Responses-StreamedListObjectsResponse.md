@@ -49,9 +49,6 @@ Response containing streaming objects that a user has a specific relationship wi
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\StreamedListObjectsResponseInterface</small>*

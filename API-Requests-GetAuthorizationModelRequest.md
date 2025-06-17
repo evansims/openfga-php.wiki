@@ -51,9 +51,6 @@ Request for retrieving a specific authorization model by its ID. This request fe
 
 ## Methods
 
-
-<br />
-
 ### getModel
 
 ```php

@@ -48,9 +48,6 @@ Interface for object listing response objects. This interface defines the contra
 
 ## Methods
 
-
-<br />
-
 ### getObjects
 
 ```php

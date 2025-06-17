@@ -50,9 +50,6 @@ Defines metadata information for conditions in OpenFGA authorization models. Con
 
 ## Methods
 
-
-<br />
-
 ### getModule
 
 ```php

@@ -44,9 +44,6 @@ Service interface for authorization operations. This interface defines methods f
 
 ## Methods
 
-
-<br />
-
 ### batchCheck
 
 ```php

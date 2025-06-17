@@ -53,9 +53,6 @@ Represents an OpenFGA store that contains authorization models and relationship 
 
 ## Methods
 
-
-<br />
-
 ### getCreatedAt
 
 ```php

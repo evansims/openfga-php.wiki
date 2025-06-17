@@ -53,9 +53,6 @@ Interface for collection schema definitions in the OpenFGA system. This interfac
 
 ## Methods
 
-
-<br />
-
 ### getClassName
 
 ```php

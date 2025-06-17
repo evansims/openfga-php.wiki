@@ -66,9 +66,6 @@ Represents an ABAC (Attribute-Based Access Control) condition in your authorizat
 
 ## Methods
 
-
-<br />
-
 ### getContext
 
 ```php

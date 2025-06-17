@@ -62,9 +62,6 @@ Represents a difference operation node in authorization evaluation trees. Userse
 
 ## Methods
 
-
-<br />
-
 ### getBase
 
 ```php

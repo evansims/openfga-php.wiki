@@ -62,9 +62,6 @@ Represents a tuple-to-userset operation node in authorization evaluation trees. 
 
 ## Methods
 
-
-<br />
-
 ### getComputed
 
 ```php

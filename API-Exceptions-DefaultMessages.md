@@ -52,9 +52,6 @@ Maps exception error enums to their default message keys. This class provides th
 
 ## Methods
 
-
-<br />
-
 ### forAuthenticationError
 
 *<small>Implements Exceptions\DefaultMessagesInterface</small>*

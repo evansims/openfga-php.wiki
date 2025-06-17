@@ -413,9 +413,6 @@ return [
 
 ### Integration with Testing Frameworks
 
-
-<br />
-
 #### PHPUnit Integration
 
 ```php

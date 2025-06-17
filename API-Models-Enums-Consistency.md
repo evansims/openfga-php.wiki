@@ -66,9 +66,6 @@ Consistency levels for OpenFGA authorization queries. This enum defines the avai
 
 ## Methods
 
-
-<br />
-
 ### getDescription
 
 ```php

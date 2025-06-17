@@ -73,9 +73,6 @@ Represents a collection of usersets used in authorization model operations. This
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

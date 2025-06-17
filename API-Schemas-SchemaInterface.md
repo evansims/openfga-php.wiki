@@ -41,9 +41,6 @@ Base interface for schema definitions in the OpenFGA system. This interface defi
 
 ## Methods
 
-
-<br />
-
 ### getClassName
 
 ```php

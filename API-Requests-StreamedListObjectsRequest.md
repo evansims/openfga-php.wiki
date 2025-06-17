@@ -57,9 +57,6 @@ Request for streaming objects that a user has a specific relationship with. This
 
 ## Methods
 
-
-<br />
-
 ### getConsistency
 
 ```php

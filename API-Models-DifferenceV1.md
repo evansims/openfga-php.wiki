@@ -62,9 +62,6 @@ Represents a set difference operation between two usersets. In authorization mod
 
 ## Methods
 
-
-<br />
-
 ### getBase
 
 ```php

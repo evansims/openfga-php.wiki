@@ -60,9 +60,6 @@ Interface for batch tuple operation results. Defines the contract for tracking a
 
 ## Methods
 
-
-<br />
-
 ### getErrors
 
 ```php

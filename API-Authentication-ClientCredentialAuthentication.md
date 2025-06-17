@@ -44,9 +44,6 @@ OAuth 2.0 Client Credentials authentication strategy for OpenFGA client. This au
 
 ## Methods
 
-
-<br />
-
 ### clearToken
 
 ```php

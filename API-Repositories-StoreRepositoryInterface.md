@@ -34,9 +34,6 @@ Repository interface for store operations. This interface defines the contract f
 
 ## Methods
 
-
-<br />
-
 ### create
 
 ```php

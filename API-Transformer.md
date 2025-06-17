@@ -48,9 +48,6 @@ OpenFGA DSL Transformer implementation for authorization model conversions. This
 
 ## Methods
 
-
-<br />
-
 ### fromDsl
 
 *<small>Implements TransformerInterface</small>*

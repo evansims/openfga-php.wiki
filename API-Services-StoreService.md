@@ -53,9 +53,6 @@ Service implementation for high-level store operations. This service provides bu
 
 ## Methods
 
-
-<br />
-
 ### createStore
 
 ```php

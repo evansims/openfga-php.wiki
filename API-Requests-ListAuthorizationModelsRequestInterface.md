@@ -51,9 +51,6 @@ Interface for listing authorization models in a store. This interface defines th
 
 ## Methods
 
-
-<br />
-
 ### getContinuationToken
 
 ```php

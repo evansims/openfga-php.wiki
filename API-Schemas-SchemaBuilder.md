@@ -55,9 +55,6 @@ Fluent builder for creating JSON schemas for data validation and transformation.
 
 ## Methods
 
-
-<br />
-
 ### array
 
 ```php

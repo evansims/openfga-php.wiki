@@ -68,9 +68,6 @@ Collection interface for OpenFGA relation metadata objects. This interface defin
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

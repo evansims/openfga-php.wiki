@@ -56,9 +56,6 @@ Interface for listing users who have a specific relation to an object. This inte
 
 ## Methods
 
-
-<br />
-
 ### getConsistency
 
 ```php

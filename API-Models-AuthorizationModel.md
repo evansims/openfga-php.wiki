@@ -66,9 +66,6 @@ Defines the authorization rules and relationships for your application. An Autho
 
 ## Methods
 
-
-<br />
-
 ### dsl
 
 ```php

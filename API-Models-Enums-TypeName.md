@@ -86,9 +86,6 @@ Data types supported in OpenFGA condition parameters. This enum defines the avai
 
 ## Methods
 
-
-<br />
-
 ### getPhpType
 
 ```php

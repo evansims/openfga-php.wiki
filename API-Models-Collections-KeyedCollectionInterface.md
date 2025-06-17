@@ -66,9 +66,6 @@ Represents a collection that is indexed by a string, like a JSON object.
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

@@ -65,9 +65,6 @@
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

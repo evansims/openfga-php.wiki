@@ -34,9 +34,6 @@ Interface for OpenFGA authentication strategies. This interface defines the cont
 
 ## Methods
 
-
-<br />
-
 ### getAuthenticationRequest
 
 ```php

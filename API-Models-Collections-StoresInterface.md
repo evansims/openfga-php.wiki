@@ -73,9 +73,6 @@ Collection interface for OpenFGA store objects. This interface defines a collect
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

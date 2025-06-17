@@ -20,9 +20,6 @@ This documentation provides a complete reference for all classes, interfaces, an
 
 ## API Components by Category
 
-
-<br />
-
 ### Core Client
 
 * [`Client`](.-Client) - Main client implementation for all OpenFGA operations
@@ -100,9 +97,6 @@ This documentation provides a complete reference for all classes, interfaces, an
 <p><br /></p>
 
 ## Component Index
-
-
-<br />
 
 ### All Interfaces
 

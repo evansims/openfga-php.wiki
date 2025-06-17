@@ -54,9 +54,6 @@ Concrete implementation of HTTP request management for OpenFGA API communication
 
 ## Methods
 
-
-<br />
-
 ### executeParallel
 
 ```php

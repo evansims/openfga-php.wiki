@@ -50,9 +50,6 @@ Defines a difference operation node in authorization evaluation trees. UsersetTr
 
 ## Methods
 
-
-<br />
-
 ### getBase
 
 ```php

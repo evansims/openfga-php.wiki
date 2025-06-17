@@ -50,9 +50,6 @@ Request for performing multiple authorization checks in a single batch. This req
 
 ## Methods
 
-
-<br />
-
 ### getChecks
 
 ```php

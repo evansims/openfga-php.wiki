@@ -32,9 +32,6 @@ Repository interface for managing OpenFGA authorization model assertions. This i
 
 ## Methods
 
-
-<br />
-
 ### read
 
 ```php

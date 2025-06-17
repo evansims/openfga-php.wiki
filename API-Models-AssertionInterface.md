@@ -52,9 +52,6 @@ Represents an assertion used to test authorization model correctness. Assertions
 
 ## Methods
 
-
-<br />
-
 ### getContext
 
 ```php

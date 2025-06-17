@@ -75,9 +75,6 @@ Collection implementation for OpenFGA assertion models.
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

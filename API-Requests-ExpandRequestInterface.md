@@ -53,9 +53,6 @@ Interface for expanding relationship graphs in OpenFGA. This interface defines t
 
 ## Methods
 
-
-<br />
-
 ### getConsistency
 
 ```php

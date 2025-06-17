@@ -64,9 +64,6 @@ Represents a type definition in your authorization model. A TypeDefinition defin
 
 ## Methods
 
-
-<br />
-
 ### getMetadata
 
 ```php

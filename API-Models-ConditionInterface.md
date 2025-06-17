@@ -53,9 +53,6 @@ Represents a condition that enables dynamic authorization in OpenFGA. Conditions
 
 ## Methods
 
-
-<br />
-
 ### getContext
 
 ```php

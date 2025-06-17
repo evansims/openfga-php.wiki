@@ -68,9 +68,6 @@ General client error types for the OpenFGA SDK. Defines high-level error categor
 
 ## Methods
 
-
-<br />
-
 ### exception
 
 ```php

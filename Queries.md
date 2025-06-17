@@ -344,9 +344,6 @@ print_r($tree);
 
 ## Advanced patterns
 
-
-<br />
-
 ### Contextual tuples
 
 Test "what-if" scenarios without permanently saving relationships. Perfect for previewing permission changes.
@@ -503,9 +500,6 @@ class PermissionService
 <p><br /></p>
 
 ## Common Query Patterns
-
-
-<br />
 
 ### Permission gates for routes
 

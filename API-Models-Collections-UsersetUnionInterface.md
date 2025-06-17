@@ -73,9 +73,6 @@ Represents a specialized collection for userset union operations. This collectio
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

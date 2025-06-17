@@ -48,9 +48,6 @@ Interface for relationship expansion response objects. This interface defines th
 
 ## Methods
 
-
-<br />
-
 ### getTree
 
 ```php

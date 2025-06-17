@@ -70,9 +70,6 @@ Collection implementation for OpenFGA relation metadata objects. This class prov
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

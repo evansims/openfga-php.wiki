@@ -51,9 +51,6 @@ Interface for store creation response objects. This interface defines the contra
 
 ## Methods
 
-
-<br />
-
 ### getCreatedAt
 
 ```php

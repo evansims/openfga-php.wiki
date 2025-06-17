@@ -56,9 +56,6 @@ Represents a failed result containing an error. Failure results indicate that an
 
 ## Methods
 
-
-<br />
-
 ### err
 
 ```php

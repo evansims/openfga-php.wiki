@@ -73,9 +73,6 @@ Collection interface for OpenFGA tuple objects. This interface defines a collect
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

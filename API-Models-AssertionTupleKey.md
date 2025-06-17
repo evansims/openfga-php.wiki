@@ -63,9 +63,6 @@ Represents a tuple key used for testing authorization model assertions. An Asser
 
 ## Methods
 
-
-<br />
-
 ### getObject
 
 ```php

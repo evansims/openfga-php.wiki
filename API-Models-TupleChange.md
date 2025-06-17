@@ -64,9 +64,6 @@ Represents a change to a relationship tuple in your authorization store. When yo
 
 ## Methods
 
-
-<br />
-
 ### getOperation
 
 ```php

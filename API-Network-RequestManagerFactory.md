@@ -33,9 +33,6 @@ Factory for creating RequestManager instances. This factory encapsulates the cre
 
 ## Methods
 
-
-<br />
-
 ### create
 
 ```php

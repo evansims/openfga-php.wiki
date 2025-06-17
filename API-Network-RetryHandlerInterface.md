@@ -39,9 +39,6 @@ Retry handler interface for advanced HTTP request retry strategies. This interfa
 
 ## Methods
 
-
-<br />
-
 ### executeWithRetry
 
 ```php

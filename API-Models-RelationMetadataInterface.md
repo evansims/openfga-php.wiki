@@ -51,9 +51,6 @@ Represents metadata associated with a relation in OpenFGA authorization models. 
 
 ## Methods
 
-
-<br />
-
 ### getDirectlyRelatedUserTypes
 
 ```php

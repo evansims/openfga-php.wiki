@@ -49,9 +49,6 @@ Represents a union operation between multiple nodes in a userset tree. A node un
 
 ## Methods
 
-
-<br />
-
 ### getNodes
 
 ```php

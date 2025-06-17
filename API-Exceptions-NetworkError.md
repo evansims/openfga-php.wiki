@@ -76,9 +76,6 @@ Network error types for the OpenFGA SDK. Defines specific network and HTTP-relat
 
 ## Methods
 
-
-<br />
-
 ### exception
 
 ```php

@@ -63,9 +63,6 @@ Represents a stored relationship tuple in your authorization system. A Tuple is 
 
 ## Methods
 
-
-<br />
-
 ### getKey
 
 ```php

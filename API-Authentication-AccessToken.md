@@ -52,9 +52,6 @@ Immutable access token implementation for OpenFGA API authentication. This class
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Authentication\AccessTokenInterface</small>*

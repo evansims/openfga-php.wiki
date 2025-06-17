@@ -50,9 +50,6 @@ Request for permanently deleting a store and all its data. This request removes 
 
 ## Methods
 
-
-<br />
-
 ### getRequest
 
 ```php

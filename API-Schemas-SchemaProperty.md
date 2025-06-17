@@ -55,9 +55,6 @@ Represents a single property definition within a schema. This class defines the 
 
 ## Methods
 
-
-<br />
-
 ### getClassName
 
 ```php

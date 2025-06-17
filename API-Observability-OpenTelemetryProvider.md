@@ -47,9 +47,6 @@ OpenTelemetry implementation for OpenFGA SDK observability. This class provides 
 
 ## Methods
 
-
-<br />
-
 ### endHttpRequest
 
 ```php

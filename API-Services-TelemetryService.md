@@ -52,9 +52,6 @@ Service implementation for managing telemetry and observability in OpenFGA opera
 
 ## Methods
 
-
-<br />
-
 ### recordAuthenticationEvent
 
 ```php

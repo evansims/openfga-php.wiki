@@ -52,9 +52,6 @@ Serialization-related exception for the OpenFGA SDK. Thrown when data serializat
 
 ## Methods
 
-
-<br />
-
 ### context
 
 ```php

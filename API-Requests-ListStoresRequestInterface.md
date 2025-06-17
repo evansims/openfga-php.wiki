@@ -50,9 +50,6 @@ Interface for listing available OpenFGA stores. This interface defines the contr
 
 ## Methods
 
-
-<br />
-
 ### getContinuationToken
 
 ```php

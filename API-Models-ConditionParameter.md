@@ -63,9 +63,6 @@ Represents a parameter type definition for ABAC conditions. ConditionParameter d
 
 ## Methods
 
-
-<br />
-
 ### getGenericTypes
 
 ```php

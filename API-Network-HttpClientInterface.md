@@ -31,9 +31,6 @@ HTTP client interface for sending HTTP requests. This interface abstracts the HT
 
 ## Methods
 
-
-<br />
-
 ### send
 
 ```php

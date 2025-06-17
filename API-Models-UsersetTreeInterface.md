@@ -49,9 +49,6 @@ Defines a tree structure for representing complex userset operations. UsersetTre
 
 ## Methods
 
-
-<br />
-
 ### getRoot
 
 ```php

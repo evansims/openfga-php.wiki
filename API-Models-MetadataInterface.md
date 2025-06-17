@@ -51,9 +51,6 @@ Represents metadata associated with OpenFGA authorization model components. Meta
 
 ## Methods
 
-
-<br />
-
 ### getModule
 
 ```php

@@ -63,9 +63,6 @@ Contains metadata information about type definitions in your authorization model
 
 ## Methods
 
-
-<br />
-
 ### getModule
 
 ```php

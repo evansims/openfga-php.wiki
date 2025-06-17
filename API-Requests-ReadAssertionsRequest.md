@@ -51,9 +51,6 @@ Request for reading test assertions associated with an authorization model. This
 
 ## Methods
 
-
-<br />
-
 ### getModel
 
 ```php

@@ -52,9 +52,6 @@ Interface for creating new authorization models in OpenFGA. This interface defin
 
 ## Methods
 
-
-<br />
-
 ### getConditions
 
 ```php

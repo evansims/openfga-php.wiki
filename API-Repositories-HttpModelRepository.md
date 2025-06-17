@@ -41,9 +41,6 @@ HTTP implementation of the model repository. This repository handles authorizati
 
 ## Methods
 
-
-<br />
-
 ### create
 
 ```php

@@ -48,9 +48,6 @@ All examples assume these environment variables are configured:
 
 ## Laravel Integration
 
-
-<br />
-
 ### Service Provider Setup
 
 Create a service provider to configure OpenFGA:
@@ -271,9 +268,6 @@ class DocumentController extends Controller
 
 ## Symfony Integration
 
-
-<br />
-
 ### Service Configuration
 
 Configure OpenFGA as a service in `config/services.yaml`:
@@ -405,9 +399,6 @@ class DocumentController extends AbstractController
 
 ## Generic PHP Integration
 
-
-<br />
-
 ### Simple Authorization Service
 
 For frameworks without built-in DI, create a simple service:
@@ -514,9 +505,6 @@ $editableDocuments = $auth->listUserResources($currentUserId, 'editor', 'documen
 <p><br /></p>
 
 ## Common Integration Patterns
-
-
-<br />
 
 ### Caching Layer
 
@@ -632,9 +620,6 @@ class AuthorizationMiddlewareFactory
 <p><br /></p>
 
 ## Testing Integration
-
-
-<br />
 
 ### Mock Service for Tests
 

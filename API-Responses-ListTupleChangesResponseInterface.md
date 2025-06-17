@@ -49,9 +49,6 @@ Interface for tuple changes listing response objects. This interface defines the
 
 ## Methods
 
-
-<br />
-
 ### getChanges
 
 ```php

@@ -44,9 +44,6 @@ Service interface for managing OpenFGA authorization model assertions. This serv
 
 ## Methods
 
-
-<br />
-
 ### clearAssertions
 
 ```php

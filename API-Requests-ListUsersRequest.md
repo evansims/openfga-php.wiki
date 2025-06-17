@@ -57,9 +57,6 @@ Request for listing users who have a specific relationship with an object. This 
 
 ## Methods
 
-
-<br />
-
 ### getConsistency
 
 ```php

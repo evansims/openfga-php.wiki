@@ -52,9 +52,6 @@ Represents a single item in a batch check request. Each batch check item contain
 
 ## Methods
 
-
-<br />
-
 ### getContext
 
 ```php

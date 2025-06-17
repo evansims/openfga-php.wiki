@@ -51,9 +51,6 @@ Implementation of request context for OpenFGA API operations. This class provide
 
 ## Methods
 
-
-<br />
-
 ### getBody
 
 ```php

@@ -27,9 +27,6 @@ With those elements in place, you can then use [permission queries](..%2FEssenti
 
 ## Quickstart
 
-
-<br />
-
 ### 1. Start OpenFGA
 
 The quickest method is Docker — one command gets you up and running:
@@ -57,9 +54,6 @@ In some cases you may need to [install additional dependencies](Installation) fo
 <br />
 
 ### 3. Integrate the SDK
-
-
-<br />
 
 #### 3.1. Create a Client
 

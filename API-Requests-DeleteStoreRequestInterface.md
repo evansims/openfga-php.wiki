@@ -49,9 +49,6 @@ Interface for deleting an OpenFGA store. This interface defines the contract for
 
 ## Methods
 
-
-<br />
-
 ### getRequest
 
 ```php

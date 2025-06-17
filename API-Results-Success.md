@@ -57,9 +57,6 @@ Concrete implementation of a successful result containing a value. This class re
 
 ## Methods
 
-
-<br />
-
 ### err
 
 ```php

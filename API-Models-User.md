@@ -64,9 +64,6 @@ Represents a user or user specification in authorization contexts. A User can re
 
 ## Methods
 
-
-<br />
-
 ### getDifference
 
 ```php

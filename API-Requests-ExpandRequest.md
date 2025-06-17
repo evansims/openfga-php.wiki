@@ -54,9 +54,6 @@ Request for expanding a relationship to show all users who have that relationshi
 
 ## Methods
 
-
-<br />
-
 ### getConsistency
 
 ```php

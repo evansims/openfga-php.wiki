@@ -42,9 +42,6 @@ Service for validating data against schemas. This service encapsulates the valid
 
 ## Methods
 
-
-<br />
-
 ### hasSchema
 
 ```php

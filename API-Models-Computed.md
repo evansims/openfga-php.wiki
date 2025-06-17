@@ -62,9 +62,6 @@ Represents a computed userset reference in authorization evaluation trees. A Com
 
 ## Methods
 
-
-<br />
-
 ### getUserset
 
 ```php

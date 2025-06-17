@@ -44,9 +44,6 @@ Service interface for managing telemetry and observability in OpenFGA operations
 
 ## Methods
 
-
-<br />
-
 ### recordAuthenticationEvent
 
 ```php

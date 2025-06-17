@@ -54,9 +54,6 @@ Defines the contract for userset specifications in authorization models. A users
 
 ## Methods
 
-
-<br />
-
 ### getComputedUserset
 
 ```php

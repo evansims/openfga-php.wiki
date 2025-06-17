@@ -65,9 +65,6 @@ Operations that can be performed on relationship tuples in OpenFGA. This enum de
 
 ## Methods
 
-
-<br />
-
 ### getDescription
 
 ```php

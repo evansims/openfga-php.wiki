@@ -50,9 +50,6 @@ Request for retrieving store information by its ID. This request fetches the det
 
 ## Methods
 
-
-<br />
-
 ### getRequest
 
 ```php

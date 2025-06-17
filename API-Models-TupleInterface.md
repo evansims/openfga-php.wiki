@@ -50,9 +50,6 @@ Represents a relationship tuple in the OpenFGA authorization system. Tuples are 
 
 ## Methods
 
-
-<br />
-
 ### getKey
 
 ```php

@@ -36,9 +36,6 @@ Base interface for all domain events. Events represent something significant tha
 
 ## Methods
 
-
-<br />
-
 ### getEventId
 
 ```php

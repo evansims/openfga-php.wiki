@@ -5,9 +5,6 @@ This guide shows you how to configure the SDK for various authentication methods
 
 ## Configurations
 
-
-<br />
-
 ### Client Credentials (OIDC)
 
 This is the recommended authentication method when using the SDK with [Auth0 FGA](https://auth0.com-fine-grained-authorization). The SDK handles OAuth token management automatically.
@@ -69,9 +66,6 @@ FGA_API_TOKEN=your_api_token
 <p><br /></p>
 
 ## Troubleshooting
-
-
-<br />
 
 ### Authentication failed
 

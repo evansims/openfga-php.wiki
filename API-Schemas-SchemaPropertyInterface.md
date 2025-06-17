@@ -47,9 +47,6 @@ Interface for schema property definitions. This interface defines the contract f
 
 ## Methods
 
-
-<br />
-
 ### getClassName
 
 ```php

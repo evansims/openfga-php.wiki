@@ -43,9 +43,6 @@ Event dispatcher interface for handling domain events. The event dispatcher deco
 
 ## Methods
 
-
-<br />
-
 ### addListener
 
 ```php

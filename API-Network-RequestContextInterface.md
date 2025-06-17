@@ -43,9 +43,6 @@ Represents the context for an HTTP request to the OpenFGA API. This interface en
 
 ## Methods
 
-
-<br />
-
 ### getBody
 
 ```php

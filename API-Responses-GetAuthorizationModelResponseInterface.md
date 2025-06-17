@@ -48,9 +48,6 @@ Interface for authorization model retrieval response objects. This interface def
 
 ## Methods
 
-
-<br />
-
 ### getModel
 
 ```php

@@ -54,9 +54,6 @@ Interface for batch tuple operations. Defines the contract for organizing tuple 
 
 ## Methods
 
-
-<br />
-
 ### chunk
 
 ```php

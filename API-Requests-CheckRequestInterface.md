@@ -55,9 +55,6 @@ Interface for authorization check request specifications. This interface defines
 
 ## Methods
 
-
-<br />
-
 ### getAuthorizationModel
 
 ```php

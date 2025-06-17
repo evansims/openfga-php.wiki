@@ -75,9 +75,6 @@ $result = writes(
 
 ## Core Concepts
 
-
-<br />
-
 ### Why Concurrency Matters
 
 When managing thousands or millions of authorization tuples, sequential processing becomes a bottleneck. The SDK's concurrency features let you:
@@ -98,9 +95,6 @@ The SDK uses PHP 8.1+ Fibers to provide true concurrency without the complexity 
 <p><br /></p>
 
 ## Bulk Write Operations
-
-
-<br />
 
 ### Basic Bulk Usage
 
@@ -198,9 +192,6 @@ foreach ($result->getErrors() as $error) {
 
 ## Parallel Processing Patterns
 
-
-<br />
-
 ### Optimal Parallelism Levels
 
 Choose parallelism based on your infrastructure and requirements:
@@ -281,9 +272,6 @@ echo "Speedup: " . round($sequentialTime / $parallelTime, 2) . "x faster\n";
 
 ## Error Handling and Resilience
 
-
-<br />
-
 ### Partial Success Handling
 
 The SDK continues processing even when some operations fail:
@@ -340,9 +328,6 @@ $result = writes(
 <p><br /></p>
 
 ## Integration with Async Frameworks
-
-
-<br />
 
 ### Using with ReactPHP
 
@@ -413,9 +398,6 @@ Coroutine\run(function () use ($client, $storeId, $modelId, $tuplesToWrite) {
 <p><br /></p>
 
 ## Performance Optimization
-
-
-<br />
 
 ### Chunk Size Optimization
 
@@ -516,9 +498,6 @@ function processLargeTupleSet($client, $storeId, $modelId, $totalTuples) {
 
 ## Monitoring and Debugging
 
-
-<br />
-
 ### Performance Metrics
 
 Track performance metrics for optimization:
@@ -598,9 +577,6 @@ class BatchLogger {
 <p><br /></p>
 
 ## Best Practices
-
-
-<br />
 
 ### 1. Start Conservative, Scale Up
 

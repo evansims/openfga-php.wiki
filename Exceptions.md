@@ -248,9 +248,6 @@ ClientThrowable (interface)
 
 ### When to Use Each Exception Type
 
-
-<br />
-
 #### ClientException
 
 General client-side errors that don't fit other categories:
@@ -450,9 +447,6 @@ return match([$error::class, $error->kind ?? null]) {
 
 ## Anti-Patterns to Avoid
 
-
-<br />
-
 ### ❌ String Comparison
 
 Never compare error messages as strings:
@@ -635,9 +629,6 @@ $result->failure(function ($error) {
 <p><br /></p>
 
 ## Code Examples
-
-
-<br />
 
 ### Complete Error Handling Flow
 

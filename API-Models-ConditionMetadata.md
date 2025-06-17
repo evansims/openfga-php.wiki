@@ -62,9 +62,6 @@ Contains metadata information about conditions in your authorization model. Cond
 
 ## Methods
 
-
-<br />
-
 ### getModule
 
 ```php

@@ -48,9 +48,6 @@ Service implementation for managing authentication in OpenFGA operations. This s
 
 ## Methods
 
-
-<br />
-
 ### getAuthorizationHeader
 
 ```php

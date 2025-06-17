@@ -73,9 +73,6 @@ Collection of batch check items for batch authorization requests. This collectio
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

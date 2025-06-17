@@ -50,9 +50,6 @@ Request for creating a new OpenFGA store. Stores provide data isolation for diff
 
 ## Methods
 
-
-<br />
-
 ### getName
 
 ```php

@@ -47,9 +47,6 @@ Interface for building schema definitions using the builder pattern. This interf
 
 ## Methods
 
-
-<br />
-
 ### array
 
 ```php

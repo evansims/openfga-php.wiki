@@ -61,9 +61,6 @@ Response for tuple writing operations supporting both transactional and non-tran
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\WriteTuplesResponseInterface</small>*

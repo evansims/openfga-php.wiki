@@ -41,9 +41,6 @@ Fiber-based concurrent executor implementation. This implementation uses PHP 8.1
 
 ## Methods
 
-
-<br />
-
 ### executeParallel
 
 ```php

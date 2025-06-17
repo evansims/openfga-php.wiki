@@ -49,9 +49,6 @@ Represents a computed userset in OpenFGA authorization models. Computed usersets
 
 ## Methods
 
-
-<br />
-
 ### getUserset
 
 ```php

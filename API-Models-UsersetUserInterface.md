@@ -51,9 +51,6 @@ Defines the contract for userset user specifications. A userset user represents 
 
 ## Methods
 
-
-<br />
-
 ### getId
 
 ```php

@@ -43,9 +43,6 @@ HTTP implementation of the tuple repository. This repository handles tuple opera
 
 ## Methods
 
-
-<br />
-
 ### delete
 
 ```php

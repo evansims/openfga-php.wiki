@@ -73,9 +73,6 @@ Collection interface for OpenFGA type definition objects. This interface defines
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

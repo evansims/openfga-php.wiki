@@ -52,9 +52,6 @@ Response containing a paginated list of authorization models. This response prov
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\ListAuthorizationModelsResponseInterface</small>*

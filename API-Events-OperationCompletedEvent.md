@@ -51,9 +51,6 @@ Event fired when a high-level operation completes. This event tracks the complet
 
 ## Methods
 
-
-<br />
-
 ### getContext
 
 ```php

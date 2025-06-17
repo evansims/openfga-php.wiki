@@ -40,9 +40,6 @@ Service interface for managing authentication in OpenFGA operations. This servic
 
 ## Methods
 
-
-<br />
-
 ### getAuthorizationHeader
 
 ```php

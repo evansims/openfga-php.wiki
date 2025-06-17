@@ -54,9 +54,6 @@ Service implementation for managing OpenFGA relationship tuples. Provides busine
 
 ## Methods
 
-
-<br />
-
 ### delete
 
 ```php

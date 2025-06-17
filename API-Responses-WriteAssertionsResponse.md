@@ -49,9 +49,6 @@ Response confirming successful writing of test assertions. This response indicat
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\WriteAssertionsResponseInterface</small>*

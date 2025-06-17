@@ -44,9 +44,6 @@ Event-aware telemetry service that emits domain events. This service extends the
 
 ## Methods
 
-
-<br />
-
 ### recordAuthenticationEvent
 
 ```php

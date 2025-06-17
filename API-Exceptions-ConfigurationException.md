@@ -52,9 +52,6 @@ Configuration-related exception for the OpenFGA SDK. Thrown when configuration e
 
 ## Methods
 
-
-<br />
-
 ### context
 
 ```php

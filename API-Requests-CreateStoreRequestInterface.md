@@ -49,9 +49,6 @@ Interface for creating a new OpenFGA store. This interface defines the contract 
 
 ## Methods
 
-
-<br />
-
 ### getName
 
 ```php

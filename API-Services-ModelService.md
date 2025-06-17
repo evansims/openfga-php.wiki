@@ -52,9 +52,6 @@ Service implementation for managing OpenFGA authorization models. Provides busin
 
 ## Methods
 
-
-<br />
-
 ### cloneModel
 
 ```php

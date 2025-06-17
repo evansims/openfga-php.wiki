@@ -52,9 +52,6 @@ Request for listing all authorization models in a store. This request retrieves 
 
 ## Methods
 
-
-<br />
-
 ### getContinuationToken
 
 ```php

@@ -56,9 +56,6 @@ Interface for listing objects that a user has access to. This interface defines 
 
 ## Methods
 
-
-<br />
-
 ### getConsistency
 
 ```php

@@ -50,9 +50,6 @@ Represents a filter for limiting users by their relationships to specific object
 
 ## Methods
 
-
-<br />
-
 ### getRelation
 
 ```php

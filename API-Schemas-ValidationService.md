@@ -50,9 +50,6 @@ Service for validating data against schemas. This service encapsulates validatio
 
 ## Methods
 
-
-<br />
-
 ### hasSchema
 
 ```php

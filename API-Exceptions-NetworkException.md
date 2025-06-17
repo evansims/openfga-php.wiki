@@ -52,9 +52,6 @@ Network-related exception for the OpenFGA SDK. Thrown when network or HTTP commu
 
 ## Methods
 
-
-<br />
-
 ### context
 
 ```php

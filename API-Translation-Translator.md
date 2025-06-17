@@ -55,9 +55,6 @@ Translation service for OpenFGA SDK messages. This implementation provides centr
 
 ## Methods
 
-
-<br />
-
 ### addResource
 
 *<small>Implements Translation\TranslatorInterface</small>*

@@ -62,9 +62,6 @@ Represents a reference to a specific relation on an object. In authorization mod
 
 ## Methods
 
-
-<br />
-
 ### getObject
 
 ```php

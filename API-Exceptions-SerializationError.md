@@ -72,9 +72,6 @@ Serialization error types for the OpenFGA SDK. Defines specific serialization an
 
 ## Methods
 
-
-<br />
-
 ### exception
 
 ```php

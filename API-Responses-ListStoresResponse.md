@@ -52,9 +52,6 @@ Response containing a paginated list of available stores. This response provides
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\ListStoresResponseInterface</small>*

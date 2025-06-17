@@ -51,9 +51,6 @@ Simple event dispatcher implementation. Manages event listeners and dispatches e
 
 ## Methods
 
-
-<br />
-
 ### addListener
 
 ```php

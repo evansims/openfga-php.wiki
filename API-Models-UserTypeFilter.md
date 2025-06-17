@@ -62,9 +62,6 @@ Represents a filter for limiting users by type and optional relation. UserTypeFi
 
 ## Methods
 
-
-<br />
-
 ### getRelation
 
 ```php

@@ -58,9 +58,6 @@ Interface for writing relationship tuples to an OpenFGA store. This interface de
 
 ## Methods
 
-
-<br />
-
 ### getDeletes
 
 ```php

@@ -51,9 +51,6 @@ Response containing a list of users that have a specific relationship with an ob
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\ListUsersResponseInterface</small>*

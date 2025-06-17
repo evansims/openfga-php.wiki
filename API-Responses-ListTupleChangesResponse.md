@@ -52,9 +52,6 @@ Response containing a paginated list of tuple changes from the store. This respo
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\ListTupleChangesResponseInterface</small>*

@@ -67,9 +67,6 @@ Represents a batch tuple operation containing both writes and deletes. This mode
 
 ## Methods
 
-
-<br />
-
 ### chunk
 
 ```php

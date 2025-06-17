@@ -74,9 +74,6 @@ Configuration error types for the OpenFGA SDK. Defines specific configuration-re
 
 ## Methods
 
-
-<br />
-
 ### exception
 
 ```php

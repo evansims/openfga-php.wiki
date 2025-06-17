@@ -51,9 +51,6 @@ Request for listing all available stores with pagination support. This request r
 
 ## Methods
 
-
-<br />
-
 ### getContinuationToken
 
 ```php

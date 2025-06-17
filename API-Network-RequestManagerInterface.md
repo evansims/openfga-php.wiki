@@ -44,9 +44,6 @@ Manages HTTP requests and responses for OpenFGA API communication. This interfac
 
 ## Methods
 
-
-<br />
-
 ### getHttpClient
 
 ```php

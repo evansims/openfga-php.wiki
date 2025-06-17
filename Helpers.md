@@ -28,9 +28,6 @@ $client = new Client(url: 'http://localhost:8080');
 
 ## Model helpers
 
-
-<br />
-
 ### Creating tuples
 
 The `tuple()` helper simplifies creating relationship tuples:
@@ -235,9 +232,6 @@ $modelId = $response->getModel();
 <p><br /></p>
 
 ## Request helpers
-
-
-<br />
 
 ### Writing tuples
 
@@ -729,9 +723,6 @@ foreach ($response->getResult() as $correlationId => $result) {
 
 ## Result helpers
 
-
-<br />
-
 ### Creating results
 
 **Helper usage:**
@@ -970,9 +961,6 @@ foreach ($users as $user) {
 <p><br /></p>
 
 ## When to use helpers vs standard methods
-
-
-<br />
 
 ### Use helpers when:
 

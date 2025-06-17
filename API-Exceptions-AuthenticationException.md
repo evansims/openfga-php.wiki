@@ -52,9 +52,6 @@ Authentication-related exception for the OpenFGA SDK. Thrown when authentication
 
 ## Methods
 
-
-<br />
-
 ### context
 
 ```php

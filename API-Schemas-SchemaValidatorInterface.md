@@ -41,9 +41,6 @@ Interface for schema validation and object transformation in the OpenFGA system.
 
 ## Methods
 
-
-<br />
-
 ### getSchemas
 
 ```php

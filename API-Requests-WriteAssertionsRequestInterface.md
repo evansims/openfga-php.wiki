@@ -51,9 +51,6 @@ Interface for writing test assertions to an authorization model. This interface 
 
 ## Methods
 
-
-<br />
-
 ### getAssertions
 
 ```php

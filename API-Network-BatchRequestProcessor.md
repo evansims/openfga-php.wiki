@@ -33,9 +33,6 @@ Handles batch processing of write tuple requests. This class encapsulates the lo
 
 ## Methods
 
-
-<br />
-
 ### getLastRequest
 
 ```php

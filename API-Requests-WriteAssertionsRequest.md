@@ -52,9 +52,6 @@ Request for writing test assertions to validate authorization model behavior. Th
 
 ## Methods
 
-
-<br />
-
 ### getAssertions
 
 ```php

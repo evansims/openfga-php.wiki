@@ -49,9 +49,6 @@ Interface for retrieving information about an OpenFGA store. This interface defi
 
 ## Methods
 
-
-<br />
-
 ### getRequest
 
 ```php

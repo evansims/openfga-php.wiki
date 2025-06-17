@@ -54,9 +54,6 @@ Request for listing changes to relationship tuples over time. This request retri
 
 ## Methods
 
-
-<br />
-
 ### getContinuationToken
 
 ```php

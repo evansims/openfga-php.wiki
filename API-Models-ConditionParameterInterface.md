@@ -50,9 +50,6 @@ Defines a parameter type for use in authorization conditions. ConditionParameter
 
 ## Methods
 
-
-<br />
-
 ### getGenericTypes
 
 ```php

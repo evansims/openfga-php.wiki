@@ -40,9 +40,6 @@ Response interface for streaming objects that a user has a specific relationship
 
 ## Methods
 
-
-<br />
-
 ### getObject
 
 ```php

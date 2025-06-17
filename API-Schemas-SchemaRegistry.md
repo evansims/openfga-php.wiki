@@ -49,9 +49,6 @@ Centralized registry for managing schema definitions across the OpenFGA system. 
 
 ## Methods
 
-
-<br />
-
 ### create
 
 *<small>Implements Schemas\SchemaRegistryInterface</small>*

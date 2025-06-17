@@ -56,9 +56,6 @@ Response containing detailed information about a specific store. This response p
 
 ## Methods
 
-
-<br />
-
 ### fromResponse
 
 *<small>Implements Responses\GetStoreResponseInterface</small>*

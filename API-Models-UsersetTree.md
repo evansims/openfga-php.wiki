@@ -61,9 +61,6 @@ Represents the evaluation tree for determining user access. When OpenFGA evaluat
 
 ## Methods
 
-
-<br />
-
 ### getRoot
 
 ```php

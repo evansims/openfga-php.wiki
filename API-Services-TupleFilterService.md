@@ -47,9 +47,6 @@ Default implementation of TupleFilterServiceInterface. Provides efficient duplic
 
 ## Methods
 
-
-<br />
-
 ### filterDuplicates
 
 ```php

@@ -54,9 +54,6 @@ Ambient Context Manager. Provides Python-style context management for PHP, allow
 
 ## Methods
 
-
-<br />
-
 ### current
 
 *<small>Implements Context\ContextInterface</small>*

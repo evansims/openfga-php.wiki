@@ -39,9 +39,6 @@ Base interface for all OpenFGA API request objects. This interface defines the c
 
 ## Methods
 
-
-<br />
-
 ### getRequest
 
 ```php

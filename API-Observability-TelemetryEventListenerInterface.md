@@ -42,9 +42,6 @@ Interface for event listeners that forward domain events to telemetry providers.
 
 ## Methods
 
-
-<br />
-
 ### onHttpRequestSent
 
 ```php

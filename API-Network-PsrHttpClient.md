@@ -39,9 +39,6 @@ PSR-18 compliant HTTP client implementation. This implementation wraps any PSR-1
 
 ## Methods
 
-
-<br />
-
 ### send
 
 ```php

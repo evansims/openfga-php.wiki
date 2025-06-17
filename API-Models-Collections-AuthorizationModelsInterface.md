@@ -73,9 +73,6 @@ Collection interface for OpenFGA authorization model objects. This interface def
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

@@ -68,9 +68,6 @@ HTTP request methods supported by the OpenFGA API. This enum defines the specifi
 
 ## Methods
 
-
-<br />
-
 ### hasRequestBody
 
 ```php

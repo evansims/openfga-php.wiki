@@ -31,9 +31,6 @@ Executes tasks in parallel using the RequestManager infrastructure. This class p
 
 ## Methods
 
-
-<br />
-
 ### execute
 
 ```php

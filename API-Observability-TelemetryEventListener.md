@@ -50,9 +50,6 @@ Event listener that forwards domain events to the telemetry provider. This decou
 
 ## Methods
 
-
-<br />
-
 ### onHttpRequestSent
 
 ```php

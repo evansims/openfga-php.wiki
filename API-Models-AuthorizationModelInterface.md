@@ -53,9 +53,6 @@ Represents an OpenFGA authorization model that defines permission structures. Au
 
 ## Methods
 
-
-<br />
-
 ### dsl
 
 ```php

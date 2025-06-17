@@ -73,9 +73,6 @@ Collection interface for OpenFGA assertion models. This interface defines a coll
 
 ## Methods
 
-
-<br />
-
 ### add
 
 ```php

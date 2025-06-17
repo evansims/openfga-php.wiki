@@ -33,9 +33,6 @@ Interface for implementing retry strategies. This interface defines the contract
 
 ## Methods
 
-
-<br />
-
 ### execute
 
 ```php

@@ -33,9 +33,6 @@ Repository contract for authorization model operations. This interface defines t
 
 ## Methods
 
-
-<br />
-
 ### create
 
 ```php

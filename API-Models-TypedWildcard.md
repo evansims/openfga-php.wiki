@@ -62,9 +62,6 @@ Represents a wildcard that matches all users of a specific type. In authorizatio
 
 ## Methods
 
-
-<br />
-
 ### getType
 
 ```php

@@ -50,9 +50,6 @@ Defines a difference operation between two usersets in authorization models. Dif
 
 ## Methods
 
-
-<br />
-
 ### getBase
 
 ```php

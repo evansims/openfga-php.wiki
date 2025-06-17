@@ -53,9 +53,6 @@ Interface for listing historical changes to relationship tuples. This interface 
 
 ## Methods
 
-
-<br />
-
 ### getContinuationToken
 
 ```php

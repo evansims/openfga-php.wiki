@@ -52,9 +52,6 @@ Service implementation for authorization operations. This service handles all au
 
 ## Methods
 
-
-<br />
-
 ### batchCheck
 
 ```php

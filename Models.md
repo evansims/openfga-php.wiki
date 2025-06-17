@@ -91,9 +91,6 @@ Save that returned `$modelId` — you'll need it for future API calls.
 
 ## Common patterns
 
-
-<br />
-
 ### Direct assignment
 
 The simplest relationship - a user directly has a role:
@@ -228,9 +225,6 @@ $modelId = $client->createAuthorizationModel(
 
 ## Using models in your application
 
-
-<br />
-
 ### Check permissions
 
 The `allowed` [helper](../Features-Helpers#checking-permissions) provides a convenient shorthand for checking permissions, and returns a boolean:
@@ -343,9 +337,6 @@ foreach ($objects as $object) {
 
 ## Advanced patterns
 
-
-<br />
-
 ### Multi-tenant systems
 
 Each tenant has their own workspace:
@@ -427,9 +418,6 @@ type document
 
 ## Managing models
 
-
-<br />
-
 ### List all models
 
 The `models` helper provides a convenient, self-paginated method for retrieving all the authorization models in a store:
@@ -487,9 +475,6 @@ echo $model->dsl();
 <p><br /></p>
 
 ## Troubleshooting Common Issues
-
-
-<br />
 
 ### "My permissions aren't working as expected"
 

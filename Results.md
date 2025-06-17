@@ -155,9 +155,6 @@ $client->writeTuples($store, $model, $tuples)
 
 ## Error handling patterns
 
-
-<br />
-
 ### Fail gracefully with helper functions
 
 ```php
@@ -283,9 +280,6 @@ $model = $client->getAuthorizationModel($storeId, $modelId)
 
 ## Advanced patterns
 
-
-<br />
-
 ### Retry with exponential backoff
 
 ```php
@@ -324,9 +318,6 @@ function batchCheck(array $checks): array
 <br />
 
 ### Framework integration
-
-
-<br />
 
 #### Laravel Service
 

@@ -63,9 +63,6 @@ Contains metadata information about a relation in your authorization model. Rela
 
 ## Methods
 
-
-<br />
-
 ### getDirectlyRelatedUserTypes
 
 ```php
