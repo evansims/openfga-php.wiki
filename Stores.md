@@ -87,13 +87,10 @@ echo "Store for ACME Corp: {$acmeStoreId}\n";
 Keep your environments completely isolated:
 
 ```php
-// Environment separation
 function createEnvironmentStore(Client $client, string $environment): string
 {
-    $storeName = sprintf('app-%s-%s', $environment, date('Y-m-d'));
-
     $result = $client->createStore(
-        name: $storeName,
+        name: sprintf('app-%s-%s', $environment, date('Y-m-d')),
     );
 
     if ($result->succeeded()) {
@@ -112,7 +109,6 @@ function createEnvironmentStore(Client $client, string $environment): string
 Finding and managing existing stores:
 
 ```php
-// Store management - list all stores
 $result = $client->listStores();
 
 if ($result->succeeded()) {
@@ -131,7 +127,6 @@ if ($result->succeeded()) {
 For pagination with many stores:
 
 ```php
-// Pagination with continuation tokens
 $stores = [];
 $continuationToken = null;
 
