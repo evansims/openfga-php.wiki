@@ -65,12 +65,9 @@ final class TenantStoreManager
 
     public function getStoreForTenant(string $tenantId): string
     {
-        if (array_key_exists($tenantId, $this->cache)) {
-            return $this->cache[$tenantId];
+        if (! array_key_exists($tenantId, $this->cache)) {
+            $this->cache[$tenantId] = store("tenant-{$tenantId}", $this->client);
         }
-
-        $storeName = "tenant-{$tenantId}";
-        $this->cache[$tenantId] = store($storeName, $this->client);
 
         return $this->cache[$tenantId];
     }
@@ -79,7 +76,7 @@ final class TenantStoreManager
 $tenantManager = new TenantStoreManager($client);
 
 $acmeStoreId = $tenantManager->getStoreForTenant('acme-corp');
-echo "Created store for ACME Corp: {$acmeStoreId}\n";
+echo "Store for ACME Corp: {$acmeStoreId}\n";
 ```
 
 
