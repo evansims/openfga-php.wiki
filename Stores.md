@@ -92,6 +92,8 @@ echo "Created store for ACME Corp: {$acmeStoreId}\n";
 Keep your environments completely isolated:
 
 ```php
+// Environment separation
+function createEnvironmentStore(Client $client, string $environment): string
 {
     $storeName = sprintf('app-%s-%s', $environment, date('Y-m-d'));
 
@@ -105,12 +107,6 @@ Keep your environments completely isolated:
 
     throw new RuntimeException('Failed to create store: ' . $result->err()->getMessage());
 }
-
-// Store management - list all stores
-$result = $client->listStores();
-
-if ($result->succeeded()) {
-    $stores = $result->unwrap()->getStores();
 ```
 
 
@@ -121,6 +117,12 @@ if ($result->succeeded()) {
 Finding and managing existing stores:
 
 ```php
+// Store management - list all stores
+$result = $client->listStores();
+
+if ($result->succeeded()) {
+    $stores = $result->unwrap()->getStores();
+
     echo "Available stores:\n";
 
     foreach ($stores as $store) {
@@ -129,7 +131,11 @@ Finding and managing existing stores:
         echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}\n";
     }
 }
+```
 
+For pagination with many stores:
+
+```php
 // Pagination with continuation tokens
 $stores = [];
 $continuationToken = null;
@@ -139,11 +145,7 @@ do {
         pageSize: 10,
         continuationToken: $continuationToken,
     );
-```
 
-For pagination with many stores:
-
-```php
     if ($result->succeeded()) {
         $response = $result->unwrap();
 
