@@ -17,13 +17,7 @@ declare(strict_types=1);
 use OpenFGA\Authentication\ClientCredentialAuthentication;
 use OpenFGA\Client;
 
-// Check if required environment variables are set
-if (! isset($_ENV['FGA_CLIENT_ID']) || ! isset($_ENV['FGA_CLIENT_SECRET']) || ! isset($_ENV['FGA_ISSUER']) || ! isset($_ENV['FGA_AUDIENCE'])) {
-    echo "Client credentials authentication requires FGA_CLIENT_ID, FGA_CLIENT_SECRET, FGA_ISSUER, and FGA_AUDIENCE environment variables\n";
-
-    exit(0);
-}
-
+// Configure OpenFGA client with OAuth2 client credentials
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
     authentication: new ClientCredentialAuthentication(
@@ -34,7 +28,8 @@ $client = new Client(
     ),
 );
 
-echo "Client configured with OAuth2 client credentials authentication\n";
+// The client will automatically handle OAuth2 token exchange and renewal
+echo "✅ Client configured with OAuth2 authentication\n";
 ```
 
 **Environment variables:**
