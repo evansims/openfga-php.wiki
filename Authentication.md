@@ -27,9 +27,6 @@ $client = new Client(
         audience: $_ENV['FGA_AUDIENCE'],
     ),
 );
-
-// The client will automatically handle OAuth2 token exchange and renewal
-echo "✅ Client configured with OAuth2 authentication\n";
 ```
 
 **Environment variables:**
@@ -57,19 +54,16 @@ declare(strict_types=1);
 use OpenFGA\Authentication\TokenAuthentication;
 use OpenFGA\Client;
 
-// Check if required environment variable is set
-if (! isset($_ENV['FGA_API_TOKEN'])) {
-    echo "Pre-shared key authentication requires FGA_API_TOKEN environment variable\n";
-
-    exit(0);
-}
-
+// Configure OpenFGA client with pre-shared API key
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
-    authentication: new TokenAuthentication($_ENV['FGA_API_TOKEN']),
+    authentication: new TokenAuthentication(
+        token: $_ENV['FGA_API_TOKEN'] ?? 'your-api-token'
+    ),
 );
 
-echo "Client configured with pre-shared key authentication\n";
+// The token will be sent in the Authorization header
+echo "✅ Client configured with API key authentication\n";
 ```
 
 **Environment variables:**
