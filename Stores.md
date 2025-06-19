@@ -23,17 +23,6 @@ $client = new Client(
 
 <p><br /></p>
 
-## What are stores
-
-A store holds three things:
-
-- [Authorization models](Models) - your permission rules
-- [Relationship tuples](Tuples) - who can do what
-- [Assertions](Assertions) - tests to verify everything works
-
-
-<p><br /></p>
-
 ## Single application setup
 
 For a typical application, create one store per environment:
@@ -56,7 +45,7 @@ success($result, function (CreateStoreResponse $store) {
 });
 ```
 
-Save that `$storeId` in your environment configuration. You'll need it for future API calls.
+Save the `$storeId` in your environment configuration. You'll need it for future API calls.
 
 
 <p><br /></p>
