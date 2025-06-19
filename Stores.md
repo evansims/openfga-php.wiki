@@ -34,9 +34,7 @@ use function OpenFGA\{failure, success};
 $result = $client->createStore(name: 'my-app-store');
 
 failure($result, function (Throwable $e): void {
-    echo 'Error creating store: ' . $e->getMessage() . "\n";
-
-    exit(1);
+    throw new RuntimeException("Error creating store: {$e->getMessage()}");
 });
 
 success($result, function (CreateStoreResponse $store): void {
