@@ -84,8 +84,7 @@ $authorizationModel = dsl($dslContent, $client);
 // Create the model in your store
 $modelId = model($authorizationModel, $client, $storeId);
 
-echo "Created authorization model: {$modelId}
-";
+echo "Created authorization model: {$modelId}\n";
 ```
 
 Save that returned `$modelId` — you'll need it for future API calls.
@@ -263,18 +262,16 @@ $canEdit = allowed(
 );
 
 if ($canEdit) {
-    echo 'Anne can edit the planning document
-';
+    echo "Anne CAN edit the planning document\n";
 } else {
-    echo 'Anne cannot edit the planning document
-';
+    echo "Anne CANNOT edit the planning document\n";
+}
+
 ```
 
 If you need greater control over the operation, use the Client `check` method directly:
 
 ```php
-$result = $client->check(
-    store: $storeId,
     model: $modelId,
     tupleKey: tuple('user:bob', 'viewer', 'document:strategy-2024'),
 );
@@ -284,24 +281,19 @@ if ($result->succeeded()) {
     $response = $result->unwrap();
 
     if ($response->getAllowed()) {
-        echo 'Bob can view the document
-';
+        echo "Bob CAN view the document\n";
     } else {
-        echo 'Bob cannot view the document
-';
+        echo "Bob CANNOT view the document\n";
     }
 } else {
-    $error = $result->getError();
-    echo "Error checking permission: {$error->getMessage()}
-";
+    $error = $result->err();
+    echo "Error checking permission: {$error->getMessage()}\n";
 
     // Check specific error types
     if ($error instanceof NetworkException) {
-        echo 'Network issue - retry later
-';
+        echo "Network issue - retry later\n";
     } elseif ($error instanceof AuthenticationException) {
-        echo 'Authentication failed - check credentials
-';
+        echo "Authentication failed - check credentials\n";
     }
 }
 ```
@@ -324,18 +316,16 @@ $documents = objects(
     $modelId,
 );
 
-echo 'Anne can view the following documents:
-';
+echo "Anne can view the following documents:\n";
 
 foreach ($documents as $document) {
-    echo "- {$document}
+    echo "- {$document}\n";
+}
 ```
 
 If you need greater control over the operation, use the Client `streamedListObjects` or `listObjects` methods directly:
 
 ```php
-}
-
 // List objects using the client directly
 $result = $client->streamedListObjects(
     store: $storeId,
@@ -353,12 +343,10 @@ if ($result->succeeded()) {
         $objects[] = $streamedResponse->getObject();
     }
 
-    echo 'Bob can edit ' . count($objects) . ' documents:
-';
+    echo "Bob can edit " . count($objects) . " documents:\n";
 
     foreach ($objects as $objectId) {
-        echo "- {$objectId}
-";
+        echo "- {$objectId}\n";
     }
 }
 ```
@@ -484,20 +472,20 @@ do {
 
         foreach ($models as $model) {
             echo "Model ID: {$model->getId()}\n";
-            echo "Schema Version: {$model->getSchemaVersion()->value}
-";
+            echo "Schema Version: {$model->getSchemaVersion()->value}\n\n";
         }
 
         $continuationToken = $response->getContinuationToken();
     } else {
-        echo "Error listing models: {$result->getError()->getMessage()}
-";
+        echo "Error listing models: {$result->err()->getMessage()}\n";
 
         break;
     }
 } while (null !== $continuationToken && '' !== $continuationToken);
 
 // Get a specific model and convert to DSL
+if (isset($_ENV['FGA_MODEL_ID'])) {
+    $modelResult = $client->getAuthorizationModel(
 ```
 
 
@@ -506,8 +494,6 @@ do {
 ### Get a specific model
 
 ```php
-    $modelResult = $client->getAuthorizationModel(
-        store: $storeId,
         model: $_ENV['FGA_MODEL_ID'],
     );
 
@@ -521,6 +507,7 @@ do {
             echo "  - {$typeDef->getType()}\n";
         }
     }
+}
 ```
 
 

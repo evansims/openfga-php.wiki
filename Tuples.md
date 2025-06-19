@@ -39,9 +39,9 @@ write(
     $modelId,
 );
 
-echo '✓ Anne can now view the planning document
-';
+echo "✓ Anne can now view the planning document\n";
 
+// Grant multiple permissions at once
 ```
 
 
@@ -52,16 +52,16 @@ echo '✓ Anne can now view the planning document
 Use the `delete` helper to take away access:
 
 ```php
-delete(
     tuple('user:anne', 'viewer', 'document:planning-doc'),
     $client,
     $storeId,
     $modelId,
 );
 
-echo "✓ Anne's view access has been revoked
-";
+echo "✓ Anne's view access has been revoked\n";
 
+// Remove multiple permissions
+delete(
 ```
 
 
@@ -253,8 +253,7 @@ The SDK has a powerful enum-based exception handling system that allows you to h
         $modelId,
     ))
         ->success(function () use ($userId, $documentId, $role): void {
-            echo "✓ Access granted: {$userId} as {$role} on {$documentId}
-";
+            echo "✓ Access granted: {$userId} as {$role} on {$documentId}\n";
         })
         ->then(fn () => true)
         ->failure(function (Throwable $error): void {
@@ -264,26 +263,22 @@ The SDK has a powerful enum-based exception handling system that allows you to h
                     // Handle validation errors specifically
                     ClientError::Validation => print (
                         '⚠️  Validation error granting access: ' .
-                        json_encode($error->getContext()) . '
-'
+                        json_encode($error->getContext()) . PHP_EOL
                     ),
 
                     // Handle authorization model mismatches
                     ClientError::InvalidConfiguration => print (
-                        "❌ Model configuration error: {$error->getMessage()}
-"
+                        "❌ Model configuration error: {$error->getMessage()}\n"
                     ),
 
                     // Default case for other client errors
                     default => print (
-                        "❌ Failed to grant access: {$error->getError()->name}
-"
+                        "❌ Failed to grant access: {$error->getError()->name}\n"
                     ),
                 };
             } else {
                 // Handle unexpected errors
-                print "❌ Unexpected error: {$error->getMessage()}
-";
+                print "❌ Unexpected error: {$error->getMessage()}\n";
             }
         })
         ->unwrap();
@@ -292,6 +287,9 @@ The SDK has a powerful enum-based exception handling system that allows you to h
 // Usage example
 $success = addUserToDocument($client, $storeId, $modelId, 'anne', 'budget-2024', 'editor');
 
+if ($success) {
+    echo "Permission successfully granted!\n";
+}
 ```
 
 

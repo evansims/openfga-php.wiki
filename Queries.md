@@ -60,11 +60,11 @@ $canView = allowed(
 );
 
 if ($canView) {
-    echo 'Anne can view the budget document
-';
+    echo "Anne CAN view the budget document\n";
 } else {
-    echo 'Anne cannot view the budget document
-';
+    echo "Anne CANNOT view the budget document\n";
+}
+
 ```
 
 > The `allowed` helper wraps the Client `check` method, and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors and return `false` if the request fails.
@@ -73,8 +73,6 @@ if ($canView) {
 <summary>Use the Client <code>check</code> method if you need more control over the operation…</summary>
 
 ```php
-
-// Direct check method for more control
 $result = $client->check(
     store: $storeId,
     model: $modelId,
@@ -85,15 +83,17 @@ if ($result->succeeded()) {
     $response = $result->unwrap();
 
     if ($response->getAllowed()) {
-        echo 'Anne can view the roadmap
-';
+        echo "Anne CAN view the roadmap\n";
     } else {
-        echo 'Anne cannot view the roadmap
-';
+        echo "Anne CANNOT view the roadmap\n";
     }
 } else {
     // Handle failure
-    echo 'Error checking permission
+    echo "Error checking permission\n";
+}
+
+// Check with additional context
+$checkResult = $client->check(
 ```
 
 </details>
@@ -141,8 +141,7 @@ $permissions = checks(
 <summary>Use the Client <code>batchCheck</code> method directly if you need more control over the operation…</summary>
 
 ```php
-    echo "{$key}: allowed = " . ($allowed ? 'true' : 'false') . '
-';
+    echo "{$key}: allowed = " . ($allowed ? 'true' : 'false') . "\n";
 }
 
 // Batch check using client directly
@@ -179,11 +178,12 @@ if ($result->succeeded()) {
 
     foreach ($results as $correlationId => $checkResult) {
         if (null !== $checkResult->getError()) {
-            echo "Check {$correlationId} failed: {$checkResult->getError()->getMessage()}
-";
+            echo "Check {$correlationId} failed: {$checkResult->getError()->getMessage()}\n";
         } else {
             $allowed = $checkResult->getAllowed();
-            echo "Check {$correlationId}: " . ($allowed ? 'allowed' : 'denied') . '
+            echo "Check {$correlationId}: " . ($allowed ? 'allowed' : 'denied') . "\n";
+        }
+    }
 ```
 
 </details>
@@ -207,11 +207,11 @@ $documents = objects(
     $modelId,
 );
 
-echo 'Documents Anne can view:
-';
+echo "Documents Anne can view:\n";
 
 foreach ($documents as $documentId) {
-    echo "- {$documentId}
+    echo "- {$documentId}\n";
+}
 ```
 
 > The `objects` helper wraps the Client `streamedListObjects` method and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
@@ -220,8 +220,6 @@ foreach ($documents as $documentId) {
 <summary>Use the Client <code>streamedListObjects</code> or <code>listObjects</code> methods directly if you need more control over the operation…</summary>
 
 ```php
-
-// List objects using the client directly
 $result = $client->streamedListObjects(
     store: $storeId,
     model: $modelId,
@@ -238,12 +236,12 @@ if ($result->succeeded()) {
         $objects[] = $streamedResponse->getObject();
     }
 
-    echo 'Bob owns ' . count($objects) . ' documents:
-';
+    echo "Bob owns " . count($objects) . " documents:\n";
 
     foreach ($objects as $object) {
-        echo "- {$object}
-";
+        echo "- {$object}\n";
+    }
+}
 ```
 
 </details>
@@ -268,12 +266,10 @@ $viewers = users(
     $modelId,
 );
 
-echo 'Users who can view document:budget:
-';
+echo "Users who can view document:budget:\n";
 
 foreach ($viewers as $user) {
-    echo "- {$user}
-";
+    echo "- {$user}\n";
 }
 
 // Find users using the client directly
@@ -281,6 +277,8 @@ $result = $client->listUsers(
     store: $storeId,
     model: $modelId,
     object: 'document:budget-2024',
+    relation: 'editor',
+    userFilters: new UserTypeFilters([
 ```
 
 > The `users` helper wraps the Client `listUsers` method and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
@@ -289,8 +287,6 @@ $result = $client->listUsers(
 <summary>Use the Client <code>listUsers</code> method directly if you need more control over the operation…</summary>
 
 ```php
-    userFilters: new UserTypeFilters([
-        new UserTypeFilter('user'),
         new UserTypeFilter('team', 'member'),
     ]),
 );
@@ -299,19 +295,15 @@ if ($result->succeeded()) {
     $response = $result->unwrap();
     $users = $response->getUsers();
 
-    echo '
-Users and teams who can edit budget-2024:
-';
+    echo "Users and teams who can edit budget-2024:\n";
 
     foreach ($users as $user) {
         $identifier = $user->getObject();
 
         if ($user->getRelation()) {
-            echo "- {$identifier} (relation: {$user->getRelation()})
-";
+            echo "- {$identifier} (relation: {$user->getRelation()})\n";
         } else {
-            echo "- {$identifier}
-";
+            echo "- {$identifier}\n";
         }
     }
 }
@@ -662,9 +654,7 @@ function getEditableDocuments(Client $client, string $storeId, string $modelId, 
 // Debugging permission issues
 function debugUserAccess(Client $client, string $storeId, string $modelId, string $user, string $object): void
 {
-    echo "Debugging access for {$user} on {$object}
-
-";
+    echo "Debugging access for {$user} on {$object}\n";
 
     // Check all possible relations
     $relations = ['viewer', 'editor', 'owner'];
@@ -716,4 +706,6 @@ function analyzeAccessPath($tree, $targetUser, $path = []): bool
                 }
             }
         }
+    }
+
 ```
