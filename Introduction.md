@@ -62,13 +62,13 @@ Begin integrating the SDK by initializing an SDK Client in your application:
 ```php
 <?php
 
+declare(strict_types=1);
+
 use OpenFGA\Client;
 
-use function OpenFGA\{dsl, model, store, tuple, write, allowed};
+use function OpenFGA\{allowed, dsl, model, store, tuple, write};
 
 $client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080'
-);
 ```
 
 In a production environment you'll want [authentication](Authentication) and [error handling](Results).
@@ -79,12 +79,13 @@ In a production environment you'll want [authentication](Authentication) and [er
 #### 3.2. Create a Store
 
 ```php
-$storeId = store(
-    name: 'example-document-system',
-    client: $client
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
 );
 
-echo "Created store: {$storeId}\n";
+$storeId = store(
+    name: 'example-document-system',
+    client: $client,
+);
 ```
 
 
@@ -93,22 +94,23 @@ echo "Created store: {$storeId}\n";
 #### 3.3 Define a Model
 
 ```php
-$dsl = <<<DSL
-model
-  schema 1.1
 
-type user
+echo "Created store: {$storeId}\n";
 
-type document
-  relations
-    define viewer: [user]
-    define editor: [user]
-DSL;
+$dsl = <<<'DSL'
+    model
+      schema 1.1
+
+    type user
+
+    type document
+      relations
+        define viewer: [user]
+        define editor: [user]
+    DSL;
 
 $model = dsl(
     dsl: $dsl,
-    client: $client
-);
 ```
 
 
@@ -117,13 +119,14 @@ $model = dsl(
 #### 3.4 Create a Model
 
 ```php
+    client: $client,
+);
+
 $modelId = model(
     model: $model,
     store: $storeId,
-    client: $client
+    client: $client,
 );
-
-echo "Created model: {$modelId}\n";
 ```
 
 
@@ -132,14 +135,15 @@ echo "Created model: {$modelId}\n";
 #### 3.5 Grant Permission
 
 ```php
+
+echo "Created model: {$modelId}\n";
+
 write(
     client: $client,
     store: $storeId,
     model: $modelId,
-    tuples: tuple('user:alice', 'viewer', 'document:readme')
+    tuples: tuple('user:alice', 'viewer', 'document:readme'),
 );
-
-echo "Granted alice viewer permission on readme\n";
 ```
 
 
@@ -148,14 +152,15 @@ echo "Granted alice viewer permission on readme\n";
 #### 3.6 Check Permission
 
 ```php
+
+echo "Granted alice viewer permission on readme\n";
+
 $canView = allowed(
     client: $client,
     store: $storeId,
     model: $modelId,
-    tuple: tuple('user:alice', 'viewer', 'document:readme')
+    tuple: tuple('user:alice', 'viewer', 'document:readme'),
 );
-
-echo $canView ? "✅ Alice can view readme" : "❌ Access denied";
 ```
 
 

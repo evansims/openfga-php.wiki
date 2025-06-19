@@ -431,7 +431,7 @@ public function expand(
 
 Expands a relationship tuple to show all users that have the relationship.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L275)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L257)
 
 
 <br />
@@ -468,7 +468,7 @@ public function getAuthorizationModel(
 
 Retrieves an authorization model by ID.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L301)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L283)
 
 
 <br />
@@ -499,7 +499,7 @@ public function getLanguage(): string
 
 Get the configured language for i18n translations.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L320)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L302)
 
 
 <br />
@@ -520,7 +520,7 @@ public function getLanguageEnum(): Language
 
 Get the configured language enum for type-safe access. Returns the Language enum representing the currently configured language, providing access to language metadata and type-safe operations.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L333)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L315)
 
 
 <br />
@@ -541,7 +541,7 @@ public function getLastRequest(): ?Psr\Http\Message\RequestInterface
 
 Retrieves the last HTTP request made by the client.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L344)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L326)
 
 
 <br />
@@ -562,7 +562,7 @@ public function getLastResponse(): ?Psr\Http\Message\ResponseInterface
 
 Retrieves the last HTTP response received by the client.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L357)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L339)
 
 
 <br />
@@ -585,7 +585,7 @@ public function getStore(
 
 Retrieves store details by ID.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L370)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L352)
 
 
 <br />
@@ -619,7 +619,7 @@ public function listAuthorizationModels(
 
 Lists authorization models in a store with pagination.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L389)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L371)
 
 
 <br />
@@ -701,7 +701,7 @@ $result = $client->listObjects(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L414)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L396)
 
 
 <br />
@@ -741,7 +741,7 @@ public function listStores(
 
 Lists all stores with pagination.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L446)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L428)
 
 
 <br />
@@ -778,7 +778,7 @@ public function listTupleChanges(
 
 Lists changes to relationship tuples in a store.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L467)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L449)
 
 
 <br />
@@ -865,7 +865,7 @@ $result = $client->listUsers(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L493)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L475)
 
 
 <br />
@@ -905,7 +905,7 @@ public function readAssertions(
 
 Retrieves assertions for an authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L525)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L507)
 
 
 <br />
@@ -942,7 +942,7 @@ public function readTuples(
 
 Reads relationship tuples from a store with optional filtering and pagination.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L545)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L527)
 
 
 <br />
@@ -985,7 +985,7 @@ public function streamedListObjects(
 
 Streams objects that a user has a specific relationship with. Returns all objects of a given type that the specified user has a relationship with, using a streaming response for memory-efficient processing of large result sets. This is ideal for handling thousands of objects without loading them all into memory.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L571)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L553)
 
 
 <br />
@@ -1026,7 +1026,7 @@ public function writeAssertions(
 
 Creates or updates assertions for an authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L603)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L585)
 
 
 <br />
@@ -1143,7 +1143,7 @@ $client->writeTuples(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L625)
+[View source](https://github.com/evansims/openfga-php/blob/main/src-Client.php#L607)
 
 
 <br />

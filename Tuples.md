@@ -8,14 +8,20 @@
 The examples in this guide assume you have the following setup:
 
 ```php
+<?php
+
+declare(strict_types=1);
+
 use OpenFGA\Client;
 
-// Initialize the client
-$client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
+// Initialize the OpenFGA client
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
 
-// Store and model identifiers from your configuration
-$storeId = 'your-store-id';
-$modelId = 'your-model-id';
+// Store configuration
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
 ```
 
 
@@ -26,15 +32,16 @@ $modelId = 'your-model-id';
 Use the `write` helper to give someone access:
 
 ```php
-use function OpenFGA\{write, tuple};
-
-// Give Anne editor access to the "roadmap" document
 write(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    tuples: tuple('user:anne', 'editor', 'document:roadmap')
+    tuple('user:anne', 'viewer', 'document:planning-doc'),
+    $client,
+    $storeId,
+    $modelId,
 );
+
+echo '✓ Anne can now view the planning document
+';
+
 ```
 
 
@@ -45,15 +52,16 @@ write(
 Use the `delete` helper to take away access:
 
 ```php
-use function OpenFGA\{delete, tuple};
-
-// Remove Anne's editor access to the "roadmap" document
 delete(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    tuples: tuple('user:anne', 'editor', 'document:roadmap')
+    tuple('user:anne', 'viewer', 'document:planning-doc'),
+    $client,
+    $storeId,
+    $modelId,
 );
+
+echo "✓ Anne's view access has been revoked
+";
+
 ```
 
 
@@ -64,21 +72,22 @@ delete(
 Use the `writes` helper to handle multiple permission changes in one transaction:
 
 ```php
-use function OpenFGA\{writes, tuple, tuples};
 
+// Bulk operations using the writes() helper
 writes(
-    client: $client,
+    $client,
+    writes: tuples(
+        // Add anne as viewer
+        tuple('user:anne', 'viewer', 'document:roadmap'),
+        // Add bob as editor
+        tuple('user:bob', 'editor', 'document:roadmap'),
+        // Make alice the owner
+        tuple('user:alice', 'owner', 'document:roadmap'),
+    ),
     store: $storeId,
     model: $modelId,
-    writes: tuples(
-        tuple('user:bob', 'viewer', 'document:roadmap'),
-        tuple('user:charlie', 'editor', 'document:roadmap'),
-        tuple('team:marketing#member', 'viewer', 'folder:campaigns')
-    ),
-    deletes: tuples(
-        tuple('user:anne', 'owner', 'document:old-spec')
-    )
 );
+
 ```
 
 
@@ -89,37 +98,51 @@ writes(
 Use the `read` helper to check what permissions exist:
 
 ```php
-use function OpenFGA\{read, tuple};
-
-// Find all permissions for a specific document
-$tuples = read(
-    client: $client,
     store: $storeId,
-    model: $modelId,
-    tuples: tuple(object: 'document:roadmap')
 );
 
-foreach ($tuples as $tuple) {
-    echo "{$tuple->getUser()} has {$tuple->getRelation()} on {$tuple->getObject()}\n";
-}
+echo "Permissions for planning-doc:\n";
+
+if ($result->succeeded()) {
+    $response = $result->unwrap();
+
+    foreach ($response->getTuples() as $tuple) {
+        if ('document:planning-doc' === $tuple->getKey()->getObject()) {
+            echo "- {$tuple->getKey()->getUser()} has {$tuple->getKey()->getRelation()} access\n";
+        }
+    }
 ```
 
 ```php
-use function OpenFGA\{read, tuple};
 
-// Find all documents Anne can edit
-$tuples = read(
-    client: $client,
+// Reading permissions by user
+$userResult = $client->readTuples(
     store: $storeId,
-    model: $modelId,
-    tuples: tuple(user: 'user:anne', relation: 'editor')
 );
 
-echo "Anne can edit:\n";
+echo "\nAnne's permissions:\n";
 
-foreach ($tuples as $tuple) {
-    echo "{$tuple->getObject()}\n";
+if ($userResult->succeeded()) {
+    $response = $userResult->unwrap();
+
+    foreach ($response->getTuples() as $tuple) {
+        if ('user:anne' === $tuple->getKey()->getUser()) {
+            echo "- {$tuple->getKey()->getRelation()} on {$tuple->getKey()->getObject()}\n";
+        }
+    }
 }
+
+// Find all documents a user can edit
+$editableResult = $client->readTuples(
+    store: $storeId,
+);
+
+echo "\nDocuments Bob can edit:\n";
+
+if ($editableResult->succeeded()) {
+    $response = $editableResult->unwrap();
+
+    foreach ($response->getTuples() as $tuple) {
 ```
 
 
@@ -132,28 +155,28 @@ foreach ($tuples as $tuple) {
 Use conditions to make permissions context-dependent:
 
 ```php
-use OpenFga\Models\RelationshipCondition;
-use function OpenFGA\{write, tuple};
 
-$businessHoursCondition = new RelationshipCondition(
-    name: 'business_hours',
-    context: [
-        'timezone' => 'America/Chicago'
-    ]
-);
-
-// Only allow access during business hours
-write(
-    client: $client,
+// Conditional tuples - permissions with conditions
+// Note: The condition 'business_hours' must be defined in your authorization model
+$result = $client->writeTuples(
     store: $storeId,
     model: $modelId,
-    tuples: tuple(
-        user: 'user:contractor',
-        relation: 'viewer',
-        object: 'document:sensitive',
-        condition: $businessHoursCondition
-    )
-);
+    writes: tuples(
+        tuple(
+            'user:contractor',
+            'viewer',
+            'document:confidential-report',
+            new Condition(
+                name: 'business_hours',
+                expression: '', // Expression is defined in the model
+                context: [
+                    'timezone' => 'America/New_York',
+                    'start_hour' => 9,
+                    'end_hour' => 17,
+                ],
+            ),
+        ),
+    ),
 ```
 
 
@@ -164,25 +187,23 @@ write(
 Monitor permission changes over time for auditing:
 
 ```php
-use DateTimeImmutable;
-use DateInterval;
-use function OpenFGA\changes;
 
-// Get all changes for documents in the last hour
-$startTime = (new DateTimeImmutable())->sub(new DateInterval('PT1H'));
-
-$changes = changes(
-    client: $client,
+// Use the client directly to avoid potential issues with the helper
+$result = $client->listTupleChanges(
     store: $storeId,
-    model: $modelId,
-    type: 'document',
-    startTime: $startTime
+    pageSize: 2, // Very small page size
 );
 
-foreach ($changes as $change) {
-    $tuple = $change->getTupleKey();
-    echo "{$change->getOperation()->value}: {$tuple->getUser()} {$tuple->getRelation()} {$tuple->getObject()}\n";
-}
+if ($result->succeeded()) {
+    $response = $result->unwrap();
+    $changes = $response->getChanges();
+
+    if (0 < count($changes)) {
+        foreach ($changes as $change) {
+            $tuple = $change->getTupleKey();
+            $timestamp = $change->getTimestamp()->format('Y-m-d H:i:s');
+            $operation = $change->getOperation()->value; // Get the string value of the enum
+
 ```
 
 
@@ -193,17 +214,23 @@ foreach ($changes as $change) {
 Use the `write` helper to grant permissions to groups instead of individual users:
 
 ```php
-write(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
+$result = write(
     tuples: tuples(
         // Add user to a group
         tuple('user:anne', 'member', 'team:engineering'),
         // Grant permission to the entire group
-        tuple('team:engineering#member', 'editor', 'document:technical-specs')
-    )
+        tuple('team:engineering#member', 'editor', 'document:technical-specs'),
+    ),
+    client: $client,
+    store: $storeId,
+    model: $modelId,
 );
+
+echo "✓ Anne added to engineering team\n";
+echo "✓ Engineering team granted editor access to technical specs\n";
+
+// Now Anne can edit the technical specs because she's a member of the engineering team
+// Let's verify this:
 ```
 
 Now Anne can edit the technical specs because she's a member of the engineering team.
@@ -218,63 +245,53 @@ For checking permissions and querying relationships, see [Queries](Queries).
 The SDK has a powerful enum-based exception handling system that allows you to handle errors in a type-safe way.
 
 ```php
-// Example: Writing tuples with robust error handling
-function addUserToDocument(string $userId, string $documentId, string $role = 'viewer'): bool
-{
-    global $client, $storeId, $modelId;
-
     // Use result helper for cleaner error handling
-    return result(function() use ($client, $storeId, $modelId, $userId, $documentId, $role) {
-        return write(
-            client: $client,
-            store: $storeId,
-            model: $modelId,
-            tuples: tuple("user:{$userId}", $role, "document:{$documentId}")
-        );
-    })
-    ->success(function() {
-        logger()->info('Access granted', [
-            'user' => $userId,
-            'document' => $documentId,
-            'role' => $role
-        ]);
-        return true;
-    })
-    ->failure(function(Throwable $error) use ($userId, $documentId, $role) {
-        // Enum-based error handling with match expression
-        if ($error instanceof ClientException) {
-            match($error->getError()) {
-                // Handle validation errors specifically
-                ClientError::Validation => logger()->warning(
-                    'Validation error granting access',
-                    ['context' => $error->getContext()]
-                ),
+    return result(fn () => write(
+        tuple("user:{$userId}", $role, "document:{$documentId}"),
+        $client,
+        $storeId,
+        $modelId,
+    ))
+        ->success(function () use ($userId, $documentId, $role): void {
+            echo "✓ Access granted: {$userId} as {$role} on {$documentId}
+";
+        })
+        ->then(fn () => true)
+        ->failure(function (Throwable $error): void {
+            // Enum-based error handling with match expression
+            if ($error instanceof ClientException) {
+                match ($error->getError()) {
+                    // Handle validation errors specifically
+                    ClientError::Validation => print (
+                        '⚠️  Validation error granting access: ' .
+                        json_encode($error->getContext()) . '
+'
+                    ),
 
-                // Handle authorization model mismatches
-                ClientError::InvalidConfiguration => logger()->error(
-                    'Model configuration error',
-                    ['message' => $error->getMessage()]
-                ),
+                    // Handle authorization model mismatches
+                    ClientError::InvalidConfiguration => print (
+                        "❌ Model configuration error: {$error->getMessage()}
+"
+                    ),
 
-                // Default case for other client errors
-                default => logger()->error(
-                    'Failed to grant access',
-                    ['error_type' => $error->getError()->name]
-                )
-            };
-        } else {
-            // Handle unexpected errors
-            logger()->error('Unexpected error granting access', [
-                'error' => $error->getMessage(),
-                'user' => $userId,
-                'document' => $documentId
-            ]);
-        }
-
-        return false;
-    })
-    ->unwrap();
+                    // Default case for other client errors
+                    default => print (
+                        "❌ Failed to grant access: {$error->getError()->name}
+"
+                    ),
+                };
+            } else {
+                // Handle unexpected errors
+                print "❌ Unexpected error: {$error->getMessage()}
+";
+            }
+        })
+        ->unwrap();
 }
+
+// Usage example
+$success = addUserToDocument($client, $storeId, $modelId, 'anne', 'budget-2024', 'editor');
+
 ```
 
 
@@ -285,32 +302,25 @@ function addUserToDocument(string $userId, string $documentId, string $role = 'v
 The error messages from tuple operations will automatically use the language configured in your client:
 
 ```php
-use OpenFGA\{Client, Language};
-use function OpenFGA\{write, tuple};
-
-// Create a client with Spanish error messages
-$client = new Client(
-    url: 'https://api.openfga.example',
-    language: Language::Spanish
-);
-
-try {
-    // Attempt to write an invalid tuple
-    write(
-        client: $client,
-        store: $storeId,
-        model: $modelId,
-        tuples: tuple('', 'viewer', 'document:report')
-    );
+    // This will throw a validation exception because of invalid identifier format
+    $tupleKey = tuple('user: anne', 'viewer', 'document:report');
 } catch (ClientException $e) {
     // The error message will be in Spanish
-    echo $e->getMessage(); // "El identificador del usuario no puede estar vacío"
+    echo "Error (Spanish): {$e->getMessage()}\n";
 
     // But the error enum remains the same for consistent handling
-    if ($e->getError() === ClientError::Validation) {
-        // Handle validation error regardless of language
+    if (ClientError::Validation === $e->kind()) {
+        echo 'Validation error detected
+';
     }
 }
+
+// Switch to French for another example
+$frenchClient = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    language: Language::French,
+);
+
 ```
 
 

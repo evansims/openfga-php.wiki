@@ -8,10 +8,16 @@
 The examples in this guide assume you have the following setup:
 
 ```php
+<?php
+
+declare(strict_types=1);
+
 use OpenFGA\Client;
 
-// Initialize the client
-$client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
+// Initialize the OpenFGA client
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
 ```
 
 
@@ -33,13 +39,16 @@ A store holds three things:
 For a typical application, create one store per environment:
 
 ```php
-use function OpenFGA\store;
+// Create a store using the client directly
+$storeResult = $client->createStore(name: 'my-application');
 
-// Create your production store
-$storeId = store($client, 'myapp-production'); // Save this!
-
-// Configure your client to use this store
-$client = $client->withStore(store: $storeId);
+if ($storeResult->succeeded()) {
+    $store = $storeResult->unwrap();
+    echo "Created store: {$store->getId()}\n";
+    echo "Store name: {$store->getName()}\n";
+} else {
+    echo "Error creating store: {$storeResult->getError()->getMessage()}\n";
+}
 ```
 
 Save that `$storeId` in your environment configuration. You'll need it for future API calls.
@@ -52,29 +61,51 @@ Save that `$storeId` in your environment configuration. You'll need it for futur
 For SaaS applications, create a store per customer to ensure complete data isolation:
 
 ```php
-final readonly class TenantStoreManager
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Client;
+
+use function OpenFGA\store;
+
+// Multi-tenant pattern - one store per customer/tenant
+final class TenantStoreManager
 {
-    public function __construct(private Client $client) {}
+    private array $storeCache = [];
 
-    public function createTenantStore(string $customerId): string
-    {
-        $store = $this->client
-            ->createStore(name: "customer-{$customerId}")
-            ->unwrap();
-
-        return $store->getId();
+    public function __construct(
+        private Client $client,
+    ) {
     }
 
-    public function getClientForTenant(string $customerId): Client
+    public function getStoreForTenant(string $tenantId): string
     {
-        $storeId = $this->lookupStoreId($customerId);
-        return $this->client->withStore(store: $storeId);
+        if (! isset($this->storeCache[$tenantId])) {
+            // Create or retrieve store for this tenant
+            $storeName = "tenant-{$tenantId}";
+            $this->storeCache[$tenantId] = store($storeName, $this->client);
+        }
+
+        return $this->storeCache[$tenantId];
+    }
+
+    public function getStoreIdForTenant(string $tenantId): string
+    {
+        return $this->getStoreForTenant($tenantId);
     }
 }
 
-// Usage
-$manager = new TenantStoreManager($client);
-$storeId = $manager->createTenantStore('acme-corp');
+// Example usage
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
+
+$tenantManager = new TenantStoreManager($client);
+
+// Get store for ACME Corp
+$acmeStoreId = $tenantManager->getStoreIdForTenant('acme-corp');
+echo "Created store for ACME Corp: {$acmeStoreId}\n";
 ```
 
 
@@ -85,22 +116,25 @@ $storeId = $manager->createTenantStore('acme-corp');
 Keep your environments completely isolated:
 
 ```php
-enum Environment: string
+function createEnvironmentStore(Client $client, string $environment, array $metadata = []): string
 {
-    case Development = 'dev';
-    case Staging = 'staging';
-    case Production = 'prod';
-}
+    $storeName = sprintf('app-%s-%s', $environment, date('Y-m-d'));
 
-function createEnvironmentStore(Client $client, Environment $env, string $appName): string
-{
-    $store = $client->createStore(name: "{$appName}-{$env->value}")->unwrap();
-    return $store->getId();
-}
+    $result = $client->createStore(
+        name: $storeName,
+        metadata: array_merge([
+            'environment' => $environment,
+            'created_at' => date('c'),
+            'version' => $_ENV['APP_VERSION'] ?? 'unknown',
+        ], $metadata),
+    );
 
-// Create stores for each environment
-$devStoreId = createEnvironmentStore($client, Environment::Development, 'myapp');
-$prodStoreId = createEnvironmentStore($client, Environment::Production, 'myapp');
+    if ($result->succeeded()) {
+        return $result->unwrap()->getId();
+    }
+
+    throw new RuntimeException('Failed to create store: ' . $result->getError()->getMessage());
+}
 ```
 
 
@@ -111,37 +145,49 @@ $prodStoreId = createEnvironmentStore($client, Environment::Production, 'myapp')
 Finding and managing existing stores:
 
 ```php
-// List all stores
-$stores = $client->listStores(pageSize: 20)->unwrap();
+// Store management - list all stores
+$result = $client->listStores();
 
-foreach ($stores->getStores() as $store) {
-    echo "{$store->getName()}: {$store->getId()}\n";
-}
+if ($result->succeeded()) {
+    $stores = $result->unwrap()->getStores();
 
-// Get specific store details (using store ID from previous examples)
-$store = $client->getStore(store: $storeId)->unwrap();
-echo "Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}\n";
+    echo 'Available stores:
+';
 
-// Delete a store (careful - this is permanent!)
-$client->deleteStore(store: $storeId)->unwrap();
+    foreach ($stores as $store) {
+        echo "- {$store->getName()} (ID: {$store->getId()})
+";
+        echo "  Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}
+";
+        echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}
+
+";
+    }
 ```
 
 For pagination with many stores:
 
 ```php
+
+// Pagination with continuation tokens
+$stores = [];
 $continuationToken = null;
+
 do {
-    $response = $client->listStores(
+    $result = $client->listStores(
         pageSize: 10,
-        continuationToken: $continuationToken
-    )->unwrap();
+        continuationToken: $continuationToken,
+    );
 
-    foreach ($response->getStores() as $store) {
-        // Process each store
-    }
+    if ($result->succeeded()) {
+        $response = $result->unwrap();
 
-    $continuationToken = $response->getContinuationToken();
-} while ($continuationToken !== null);
+        foreach ($response->getStores() as $store) {
+            $stores[] = $store;
+        }
+        $continuationToken = $response->getContinuationToken();
+    } else {
+        break;
 ```
 
 

@@ -19,8 +19,8 @@ Before installing the SDK, ensure your environment meets these requirements:
 
 Install the OpenFGA PHP SDK using [Composer](https://getcomposer.org-):
 
-```bash
-composer require evansims/openfga-php
+```console
+$ composer require evansims/openfga-php
 ```
 
 This command installs the SDK and its core dependencies. However, the SDK relies on [PSR standards](https://www.php-fig.org/psr-) for HTTP communication, which you'll need to provide.
@@ -45,8 +45,8 @@ If your application already uses a framework like Laravel, Symfony, or Slim, you
 
 If your application is missing one or more of these implementations, you'll need to install dependencies to fill those gaps. [Guzzle](https://github.com/guzzle-guzzle) is a popular choice, and provides all three PSR implementations you'll need:
 
-```bash
-composer require guzzlehttp/guzzle guzzlehttp/psr7
+```console
+$ composer require guzzlehttp/guzzle guzzlehttp/psr7
 ```
 
 
@@ -63,8 +63,8 @@ You can choose different implementations based on your needs:
 
 For a more lightweight solution:
 
-```bash
-composer require nyholm/psr7 php-http/curl-client
+```console
+$ composer require nyholm/psr7 php-http/curl-client
 ```
 
 
@@ -74,8 +74,8 @@ composer require nyholm/psr7 php-http/curl-client
 
 If you're using Symfony or prefer Symfony components:
 
-```bash
-composer require symfony/http-client nyholm/psr7
+```console
+$ composer require symfony/http-client nyholm/psr7
 ```
 
 
@@ -85,8 +85,8 @@ composer require symfony/http-client nyholm/psr7
 
 Laravel projects typically have Guzzle pre-installed. If not:
 
-```bash
-composer require guzzlehttp/guzzle
+```console
+$ composer require guzzlehttp/guzzle
 ```
 
 
@@ -100,8 +100,8 @@ composer require guzzlehttp/guzzle
 
 **Solution:** Install a PSR-18 compatible HTTP client:
 
-```bash
-composer require guzzlehttp/guzzle
+```console
+$ composer require guzzlehttp/guzzle
 ```
 
 
@@ -113,13 +113,12 @@ composer require guzzlehttp/guzzle
 
 **Solution:** Upgrade to PHP 8.3 or higher:
 
-```bash
-# Ubuntu/Debian
-sudo apt update
-sudo apt install php8.3
+```console
+$ sudo apt update
+$ sudo apt install php8.3
 
 # macOS with Homebrew
-brew install php@8.3
+$ brew install php@8.3
 ```
 
 
@@ -131,8 +130,8 @@ brew install php@8.3
 
 **Solution:** Increase Composer's memory limit:
 
-```bash
-COMPOSER_MEMORY_LIMIT=-1 composer require evansims/openfga-php
+```console
+$ COMPOSER_MEMORY_LIMIT=-1 composer require evansims/openfga-php
 ```
 
 
@@ -142,16 +141,11 @@ COMPOSER_MEMORY_LIMIT=-1 composer require evansims/openfga-php
 
 For contributing to the SDK or running tests:
 
-```bash
-# Clone the repository
-git clone https://github.com/evansims/openfga-php.git
-cd openfga-php
-
-# Install dependencies including dev dependencies
-composer install
-
-# Run tests to verify everything works
-composer test
+```console
+$ git clone https://github.com/evansims/openfga-php.git
+$ cd openfga-php
+$ composer install
+$ composer test
 ```
 
 
@@ -196,9 +190,9 @@ CMD ["php", "your-script.php"]
 
 Build and run:
 
-```bash
-docker build -t openfga-php-app .
-docker run --rm openfga-php-app
+```console
+$ docker build -t openfga-php-app .
+$ docker run --rm openfga-php-app
 ```
 
 
@@ -210,14 +204,14 @@ When installing for production use:
 
 1. **Use Composer's** **`--no-dev`** **--no-dev** **flag** to exclude development dependencies:
 
-```bash
-composer install --no-dev --optimize-autoloader
+```console
+$ composer install --no-dev --optimize-autoloader
 ```
 
 2. **Consider using a PSR-6 cache** for better performance:
 
-```bash
-composer require symfony/cache
+```console
+$ composer require symfony/cache
 ```
 
 
@@ -240,25 +234,24 @@ If you encounter issues during installation:
 
 1. **Clear Composer's cache:**
 
-```bash
-composer clear-cache
+```console
+$ composer clear-cache
 ```
 
 2. **Update Composer itself:**
 
-```bash
-composer self-update
+```console
+$ composer self-update
 ```
 
 3. **Check for conflicts:**
 
-```bash
-composer diagnose
+```console
+$ composer diagnose
 ```
 
 4. **Enable verbose output:**
 
-```bash
-composer require evansims/openfga-php -vvv
+```console
+$ composer require evansims/openfga-php -vvv
 ```
-

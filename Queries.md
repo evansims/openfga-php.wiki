@@ -8,14 +8,20 @@
 Before diving into the examples, make sure you have the necessary setup:
 
 ```php
+<?php
+
+declare(strict_types=1);
+
 use OpenFGA\Client;
 
-// Initialize the client
-$client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
+// Initialize the OpenFGA client
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
 
-// Store and model identifiers from your configuration
-$storeId = 'your-store-id';
-$modelId = 'your-model-id';
+// Store configuration
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
 ```
 
 
@@ -42,20 +48,23 @@ Queries let you ask OpenFGA about permissions. There are four types:
 This is the query your application will make most often. Use the `allowed` [helper](../Features-Helpers) to check permissions and return a boolean value:
 
 ```php
-use function OpenFGA\{allowed, tuple};
 
-// Can Alice view the "roadmap" document?
+// Using the allowed() helper for simple checks
 $canView = allowed(
     client: $client,
     store: $storeId,
     model: $modelId,
-    tuple: tuple('user:alice', 'viewer', 'document:roadmap')
+    user: 'user:anne',
+    relation: 'viewer',
+    object: 'document:budget',
 );
 
-echo match($canView) {
-    true => "Alice CAN view the roadmap",
-    false => "Alice CANNOT view the roadmap",
-};
+if ($canView) {
+    echo 'Anne can view the budget document
+';
+} else {
+    echo 'Anne cannot view the budget document
+';
 ```
 
 > The `allowed` helper wraps the Client `check` method, and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors and return `false` if the request fails.
@@ -64,26 +73,27 @@ echo match($canView) {
 <summary>Use the Client <code>check</code> method if you need more control over the operation…</summary>
 
 ```php
-use OpenFGA\Responses\CheckResponseInterface;
-use Throwable;
-use function OpenFGA\tuple;
 
-// *Can* Alice view the "roadmap" document?
-$canView = $client->check(
+// Direct check method for more control
+$result = $client->check(
     store: $storeId,
     model: $modelId,
-    tupleKey: tuple('user:alice', 'viewer', 'document:roadmap')
-)
-    ->failure(fn(Throwable $error) => logError($error)) // ex: log error, send alert, etc.
-    ->success(fn(CheckResponseInterface $response) => logSuccess($response)) // ex: log success, etc.
-    ->then(fn(CheckResponseInterface $response) => $response?->getAllowed() ?? false) // ex: return boolean
-    ->recover(fn(Throwable $error) => false) // ex: ignore errors; fallback to `false`
-    ->unwrap();
+    tupleKey: tuple('user:anne', 'viewer', 'document:roadmap'),
+);
 
-echo match($canView) {
-    true => "Alice CAN view the roadmap",
-    false => "Alice CANNOT view the roadmap",
-};
+if ($result->succeeded()) {
+    $response = $result->unwrap();
+
+    if ($response->getAllowed()) {
+        echo 'Anne can view the roadmap
+';
+    } else {
+        echo 'Anne cannot view the roadmap
+';
+    }
+} else {
+    // Handle failure
+    echo 'Error checking permission
 ```
 
 </details>
@@ -96,29 +106,33 @@ echo match($canView) {
 Use the `checks` helper to check multiple permissions at once:
 
 ```php
-use OpenFGA\{checks, check};
 
-// *Can* Alice or Bob view the "roadmap" document?
-$results = checks(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
+// Check multiple permissions using the checks() helper
+$permissions = checks(
+    $client,
+    $storeId,
+    $modelId,
     check(
-      correlation: 'alice-check',
-      user: 'user:alice',
-      relation: 'viewer',
-      object: 'document:roadmap',
+        correlation: 'alice_budget_viewer',
+        user: 'user:alice',
+        relation: 'viewer',
+        object: 'document:budget',
     ),
     check(
-      correlation: 'bob-check',
-      tuple: tuple('user:bob', 'viewer', 'document:roadmap'),
+        correlation: 'alice_budget_editor',
+        user: 'user:alice',
+        relation: 'editor',
+        object: 'document:budget',
+    ),
+    check(
+        correlation: 'bob_report_editor',
+        user: 'user:bob',
+        relation: 'editor',
+        object: 'document:report',
     ),
 );
 
-// $results = [
-//   'alice-check' => true,
-//   'bob-check' => false,
-// ]
+// Process results
 ```
 
 > The `checks` helper wraps the Client `batchCheck` method, and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
@@ -127,39 +141,49 @@ $results = checks(
 <summary>Use the Client <code>batchCheck</code> method directly if you need more control over the operation…</summary>
 
 ```php
-use OpenFGA\Models\BatchCheckItem;
-use OpenFGA\Models\Collections\BatchCheckItems;
-use OpenFGA\Responses\BatchCheckResponseInterface;
-use Throwable;
+    echo "{$key}: allowed = " . ($allowed ? 'true' : 'false') . '
+';
+}
 
-// *Can* Alice or Bob view the "roadmap" document?
-
-$checks = new BatchCheckItems(
-  new BatchCheckItem(
-    tupleKey: tuple('user:alice', 'viewer', 'document:roadmap'),
-    correlationId: 'alice-check',
-  ),
-  new BatchCheckItem(
-    tupleKey: tuple('user:bob', 'viewer', 'document:roadmap'),
-    correlationId: 'bob-check',
-  ),
-);
-
+// Batch check using client directly
 $result = $client->batchCheck(
     store: $storeId,
     model: $modelId,
-    checks: $checks
-)
-    ->failure(fn(Throwable $error) => logError($error)) // ex: log error, send alert, etc.
-    ->success(fn(BatchCheckResponseInterface $response) => logSuccess($response)) // ex: log success, etc.
-    ->then(fn(BatchCheckResponseInterface $response) => $response?->getResult()) // ex: return result
-    ->recover(fn(Throwable $error) => []) // ex: ignore errors; fallback to empty array
-    ->unwrap();
+    checks: new BatchCheckItems([
+        check(
+            user: 'user:bob',
+            relation: 'viewer',
+            object: 'document:strategy',
+        ),
+        check(
+            user: 'user:bob',
+            relation: 'editor',
+            object: 'document:strategy',
+        ),
+        check(
+            user: 'user:bob',
+            relation: 'owner',
+            object: 'document:strategy',
+        ),
+        check(
+            user: 'user:bob',
+            relation: 'viewer',
+            object: 'document:roadmap',
+        ),
+    ]),
+);
 
-// $results = [
-//   'alice-check' => true,
-//   'bob-check' => false,
-// ]
+if ($result->succeeded()) {
+    $response = $result->unwrap();
+    $results = $response->getResult();
+
+    foreach ($results as $correlationId => $checkResult) {
+        if (null !== $checkResult->getError()) {
+            echo "Check {$correlationId} failed: {$checkResult->getError()->getMessage()}
+";
+        } else {
+            $allowed = $checkResult->getAllowed();
+            echo "Check {$correlationId}: " . ($allowed ? 'allowed' : 'denied') . '
 ```
 
 </details>
@@ -172,19 +196,22 @@ $result = $client->batchCheck(
 Use the `objects` helper to retrieve a list of objects a user can access.
 
 ```php
-use function OpenFGA\objects;
 
-// *What* documents can Alice edit?
+// List accessible objects using the helper
 $documents = objects(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    user: 'user:alice',
-    relation: 'editor',
-    type: 'document'
+    'document',
+    'viewer',
+    'user:anne',
+    $client,
+    $storeId,
+    $modelId,
 );
 
-// $documents = ['roadmap', 'budget', 'proposal']
+echo 'Documents Anne can view:
+';
+
+foreach ($documents as $documentId) {
+    echo "- {$documentId}
 ```
 
 > The `objects` helper wraps the Client `streamedListObjects` method and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
@@ -193,24 +220,30 @@ $documents = objects(
 <summary>Use the Client <code>streamedListObjects</code> or <code>listObjects</code> methods directly if you need more control over the operation…</summary>
 
 ```php
-use OpenFGA\Responses\StreamedListObjectsResponseInterface;
-use Throwable;
 
-// *What* documents can Alice edit?
-$documents = $client->streamedListObjects(
+// List objects using the client directly
+$result = $client->streamedListObjects(
     store: $storeId,
     model: $modelId,
+    user: 'user:bob',
+    relation: 'owner',
     type: 'document',
-    relation: 'editor',
-    user: 'user:alice',
-)
-    ->failure(fn(Throwable $error) => logError($error)) // ex: log error, send alert, etc.
-    ->success(fn(StreamedListObjectsResponseInterface $response) => logSuccess($response)) // ex: log success, etc.
-    ->then(fn(StreamedListObjectsResponseInterface $response) => $response?->getObject()) // ex: return result
-    ->recover(fn(Throwable $error) => []) // ex: ignore errors; fallback to empty array
-    ->unwrap();
+);
 
-// $documents = ['roadmap', 'budget', 'proposal']
+if ($result->succeeded()) {
+    $generator = $result->unwrap();
+    $objects = [];
+
+    foreach ($generator as $streamedResponse) {
+        $objects[] = $streamedResponse->getObject();
+    }
+
+    echo 'Bob owns ' . count($objects) . ' documents:
+';
+
+    foreach ($objects as $object) {
+        echo "- {$object}
+";
 ```
 
 </details>
@@ -223,28 +256,31 @@ $documents = $client->streamedListObjects(
 Use the `users` helper to retrieve a list of users who have a specific permission on an object.
 
 ```php
-use function OpenFGA\{users, filters, filter};
+$modelId = $_ENV['FGA_MODEL_ID'];
 
-// *Who* can edit the "roadmap" document?
-$editors = users(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    object: 'document:roadmap',
-    relation: 'editor',
-    filters: filters(
-        filter('user'),
-        filter('group'),
-    ),
+// Find users with permission using the helper
+$viewers = users(
+    'document:budget',
+    'viewer',
+    filter('user'),
+    $client,
+    $storeId,
+    $modelId,
 );
 
-foreach ($editors as $editor) {
-    if ($editor->isUser()) {
-        echo "User: " . $editor->getUserId() . "\n";
-    } elseif ($editor->isUserset()) {
-        echo "Group: " . $editor->getUsersetObject() . "\n";
-    }
+echo 'Users who can view document:budget:
+';
+
+foreach ($viewers as $user) {
+    echo "- {$user}
+";
 }
+
+// Find users using the client directly
+$result = $client->listUsers(
+    store: $storeId,
+    model: $modelId,
+    object: 'document:budget-2024',
 ```
 
 > The `users` helper wraps the Client `listUsers` method and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
@@ -253,33 +289,30 @@ foreach ($editors as $editor) {
 <summary>Use the Client <code>listUsers</code> method directly if you need more control over the operation…</summary>
 
 ```php
-use OpenFGA\Responses\ListUsersResponseInterface;
-use OpenFGA\Models\Collections\UserTypeFilters;
-use OpenFGA\Models\UserTypeFilter;
-use Throwable;
-
-// *Who* can edit the "roadmap" document?
-$editors = $client->listUsers(
-    store: $storeId,
-    model: $modelId,
-    object: 'document:roadmap',
-    relation: 'editor',
     userFilters: new UserTypeFilters([
         new UserTypeFilter('user'),
-        new UserTypeFilter('group'),
+        new UserTypeFilter('team', 'member'),
     ]),
-)
-    ->failure(fn(Throwable $error) => logError($error)) // ex: log error, send alert, etc.
-    ->success(fn(ListUsersResponseInterface $response) => logSuccess($response)) // ex: log success, etc.
-    ->then(fn(ListUsersResponseInterface $response) => $response->getUsers())
-    ->recover(fn(Throwable $error) => []) // ex: ignore errors; fallback to empty array
-    ->unwrap();
+);
 
-foreach ($editors as $editor) {
-    if ($editor->isUser()) {
-        echo "User: " . $editor->getUserId() . "\n";
-    } elseif ($editor->isUserset()) {
-        echo "Group: " . $editor->getUsersetObject() . "\n";
+if ($result->succeeded()) {
+    $response = $result->unwrap();
+    $users = $response->getUsers();
+
+    echo '
+Users and teams who can edit budget-2024:
+';
+
+    foreach ($users as $user) {
+        $identifier = $user->getObject();
+
+        if ($user->getRelation()) {
+            echo "- {$identifier} (relation: {$user->getRelation()})
+";
+        } else {
+            echo "- {$identifier}
+";
+        }
     }
 }
 ```
@@ -294,18 +327,20 @@ foreach ($editors as $editor) {
 When permissions aren't working as expected, use the `expand` helper to discovery why. It returns the complete relationship tree, and is useful for debugging complex permission structures or understanding why a user has (or doesn't have) access.
 
 ```php
-use function OpenFGA\expand;
+$modelId = $_ENV['FGA_MODEL_ID'];
 
-// *How* can a user be considered a viewer of the "roadmap" document?
-$tree = expand(
-    client: $client,
+// Expand relationships using the client
+$result = $client->expand(
     store: $storeId,
     model: $modelId,
-    relation: 'viewer',
-    object: 'document:roadmap',
+    tupleKey: tuple('', 'viewer', 'document:planning-doc'),
 );
 
-print_r($tree);
+if ($result->succeeded()) {
+    $tree = $result->unwrap()->getTree();
+} else {
+    echo 'Error expanding: ' . $result->getError()->getMessage();
+    $tree = null;
 ```
 
 The `expand` helper wraps the Client `expand` method and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
@@ -314,27 +349,24 @@ The `expand` helper wraps the Client `expand` method and is intended for situati
 <summary>Use the Client <code>expand</code> method directly if you need more control over the operation…</summary>
 
 ```php
-use OpenFGA\Responses\ExpandResponseInterface;
-use Throwable;
-use function OpenFGA\tuple;
+}
 
-// *How* can a user be considered a viewer of the "roadmap" document?
-$tree = $client->expand(
+// Expand another relationship
+$result2 = $client->expand(
     store: $storeId,
     model: $modelId,
-    tupleKey: tuple(
-        user: '',  // Note: empty user for expand query
-        relation: 'viewer',
-        object: 'document:roadmap'
-    )
-)
-    ->failure(fn(Throwable $error) => logError($error)) // ex: log error, send alert, etc.
-    ->success(fn(ExpandResponseInterface $response) => logSuccess($response)) // ex: log success, etc.
-    ->then(fn(ExpandResponseInterface $response) => $response?->getTree()) // ex: return result
-    ->recover(fn(Throwable $error) => null) // ex: ignore errors; fallback to null
-    ->unwrap();
+    tupleKey: tuple('', 'editor', 'folder:project-files'),
+);
 
-print_r($tree);
+if ($result2->succeeded()) {
+    $response = $result2->unwrap();
+    $tree = $response->getTree();
+
+    // Process the tree structure
+    echo '
+Expanded permission tree:
+';
+    printTree($tree->getRoot());
 ```
 
 </details>
@@ -349,31 +381,24 @@ print_r($tree);
 Test "what-if" scenarios without permanently saving relationships. Perfect for previewing permission changes.
 
 ```php
-use OpenFGA\{tuple, tuples, allowed};
-
-// What if alice joins the engineering team?
-$contextualTuple = tuple(
-    user: 'user:alice',
-    relation: 'member',
-    object: 'team:engineering'
-);
-
-$wouldHaveAccess = allowed(
-    client: $client,
+// Test "what-if" scenarios without permanently saving relationships
+// What if anne was in the engineering team?
+$wouldHaveAccess = $client->check(
     store: $storeId,
     model: $modelId,
-    tuple: tuple(
-        user: 'user:alice',
-        relation: 'viewer',
-        object: 'document:technical-specs'
+    tupleKey: tuple('user:anne', 'viewer', 'document:report'),
+    contextualTuples: tuples(
+        tuple('user:anne', 'member', 'team:engineering'),
     ),
-    contextualTuples: tuples($contextualTuple),
 );
 
-echo match ($wouldHaveAccess) {
-    true => 'Alice WOULD have access',
-    false => 'Alice WOULD NOT have access',
-};
+if ($wouldHaveAccess->succeeded() && $wouldHaveAccess->unwrap()->getAllowed()) {
+    echo 'anne can view the report
+';
+} else {
+    echo 'anne cannot view the report
+';
+}
 ```
 
 
@@ -384,20 +409,49 @@ echo match ($wouldHaveAccess) {
 For read-after-write scenarios, you might need stronger consistency:
 
 ```php
-use OpenFGA\Enums\Consistency;
-use OpenFGA\{tuple, allowed};
+<?php
 
-$result = allowed(
-    client: $client,
+declare(strict_types=1);
+
+use OpenFGA\Client;
+use OpenFGA\Models\Enums\Consistency;
+
+use function OpenFGA\tuple;
+
+// Initialize the OpenFGA client
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
+
+// Store configuration
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
+
+// Use MINIMIZE_LATENCY for fast reads (default)
+$result = $client->check(
     store: $storeId,
     model: $modelId,
-    tuple: tuple(
-        user: 'user:alice',
-        relation: 'viewer',
-        object: 'document:roadmap'
-    ),
-    consistency: Consistency::HIGHER_CONSISTENCY
+    tupleKey: tuple('user:anne', 'viewer', 'document:report'),
+    consistency: Consistency::MINIMIZE_LATENCY,
 );
+
+// Use HIGHER_CONSISTENCY for critical operations
+$criticalCheck = $client->check(
+    store: $storeId,
+    model: $modelId,
+    tupleKey: tuple('user:admin', 'owner', 'document:configuration'),
+    consistency: Consistency::HIGHER_CONSISTENCY,
+);
+
+echo "Write completed\n";
+
+if ($criticalCheck->succeeded()) {
+    $allowed = $criticalCheck->unwrap()->getAllowed();
+    echo $allowed
+        ? 'Admin has owner permission (with high consistency)'
+        : 'Admin does not have owner permission';
+    echo "\n";
+}
 ```
 
 
@@ -408,92 +462,102 @@ $result = allowed(
 Use enum-based exceptions for more precise error handling with i18n support:
 
 ```php
-use OpenFGA\ClientInterface;
-use OpenFGA\Exceptions\{ClientException, ClientError}
-use function OpenFGA\{tuple};
+$modelId = $_ENV['FGA_MODEL_ID'];
 
-// Define a robust permission checking service
-// Note: This is an example helper class and not part of the SDK.
-// It also assumes the existence of a CacheInterface for caching.
-class PermissionService
+// Advanced error handling service
+final class PermissionService
 {
     public function __construct(
-        private ClientInterface $client,
+        private Client $client,
         private string $storeId,
         private string $modelId,
-        private CacheInterface $cache
-    ) {}
+    ) {
+    }
 
-    public function canAccess(string $userId, string $action, string $resourceId): bool
+    public function checkAccess(string $user, string $relation, string $object): bool
     {
-        // Use result helper for cleaner handling
-        return result(function() use ($userId, $action, $resourceId) {
-            return $this->client->check(
-                store: $this->storeId,
-                model: $this->modelId,
-                tupleKey: tuple("user:{$userId}", $action, $resourceId)
-            );
-        })
-        ->then(fn($response) => $response->getAllowed())
-        ->failure(function(Throwable $error) use ($userId, $action, $resourceId) {
-            // Handle different error types with match expression
-            if ($error instanceof ClientException) {
-                // Type-safe handling of specific error cases
-                return match($error->getError()) {
-                    // For network timeouts, use cached result with short TTL
-                    ClientError::Network => $this->getCachedPermission(
-                        $userId,
-                        $action,
-                        $resourceId,
-                        $defaultValue = false // Fail closed by default
-                    ),
+        $result = $this->client->check(
+            store: $this->storeId,
+            model: $this->modelId,
+            tupleKey: new TupleKey($user, $relation, $object),
+        );
 
-                    // For validation errors, log detailed context
-                    ClientError::Validation => $this->handleValidationError(
-                        $error->getContext(),
-                        $userId,
-                        $action,
-                        $resourceId
-                    ),
+        // Handle specific error cases
+        if ($result->failed()) {
+            $error = $result->err();
 
-                    // For other cases, gracefully fail closed
-                    default => false
+            if ($error instanceof NetworkException) {
+                // Handle network-specific errors
+                match ($error->kind()) {
+                    NetworkError::Timeout => $this->logTimeout($user, $object),
+                    NetworkError::Server => $this->alertOpsTeam(),
+                    NetworkError::Request => $this->logGenericNetworkError($error),
+                    default => $this->logGenericNetworkError($error),
                 };
+
+                // Fallback to cached permissions or safe default
+                return $this->getCachedPermission($user, $relation, $object) ?? false;
             }
 
-            // For unexpected errors, log and fail closed
-            logger()->error('Unexpected error during permission check', [
-                'user' => $userId,
-                'action' => $action,
-                'resource' => $resourceId,
-                'error' => $error->getMessage()
-            ]);
+            if ($error instanceof AuthenticationException) {
+                // Authentication errors should be fatal
+                throw new RuntimeException('Service authentication failed');
+            }
 
-            return false; // Secure default
-        })
-        ->unwrap();
+            if ($error instanceof ClientException) {
+                // Handle client errors
+                match ($error->kind()) {
+                    ClientError::Validation => $this->logInvalidRequest($error),
+                    ClientError::Configuration => $this->reconfigureStore(),
+                    default => $this->logClientError($error),
+                };
+
+                return false;
+            }
+
+            // Unknown error type - log and deny access
+            $this->logUnknownError($error);
+
+            return false;
+        }
+
+        return $result->unwrap()->getAllowed();
     }
 
-    private function getCachedPermission(string $userId, string $action, string $resourceId, bool $default): bool
+    private function alertOpsTeam(): void
     {
-        $cacheKey = "permission:{$userId}:{$action}:{$resourceId}";
-        return $this->cache->get($cacheKey, $default);
+        // Send alert to operations team
     }
 
-    private function handleValidationError(array $context, string $userId, string $action, string $resourceId): bool
+    private function getCachedPermission(string $user, string $relation, string $object): ?bool
     {
-        logger()->warning('Validation error during permission check', [
-            'context' => $context,
-            'user' => $userId,
-            'action' => $action,
-            'resource' => $resourceId
-        ]);
-
-        // Analyze context to determine appropriate fallback behavior
-        // For this example, we'll fail closed
-        return false;
+        // Check cache for recent permission result
+        return null;
     }
-}
+
+    private function logClientError(Throwable $error): void
+    {
+        error_log('Client error: ' . $error->getMessage());
+    }
+
+    private function logGenericNetworkError(Throwable $error): void
+    {
+        error_log('Network error: ' . $error->getMessage());
+    }
+
+    private function logInvalidRequest(Throwable $error): void
+    {
+        error_log('Invalid request: ' . $error->getMessage());
+    }
+
+    private function logTimeout(string $user, string $object): void
+    {
+        error_log("Permission check timeout for {$user} on {$object}");
+    }
+
+    private function logUnknownError(Throwable $error): void
+    {
+        error_log('Unknown error: ' . $error::class . ' - ' . $error->getMessage());
 ```
 
 
@@ -504,39 +568,42 @@ class PermissionService
 ### Permission gates for routes
 
 ```php
-use OpenFGA\ClientInterface;
-use Closure;
-use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\Response;
-use function OpenFGA\{allowed, tuple};
+    }
+}
 
-// Middleware for route protection
-class FgaAuthMiddleware
+// Usage
+$service = new PermissionService($client, $storeId, $modelId);
+$canAccess = $service->checkAccess('user:alice', 'viewer', 'document:roadmap');
+
+// Permission-aware middleware
+final class FgaAuthMiddleware
 {
     public function __construct(
-        private readonly ClientInterface $client,
-        private readonly string $store,
-        private readonly string $model
+        private Client $client,
+        private string $storeId,
+        private string $modelId,
     ) {
     }
 
-    public function handle(Request $request, Closure $next, string $relation): Response
+    public function handle($request, $next)
     {
         $user = $request->user();
-        $resource = $request->route('document'); // or extract from URL
+        $resource = $request->route('resource');
+        $action = $this->mapHttpMethodToRelation($request->method());
 
-        if (! allowed(
-            client: $this->client,
-            store: $this->store,
-            model: $this->model,
-            tuple: tuple("user:{$user->id}", $relation, "document:{$resource}"),
-        )) {
-            abort(403, "You don't have {$relation} access to this resource");
+        $allowed = $this->client->check(
+            store: $this->storeId,
+            model: $this->modelId,
+            tupleKey: new TupleKey("user:{$user->id}", $action, "document:{$resource}"),
+        )->unwrap()->getAllowed();
+
+        if (! $allowed) {
+            throw new RuntimeException('Access denied');
         }
 
         return $next($request);
     }
-}
+
 ```
 
 
@@ -545,29 +612,28 @@ class FgaAuthMiddleware
 ### Efficient data filtering
 
 ```php
-use OpenFGA\ClientInterface;
-use function OpenFGA\objects;
+    {
+        return match ($method) {
+            'GET' => 'viewer',
+            'PUT', 'PATCH' => 'editor',
+            'DELETE' => 'owner',
+            default => 'viewer',
+        };
+    }
+}
 
-// Instead of checking each item individually
-function getEditableDocuments(ClientInterface $client, string $storeId, string $modelId, string $userId): Collection
+// Efficient data filtering
+function getEditableDocuments(Client $client, string $storeId, string $modelId, string $userId): array
 {
-    // ❌ Don't do this - N+1 problem
-    // return Document::all()->filter(fn($doc) =>
-    //     allowed($client, $store, $model, tuple($userId, 'editor', $doc->id))
-    // );
-
-    // ✅ Do this - single API call
-    $editableDocuments = objects(
-        client: $client,
+    // Get all documents the user can edit
+    $result = $client->streamedListObjects(
         store: $storeId,
         model: $modelId,
         user: "user:{$userId}",
         relation: 'editor',
-        type: 'document'
+        type: 'document',
     );
 
-    return Document::whereIn('id', $editableDocuments)->get();
-}
 ```
 
 
@@ -576,46 +642,78 @@ function getEditableDocuments(ClientInterface $client, string $storeId, string $
 ### Debugging permission issues
 
 ```php
-use OpenFGA\ClientInterface;
-use function OpenFGA\{allowed, expand, tuple, read};
+        return [];
+    }
 
-// When "why doesn't this user have access?" questions arise
-function debugUserAccess(ClientInterface $client, string $storeId, string $modelId, string $userId, string $documentId): void
+    $generator = $result->unwrap();
+    $documentIds = [];
+
+    foreach ($generator as $streamedResponse) {
+        $documentIds[] = $streamedResponse->getObject();
+    }
+
+    // Convert to your document IDs
+    return array_map(
+        fn ($objectId) => str_replace('document:', '', $objectId),
+        $documentIds,
+    );
+}
+
+// Debugging permission issues
+function debugUserAccess(Client $client, string $storeId, string $modelId, string $user, string $object): void
 {
-    // Check direct permission
-    $canEdit = allowed(
-        client: $client,
-        store: $storeId,
-        model: $modelId,
-        tuple: tuple($userId, 'editor', $documentId)
-    );
+    echo "Debugging access for {$user} on {$object}
 
-    echo 'Can edit: ' . ($canEdit === true ? 'Yes' : 'No') . "\n";
+";
 
-    // Show the permission tree
-    $tree = expand(
-        client: $client,
-        store: $storeId,
-        model: $modelId,
-        relation: 'editor',
-        object: $documentId
-    );
+    // Check all possible relations
+    $relations = ['viewer', 'editor', 'owner'];
 
-    echo "Permission structure:\n";
-    print_r($tree);
+    foreach ($relations as $relation) {
+        $result = $client->check(
+            store: $storeId,
+            model: $modelId,
+            tupleKey: new TupleKey($user, $relation, $object),
+        );
 
-    // List all relationships for this document
-    $allTuples = read(
-        client: $client,
-        store: $storeId,
-        model: $modelId,
-        tuple: tuple($documentId)
-    );
+        if ($result->succeeded()) {
+            $allowed = $result->unwrap()->getAllowed() ? '✓' : '✗';
+            echo "{$relation}: {$allowed}\n";
 
-    echo "All permissions:\n";
+            if ($allowed) {
+                // Expand to see why they have access
+                $tree = $client->expand(
+                    store: $storeId,
+                    tupleKey: new TupleKey($user, $relation, $object),
+                    model: $modelId,
+                )->unwrap()->getTree();
 
-    foreach ($allTuples as $tuple) {
-        echo "- {$tuple->getUser()} {$tuple->getRelation()}\n";
+                echo '  Access path: ';
+                // Analyze tree structure to show access path
+                analyzeAccessPath($tree, $user);
+                echo "\n";
+            }
+        }
     }
 }
+
+function analyzeAccessPath($tree, $targetUser, $path = []): bool
+{
+    if (null === $tree) {
+        return false;
+    }
+
+    // Check leaf nodes for direct user assignment
+    if (null !== $tree->getLeaf()) {
+        $users = $tree->getLeaf()->getUsers();
+
+        if (null !== $users) {
+            foreach ($users as $user) {
+                if ($user->getUser() === $targetUser) {
+                    echo implode(' → ', array_merge($path, [$targetUser]));
+
+                    return true;
+                }
+            }
+        }
 ```

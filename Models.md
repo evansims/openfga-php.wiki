@@ -8,14 +8,20 @@
 The examples in this guide assume you have the following setup:
 
 ```php
+<?php
+
+declare(strict_types=1);
+
 use OpenFGA\Client;
 
-// Initialize the client
-$client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
+// Initialize the OpenFGA client
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
 
-// Store and model identifiers from your configuration
-$storeId = 'your-store-id';
-$modelId = 'your-model-id';
+// Store and model IDs (from environment or created previously)
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
 ```
 
 
@@ -55,33 +61,31 @@ The `or` keyword creates inheritance - owners automatically become editors, and 
 Use the SDK's `dsl` [helper](../Features-Helpers) to create a model, then use the `model` [helper](../Features-Helpers) to commit the model to the OpenFGA server:
 
 ```php
-use function OpenFGA\{dsl, model};
+// Creating a model from DSL
+$dslContent = <<<'DSL'
+    model
+      schema 1.1
 
-$dsl = <<<DSL
-model
-  schema 1.1
+    type user
 
-type user
+    type document
+      relations
+        define owner: [user]
+        define editor: [user] or owner
+        define viewer: [user] or editor
+        define can_delete: owner
+        define can_edit: editor
+        define can_view: viewer
+    DSL;
 
-type document
-  relations
-    define owner: [user]
-    define editor: [user] or owner
-    define viewer: [user] or editor
-DSL;
+// Convert DSL to authorization model
+$authorizationModel = dsl($dslContent, $client);
 
-// Transform DSL to model object using the dsl() helper
-$model = dsl(
-  client: $client,
-  dsl: $dsl,
-);
+// Create the model in your store
+$modelId = model($authorizationModel, $client, $storeId);
 
-// Commit the model to the server using the model() helper
-$modelId = model(
-  client: $client,
-  store $storeId,
-  model: $model,
-);
+echo "Created authorization model: {$modelId}
+";
 ```
 
 Save that returned `$modelId` — you'll need it for future API calls.
@@ -194,30 +198,47 @@ type document
 Define conditions when creating your model:
 
 ```php
-use OpenFGA\Models\{Condition, ConditionParameter};
-use OpenFGA\Models\Collections\{Conditions, ConditionParameters};
-use OpenFGA\Responses\CreateAuthorizationModelResponse;
+<?php
 
-$conditions = new Conditions([
-    new Condition(
-        name: 'valid_ip',
-        expression: 'ip_address in allowed_ips',
-        parameters: new ConditionParameters([
-            new ConditionParameter(
-                name: 'allowed_ips',
-                typeName: 'list'
-            )
-        ])
-    )
-]);
+declare(strict_types=1);
 
-$modelId = $client->createAuthorizationModel(
-    store: $storeId,
-    typeDefinitions: $model->getTypeDefinitions(),
-    conditions: $conditions
-)
-  ->rethrow()
-  ->unwrap(fn(CreateAuthorizationModelResponse $response) => $response->getModel());
+use OpenFGA\Client;
+
+use function OpenFGA\{dsl, model};
+
+// Initialize the OpenFGA client
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
+
+// Store configuration
+$storeId = $_ENV['FGA_STORE_ID'];
+
+// Creating a model with conditional types
+// Note: The PHP SDK's DSL parser currently doesn't support the 'with' syntax for conditions
+// This example shows the model structure that would use conditions
+$modelWithConditions = <<<'DSL'
+    model
+      schema 1.1
+
+    type user
+
+    type document
+      relations
+        define owner: [user]
+        define viewer: [user] or owner
+        define editor: [user] or owner
+    DSL;
+
+// Create model with conditions
+$authorizationModel = dsl($modelWithConditions, $client);
+$modelId = model($authorizationModel, $client, $storeId);
+
+echo "Created model with conditional type: {$modelId}\n";
+
+// Note: To use conditions in OpenFGA, you would typically use the API directly
+// with condition parameters in your check requests. The DSL parser in this SDK
+// will be updated in future versions to support the 'with' syntax for conditions.
 ```
 
 
@@ -230,53 +251,60 @@ $modelId = $client->createAuthorizationModel(
 The `allowed` [helper](../Features-Helpers#checking-permissions) provides a convenient shorthand for checking permissions, and returns a boolean:
 
 ```php
-use function OpenFGA\{allowed, tuple};
 
-$canView = allowed(
-  client: $client,
-  store: $storeId,
-  model: $modelId,
-  tuple: tuple(
-    user: 'user:alice',
-    relation: 'viewer',
-    object: 'document:readme',
-  ),
+// Check permissions using the allowed() helper
+$canEdit = allowed(
+    user: 'user:anne',
+    relation: 'editor',
+    object: 'document:planning-doc',
+    client: $client,
+    store: $storeId,
+    model: $modelId,
 );
 
-if ($canView) {
-  echo 'Alice can view the readme';
-}
+if ($canEdit) {
+    echo 'Anne can edit the planning document
+';
+} else {
+    echo 'Anne cannot edit the planning document
+';
 ```
 
 If you need greater control over the operation, use the Client `check` method directly:
 
 ```php
-use function OpenFGA\{success, failure, tuple};
-
-$canView = false;
 $result = $client->check(
     store: $storeId,
     model: $modelId,
-    tuple: tuple(
-        user: 'user:alice',
-        relation: 'viewer',
-        object: 'document:readme',
-    )
+    tupleKey: tuple('user:bob', 'viewer', 'document:strategy-2024'),
 );
 
-failure($result, function ($error) {
-    echo "Error: " . $error->getMessage() . "\n";
-});
+// Handle the result
+if ($result->succeeded()) {
+    $response = $result->unwrap();
 
-success($result, function ($value) use (&$canView) {
-    $canView = $value->getAllowed();
-});
+    if ($response->getAllowed()) {
+        echo 'Bob can view the document
+';
+    } else {
+        echo 'Bob cannot view the document
+';
+    }
+} else {
+    $error = $result->getError();
+    echo "Error checking permission: {$error->getMessage()}
+";
 
-if ($canView) {
-    echo 'Alice can view the readme';
+    // Check specific error types
+    if ($error instanceof NetworkException) {
+        echo 'Network issue - retry later
+';
+    } elseif ($error instanceof AuthenticationException) {
+        echo 'Authentication failed - check credentials
+';
+    }
 }
 ```
-
 
 <br />
 
@@ -285,50 +313,53 @@ if ($canView) {
 The `objects` [helper](../Features-Helpers#listing-objects) provides a convenient shorthand for listing user's objects, and returns an array of object identifiers:
 
 ```php
-use function OpenFGA\objects;
 
-$objects = objects(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    type: 'document',
-    relation: 'viewer',
-    user: 'user:alice',
+// List objects a user can access using the helper
+$documents = objects(
+    'document',
+    'viewer',
+    'user:anne',
+    $client,
+    $storeId,
+    $modelId,
 );
 
-echo "Alice can view the following documents:\n";
+echo 'Anne can view the following documents:
+';
 
-foreach ($objects as $object) {
-    echo $object . "\n";
-}
+foreach ($documents as $document) {
+    echo "- {$document}
 ```
 
 If you need greater control over the operation, use the Client `streamedListObjects` or `listObjects` methods directly:
 
 ```php
-use function OpenFGA\{success, failure};
+}
 
-$objects = [];
+// List objects using the client directly
 $result = $client->streamedListObjects(
     store: $storeId,
     model: $modelId,
+    user: 'user:bob',
+    relation: 'editor',
     type: 'document',
-    relation: 'viewer',
-    user: 'user:alice',
 );
 
-failure($result, function ($error) {
-    echo "Error: " . $error->getMessage() . "\n";
-});
+if ($result->succeeded()) {
+    $generator = $result->unwrap();
+    $objects = [];
 
-success($result, function ($value) use (&$objects) {
-    $objects = $value->getObjects();
-});
+    foreach ($generator as $streamedResponse) {
+        $objects[] = $streamedResponse->getObject();
+    }
 
-echo "Alice can view the following documents:\n";
+    echo 'Bob can edit ' . count($objects) . ' documents:
+';
 
-foreach ($objects as $object) {
-    echo $object . "\n";
+    foreach ($objects as $objectId) {
+        echo "- {$objectId}
+";
+    }
 }
 ```
 
@@ -423,37 +454,50 @@ type document
 The `models` helper provides a convenient, self-paginated method for retrieving all the authorization models in a store:
 
 ```php
-use function OpenFGA\models;
 
-$models = models(client: $client, store: $storeId);
+// List all models using the helper
+$authModels = models($client, $storeId);
 
-foreach ($models as $model) {
-    echo "Model ID: " . $model->getId() . "\n";
+foreach ($authModels as $model) {
+    echo "Model ID: {$model->getId()}\n";
+    echo "Schema Version: {$model->getSchemaVersion()->value}\n\n";
 }
+
+// List models manually with pagination
 ```
 
 Alternatively you can call the Client `listAuthorizationModels` method directly:
 
 ```php
-$models = [];
 $continuationToken = null;
+
 do {
-    $response = $client->listAuthorizationModels(
+    $result = $client->listAuthorizationModels(
         store: $storeId,
-        pageSize: 10,
+        pageSize: $pageSize,
         continuationToken: $continuationToken,
-    )->unwrap();
+    );
 
-    foreach ($response->getModels() as $model) {
-        $models[] = $model;
+    if ($result->succeeded()) {
+        $response = $result->unwrap();
+        $models = $response->getModels();
+
+        foreach ($models as $model) {
+            echo "Model ID: {$model->getId()}\n";
+            echo "Schema Version: {$model->getSchemaVersion()->value}
+";
+        }
+
+        $continuationToken = $response->getContinuationToken();
+    } else {
+        echo "Error listing models: {$result->getError()->getMessage()}
+";
+
+        break;
     }
+} while (null !== $continuationToken && '' !== $continuationToken);
 
-    $continuationToken = $response->getContinuationToken();
-} while (null !== $continuationToken);
-
-foreach ($models as $model) {
-    echo "Model ID: " . $model->getId() . "\n";
-}
+// Get a specific model and convert to DSL
 ```
 
 
@@ -462,13 +506,21 @@ foreach ($models as $model) {
 ### Get a specific model
 
 ```php
-$model = $client->getAuthorizationModel(
-    store: $storeId,
-    model: $modelId
-)->unwrap()->getModel();
+    $modelResult = $client->getAuthorizationModel(
+        store: $storeId,
+        model: $_ENV['FGA_MODEL_ID'],
+    );
 
-// Convert back to DSL
-echo $model->dsl();
+    if ($modelResult->succeeded()) {
+        $model = $modelResult->unwrap()->getModel();
+
+        echo "Retrieved model: {$model->getId()}\n";
+        echo "Types in model:\n";
+
+        foreach ($model->getTypeDefinitions() as $typeDef) {
+            echo "  - {$typeDef->getType()}\n";
+        }
+    }
 ```
 
 

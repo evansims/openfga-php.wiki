@@ -12,8 +12,17 @@ This is the recommended authentication method when using the SDK with [Auth0 FGA
 ```php
 <?php
 
-use OpenFGA\Client;
+declare(strict_types=1);
+
 use OpenFGA\Authentication\ClientCredentialAuthentication;
+use OpenFGA\Client;
+
+// Check if required environment variables are set
+if (! isset($_ENV['FGA_CLIENT_ID']) || ! isset($_ENV['FGA_CLIENT_SECRET']) || ! isset($_ENV['FGA_ISSUER']) || ! isset($_ENV['FGA_AUDIENCE'])) {
+    echo "Client credentials authentication requires FGA_CLIENT_ID, FGA_CLIENT_SECRET, FGA_ISSUER, and FGA_AUDIENCE environment variables\n";
+
+    exit(0);
+}
 
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
@@ -24,6 +33,8 @@ $client = new Client(
         audience: $_ENV['FGA_AUDIENCE'],
     ),
 );
+
+echo "Client configured with OAuth2 client credentials authentication\n";
 ```
 
 **Environment variables:**
@@ -46,13 +57,24 @@ For simpler setups or self-hosted OpenFGA instances that support API tokens:
 ```php
 <?php
 
-use OpenFGA\Client;
+declare(strict_types=1);
+
 use OpenFGA\Authentication\TokenAuthentication;
+use OpenFGA\Client;
+
+// Check if required environment variable is set
+if (! isset($_ENV['FGA_API_TOKEN'])) {
+    echo "Pre-shared key authentication requires FGA_API_TOKEN environment variable\n";
+
+    exit(0);
+}
 
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
     authentication: new TokenAuthentication($_ENV['FGA_API_TOKEN']),
 );
+
+echo "Client configured with pre-shared key authentication\n";
 ```
 
 **Environment variables:**

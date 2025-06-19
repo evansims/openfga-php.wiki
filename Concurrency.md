@@ -8,15 +8,20 @@ Learn how to leverage the OpenFGA PHP SDK's powerful concurrency features to dra
 All examples in this guide assume you have the following setup:
 
 ```php
+<?php
+
+declare(strict_types=1);
+
 use OpenFGA\Client;
-use function OpenFGA\{writes, tuples, tuple, store, model};
 
-// Basic client setup
-$client = new Client(url: 'http://localhost:8080');
+// Initialize the OpenFGA client
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
 
-// Store and model (replace with your actual IDs, or use the helper functions)
-$storeId = 'your-store-id';  // or: $storeId = store($client, 'My Store');
-$modelId = 'your-model-id';  // or: $modelId = model($client, $storeId, $authorizationModel);
+// Store configuration
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
 ```
 
 With this setup established, the examples below focus on the concurrency features without repetitive boilerplate.
@@ -44,30 +49,38 @@ With this setup established, the examples below focus on the concurrency feature
 Transform slow sequential operations into blazing-fast parallel executions with just a few configuration changes:
 
 ```php
-// Create some sample tuples
 $tuplesToWrite = tuples(
     tuple('user:anne', 'reader', 'document:budget'),
-    tuple('user:beth', 'writer', 'document:budget'),
-    // ... more tuples
+    tuple('user:bob', 'editor', 'document:budget'),
+    tuple('user:charlie', 'viewer', 'document:report'),
+    // ... imagine 1000 more tuples
 );
 
 // Sequential: ~10 seconds for 1000 tuples
+$startTime = microtime(true);
 $result = writes(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
+    $client,
+    $storeId,
+    $modelId,
     writes: $tuplesToWrite,
-    maxParallelRequests: 1
+    maxParallelRequests: 1,
 );
+$sequentialTime = microtime(true) - $startTime;
 
 // Parallel: ~2 seconds for 1000 tuples (5x faster!)
+$startTime = microtime(true);
 $result = writes(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
+    $client,
+    $storeId,
+    $modelId,
     writes: $tuplesToWrite,
-    maxParallelRequests: 10
+    maxParallelRequests: 10,
 );
+$parallelTime = microtime(true) - $startTime;
+
+echo 'Sequential time: ' . round($sequentialTime, 2) . ' seconds
+';
+echo 'Parallel time: ' . round($parallelTime, 2) . ' seconds
 ```
 
 
@@ -101,24 +114,25 @@ The SDK uses PHP 8.1+ Fibers to provide true concurrency without the complexity 
 The writes helper function and `batchTuples` method process large sets of tuple operations efficiently:
 
 ```php
-// Prepare your tuple operations using helper functions
 $writes = [];
-for ($i = 0; $i < 1000; $i++) {
+
+for ($i = 0; 1000 > $i; $i++) {
     $writes[] = tuple("user:user_{$i}", 'reader', "document:doc_{$i}");
 }
 $writeTuples = tuples(...$writes);
 
 // Execute batch operation using the writes helper function
 $result = writes(
-    client: $client,
+    $client,
+    writes: $writeTuples,
     store: $storeId,
     model: $modelId,
-    writes: $writeTuples
 );
 
-echo "Successful: {$result->getSuccessfulChunks()}\n";
-echo "Failed: {$result->getFailedChunks()}\n";
-echo "Total operations: {$result->getTotalOperations()}\n";
+echo "Successful: {$result->getSuccessfulChunks()}
+";
+echo "Failed: {$result->getFailedChunks()}
+";
 ```
 
 
@@ -129,18 +143,16 @@ echo "Total operations: {$result->getTotalOperations()}\n";
 Fine-tune bulk write behavior for your specific needs:
 
 ```php
-$result = writes(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    writes: $writes,
-    deletes: $deletes,
+    $client,
+    $storeId,
+    $modelId,
+    writes: $writeTuples,
+    deletes: $deleteTuples,
     maxParallelRequests: 10,      // Concurrent requests (default: 1)
     maxTuplesPerChunk: 50,        // Tuples per request (max: 100)
     maxRetries: 3,                // Retry attempts per chunk
     retryDelaySeconds: 1.0,       // Initial retry delay
-    stopOnFirstError: false       // Continue on failures
-);
+    stopOnFirstError: false,       // Continue on failures
 ```
 
 
