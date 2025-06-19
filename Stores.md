@@ -39,6 +39,10 @@ A store holds three things:
 For a typical application, create one store per environment:
 
 ```php
+use OpenFGA\Responses\CreateStoreResponse;
+
+use function OpenFGA\{failure, success};
+
 $result = $client->createStore(name: 'my-app-store');
 
 failure($result, function (Throwable $e) {
