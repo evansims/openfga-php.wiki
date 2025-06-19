@@ -58,12 +58,9 @@ use OpenFGA\Client;
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
     authentication: new TokenAuthentication(
-        token: $_ENV['FGA_API_TOKEN'] ?? 'your-api-token'
+        token: $_ENV['FGA_API_TOKEN'],
     ),
 );
-
-// The token will be sent in the Authorization header
-echo "✅ Client configured with API key authentication\n";
 ```
 
 **Environment variables:**
