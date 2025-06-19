@@ -14,7 +14,6 @@ declare(strict_types=1);
 
 use OpenFGA\Client;
 
-// Initialize the OpenFGA client
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
 );
@@ -45,7 +44,7 @@ success($result, function (CreateStoreResponse $store) {
 });
 ```
 
-Save the `$storeId` in your environment configuration. You'll need it for future API calls.
+Save the store ID in your environment configuration. You'll need it for future API calls.
 
 
 <p><br /></p>
@@ -66,31 +65,25 @@ use function OpenFGA\store;
 // Multi-tenant pattern - one store per customer/tenant
 final class TenantStoreManager
 {
-    private array $storeCache = [];
-
     public function __construct(
-        private Client $client,
+        private readonly Client $client,
+        private array $cache = [],
     ) {
     }
 
     public function getStoreForTenant(string $tenantId): string
     {
-        if (! isset($this->storeCache[$tenantId])) {
-            // Create or retrieve store for this tenant
-            $storeName = "tenant-{$tenantId}";
-            $this->storeCache[$tenantId] = store($storeName, $this->client);
+        if (array_key_exists($tenantId, $this->cache)) {
+            return $this->cache[$tenantId];
         }
 
-        return $this->storeCache[$tenantId];
-    }
+        $storeName = "tenant-{$tenantId}";
+        $this->cache[$tenantId] = store($storeName, $this->client);
 
-    public function getStoreIdForTenant(string $tenantId): string
-    {
-        return $this->getStoreForTenant($tenantId);
+        return $this->cache[$tenantId];
     }
 }
 
-// Example usage
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
 );
@@ -98,7 +91,7 @@ $client = new Client(
 $tenantManager = new TenantStoreManager($client);
 
 // Get store for ACME Corp
-$acmeStoreId = $tenantManager->getStoreIdForTenant('acme-corp');
+$acmeStoreId = $tenantManager->getStoreForTenant('acme-corp');
 echo "Created store for ACME Corp: {$acmeStoreId}\n";
 ```
 
