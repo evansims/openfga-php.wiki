@@ -7,7 +7,17 @@
 
 The examples in this guide assume you have the following setup:
 
-<!-- snippet: stores-setup.php:11+ -->
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Client;
+
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
+```
 
 
 <p><br /></p>
@@ -17,6 +27,7 @@ The examples in this guide assume you have the following setup:
 For a typical application, create one store per environment:
 
 ```php
+use OpenFGA\Responses\CreateStoreResponse;
 
 use function OpenFGA\{failure, success};
 
@@ -44,16 +55,6 @@ Save the store ID in your environment configuration. You'll need it for future A
 For SaaS applications, create a store per customer to ensure complete data isolation:
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-use OpenFGA\Client;
-
-$client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
-);
-
 use function OpenFGA\store;
 
 final class TenantStoreManager
