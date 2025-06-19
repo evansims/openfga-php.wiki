@@ -97,15 +97,15 @@ echo "Created store: {$storeId}\n";
 ```php
 $dsl = <<<'DSL'
     model
-      schema 1.1
+        schema 1.1
 
     type user
 
     type document
-      relations
+        relations
         define viewer: [user]
         define editor: [user]
-    DSL;
+DSL;
 
 $model = dsl(
     dsl: $dsl,
