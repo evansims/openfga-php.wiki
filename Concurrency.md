@@ -114,25 +114,19 @@ The SDK uses PHP 8.1+ Fibers to provide true concurrency without the complexity 
 The writes helper function and `batchTuples` method process large sets of tuple operations efficiently:
 
 ```php
-$writes = [];
-
-for ($i = 0; 1000 > $i; $i++) {
     $writes[] = tuple("user:user_{$i}", 'reader', "document:doc_{$i}");
 }
-$writeTuples = tuples(...$writes);
 
-// Execute batch operation using the writes helper function
 $result = writes(
     $client,
-    writes: $writeTuples,
+    writes: tuples(...$writes),
     store: $storeId,
     model: $modelId,
 );
 
-echo "Successful: {$result->getSuccessfulChunks()}
-";
-echo "Failed: {$result->getFailedChunks()}
-";
+echo "Successful: {$result->getSuccessfulChunks()}\n";
+echo "Failed: {$result->getFailedChunks()}\n";
+echo "Total operations: {$result->getTotalOperations()}\n";
 ```
 
 

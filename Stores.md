@@ -7,17 +7,7 @@
 
 The examples in this guide assume you have the following setup:
 
-```php
-<?php
-
-declare(strict_types=1);
-
-use OpenFGA\Client;
-
-$client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
-);
-```
+<!-- snippet: stores-setup.php:11+ -->
 
 
 <p><br /></p>
@@ -27,18 +17,18 @@ $client = new Client(
 For a typical application, create one store per environment:
 
 ```php
-use OpenFGA\Responses\CreateStoreResponse;
 
 use function OpenFGA\{failure, success};
 
 $result = $client->createStore(name: 'my-app-store');
 
-failure($result, function (Throwable $e) {
-    echo "Error creating store: " . $e->getMessage() . "\n";
+failure($result, function (Throwable $e): void {
+    echo 'Error creating store: ' . $e->getMessage() . "\n";
+
     exit(1);
 });
 
-success($result, function (CreateStoreResponse $store) {
+success($result, function (CreateStoreResponse $store): void {
     echo "Created store: {$store->getId()}\n";
     echo "Store name: {$store->getName()}\n";
 });
@@ -60,9 +50,12 @@ declare(strict_types=1);
 
 use OpenFGA\Client;
 
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
+
 use function OpenFGA\store;
 
-// Multi-tenant pattern - one store per customer/tenant
 final class TenantStoreManager
 {
     public function __construct(
@@ -84,13 +77,8 @@ final class TenantStoreManager
     }
 }
 
-$client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
-);
-
 $tenantManager = new TenantStoreManager($client);
 
-// Get store for ACME Corp
 $acmeStoreId = $tenantManager->getStoreForTenant('acme-corp');
 echo "Created store for ACME Corp: {$acmeStoreId}\n";
 ```
@@ -103,7 +91,6 @@ echo "Created store for ACME Corp: {$acmeStoreId}\n";
 Keep your environments completely isolated:
 
 ```php
-function createEnvironmentStore(Client $client, string $environment): string
 {
     $storeName = sprintf('app-%s-%s', $environment, date('Y-m-d'));
 
@@ -122,6 +109,7 @@ function createEnvironmentStore(Client $client, string $environment): string
 $result = $client->listStores();
 
 if ($result->succeeded()) {
+    $stores = $result->unwrap()->getStores();
 ```
 
 
@@ -132,7 +120,6 @@ if ($result->succeeded()) {
 Finding and managing existing stores:
 
 ```php
-
     echo "Available stores:\n";
 
     foreach ($stores as $store) {
@@ -150,12 +137,12 @@ do {
     $result = $client->listStores(
         pageSize: 10,
         continuationToken: $continuationToken,
+    );
 ```
 
 For pagination with many stores:
 
 ```php
-
     if ($result->succeeded()) {
         $response = $result->unwrap();
 
@@ -168,7 +155,7 @@ For pagination with many stores:
     }
 } while (null !== $continuationToken);
 
-echo "Total stores: " . count($stores) . "\n";
+echo 'Total stores: ' . count($stores) . "\n";
 ```
 
 
