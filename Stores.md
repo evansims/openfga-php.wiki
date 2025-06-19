@@ -39,16 +39,17 @@ A store holds three things:
 For a typical application, create one store per environment:
 
 ```php
-// Create a store using the client directly
-$storeResult = $client->createStore(name: 'my-application');
+$result = $client->createStore(name: 'my-app-store');
 
-if ($storeResult->succeeded()) {
-    $store = $storeResult->unwrap();
+failure($result, function (Throwable $e) {
+    echo "Error creating store: " . $e->getMessage() . "\n";
+    exit(1);
+});
+
+success($result, function (CreateStoreResponse $store) {
     echo "Created store: {$store->getId()}\n";
     echo "Store name: {$store->getName()}\n";
-} else {
-    echo "Error creating store: {$storeResult->getError()->getMessage()}\n";
-}
+});
 ```
 
 Save that `$storeId` in your environment configuration. You'll need it for future API calls.
@@ -116,25 +117,25 @@ echo "Created store for ACME Corp: {$acmeStoreId}\n";
 Keep your environments completely isolated:
 
 ```php
-function createEnvironmentStore(Client $client, string $environment, array $metadata = []): string
+function createEnvironmentStore(Client $client, string $environment): string
 {
     $storeName = sprintf('app-%s-%s', $environment, date('Y-m-d'));
 
     $result = $client->createStore(
         name: $storeName,
-        metadata: array_merge([
-            'environment' => $environment,
-            'created_at' => date('c'),
-            'version' => $_ENV['APP_VERSION'] ?? 'unknown',
-        ], $metadata),
     );
 
     if ($result->succeeded()) {
         return $result->unwrap()->getId();
     }
 
-    throw new RuntimeException('Failed to create store: ' . $result->getError()->getMessage());
+    throw new RuntimeException('Failed to create store: ' . $result->err()->getMessage());
 }
+
+// Store management - list all stores
+$result = $client->listStores();
+
+if ($result->succeeded()) {
 ```
 
 
@@ -145,29 +146,15 @@ function createEnvironmentStore(Client $client, string $environment, array $meta
 Finding and managing existing stores:
 
 ```php
-// Store management - list all stores
-$result = $client->listStores();
 
-if ($result->succeeded()) {
-    $stores = $result->unwrap()->getStores();
-
-    echo 'Available stores:
-';
+    echo "Available stores:\n";
 
     foreach ($stores as $store) {
-        echo "- {$store->getName()} (ID: {$store->getId()})
-";
-        echo "  Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}
-";
-        echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}
-
-";
+        echo "- {$store->getName()} (ID: {$store->getId()})\n";
+        echo "  Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}\n";
+        echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}\n";
     }
-```
-
-For pagination with many stores:
-
-```php
+}
 
 // Pagination with continuation tokens
 $stores = [];
@@ -177,7 +164,11 @@ do {
     $result = $client->listStores(
         pageSize: 10,
         continuationToken: $continuationToken,
-    );
+```
+
+For pagination with many stores:
+
+```php
 
     if ($result->succeeded()) {
         $response = $result->unwrap();
@@ -188,6 +179,10 @@ do {
         $continuationToken = $response->getContinuationToken();
     } else {
         break;
+    }
+} while (null !== $continuationToken);
+
+echo "Total stores: " . count($stores) . "\n";
 ```
 
 
