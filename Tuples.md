@@ -32,20 +32,20 @@ Use the `write` helper to give someone access:
 ```php
 // Granting permissions using the write() helper
 write(
-    tuple('user:anne', 'viewer', 'document:planning-doc'),
-    $client,
-    $storeId,
-    $modelId,
+    tuples: tuple('user:anne', 'viewer', 'document:planning-doc'),
+    client: $client,
+    store: $storeId,
+    model: $modelId,
 );
 
 echo "✓ Anne can now view the planning document\n";
 
 // Grant multiple permissions at once
 write(
-    tuple('user:bob', 'editor', 'document:planning-doc'),
-    $client,
-    $storeId,
-    $modelId,
+    tuples: tuple('user:bob', 'editor', 'document:planning-doc'),
+    client: $client,
+    store: $storeId,
+    model: $modelId,
 );
 ```
 
@@ -59,20 +59,20 @@ Use the `delete` helper to take away access:
 ```php
 // Removing permissions using the delete() helper
 delete(
-    tuple('user:anne', 'viewer', 'document:planning-doc'),
-    $client,
-    $storeId,
-    $modelId,
+    tuples: tuple('user:anne', 'viewer', 'document:planning-doc'),
+    client: $client,
+    store: $storeId,
+    model: $modelId,
 );
 
 echo "✓ Anne's view access has been revoked\n";
 
 // Remove multiple permissions
 delete(
-    tuple('user:bob', 'editor', 'document:planning-doc'),
-    $client,
-    $storeId,
-    $modelId,
+    tuples: tuple('user:bob', 'editor', 'document:planning-doc'),
+    client: $client,
+    store: $storeId,
+    model: $modelId,
 );
 ```
 
