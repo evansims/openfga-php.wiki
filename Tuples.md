@@ -113,26 +113,22 @@ echo "✓ Bulk write completed successfully\n";
 
 ## Reading Existing Permissions
 
-Use the `read` helper to check what permissions exist:
+Use the `read` [helper](../Features-Helpers) to check what permissions exist:
 
 ```php
 use function OpenFGA\{read};
 
 // Reading all tuples for a specific object
-$results = read(
+$tuples = read(
     client: $client,
     store: $storeId,
 );
 
 echo "Permissions for planning-doc:\n";
 
-if ($result->succeeded()) {
-    $response = $result->unwrap();
-
-    foreach ($response->getTuples() as $tuple) {
-        if ('document:planning-doc' === $tuple->getKey()->getObject()) {
-            echo "- {$tuple->getKey()->getUser()} has {$tuple->getKey()->getRelation()} access\n";
-        }
+foreach ($tuples as $tuple) {
+    if ('document:planning-doc' === $tuple->getObject()) {
+        echo "- {$tuple->getUser()} has {$tuple->getRelation()} access\n";
     }
 }
 ```
