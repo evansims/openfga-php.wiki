@@ -14,12 +14,10 @@ declare(strict_types=1);
 
 use OpenFGA\Client;
 
-// Initialize the OpenFGA client
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
 );
 
-// Store configuration
 $storeId = $_ENV['FGA_STORE_ID'];
 $modelId = $_ENV['FGA_MODEL_ID'];
 ```
@@ -48,6 +46,7 @@ Queries let you ask OpenFGA about permissions. There are four types:
 This is the query your application will make most often. Use the `allowed` [helper](../Features-Helpers) to check permissions and return a boolean value:
 
 ```php
+use function OpenFGA\{allowed, tuple, tuples};
 
 // Using the allowed() helper for simple checks
 $canView = allowed(
@@ -64,7 +63,6 @@ if ($canView) {
 } else {
     echo "Anne CANNOT view the budget document\n";
 }
-
 ```
 
 > The `allowed` helper wraps the Client `check` method, and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors and return `false` if the request fails.
@@ -73,6 +71,7 @@ if ($canView) {
 <summary>Use the Client <code>check</code> method if you need more control over the operation…</summary>
 
 ```php
+// Direct check method for more control
 $result = $client->check(
     store: $storeId,
     model: $modelId,
@@ -91,9 +90,6 @@ if ($result->succeeded()) {
     // Handle failure
     echo "Error checking permission\n";
 }
-
-// Check with additional context
-$checkResult = $client->check(
 ```
 
 </details>
@@ -106,6 +102,9 @@ $checkResult = $client->check(
 Use the `checks` helper to check multiple permissions at once:
 
 ```php
+use OpenFGA\Models\Collections\BatchCheckItems;
+
+use function OpenFGA\{check, checks};
 
 // Check multiple permissions using the checks() helper
 $permissions = checks(
@@ -133,6 +132,9 @@ $permissions = checks(
 );
 
 // Process results
+foreach ($permissions as $key => $allowed) {
+    echo "{$key}: allowed = " . ($allowed ? 'true' : 'false') . "\n";
+}
 ```
 
 > The `checks` helper wraps the Client `batchCheck` method, and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
@@ -141,10 +143,6 @@ $permissions = checks(
 <summary>Use the Client <code>batchCheck</code> method directly if you need more control over the operation…</summary>
 
 ```php
-    echo "{$key}: allowed = " . ($allowed ? 'true' : 'false') . "\n";
-}
-
-// Batch check using client directly
 $result = $client->batchCheck(
     store: $storeId,
     model: $modelId,
@@ -184,6 +182,7 @@ if ($result->succeeded()) {
             echo "Check {$correlationId}: " . ($allowed ? 'allowed' : 'denied') . "\n";
         }
     }
+}
 ```
 
 </details>
