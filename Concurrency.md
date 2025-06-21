@@ -14,12 +14,10 @@ declare(strict_types=1);
 
 use OpenFGA\Client;
 
-// Initialize the OpenFGA client
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
 );
 
-// Store configuration
 $storeId = $_ENV['FGA_STORE_ID'];
 $modelId = $_ENV['FGA_MODEL_ID'];
 ```
@@ -49,6 +47,9 @@ With this setup established, the examples below focus on the concurrency feature
 Transform slow sequential operations into blazing-fast parallel executions with just a few configuration changes:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
+// Create some sample tuples
 $tuplesToWrite = tuples(
     tuple('user:anne', 'reader', 'document:budget'),
     tuple('user:bob', 'editor', 'document:budget'),
@@ -78,9 +79,9 @@ $result = writes(
 );
 $parallelTime = microtime(true) - $startTime;
 
-echo 'Sequential time: ' . round($sequentialTime, 2) . ' seconds
-';
-echo 'Parallel time: ' . round($parallelTime, 2) . ' seconds
+echo "Sequential time: " . round($sequentialTime, 2) . " seconds\n";
+echo "Parallel time: " . round($parallelTime, 2) . " seconds\n";
+echo "Speed improvement: " . round($sequentialTime / $parallelTime, 1) . "x faster!\n";
 ```
 
 
@@ -114,6 +115,11 @@ The SDK uses PHP 8.1+ Fibers to provide true concurrency without the complexity 
 The writes helper function and `batchTuples` method process large sets of tuple operations efficiently:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
+$writes = [];
+
+for ($i = 0; 1000 > $i; $i++) {
     $writes[] = tuple("user:user_{$i}", 'reader', "document:doc_{$i}");
 }
 
@@ -137,6 +143,22 @@ echo "Total operations: {$result->getTotalOperations()}\n";
 Fine-tune bulk write behavior for your specific needs:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
+// Prepare write and delete operations
+$writeTuples = tuples(
+    tuple('user:anne', 'reader', 'document:budget'),
+    tuple('user:bob', 'editor', 'document:report'),
+    // ... more write tuples
+);
+
+$deleteTuples = tuples(
+    tuple('user:charlie', 'viewer', 'document:old-doc'),
+    // ... more delete tuples
+);
+
+// Fine-tune bulk write behavior for your specific needs
+$result = writes(
     $client,
     $storeId,
     $modelId,
@@ -147,6 +169,7 @@ Fine-tune bulk write behavior for your specific needs:
     maxRetries: 3,                // Retry attempts per chunk
     retryDelaySeconds: 1.0,       // Initial retry delay
     stopOnFirstError: false,       // Continue on failures
+);
 ```
 
 
@@ -157,6 +180,8 @@ Fine-tune bulk write behavior for your specific needs:
 The SDK provides a convenient writes helper function for non-transactional writes with full configuration:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
 // Prepare tuples for writing and deleting
 $writes = tuples(
     tuple('user:anne', 'reader', 'document:budget'),
@@ -203,6 +228,8 @@ foreach ($result->getErrors() as $error) {
 Choose parallelism based on your infrastructure and requirements:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
 // Conservative: Good for shared environments
 $result = writes(
     client: $client,
@@ -239,6 +266,8 @@ $result = writes(
 Here's a real-world example showing the performance benefits:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
 // Generate test data
 $testTuples = [];
 for ($i = 0; $i < 1000; $i++) {
@@ -283,6 +312,8 @@ echo "Speedup: " . round($sequentialTime / $parallelTime, 2) . "x faster\n";
 The SDK continues processing even when some operations fail:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
 $result = writes(
     client: $client,
     store: $storeId,
@@ -314,6 +345,8 @@ if ($result->hasErrors()) {
 Configure retry behavior for transient failures:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
 $result = writes(
     client: $client,
     store: $storeId,
@@ -340,6 +373,8 @@ $result = writes(
 While the SDK uses native PHP Fibers, you can integrate it with async frameworks:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
 use React\EventLoop\Loop;
 use React\Promise\Promise;
 
@@ -410,6 +445,8 @@ Coroutine\run(function () use ($client, $storeId, $modelId, $tuplesToWrite) {
 Find the optimal chunk size for your use case:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
 // Generate test tuples
 $testTuples = [];
 for ($i = 0; $i < 1000; $i++) {
@@ -459,6 +496,7 @@ echo "Optimal chunk size: {$optimal} (throughput: {$results[$optimal]['throughpu
 Handle large datasets efficiently:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
 
 // Process large datasets in chunks to manage memory
 function processLargeTupleSet($client, $storeId, $modelId, $totalTuples) {
@@ -509,6 +547,7 @@ function processLargeTupleSet($client, $storeId, $modelId, $totalTuples) {
 Track performance metrics for optimization:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
 
 // Note: This is an example helper class and not part of the SDK.
 class BatchMetrics {
@@ -589,6 +628,8 @@ class BatchLogger {
 Begin with lower parallelism and increase based on monitoring:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
 // Development environment
 $parallelism = 2;
 
@@ -627,6 +668,7 @@ $result = writes(
 Keep an eye on system resources:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
 
 // Monitor CPU and memory during batch operations
 $cpuBefore = sys_getloadavg()[0];
@@ -667,6 +709,7 @@ Balance between API limits and efficiency:
 Protect against cascading failures:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
 
 // Note: This is an example helper class and not part of the SDK.
 class BatchCircuitBreaker {
