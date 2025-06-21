@@ -47,6 +47,9 @@ write(
         tuple('user:bob', 'editor', 'document:planning-doc'),
     ),
     client: $client,
+    store: $storeId,
+    model: $modelId,
+);
 ```
 
 
@@ -57,9 +60,6 @@ write(
 Use the `delete` helper to take away access:
 
 ```php
-    model: $modelId,
-);
-
 // Removing permissions using the delete() helper
 delete(
     tuples: tuple('user:anne', 'viewer', 'document:planning-doc'),
@@ -74,6 +74,12 @@ echo "✓ Anne's view access has been revoked\n";
 delete(
     tuples: tuples(
         tuple('user:anne', 'viewer', 'document:planning-doc'),
+        tuple('user:bob', 'editor', 'document:planning-doc'),
+    ),
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+);
 ```
 
 
@@ -84,7 +90,6 @@ delete(
 Use the `writes` helper to handle multiple permission changes in one transaction:
 
 ```php
-
 // Bulk operations using the writes() helper
 writes(
     $client,
@@ -100,6 +105,7 @@ writes(
     model: $modelId,
 );
 
+echo "✓ Bulk write completed successfully\n";
 ```
 
 
@@ -110,6 +116,7 @@ writes(
 Use the `read` helper to check what permissions exist:
 
 ```php
+$result = $client->readTuples(
     store: $storeId,
 );
 
@@ -123,11 +130,10 @@ if ($result->succeeded()) {
             echo "- {$tuple->getKey()->getUser()} has {$tuple->getKey()->getRelation()} access\n";
         }
     }
+}
 ```
 
 ```php
-
-// Reading permissions by user
 $userResult = $client->readTuples(
     store: $storeId,
 );
@@ -155,6 +161,13 @@ if ($editableResult->succeeded()) {
     $response = $editableResult->unwrap();
 
     foreach ($response->getTuples() as $tuple) {
+        if ('user:bob' === $tuple->getKey()->getUser()
+            && 'editor' === $tuple->getKey()->getRelation()
+            && str_starts_with($tuple->getKey()->getObject(), 'document:')) {
+            echo "- {$tuple->getKey()->getObject()}\n";
+        }
+    }
+}
 ```
 
 
