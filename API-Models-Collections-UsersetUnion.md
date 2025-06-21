@@ -66,7 +66,7 @@
 
 ## Related Classes
 
-- [UsersetUnionInterface](../Models/Collections-UsersetUnionInterface) (interface)
+- [UsersetUnionInterface](Collections-UsersetUnionInterface) (interface)
 
 
 <p><br /></p>
@@ -157,7 +157,7 @@ public function current(): OpenFGA\Models\ModelInterface
 
 #### Returns
 
-[`ModelInterface`](../Models-ModelInterface)
+[`ModelInterface`](ModelInterface)
 
 
 <br />
@@ -403,7 +403,7 @@ public function offsetGet(mixed $offset): ?OpenFGA\Models\ModelInterface
 
 #### Returns
 
-[`ModelInterface`](../Models-ModelInterface) &#124; `null`
+[`ModelInterface`](ModelInterface) &#124; `null`
 
 
 <br />

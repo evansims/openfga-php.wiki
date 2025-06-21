@@ -113,7 +113,7 @@ echo "✓ Bulk write completed successfully\n";
 
 ## Reading Existing Permissions
 
-Use the `read` [helper](../Features-Helpers) to check what permissions exist:
+Use the `read` [helper](Helpers) to check what permissions exist:
 
 ```php
 use function OpenFGA\{read};

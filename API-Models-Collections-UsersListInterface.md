@@ -64,7 +64,7 @@
 
 ## Related Classes
 
-- [UsersList](../Models/Collections-UsersList) (implementation)
+- [UsersList](Collections-UsersList) (implementation)
 
 
 <p><br /></p>

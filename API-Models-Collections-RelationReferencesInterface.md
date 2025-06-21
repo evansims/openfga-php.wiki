@@ -64,7 +64,7 @@
 
 ## Related Classes
 
-- [RelationReferences](../Models/Collections-RelationReferences) (implementation)
+- [RelationReferences](Collections-RelationReferences) (implementation)
 
 
 <p><br /></p>

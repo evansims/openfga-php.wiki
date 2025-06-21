@@ -64,7 +64,7 @@
 
 ## Related Classes
 
-- [ConditionParameters](../Models/Collections-ConditionParameters) (implementation)
+- [ConditionParameters](Collections-ConditionParameters) (implementation)
 
 
 <p><br /></p>

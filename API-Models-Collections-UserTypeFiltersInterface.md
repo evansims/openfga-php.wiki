@@ -64,7 +64,7 @@
 
 ## Related Classes
 
-- [UserTypeFilters](../Models/Collections-UserTypeFilters) (implementation)
+- [UserTypeFilters](Collections-UserTypeFilters) (implementation)
 
 
 <p><br /></p>

@@ -66,7 +66,7 @@ Represents a specialized collection for userset union operations. This collectio
 
 ## Related Classes
 
-- [UsersetUnion](../Models/Collections-UsersetUnion) (implementation)
+- [UsersetUnion](Collections-UsersetUnion) (implementation)
 
 
 <p><br /></p>

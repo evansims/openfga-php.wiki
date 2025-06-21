@@ -66,7 +66,7 @@ Collection interface for OpenFGA authorization model objects. This interface def
 
 ## Related Classes
 
-- [AuthorizationModels](../Models/Collections-AuthorizationModels) (implementation)
+- [AuthorizationModels](Collections-AuthorizationModels) (implementation)
 
 
 <p><br /></p>

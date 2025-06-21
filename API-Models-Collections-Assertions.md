@@ -68,7 +68,7 @@ Collection implementation for OpenFGA assertion models.
 
 ## Related Classes
 
-- [AssertionsInterface](../Models/Collections-AssertionsInterface) (interface)
+- [AssertionsInterface](Collections-AssertionsInterface) (interface)
 
 
 <p><br /></p>
@@ -159,7 +159,7 @@ public function current(): OpenFGA\Models\ModelInterface
 
 #### Returns
 
-[`ModelInterface`](../Models-ModelInterface)
+[`ModelInterface`](ModelInterface)
 
 
 <br />
@@ -405,7 +405,7 @@ public function offsetGet(mixed $offset): ?OpenFGA\Models\ModelInterface
 
 #### Returns
 
-[`ModelInterface`](../Models-ModelInterface) &#124; `null`
+[`ModelInterface`](ModelInterface) &#124; `null`
 
 
 <br />

@@ -64,7 +64,7 @@
 
 ## Related Classes
 
-- [TupleChanges](../Models/Collections-TupleChanges) (implementation)
+- [TupleChanges](Collections-TupleChanges) (implementation)
 
 
 <p><br /></p>

@@ -66,7 +66,7 @@ Collection interface for OpenFGA store objects. This interface defines a collect
 
 ## Related Classes
 
-- [Stores](../Models/Collections-Stores) (implementation)
+- [Stores](Collections-Stores) (implementation)
 
 
 <p><br /></p>

@@ -65,7 +65,7 @@ Represents a type-safe collection indexed by integers, similar to a JSON array. 
 
 ## Related Classes
 
-- [IndexedCollection](../Models/Collections-IndexedCollection) (implementation)
+- [IndexedCollection](Collections-IndexedCollection) (implementation)
 
 
 <p><br /></p>

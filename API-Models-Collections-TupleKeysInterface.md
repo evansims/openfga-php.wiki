@@ -66,7 +66,7 @@ A collection of relationship tuple keys. This interface represents a type-safe c
 
 ## Related Classes
 
-- [TupleKeys](../Models/Collections-TupleKeys) (implementation)
+- [TupleKeys](Collections-TupleKeys) (implementation)
 
 
 <p><br /></p>

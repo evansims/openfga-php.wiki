@@ -12,8 +12,8 @@ This documentation provides a complete reference for all classes, interfaces, an
 ### Quick Navigation
 
 * **[Getting Started](..-README)** - Installation and basic usage
-* **[Core Concepts](../docs-README)** - Understanding OpenFGA and the SDK
-* **[Examples](../examples-README)** - Code examples and tutorials
+* **[Core Concepts](README)** - Understanding OpenFGA and the SDK
+* **[Examples](README)** - Code examples and tutorials
 
 
 <p><br /></p>

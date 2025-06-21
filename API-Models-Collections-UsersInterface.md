@@ -66,7 +66,7 @@ Represents a collection of users in authorization contexts. This collection mana
 
 ## Related Classes
 
-- [Users](../Models/Collections-Users) (implementation)
+- [Users](Collections-Users) (implementation)
 
 
 <p><br /></p>

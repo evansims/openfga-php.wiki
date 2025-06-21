@@ -62,8 +62,8 @@ Collection implementation for OpenFGA relation metadata objects. This class prov
 
 ## Related Classes
 
-- [RelationMetadata](../Models-RelationMetadata) (item)
-- [RelationMetadataCollectionInterface](../Models/Collections-RelationMetadataCollectionInterface) (interface)
+- [RelationMetadata](RelationMetadata) (item)
+- [RelationMetadataCollectionInterface](Collections-RelationMetadataCollectionInterface) (interface)
 
 
 <p><br /></p>
@@ -89,7 +89,7 @@ Add an item to the collection with the specified key. This method associates an 
 | Name    | Type                                            | Description                               |
 | ------- | ----------------------------------------------- | ----------------------------------------- |
 | `$key`  | `string`                                        | The string key to associate with the item |
-| `$item` | [`ModelInterface`](../Models-ModelInterface) | The item to add to the collection         |
+| `$item` | [`ModelInterface`](ModelInterface) | The item to add to the collection         |
 
 
 <br />
@@ -134,7 +134,7 @@ public function current(): OpenFGA\Models\ModelInterface
 
 #### Returns
 
-[`ModelInterface`](../Models-ModelInterface)
+[`ModelInterface`](ModelInterface)
 
 
 <br />
@@ -329,7 +329,7 @@ Get an item by its offset key.
 
 #### Returns
 
-[`ModelInterface`](../Models-ModelInterface) &#124; `null`
+[`ModelInterface`](ModelInterface) &#124; `null`
 
 
 <br />

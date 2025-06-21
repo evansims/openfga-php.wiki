@@ -66,7 +66,7 @@ Collection interface for OpenFGA assertion models. This interface defines a coll
 
 ## Related Classes
 
-- [Assertions](../Models/Collections-Assertions) (implementation)
+- [Assertions](Collections-Assertions) (implementation)
 
 
 <p><br /></p>

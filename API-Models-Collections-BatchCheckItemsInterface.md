@@ -66,7 +66,7 @@ Collection of batch check items for batch authorization requests. This collectio
 
 ## Related Classes
 
-- [BatchCheckItems](../Models/Collections-BatchCheckItems) (implementation)
+- [BatchCheckItems](Collections-BatchCheckItems) (implementation)
 
 
 <p><br /></p>

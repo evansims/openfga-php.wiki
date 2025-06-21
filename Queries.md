@@ -43,7 +43,7 @@ Queries let you ask OpenFGA about permissions. There are four types:
 
 ### Check permissions
 
-This is the query your application will make most often. Use the `allowed` [helper](../Features-Helpers) to check permissions and return a boolean value:
+This is the query your application will make most often. Use the `allowed` [helper](Helpers) to check permissions and return a boolean value:
 
 ```php
 use function OpenFGA\{allowed, tuple, tuples};

@@ -58,7 +58,7 @@
 
 ## Related Classes
 
-- [TypeDefinitionRelations](../Models/Collections-TypeDefinitionRelations) (implementation)
+- [TypeDefinitionRelations](Collections-TypeDefinitionRelations) (implementation)
 
 
 <p><br /></p>

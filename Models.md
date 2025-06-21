@@ -56,7 +56,7 @@ The `or` keyword creates inheritance - owners automatically become editors, and 
 
 ## Creating your model
 
-Use the SDK's `dsl` [helper](../Features-Helpers) to create a model, then use the `model` [helper](../Features-Helpers) to commit the model to the OpenFGA server:
+Use the SDK's `dsl` [helper](Helpers) to create a model, then use the `model` [helper](Helpers) to commit the model to the OpenFGA server:
 
 ```php
 $dslContent = <<<'DSL'

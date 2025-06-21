@@ -64,7 +64,7 @@
 
 ## Related Classes
 
-- [Computeds](../Models/Collections-Computeds) (implementation)
+- [Computeds](Collections-Computeds) (implementation)
 
 
 <p><br /></p>

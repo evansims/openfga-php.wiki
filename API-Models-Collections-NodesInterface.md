@@ -64,7 +64,7 @@
 
 ## Related Classes
 
-- [Nodes](../Models/Collections-Nodes) (implementation)
+- [Nodes](Collections-Nodes) (implementation)
 
 
 <p><br /></p>

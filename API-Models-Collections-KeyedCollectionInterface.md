@@ -59,7 +59,7 @@ Represents a collection that is indexed by a string, like a JSON object.
 
 ## Related Classes
 
-- [KeyedCollection](../Models/Collections-KeyedCollection) (implementation)
+- [KeyedCollection](Collections-KeyedCollection) (implementation)
 
 
 <p><br /></p>

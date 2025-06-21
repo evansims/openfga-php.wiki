@@ -66,7 +66,7 @@ Collection interface for OpenFGA tuple objects. This interface defines a collect
 
 ## Related Classes
 
-- [Tuples](../Models/Collections-Tuples) (implementation)
+- [Tuples](Collections-Tuples) (implementation)
 
 
 <p><br /></p>
