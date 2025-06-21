@@ -133,10 +133,6 @@ if ($result->succeeded()) {
 For pagination with many stores:
 
 ```php
-        echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}\n";
-    }
-}
-
 // Pagination with continuation tokens
 $stores = [];
 $continuationToken = null;
@@ -155,6 +151,11 @@ do {
         }
         $continuationToken = $response->getContinuationToken();
     } else {
+        break;
+    }
+} while (null !== $continuationToken);
+
+echo 'Total stores: ' . count($stores) . "\n";
 ```
 
 
