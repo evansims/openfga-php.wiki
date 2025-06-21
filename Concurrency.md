@@ -95,9 +95,7 @@ The SDK uses PHP 8.1+ Fibers to provide true concurrency without the complexity 
 
 ## Bulk Write Operations
 
-### Basic Bulk Usage
-
-The writes helper function and `batchTuples` method process large sets of tuple operations efficiently:
+Use the `writes` helper function or `writeTuples` method to process large sets of tuple operations efficiently:
 
 ```php
 use function OpenFGA\{tuple, tuples, writes};
@@ -105,19 +103,48 @@ use function OpenFGA\{tuple, tuples, writes};
 $writes = [];
 
 for ($i = 0; 1000 > $i; $i++) {
-    $writes[] = tuple("user:user_{$i}", 'reader', "document:doc_{$i}");
+    $writes[] = tuple(user: "user:user_{$i}", relation: 'reader', object: "document:doc_{$i}");
 }
 
 $result = writes(
-    $client,
-    writes: tuples(...$writes),
+    client: $client,
     store: $storeId,
     model: $modelId,
+    writes: tuples(...$writes),
 );
 
 echo "Successful: {$result->getSuccessfulChunks()}\n";
 echo "Failed: {$result->getFailedChunks()}\n";
 echo "Total operations: {$result->getTotalOperations()}\n";
+```
+
+```php
+use OpenFGA\Models\TupleKey;
+use OpenFGA\Models\Collections\TupleKeys;
+use OpenFGA\Responses\WriteTuplesResponseInterface;
+use Throwable;
+
+$writes = [];
+$deletes = [];
+
+for ($i = 0; 1000 > $i; $i++) {
+    $writes[] = new TupleKey(user: "user:user_{$i}", relation: 'reader', object: "document:doc_{$i}");
+}
+
+$result = $client->writeTuples(
+    store: $storeId,
+    model: $modelId,
+    writes: new TupleKeys(... $writes),
+    transactional: false,
+)
+  ->success(function (WriteTuplesResponseInterface $result) {
+    echo "Successful: {$result->getSuccessfulChunks()}\n";
+    echo "Failed: {$result->getFailedChunks()}\n";
+    echo "Total operations: {$result->getTotalOperations()}\n";
+  })
+  ->failure(function (Throwable $error) {
+    echo "Error: {$error->getMessage()}\n";
+  });
 ```
 
 
@@ -132,28 +159,28 @@ use function OpenFGA\{tuple, tuples, writes};
 
 // Prepare write and delete operations
 $writeTuples = tuples(
-    tuple('user:anne', 'reader', 'document:budget'),
-    tuple('user:bob', 'editor', 'document:report'),
+    tuple(user: 'user:anne', relation: 'reader', object: 'document:budget'),
+    tuple(user: 'user:bob', relation: 'editor', object: 'document:report'),
     // ... more write tuples
 );
 
 $deleteTuples = tuples(
-    tuple('user:charlie', 'viewer', 'document:old-doc'),
+    tuple(user: 'user:charlie', relation: 'viewer', object: 'document:old-doc'),
     // ... more delete tuples
 );
 
 // Fine-tune bulk write behavior for your specific needs
 $result = writes(
-    $client,
-    $storeId,
-    $modelId,
+    client: $client,
+    store: $storeId,
+    model: $modelId,
     writes: $writeTuples,
     deletes: $deleteTuples,
-    maxParallelRequests: 10,      // Concurrent requests (default: 1)
-    maxTuplesPerChunk: 50,        // Tuples per request (max: 100)
-    maxRetries: 3,                // Retry attempts per chunk
-    retryDelaySeconds: 1.0,       // Initial retry delay
-    stopOnFirstError: false,       // Continue on failures
+    maxParallelRequests: 10, // Concurrent requests (default: 1)
+    maxTuplesPerChunk: 50, // Tuples per request (max: 100)
+    maxRetries: 3, // Retry attempts per chunk
+    retryDelaySeconds: 1.0, // Initial retry delay
+    stopOnFirstError: false, // Continue on failures
 );
 
 echo "Processed {$result->getTotalOperations()} operations\n";
@@ -172,13 +199,13 @@ use function OpenFGA\{tuple, tuples, writes};
 
 // Prepare tuples for writing and deleting
 $writes = tuples(
-    tuple('user:anne', 'reader', 'document:budget'),
-    tuple('user:beth', 'writer', 'document:budget'),
+    tuple(user: 'user:anne', relation: 'reader', object: 'document:budget'),
+    tuple(user: 'user:beth', relation: 'writer', object: 'document:budget'),
     // ... hundreds more
 );
 
 $deletes = tuples(
-    tuple('user:carl', 'reader', 'document:old-doc'),
+    tuple(user: 'user:carl', relation: 'reader', object: 'document:old-doc'),
     // ... hundreds more
 );
 
