@@ -326,38 +326,31 @@ jobs:
 declare(strict_types=1);
 
 use OpenFGA\Client;
-use OpenFGA\Models\{Store};
+
+use function OpenFGA\tuple;
 
 final class AuthorizationTestRunner
 {
-    private Client $client;
+    private ?Client $client = null;
 
-    private bool $verbose;
-
-    public function __construct(string $apiUrl, bool $verbose = false)
-    {
-        $this->client = new Client(
-            url: $apiUrl,
-        );
-        $this->verbose = $verbose;
+    public function __construct(
+        private string $apiUrl,
+        private bool $verbose = false,
+    ) {
     }
 
     public function runTests(string $storeId, string $modelId): bool
     {
         $this->log("Running authorization tests...\n");
 
-        // Create a new client for the test with store and model
-        $testClient = new Client(
-            url: $this->client->getConfiguration()->getUrl(),
-            storeId: $storeId,
-            authorizationModelId: $modelId,
+        // Read and validate assertions
+        $result = $this->getClient()->readAssertions(
+            store: $storeId,
+            model: $modelId,
         );
 
-        // Read and validate assertions
-        $result = $testClient->readAssertions();
-
         if ($result->failed()) {
-            $this->log('❌ Failed to read assertions: ' . $result->getError()->getMessage());
+            $this->log('❌ Failed to read assertions: ' . $result->err()->getMessage());
 
             return false;
         }
@@ -369,10 +362,14 @@ final class AuthorizationTestRunner
         $failed = 0;
 
         foreach ($assertions as $assertion) {
-            $checkResult = $testClient->check(
-                user: $assertion->getUser(),
-                relation: $assertion->getRelation(),
-                object: $assertion->getObject(),
+            $checkResult = $this->getClient()->check(
+                store: $storeId,
+                model: $modelId,
+                tupleKey: tuple(
+                    user: $assertion->getUser(),
+                    relation: $assertion->getRelation(),
+                    object: $assertion->getObject(),
+                ),
             );
 
             if ($checkResult->failed()) {
@@ -381,7 +378,7 @@ final class AuthorizationTestRunner
                     $assertion->getUser(),
                     $assertion->getRelation(),
                     $assertion->getObject(),
-                    $checkResult->getError()->getMessage(),
+                    $checkResult->err()->getMessage(),
                 ));
                 $failed++;
 
@@ -425,6 +422,17 @@ final class AuthorizationTestRunner
         return 0 === $failed;
     }
 
+    private function getClient(): Client
+    {
+        if (null === $this->client) {
+            $this->client = new Client(
+                url: $this->apiUrl,
+            );
+        }
+
+        return $this->client;
+    }
+
     private function log(string $message): void
     {
         echo $message;
@@ -455,60 +463,77 @@ exit($success ? 0 : 1);
 
 declare(strict_types=1);
 
+use OpenFGA\Models\{Assertion, AssertionTupleKey};
+use OpenFGA\Models\Collections\Assertions;
+
 // authorization-models/document-system.assertions.php
 
-return [
+return new Assertions(
     // Document ownership tests
-    [
-        'user' => 'user:alice',
-        'relation' => 'owner',
-        'object' => 'document:1',
-        'expectation' => true,
-    ],
-    [
-        'user' => 'user:bob',
-        'relation' => 'owner',
-        'object' => 'document:1',
-        'expectation' => false,
-    ],
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:alice',
+            relation: 'owner',
+            object: 'document:1',
+        ),
+        expectation: true,
+    ),
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:bob',
+            relation: 'owner',
+            object: 'document:1',
+        ),
+        expectation: false,
+    ),
 
     // Inherited permissions tests
-    [
-        'user' => 'user:alice',
-        'relation' => 'editor',
-        'object' => 'document:1',
-        'expectation' => true, // Owner can edit
-    ],
-    [
-        'user' => 'user:alice',
-        'relation' => 'viewer',
-        'object' => 'document:1',
-        'expectation' => true, // Owner can view
-    ],
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:alice',
+            relation: 'editor',
+            object: 'document:1',
+        ),
+        expectation: true, // Owner can edit
+    ),
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:alice',
+            relation: 'viewer',
+            object: 'document:1',
+        ),
+        expectation: true, // Owner can view
+    ),
 
     // Team permissions tests
-    [
-        'user' => 'team:engineering#member',
-        'relation' => 'viewer',
-        'object' => 'document:roadmap',
-        'expectation' => true,
-    ],
-    [
-        'user' => 'team:marketing#member',
-        'relation' => 'viewer',
-        'object' => 'document:roadmap',
-        'expectation' => false,
-    ],
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'team:engineering#member',
+            relation: 'viewer',
+            object: 'document:roadmap',
+        ),
+        expectation: true,
+    ),
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'team:marketing#member',
+            relation: 'viewer',
+            object: 'document:roadmap',
+        ),
+        expectation: false,
+    ),
 
     // Conditional permissions tests
-    [
-        'user' => 'user:contractor',
-        'relation' => 'viewer',
-        'object' => 'document:sensitive',
-        'expectation' => true,
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:contractor',
+            relation: 'viewer',
+            object: 'document:sensitive',
+        ),
+        expectation: true,
         // Note: Conditional assertions require context to be set during testing
-    ],
-];
+    ),
+);
 ```
 
 
@@ -526,7 +551,7 @@ declare(strict_types=1);
 use OpenFGA\Client;
 use PHPUnit\Framework\TestCase;
 
-use function OpenFGA\{model, store};
+use function OpenFGA\{dsl, model, store, tuple};
 
 final class AuthorizationModelTest extends TestCase
 {
@@ -543,10 +568,18 @@ final class AuthorizationModelTest extends TestCase
         );
 
         // Create test store and model
-        $this->storeId = store($this->client, 'test-' . uniqid());
-        $dsl = file_get_contents(__DIR__ . '/../../authorization-models/main.fga');
-        $authModel = $this->client->dsl($dsl)->unwrap();
-        $this->modelId = model($this->client, $this->storeId, $authModel);
+        $this->storeId = store(
+            name: 'test-' . uniqid(),
+            client: $this->client,
+        );
+
+        $authModel = dsl(file_get_contents(__DIR__ . '/../../authorization-models/main.fga'));
+
+        $this->modelId = model(
+            model: $authModel,
+            store: $this->storeId,
+            client: $this->client,
+        );
     }
 
     protected function tearDown(): void
@@ -559,18 +592,29 @@ final class AuthorizationModelTest extends TestCase
     {
         $assertions = require __DIR__ . '/../../authorization-models/document-system.assertions.php';
 
-        $result = $this->client->writeAssertions($assertions);
+        $result = $this->client->writeAssertions(
+            store: $this->storeId,
+            model: $this->modelId,
+            assertions: $assertions,
+        );
 
         $this->assertTrue($result->succeeded());
 
         // Verify the assertions by running checks
-        $checks = $this->client->readAssertions()->unwrap();
+        $checks = $this->client->readAssertions(
+            store: $this->storeId,
+            model: $this->modelId,
+        )->unwrap();
 
         foreach ($checks->getAssertions() as $assertion) {
             $checkResult = $this->client->check(
-                user: $assertion->getUser(),
-                relation: $assertion->getRelation(),
-                object: $assertion->getObject(),
+                store: $this->storeId,
+                model: $this->modelId,
+                tupleKey: tuple(
+                    user: $assertion->getUser(),
+                    relation: $assertion->getRelation(),
+                    object: $assertion->getObject(),
+                ),
             );
 
             $this->assertTrue($checkResult->succeeded());
@@ -620,7 +664,8 @@ services:
       sh -c "
         composer install --no-interaction &&
         vendor/bin/phpunit tests/Unit/AuthorizationModelTest.php
-      "```
+      "
+```
 
 Run with: `docker-compose -f docker-compose.test.yml up --build`
 
