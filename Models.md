@@ -238,11 +238,25 @@ if ($canEdit) {
 } else {
     echo "Anne CANNOT edit the planning document\n";
 }
+
+// Check viewer permissions
+$canView = allowed(
+    user: 'user:contractor',
+    relation: 'viewer',
+    object: 'document:project-spec',
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+);
+
+echo "Created model with advanced permissions: {$modelId}\n";
 ```
 
 If you need greater control over the operation, use the Client `check` method directly:
 
 ```php
+$result = $client->check(
+    store: $storeId,
     model: $modelId,
     tupleKey: tuple('user:bob', 'viewer', 'document:strategy-2024'),
 );
