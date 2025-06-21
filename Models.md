@@ -291,8 +291,6 @@ if ($result->succeeded()) {
 The `objects` [helper](../Features-Helpers#listing-objects) provides a convenient shorthand for listing user's objects, and returns an array of object identifiers:
 
 ```php
-
-// List objects a user can access using the helper
 $documents = objects(
     'document',
     'viewer',
@@ -312,7 +310,6 @@ foreach ($documents as $document) {
 If you need greater control over the operation, use the Client `streamedListObjects` or `listObjects` methods directly:
 
 ```php
-// List objects using the client directly
 $result = $client->streamedListObjects(
     store: $storeId,
     model: $modelId,
