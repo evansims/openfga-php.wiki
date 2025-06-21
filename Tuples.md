@@ -280,6 +280,9 @@ For checking permissions and querying relationships, see [Queries](Queries).
 The SDK has a powerful enum-based exception handling system that allows you to handle errors in a type-safe way.
 
 ```php
+// Example: Writing tuples with robust error handling
+function addUserToDocument(Client $client, string $storeId, string $modelId, string $userId, string $documentId, string $role = 'viewer'): bool
+{
     // Use result helper for cleaner error handling
     return result(fn () => write(
         tuple("user:{$userId}", $role, "document:{$documentId}"),
@@ -294,21 +297,21 @@ The SDK has a powerful enum-based exception handling system that allows you to h
         ->failure(function (Throwable $error): void {
             // Enum-based error handling with match expression
             if ($error instanceof ClientException) {
-                match ($error->getError()) {
+                match ($error->kind()) {
                     // Handle validation errors specifically
                     ClientError::Validation => print (
                         '⚠️  Validation error granting access: ' .
-                        json_encode($error->getContext()) . PHP_EOL
+                        json_encode($error->context()) . PHP_EOL
                     ),
 
                     // Handle authorization model mismatches
-                    ClientError::InvalidConfiguration => print (
+                    ClientError::Configuration => print (
                         "❌ Model configuration error: {$error->getMessage()}\n"
                     ),
 
                     // Default case for other client errors
                     default => print (
-                        "❌ Failed to grant access: {$error->getError()->name}\n"
+                        "❌ Failed to grant access: {$error->kind()->name}\n"
                     ),
                 };
             } else {
