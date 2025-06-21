@@ -64,9 +64,9 @@ $result = writes(
 );
 $parallelTime = microtime(true) - $startTime;
 
-echo "Sequential time: " . round($sequentialTime, 2) . " seconds\n";
-echo "Parallel time: " . round($parallelTime, 2) . " seconds\n";
-echo "Speed improvement: " . round($sequentialTime / $parallelTime, 1) . "x faster!\n";
+echo 'Sequential time: ' . round($sequentialTime, 2) . " seconds\n";
+echo 'Parallel time: ' . round($parallelTime, 2) . " seconds\n";
+echo 'Speed improvement: ' . round($sequentialTime / $parallelTime, 1) . "x faster!\n";
 ```
 
 
@@ -118,8 +118,8 @@ echo 'Success rate: ' . ($result->getSuccessfulChunks() / $result->getTotalChunk
 ```
 
 ```php
-use OpenFGA\Models\TupleKey;
 use OpenFGA\Models\Collections\TupleKeys;
+use OpenFGA\Models\TupleKey;
 use OpenFGA\Responses\WriteTuplesResponseInterface;
 use Throwable;
 
@@ -133,16 +133,16 @@ for ($i = 0; 1000 > $i; $i++) {
 $result = $client->writeTuples(
     store: $storeId,
     model: $modelId,
-    writes: new TupleKeys(... $writes),
+    writes: new TupleKeys(...$writes),
     transactional: false,
 )
-  ->success(function (WriteTuplesResponseInterface $result) {
-    echo "Processed {$result->getTotalOperations()} operations\n";
-    echo 'Success rate: ' . ($result->getSuccessfulChunks() / $result->getTotalChunks() * 100) . "%\n";
-  })
-  ->failure(function (Throwable $error) {
-    echo "Error: {$error->getMessage()}\n";
-  });
+    ->success(function (WriteTuplesResponseInterface $result): void {
+        echo "Processed {$result->getTotalOperations()} operations\n";
+        echo 'Success rate: ' . ($result->getSuccessfulChunks() / $result->getTotalChunks() * 100) . "%\n";
+    })
+    ->failure(function (Throwable $error): void {
+        echo "Error: {$error->getMessage()}\n";
+    });
 ```
 
 
