@@ -7,16 +7,9 @@
 
 The examples in this guide assume you have the following setup:
 
-```php
-<?php
-
-declare(strict_types=1);
-
-use OpenFGA\Client;
-
-$client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
-);
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 
@@ -26,21 +19,9 @@ $client = new Client(
 
 For a typical application, create one store per environment:
 
-```php
-use OpenFGA\Responses\CreateStoreResponse;
-
-use function OpenFGA\{failure, success};
-
-$result = $client->createStore(name: 'my-app-store');
-
-failure($result, function (Throwable $e): void {
-    throw new RuntimeException("Error creating store: {$e->getMessage()}");
-});
-
-success($result, function (CreateStoreResponse $store): void {
-    echo "Created store: {$store->getId()}\n";
-    echo "Store name: {$store->getName()}\n";
-});
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 Save the store ID in your environment configuration. You'll need it for future API calls.
@@ -52,31 +33,9 @@ Save the store ID in your environment configuration. You'll need it for future A
 
 For SaaS applications, create a store per customer to ensure complete data isolation:
 
-```php
-use function OpenFGA\store;
-
-final class TenantStoreManager
-{
-    public function __construct(
-        private readonly Client $client,
-        private array $cache = [],
-    ) {
-    }
-
-    public function getStoreForTenant(string $tenantId): string
-    {
-        if (! array_key_exists($tenantId, $this->cache)) {
-            $this->cache[$tenantId] = store("tenant-{$tenantId}", $this->client);
-        }
-
-        return $this->cache[$tenantId];
-    }
-}
-
-$tenantManager = new TenantStoreManager($client);
-
-$acmeStoreId = $tenantManager->getStoreForTenant('acme-corp');
-echo "Store for ACME Corp: {$acmeStoreId}\n";
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 
@@ -86,25 +45,9 @@ echo "Store for ACME Corp: {$acmeStoreId}\n";
 
 Keep your environments completely isolated:
 
-```php
-use RuntimeException;
-use Throwable;
-
-use function OpenFGA\failure;
-
-// Environment separation
-function createEnvironmentStore(Client $client, string $environment): string
-{
-    $result = $client->createStore(
-        name: sprintf('app-%s-%s', $environment, date('Y-m-d')),
-    );
-
-    failure($result, function (Throwable $e): void {
-        throw new RuntimeException('Failed to create store: ' . $e->getMessage());
-    });
-
-    return $result->unwrap()->getId();
-}
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 
@@ -114,48 +57,16 @@ function createEnvironmentStore(Client $client, string $environment): string
 
 Finding and managing existing stores:
 
-```php
-$result = $client->listStores();
-
-if ($result->succeeded()) {
-    $stores = $result->unwrap()->getStores();
-
-    echo "Available stores:\n";
-
-    foreach ($stores as $store) {
-        echo "- {$store->getName()} (ID: {$store->getId()})\n";
-        echo "  Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}\n";
-        echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}\n";
-    }
-}
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 For pagination with many stores:
 
-```php
-// Pagination with continuation tokens
-$stores = [];
-$continuationToken = null;
-
-do {
-    $result = $client->listStores(
-        pageSize: 10,
-        continuationToken: $continuationToken,
-    );
-
-    if ($result->succeeded()) {
-        $response = $result->unwrap();
-
-        foreach ($response->getStores() as $store) {
-            $stores[] = $store;
-        }
-        $continuationToken = $response->getContinuationToken();
-    } else {
-        break;
-    }
-} while (null !== $continuationToken);
-
-echo 'Total stores: ' . count($stores) . "\n";
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 

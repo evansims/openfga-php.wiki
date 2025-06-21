@@ -226,7 +226,7 @@ public function listUsers(
     OpenFGA\Models\AuthorizationModelInterface|string $model,
     string $object,
     string $relation,
-    OpenFGA\Models\Collections\UserTypeFiltersInterface $userFilters,
+    OpenFGA\Models\Collections serTypeFiltersInterface $userFilters,
     ?object $context = NULL,
     ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL,
     ?OpenFGA\Models\Enums\Consistency $consistency = NULL,

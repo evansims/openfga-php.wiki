@@ -33,7 +33,7 @@ The `tuple()` helper simplifies creating relationship tuples:
 **Helper usage:**
 
 ```php
-use function OpenFGA\tuple;
+use function OpenFGA	uple;
 
 $tuple = tuple(
     user: 'user:anne',
@@ -60,7 +60,7 @@ With conditions:
 
 ```php
 use OpenFGA\Models\Condition;
-use function OpenFGA\tuple;
+use function OpenFGA	uple;
 
 $tuple = tuple(
     user: 'user:anne',
@@ -770,7 +770,8 @@ $allModels = models(
 );
 
 foreach ($allModels as $model) {
-    echo "Model: {$model->getId()}\n";
+    echo "Model: {$model->getId()}
+";
 }
 
 // Find the latest authorization model
@@ -804,7 +805,8 @@ do {
 } while (null !== $continuationToken);
 
 foreach ($allModels as $model) {
-    echo "Model: {$model->getId()}\n";
+    echo "Model: {$model->getId()}
+";
 }
 ```
 
@@ -843,7 +845,8 @@ $result = writes(
     stopOnFirstError: false
 );
 
-echo "Success rate: " . ($result->getSuccessRate() * 100) . "%\n";
+echo "Success rate: " . ($result->getSuccessRate() * 100) . "%
+";
 ```
 
 **Standard long-form:**
@@ -875,7 +878,8 @@ $result = $client->writeTuples(
     stopOnFirstError: false
 )->unwrap();
 
-echo "Success rate: " . ($result->getSuccessRate() * 100) . "%\n";
+echo "Success rate: " . ($result->getSuccessRate() * 100) . "%
+";
 ```
 
 
@@ -899,7 +903,8 @@ $results = checks($client, $storeId, $modelId,
 // Returns: ['8a2c3e4f5d6...' => true, '9b3d4f5e6c7...' => false, 'a4e5f6d7c8...' => true]
 
 foreach ($results as $correlationId => $allowed) {
-    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "\n";
+    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "
+";
 }
 ```
 
@@ -917,7 +922,8 @@ $results = checks($client, $storeId, $modelId,
 // Returns: ['anne-check' => true, 'bob-check' => false, 'charlie-check' => true]
 
 foreach ($results as $correlationId => $allowed) {
-    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "\n";
+    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "
+";
 }
 ```
 
@@ -955,7 +961,8 @@ foreach ($response->getResult() as $correlationId => $result) {
 }
 
 foreach ($results as $correlationId => $allowed) {
-    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "\n";
+    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "
+";
 }
 ```
 
@@ -1066,7 +1073,7 @@ The `result()` helper provides unified handling:
 **Helper usage:**
 
 ```php
-use function OpenFGA\result;
+use function OpenFGAesult;
 
 // Execute a closure safely
 $result = result(function () {
@@ -1110,12 +1117,14 @@ use function OpenFGA\{success, failure, unwrap};
 
 // Handle success
 success($result, function ($value) {
-    echo "Success: $value\n";
+    echo "Success: $value
+";
 });
 
 // Handle failure
 failure($result, function ($error) {
-    echo "Error: " . $error->getMessage() . "\n";
+    echo "Error: " . $error->getMessage() . "
+";
 });
 
 // Unwrap with fallback
@@ -1128,13 +1137,15 @@ $value = unwrap($result, fn() => 'default value');
 // Handle success
 if ($result->succeeded()) {
     $value = $result->val();
-    echo "Success: $value\n";
+    echo "Success: $value
+";
 }
 
 // Handle failure
 if ($result->failed()) {
     $error = $result->err();
-    echo "Error: " . $error->getMessage() . "\n";
+    echo "Error: " . $error->getMessage() . "
+";
 }
 
 // Unwrap with fallback
@@ -1198,7 +1209,8 @@ $relations = ['owner', 'editor', 'viewer'];
 foreach ($users as $user) {
     foreach ($relations as $relation) {
         if (allowed(client: $client, store: $storeId, model: $modelId, tupleKey: tuple("user:$user", $relation, 'document:budget'))) {
-            echo "$user can $relation document:budget\n";
+            echo "$user can $relation document:budget
+";
         }
     }
 }
@@ -1273,7 +1285,8 @@ foreach ($users as $user) {
         )->unwrap();
 
         if ($checkResponse->getAllowed()) {
-            echo "$user can $relation document:budget\n";
+            echo "$user can $relation document:budget
+";
         }
     }
 }

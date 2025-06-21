@@ -59,18 +59,9 @@ In some cases you may need to [install additional dependencies](Installation) fo
 
 Begin integrating the SDK by initializing an SDK Client in your application:
 
-```php
-<?php
-
-declare(strict_types=1);
-
-use OpenFGA\Client;
-
-use function OpenFGA\{allowed, dsl, model, store, tuple, write};
-
-$client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
-);
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 In a production environment you'll want [authentication](Authentication) and [error handling](Results).
@@ -80,13 +71,9 @@ In a production environment you'll want [authentication](Authentication) and [er
 
 #### 3.2. Create a Store
 
-```php
-$storeId = store(
-    name: 'example-document-system',
-    client: $client,
-);
-
-echo "Created store: {$storeId}\n";
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 
@@ -94,23 +81,9 @@ echo "Created store: {$storeId}\n";
 
 #### 3.3 Define a Model
 
-```php
-$dsl = <<<'DSL'
-        model
-            schema 1.1
-
-        type user
-
-        type document
-            relations
-            define viewer: [user]
-            define editor: [user]
-    DSL;
-
-$model = dsl(
-    dsl: $dsl,
-    client: $client,
-);
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 
@@ -118,14 +91,9 @@ $model = dsl(
 
 #### 3.4 Create a Model
 
-```php
-$modelId = model(
-    model: $model,
-    store: $storeId,
-    client: $client,
-);
-
-echo "Created model: {$modelId}\n";
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 
@@ -133,15 +101,9 @@ echo "Created model: {$modelId}\n";
 
 #### 3.5 Grant Permission
 
-```php
-write(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    tuples: tuple('user:alice', 'viewer', 'document:readme'),
-);
-
-echo "Granted alice viewer permission on readme\n";
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 
@@ -149,15 +111,9 @@ echo "Granted alice viewer permission on readme\n";
 
 #### 3.6 Check Permission
 
-```php
-$canView = allowed(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    tuple: tuple('user:alice', 'viewer', 'document:readme'),
-);
-
-echo $canView ? '✅ Alice can view readme' : '❌ Access denied';
+<!-- ERROR: Snippet file not found: examples/snippets/ -->
+```
+// Snippet file not found: 
 ```
 
 

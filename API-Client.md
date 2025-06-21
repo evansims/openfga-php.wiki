@@ -120,7 +120,8 @@ if ($result->success()) {
     $responses = $result->value()->getResults();
     foreach ($responses as $response) {
         echo $response->getCorrelationId() . ': ' .
-             ($response->getAllowed() ? 'ALLOWED' : 'DENIED') . "\n";
+             ($response->getAllowed() ? 'ALLOWED' : 'DENIED') . "
+";
     }
 }
 
@@ -673,9 +674,11 @@ $result = $client->listObjects(
 
 if ($result->success()) {
     $objects = $result->value()->getObjects();
-    echo "Anne can view " . count($objects) . " documents:\n";
+    echo "Anne can view " . count($objects) . " documents:
+";
     foreach ($objects as $object) {
-        echo "- {$object}\n";
+        echo "- {$object}
+";
     }
 }
 
@@ -811,7 +814,7 @@ public function listUsers(
     OpenFGA\Models\AuthorizationModelInterface|string $model,
     string $object,
     string $relation,
-    OpenFGA\Models\Collections\UserTypeFiltersInterface $userFilters,
+    OpenFGA\Models\Collections serTypeFiltersInterface $userFilters,
     ?object $context = NULL,
     ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL,
     ?OpenFGA\Models\Enums\Consistency $consistency = NULL,
@@ -838,9 +841,11 @@ $result = $client->listUsers(
 
 if ($result->success()) {
     $users = $result->value()->getUsers();
-    echo "Users who can view the budget document:\n";
+    echo "Users who can view the budget document:
+";
     foreach ($users as $user) {
-        echo "- {$user}\n";
+        echo "- {$user}
+";
     }
 }
 
@@ -1111,11 +1116,14 @@ $result = $client->writeTuples(
 
 $result->success(function($response) {
     if ($response->isCompleteSuccess()) {
-        echo "All operations succeeded\n";
+        echo "All operations succeeded
+";
     } elseif ($response->isPartialSuccess()) {
-        echo "Partial success: {$response->getSuccessfulChunks()}/{$response->getTotalChunks()} chunks\n";
+        echo "Partial success: {$response->getSuccessfulChunks()}/{$response->getTotalChunks()} chunks
+";
         foreach ($response->getErrors() as $error) {
-            echo "Error: " . $error->getMessage() . "\n";
+            echo "Error: " . $error->getMessage() . "
+";
         }
     }
 });
