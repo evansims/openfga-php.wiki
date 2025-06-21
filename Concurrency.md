@@ -113,9 +113,8 @@ $result = writes(
     writes: tuples(...$writes),
 );
 
-echo "Successful: {$result->getSuccessfulChunks()}\n";
-echo "Failed: {$result->getFailedChunks()}\n";
-echo "Total operations: {$result->getTotalOperations()}\n";
+echo "Processed {$result->getTotalOperations()} operations\n";
+echo 'Success rate: ' . ($result->getSuccessfulChunks() / $result->getTotalChunks() * 100) . "%\n";
 ```
 
 ```php
@@ -138,9 +137,8 @@ $result = $client->writeTuples(
     transactional: false,
 )
   ->success(function (WriteTuplesResponseInterface $result) {
-    echo "Successful: {$result->getSuccessfulChunks()}\n";
-    echo "Failed: {$result->getFailedChunks()}\n";
-    echo "Total operations: {$result->getTotalOperations()}\n";
+    echo "Processed {$result->getTotalOperations()} operations\n";
+    echo 'Success rate: ' . ($result->getSuccessfulChunks() / $result->getTotalChunks() * 100) . "%\n";
   })
   ->failure(function (Throwable $error) {
     echo "Error: {$error->getMessage()}\n";
@@ -185,52 +183,6 @@ $result = writes(
 
 echo "Processed {$result->getTotalOperations()} operations\n";
 echo 'Success rate: ' . ($result->getSuccessfulChunks() / $result->getTotalChunks() * 100) . "%\n";
-```
-
-
-<br />
-
-### Using the Writes Helper Function
-
-The SDK provides a convenient writes helper function for non-transactional writes with full configuration:
-
-```php
-use function OpenFGA\{tuple, tuples, writes};
-
-// Prepare tuples for writing and deleting
-$writes = tuples(
-    tuple(user: 'user:anne', relation: 'reader', object: 'document:budget'),
-    tuple(user: 'user:beth', relation: 'writer', object: 'document:budget'),
-    // ... hundreds more
-);
-
-$deletes = tuples(
-    tuple(user: 'user:carl', relation: 'reader', object: 'document:old-doc'),
-    // ... hundreds more
-);
-
-// Execute bulk write operation with full configuration
-$result = writes(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    writes: $writes,
-    deletes: $deletes,
-    maxParallelRequests: 10,
-    maxTuplesPerChunk: 50,
-    maxRetries: 3,
-    retryDelaySeconds: 1.0,
-    stopOnFirstError: false  // Don't stop on first failure
-);
-
-// Detailed results
-echo "Chunks processed: {$result->getSuccessfulChunks()}/{$result->getTotalChunks()}\n";
-echo "Operations successful: {$result->getSuccessfulOperations()}/{$result->getTotalOperations()}\n";
-
-// Handle any errors
-foreach ($result->getErrors() as $error) {
-    echo "Error in chunk: {$error->getMessage()}\n";
-}
 ```
 
 
