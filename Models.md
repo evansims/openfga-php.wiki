@@ -14,12 +14,10 @@ declare(strict_types=1);
 
 use OpenFGA\Client;
 
-// Initialize the OpenFGA client
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
 );
 
-// Store and model IDs (from environment or created previously)
 $storeId = $_ENV['FGA_STORE_ID'];
 $modelId = $_ENV['FGA_MODEL_ID'];
 ```
@@ -61,7 +59,6 @@ The `or` keyword creates inheritance - owners automatically become editors, and 
 Use the SDK's `dsl` [helper](../Features-Helpers) to create a model, then use the `model` [helper](../Features-Helpers) to commit the model to the OpenFGA server:
 
 ```php
-// Creating a model from DSL
 $dslContent = <<<'DSL'
     model
       schema 1.1
@@ -297,6 +294,7 @@ if ($result->succeeded()) {
     }
 }
 ```
+
 
 <br />
 
