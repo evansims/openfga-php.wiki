@@ -27,21 +27,6 @@ With this setup established, the examples below focus on the concurrency feature
 
 <p><br /></p>
 
-## Table of Contents
-
-- Quick Start
-- Core Concepts
-- Batch Operations
-- Parallel Processing Patterns
-- Error Handling and Resilience
-- Integration with Async Frameworks
-- Performance Optimization
-- Monitoring and Debugging
-- Best Practices
-
-
-<p><br /></p>
-
 ## Quick Start
 
 Transform slow sequential operations into blazing-fast parallel executions with just a few configuration changes:
