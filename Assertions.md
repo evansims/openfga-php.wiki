@@ -76,6 +76,7 @@ if ($result->succeeded()) {
 Complex authorization models often have inherited permissions. Test these relationships to ensure they work as expected:
 
 ```php
+// Test permission inheritance
 $result = $client->writeAssertions(
     store: $storeId,
     model: $modelId,
@@ -107,6 +108,7 @@ $result = $client->writeAssertions(
 Test boundary conditions and special cases in your permission model:
 
 ```php
+// Test edge cases
 $edgeCases = $client->writeAssertions(
     store: $storeId,
     model: $modelId,
@@ -147,6 +149,11 @@ $edgeCases = $client->writeAssertions(
 Organize your assertions logically and keep them maintainable:
 
 ```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Client;
 use OpenFGA\Models\{Assertion, AssertionTupleKey};
 
 final class DocumentPermissionTests
@@ -223,6 +230,7 @@ final class DocumentPermissionTests
         ];
     }
 }
+
 ```
 
 
@@ -241,6 +249,7 @@ final class DocumentPermissionTests
 **Validate before deployment**: run assertions in your CI/CD pipeline to catch permission regressions before they reach production.
 
 ```php
+// Reading existing assertions
 $assertions = $client->readAssertions()->unwrap();
 
 echo "Current test assertions:\n";

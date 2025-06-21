@@ -12,18 +12,13 @@ use OpenFGA\Exceptions\{ClientError, ClientException, NetworkError, NetworkExcep
 
 use function OpenFGA\{result, ok, err, unwrap, success, failure, tuple, allowed};
 
-// Initialize client
 $client = new Client(url: 'http://localhost:8080');
 
-// These values are typically from your configuration or previous operations
 $storeId = $_ENV['FGA_STORE_ID'] ?? 'your-store-id';
 $modelId = $_ENV['FGA_MODEL_ID'] ?? 'your-model-id';
 
 $store = $client->getStore($storeId)->unwrap();
 $model = $client->getAuthorizationModel($storeId, $modelId)->unwrap();
-
-// For Laravel users - the collect() function is available
-// For non-Laravel users, you can use array_map/array_filter or similar
 ```
 
 
@@ -54,7 +49,7 @@ $client->getStore($storeId)
     ->failure(fn($error) => $this->logError($error));
 ```
 
-All SDK methods return either `Success` or `Failure` objects instead of throwing exceptions for expected failures like "not found" or validation errors.
+All SDK methods return either [`Success`](Results-Success) or [`Failure`](Results-Failure) objects instead of throwing exceptions for expected failures like "not found" or validation errors.
 
 
 <p><br /></p>
@@ -73,9 +68,7 @@ The most common patterns you'll need:
 $store = $client->getStore($storeId)->unwrap();
 
 // Get the value with a fallback
-$store = $client->getStore($storeId)->unwrap(
-    fn($error) => Store::default()
-);
+$store = $client->getStore($storeId)->unwrap(fn($error) => /* fallback */);
 ```
 
 
