@@ -87,8 +87,10 @@ echo "Store for ACME Corp: {$acmeStoreId}\n";
 Keep your environments completely isolated:
 
 ```php
+use function OpenFGA\failure;
 
 use RuntimeException;
+use Throwable;
 
 // Environment separation
 function createEnvironmentStore(Client $client, string $environment): string
@@ -99,6 +101,10 @@ function createEnvironmentStore(Client $client, string $environment): string
 
     failure($result, function (Throwable $e): void {
         throw new RuntimeException('Failed to create store: ' . $e->getMessage());
+    });
+
+    return $result->unwrap()->getId();
+}
 ```
 
 
@@ -109,10 +115,6 @@ function createEnvironmentStore(Client $client, string $environment): string
 Finding and managing existing stores:
 
 ```php
-    return $result->unwrap()->getId();
-}
-
-// Store management - list all stores
 $result = $client->listStores();
 
 if ($result->succeeded()) {
@@ -122,11 +124,16 @@ if ($result->succeeded()) {
 
     foreach ($stores as $store) {
         echo "- {$store->getName()} (ID: {$store->getId()})\n";
+        echo "  Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}\n";
+        echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}\n";
+    }
+}
 ```
 
 For pagination with many stores:
 
 ```php
+        echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}\n";
     }
 }
 
@@ -148,7 +155,6 @@ do {
         }
         $continuationToken = $response->getContinuationToken();
     } else {
-        break;
 ```
 
 
