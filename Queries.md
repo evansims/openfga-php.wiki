@@ -318,7 +318,7 @@ if ($result->succeeded()) {
 
 ### Expand relationships
 
-When permissions aren't working as expected, use the `expand` helper to discovery why. It returns the complete relationship tree, and is useful for debugging complex permission structures or understanding why a user has (or doesn't have) access.
+When permissions aren't working as expected, use the Client `expand` method to discover why. It returns the complete relationship tree, and is useful for debugging complex permission structures or understanding why a user has (or doesn't have) access.
 
 ```php
 use function OpenFGA\tuple;
@@ -337,30 +337,6 @@ if ($result->succeeded()) {
     $tree = null;
 }
 ```
-
-The `expand` helper wraps the Client `expand` method and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
-
-<details>
-<summary>Use the Client <code>expand</code> method directly if you need more control over the operation…</summary>
-
-```php
-$result2 = $client->expand(
-    store: $storeId,
-    model: $modelId,
-    tupleKey: tuple('', 'editor', 'folder:project-files'),
-);
-
-if ($result2->succeeded()) {
-    $response = $result2->unwrap();
-    $tree = $response->getTree();
-
-    // Process the tree structure
-    echo "Expanded permission tree:\n";
-    printTree($tree->getRoot());
-}
-```
-
-</details>
 
 
 <p><br /></p>
