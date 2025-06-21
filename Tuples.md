@@ -116,7 +116,11 @@ echo "✓ Bulk write completed successfully\n";
 Use the `read` helper to check what permissions exist:
 
 ```php
-$result = $client->readTuples(
+use function OpenFGA\{read};
+
+// Reading all tuples for a specific object
+$results = read(
+    client: $client,
     store: $storeId,
 );
 
