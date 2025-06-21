@@ -45,9 +45,9 @@ $tuplesToWrite = tuples(
 // Sequential: ~10 seconds for 1000 tuples
 $startTime = microtime(true);
 $result = writes(
-    $client,
-    $storeId,
-    $modelId,
+    client: $client,
+    store: $storeId,
+    model: $modelId,
     writes: $tuplesToWrite,
     maxParallelRequests: 1,
 );
@@ -56,9 +56,9 @@ $sequentialTime = microtime(true) - $startTime;
 // Parallel: ~2 seconds for 1000 tuples (5x faster!)
 $startTime = microtime(true);
 $result = writes(
-    $client,
-    $storeId,
-    $modelId,
+    client: $client,
+    store: $storeId,
+    model: $modelId,
     writes: $tuplesToWrite,
     maxParallelRequests: 10,
 );
@@ -226,57 +226,13 @@ $result = writes(
 ```
 
 
-<br />
-
-### Performance Comparison Example
-
-Here's a real-world example showing the performance benefits:
-
-```php
-use function OpenFGA\{tuple, tuples, writes};
-
-// Generate test data
-$testTuples = [];
-for ($i = 0; $i < 1000; $i++) {
-    $testTuples[] = tuple("user:employee_{$i}", 'member', 'team:engineering');
-}
-$tuplesToWrite = tuples(...$testTuples);
-
-// Sequential processing
-$start = microtime(true);
-$sequentialResult = writes(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    writes: $tuplesToWrite,
-    maxParallelRequests: 1
-);
-$sequentialTime = microtime(true) - $start;
-
-// Parallel processing
-$start = microtime(true);
-$parallelResult = writes(
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-    writes: $tuplesToWrite,
-    maxParallelRequests: 10
-);
-$parallelTime = microtime(true) - $start;
-
-echo "Sequential: {$sequentialTime}s\n";
-echo "Parallel: {$parallelTime}s\n";
-echo "Speedup: " . round($sequentialTime / $parallelTime, 2) . "x faster\n";
-```
-
-
 <p><br /></p>
 
 ## Error Handling and Resilience
 
 ### Partial Success Handling
 
-The SDK continues processing even when some operations fail:
+In non-transactional mode (which the `writes` helper defaults to) the SDK will continue processing even when some operations fail:
 
 ```php
 use function OpenFGA\{tuple, tuples, writes};
@@ -286,19 +242,15 @@ $result = writes(
     store: $storeId,
     model: $modelId,
     writes: $tuplesToWrite,
-    maxRetries: 3,           // Retry failed chunks
-    stopOnFirstError: false  // Don't stop on first failure
+    maxRetries: 3, // Retry failed chunks
+    stopOnFirstError: false // Don't stop on first failure
 );
 
 if ($result->hasErrors()) {
     echo "Completed with {$result->getFailedChunks()} failed chunks\n";
-
-    // Process successful operations
     echo "Successfully processed: {$result->getSuccessfulOperations()} tuples\n";
 
-    // Handle failures
     foreach ($result->getErrors() as $error) {
-        // Log or retry failed chunks
         error_log("Chunk failed: " . $error->getMessage());
     }
 }
@@ -319,8 +271,8 @@ $result = writes(
     store: $storeId,
     model: $modelId,
     writes: $tuplesToWrite,
-    maxRetries: 3,               // Retry up to 3 times
-    retryDelaySeconds: 1.0,      // Start with 1 second delay
+    maxRetries: 3, // Retry up to 3 times
+    retryDelaySeconds: 1.0, // Start with 1 second delay
     maxParallelRequests: 5
 );
 
@@ -621,9 +573,9 @@ $result = writes(
     model: $modelId,
     writes: $tuplesToWrite,
     maxParallelRequests: 5,
-    maxRetries: 5,              // More retries for rate limits
-    retryDelaySeconds: 2.0,     // Longer initial delay
-    stopOnFirstError: false     // Continue on error
+    maxRetries: 5, // More retries for rate limits
+    retryDelaySeconds: 2.0, // Longer initial delay
+    stopOnFirstError: false // Continue on error
 );
 ```
 
@@ -696,7 +648,7 @@ class BatchCircuitBreaker {
                 model: $modelId,
                 writes: $tuplesToWrite
             );
-            $this->failures = 0;  // Reset on success
+            $this->failures = 0; // Reset on success
             return $result;
         } catch (\Exception $e) {
             $this->failures++;
