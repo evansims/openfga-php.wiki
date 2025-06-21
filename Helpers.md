@@ -8,19 +8,17 @@ The OpenFGA PHP SDK provides a collection of helper functions that dramatically 
 All examples in this guide assume the following setup:
 
 ```php
-require_once __DIR__ . '/vendor/autoload.php';
+<?php
+
+declare(strict_types=1);
 
 use OpenFGA\Client;
-use OpenFGA\Models\{BatchCheckItem, Store, AuthorizationModel, Condition, TupleKey};
-use OpenFGA\Models\Collections\{TupleKeys, TypeDefinitions};
-use OpenFGA\Models\Enums\{Consistency, SchemaVersion};
-use OpenFGA\Results\{Success, Failure};
 
-// Import helper functions
-use function OpenFGA\{allowed, check, checks, delete, dsl, err, failure, model, models, objects, ok, result, store, success, tuple, tuples, unwrap, write, writes};
+require_once __DIR__ . '/vendor/autoload.php';
 
-// Basic client setup
-$client = new Client(url: 'http://localhost:8080');
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
 ```
 
 
