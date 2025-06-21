@@ -194,47 +194,24 @@ type document
 Define conditions when creating your model:
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-use OpenFGA\Client;
-
-use function OpenFGA\{dsl, model};
-
-// Initialize the OpenFGA client
-$client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
-);
-
-// Store configuration
-$storeId = $_ENV['FGA_STORE_ID'];
-
-// Creating a model with conditional types
-// Note: The PHP SDK's DSL parser currently doesn't support the 'with' syntax for conditions
-// This example shows the model structure that would use conditions
 $modelWithConditions = <<<'DSL'
     model
-      schema 1.1
+        schema 1.1
 
     type user
 
     type document
-      relations
+        relations
         define owner: [user]
         define viewer: [user] or owner
         define editor: [user] or owner
-    DSL;
+DSL;
 
 // Create model with conditions
 $authorizationModel = dsl($modelWithConditions, $client);
 $modelId = model($authorizationModel, $client, $storeId);
 
 echo "Created model with conditional type: {$modelId}\n";
-
-// Note: To use conditions in OpenFGA, you would typically use the API directly
-// with condition parameters in your check requests. The DSL parser in this SDK
-// will be updated in future versions to support the 'with' syntax for conditions.
 ```
 
 
@@ -247,8 +224,6 @@ echo "Created model with conditional type: {$modelId}\n";
 The `allowed` [helper](../Features-Helpers#checking-permissions) provides a convenient shorthand for checking permissions, and returns a boolean:
 
 ```php
-
-// Check permissions using the allowed() helper
 $canEdit = allowed(
     user: 'user:anne',
     relation: 'editor',
@@ -263,7 +238,6 @@ if ($canEdit) {
 } else {
     echo "Anne CANNOT edit the planning document\n";
 }
-
 ```
 
 If you need greater control over the operation, use the Client `check` method directly:
