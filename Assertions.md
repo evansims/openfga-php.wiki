@@ -14,12 +14,10 @@ declare(strict_types=1);
 
 use OpenFGA\Client;
 
-// Initialize the OpenFGA client
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
 );
 
-// Store configuration
 $storeId = $_ENV['FGA_STORE_ID'];
 $modelId = $_ENV['FGA_MODEL_ID'];
 ```
@@ -39,33 +37,35 @@ Assertions are test cases that specify expected outcomes for permission checks. 
 Let's say you're building a document management system. You want to test that owners can edit documents but viewers cannot:
 
 ```php
+use OpenFGA\Models\{Assertion, AssertionTupleKey};
+use OpenFGA\Models\Collections\Assertions;
+
 // Write your first test
-$result = $client->writeAssertions([
-    // Document owners can edit their documents
-    [
-        'user' => 'user:alice',
-        'relation' => 'can_edit',
-        'object' => 'document:strategy',
-        'expectation' => true,
-    ],
-    // Users without any relationship cannot edit
-    [
-        'user' => 'user:bob',
-        'relation' => 'can_edit',
-        'object' => 'document:strategy',
-        'expectation' => false,
-    ],
-    // Viewers cannot edit documents
-    [
-        'user' => 'user:charlie',
-        'relation' => 'can_edit',
-        'object' => 'document:strategy',
-        'expectation' => false,
-    ],
-]);
+$result = $client->writeAssertions(
+    store: $storeId,
+    model: $modelId,
+    assertions: new Assertions(
+        // Document owners can edit their documents
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:alice', 'can_edit', 'document:strategy'),
+            expectation: true,
+        ),
+        // Users without any relationship cannot edit
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:bob', 'can_edit', 'document:strategy'),
+            expectation: false,
+        ),
+        // Viewers cannot edit documents
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:charlie', 'can_edit', 'document:strategy'),
+            expectation: false,
+        ),
+    ),
+);
 
 if ($result->succeeded()) {
     echo "✓ Assertions written successfully\n";
+}
 ```
 
 
@@ -76,30 +76,27 @@ if ($result->succeeded()) {
 Complex authorization models often have inherited permissions. Test these relationships to ensure they work as expected:
 
 ```php
-
-// Test permission inheritance
-$result = $client->writeAssertions([
-    // Team members can access workspace documents
-    [
-        'user' => 'user:alice',
-        'relation' => 'can_view',
-        'object' => 'document:q4-report',
-        'expectation' => true,
-    ],
-    // Non-team members cannot access workspace documents
-    [
-        'user' => 'user:external',
-        'relation' => 'can_view',
-        'object' => 'document:q4-report',
-        'expectation' => false,
-    ],
-    // Workspace admins can delete documents
-    [
-        'user' => 'user:admin',
-        'relation' => 'can_delete',
-        'object' => 'document:q4-report',
-        'expectation' => true,
-    ],
+$result = $client->writeAssertions(
+    store: $storeId,
+    model: $modelId,
+    assertions: new Assertions(
+        // Team members can access workspace documents
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:alice', 'can_view', 'document:q4-report'),
+            expectation: true,
+        ),
+        // Non-team members cannot access workspace documents
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:external', 'can_view', 'document:q4-report'),
+            expectation: false,
+        ),
+        // Workspace admins can delete documents
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:admin', 'can_delete', 'document:q4-report'),
+            expectation: true,
+        ),
+    ),
+);
 ```
 
 
@@ -110,43 +107,36 @@ $result = $client->writeAssertions([
 Test boundary conditions and special cases in your permission model:
 
 ```php
-
-// Test edge cases
-$edgeCases = $client->writeAssertions([
-    // Users cannot edit their own profile indirectly through groups
-    [
-        'user' => 'user:alice',
-        'relation' => 'can_edit',
-        'object' => 'profile:alice',
-        'expectation' => false,
-    ],
-    // Super admins can access all resources
-    [
-        'user' => 'user:superadmin',
-        'relation' => 'can_manage',
-        'object' => 'system:settings',
-        'expectation' => true,
-    ],
-    // Deleted users lose all permissions
-    [
-        'user' => 'user:deleted_user',
-        'relation' => 'can_view',
-        'object' => 'document:any',
-        'expectation' => false,
-    ],
-    // Service accounts have limited permissions
-    [
-        'user' => 'service:backup',
-        'relation' => 'can_read',
-        'object' => 'database:production',
-        'expectation' => true,
-    ],
-    [
-        'user' => 'service:backup',
-        'relation' => 'can_write',
-        'object' => 'database:production',
-        'expectation' => false,
-    ],
+$edgeCases = $client->writeAssertions(
+    store: $storeId,
+    model: $modelId,
+    assertions: new Assertions(
+        // Users cannot edit their own profile indirectly through groups
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:alice', 'can_edit', 'profile:alice'),
+            expectation: false,
+        ),
+        // Super admins can access all resources
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:superadmin', 'can_manage', 'system:settings'),
+            expectation: true,
+        ),
+        // Deleted users lose all permissions
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:deleted_user', 'can_view', 'document:any'),
+            expectation: false,
+        ),
+        // Service accounts have limited permissions
+        new Assertion(
+            tupleKey: new AssertionTupleKey('service:backup', 'can_read', 'database:production'),
+            expectation: true,
+        ),
+        new Assertion(
+            tupleKey: new AssertionTupleKey('service:backup', 'can_write', 'database:production'),
+            expectation: false,
+        ),
+    ),
+);
 ```
 
 
@@ -157,12 +147,7 @@ $edgeCases = $client->writeAssertions([
 Organize your assertions logically and keep them maintainable:
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-use OpenFGA\Client;
-use OpenFGA\Models\Assertion;
+use OpenFGA\Models\{Assertion, AssertionTupleKey};
 
 final class DocumentPermissionTests
 {
@@ -176,53 +161,68 @@ final class DocumentPermissionTests
         return [
             // Owner permissions
             new Assertion(
-                user: 'user:document_owner',
-                relation: 'owner',
-                object: 'document:strategy_2024',
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:document_owner',
+                    relation: 'owner',
+                    object: 'document:strategy_2024',
+                ),
                 expectation: true,
             ),
             new Assertion(
-                user: 'user:document_owner',
-                relation: 'can_edit',
-                object: 'document:strategy_2024',
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:document_owner',
+                    relation: 'can_edit',
+                    object: 'document:strategy_2024',
+                ),
                 expectation: true,
             ),
             new Assertion(
-                user: 'user:document_owner',
-                relation: 'can_share',
-                object: 'document:strategy_2024',
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:document_owner',
+                    relation: 'can_share',
+                    object: 'document:strategy_2024',
+                ),
                 expectation: true,
             ),
 
             // Editor permissions
             new Assertion(
-                user: 'user:editor',
-                relation: 'can_edit',
-                object: 'document:strategy_2024',
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:editor',
+                    relation: 'can_edit',
+                    object: 'document:strategy_2024',
+                ),
                 expectation: true,
             ),
             new Assertion(
-                user: 'user:editor',
-                relation: 'can_share',
-                object: 'document:strategy_2024',
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:editor',
+                    relation: 'can_share',
+                    object: 'document:strategy_2024',
+                ),
                 expectation: false, // Editors cannot share
             ),
 
             // Viewer permissions
             new Assertion(
-                user: 'user:viewer',
-                relation: 'can_view',
-                object: 'document:strategy_2024',
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:viewer',
+                    relation: 'can_view',
+                    object: 'document:strategy_2024',
+                ),
                 expectation: true,
             ),
             new Assertion(
-                user: 'user:viewer',
-                relation: 'can_edit',
-                object: 'document:strategy_2024',
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:viewer',
+                    relation: 'can_edit',
+                    object: 'document:strategy_2024',
+                ),
                 expectation: false,
             ),
         ];
     }
+}
 ```
 
 
@@ -241,8 +241,6 @@ final class DocumentPermissionTests
 **Validate before deployment**: run assertions in your CI/CD pipeline to catch permission regressions before they reach production.
 
 ```php
-
-// Reading existing assertions
 $assertions = $client->readAssertions()->unwrap();
 
 echo "Current test assertions:\n";
@@ -255,6 +253,8 @@ foreach ($assertions->getAssertions() as $assertion) {
         $assertion->getUser(),
         $assertion->getRelation(),
         $assertion->getObject(),
+    );
+}
 ```
 
 
