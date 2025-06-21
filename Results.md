@@ -9,14 +9,16 @@ The examples in this guide assume you have the following setup:
 use OpenFGA\{Client, ClientInterface};
 use OpenFGA\Models\{Store, AuthorizationModel};
 use OpenFGA\Exceptions\{ClientError, ClientException, NetworkError, NetworkException};
+
 use function OpenFGA\{result, ok, err, unwrap, success, failure, tuple, allowed};
 
 // Initialize client
 $client = new Client(url: 'http://localhost:8080');
 
 // These values are typically from your configuration or previous operations
-$storeId = 'your-store-id';
-$modelId = 'your-model-id';
+$storeId = $_ENV['FGA_STORE_ID'] ?? 'your-store-id';
+$modelId = $_ENV['FGA_MODEL_ID'] ?? 'your-model-id';
+
 $store = $client->getStore($storeId)->unwrap();
 $model = $client->getAuthorizationModel($storeId, $modelId)->unwrap();
 
@@ -29,7 +31,7 @@ $model = $client->getAuthorizationModel($storeId, $modelId)->unwrap();
 
 ## Why use Results
 
-Tired of wrapping every API call in try-catch blocks? The OpenFGA SDK uses Results to make error handling explicit and chainable:
+The OpenFGA SDK uses Results to make error handling explicit and chainable:
 
 ```php
 // Instead of this mess:
@@ -387,3 +389,4 @@ class FgaVoter extends Voter
 - **`then()`** **then()** - To transform success values or chain operations
 - **`recover()`** **recover()** - To provide fallbacks or convert failures to successes
 
+The Result pattern makes error handling explicit and composable. Chain operations confidently knowing failures won't break your pipeline.
