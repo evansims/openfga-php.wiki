@@ -86,13 +86,13 @@ $tupleCollection = tuples(
 
 ### Creating batch check items
 
-The `check()` helper creates BatchCheckItem instances for batch authorization checks. If no correlation ID is provided, one is automatically generated based on the tuple key:
+The `check()` helper creates BatchCheckItem instances for batch authorization checks:
 
 ```php
 use function OpenFGA\{check, tuple};
 
 $checkItem = check(
-    tupleKey: tuple(
+    tuple: tuple(
         user: 'user:anne',
         relation: 'viewer',
         object: 'document:budget',
@@ -100,6 +100,8 @@ $checkItem = check(
     // correlation: 'anne-budget-check', // Optional
 );
 ```
+
+If no correlation ID is provided, one is automatically generated based on the tuple key.
 
 
 <br />
@@ -112,7 +114,7 @@ The `store()` helper creates a store and returns its ID directly:
 use function OpenFGA\store;
 
 $storeId = store(
-    name: 'my-application',
+    name: 'my-application-store',
     client: $client,
 );
 ```
@@ -122,23 +124,25 @@ $storeId = store(
 
 ### Creating authorization models from DSL
 
-The `dsl()` helper parses DSL strings into authorization models:
+The `dsl()` helper transforms DSL strings into authorization models:
+
+```yaml
+model
+schema 1.1
+type user
+type document
+relations
+    define viewer: [user]
+    define editor: [user]
+    define owner: [user]
+```
 
 ```php
 use function OpenFGA\dsl;
 
 $model = dsl(
+    dsl: file_get_contents('path/to/dsl.fga')
     client: $client,
-    dsl: '
-        model
-        schema 1.1
-        type user
-        type document
-        relations
-            define viewer: [user]
-            define editor: [user]
-            define owner: [user]
-    ',
 );
 ```
 
