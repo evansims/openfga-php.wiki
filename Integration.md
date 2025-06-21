@@ -8,40 +8,35 @@ Ready to integrate OpenFGA into your existing application? This guide shows you 
 Before integrating with your framework, you'll need these common OpenFGA imports and setup patterns used throughout the examples:
 
 ```php
-// Core OpenFGA imports used across all framework integrations
-use OpenFGA\Client;
-use OpenFGA\ClientInterface;
+use OpenFGA\{Client, ClientInterface};
 use OpenFGA\Authentication\ClientCredentialAuthentication;
 
-// Helper functions for cleaner syntax
 use function OpenFGA\{tuple, tuples, allowed, write, delete};
 
-// Basic client configuration pattern
 $client = new Client(
-    url: $config['url'],
+    url: $_ENV['FGA_API_URL'],
     authentication: new ClientCredentialAuthentication(
-        clientId: $config['client_id'],
-        clientSecret: $config['client_secret'],
-        issuer: $config['issuer'],
-        audience: $config['audience'],
+        clientId: $_ENV['FGA_CLIENT_ID'],
+        clientSecret: $_ENV['FGA_CLIENT_SECRET'],
+        issuer: $_ENV['FGA_ISSUER'],
+        audience: $_ENV['FGA_AUDIENCE'],
     ),
 );
 
-// Configuration values referenced in examples
-$storeId = $config['store_id'];
-$modelId = $config['model_id'];
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
 ```
 
 **Environment Variables:**
 All examples assume these environment variables are configured:
 
-- `OPENFGA_URL` - Your OpenFGA server URL
-- `OPENFGA_STORE_ID` - Your store identifier
-- `OPENFGA_MODEL_ID` - Your authorization model ID
-- `OPENFGA_CLIENT_ID` - Client credentials ID
-- `OPENFGA_CLIENT_SECRET` - Client credentials secret
-- `OPENFGA_ISSUER` - Token issuer URL
-- `OPENFGA_AUDIENCE` - Token audience
+- `FGA_API_URL` - Your OpenFGA server URL
+- `FGA_CLIENT_ID` - Client credentials ID
+- `FGA_CLIENT_SECRET` - Client credentials secret
+- `FGA_ISSUER` - Token issuer URL
+- `FGA_AUDIENCE` - Token audience
+- `FGA_STORE_ID` - Your store identifier
+- `FGA_MODEL_ID` - Your authorization model ID
 
 
 <p><br /></p>
