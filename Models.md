@@ -425,21 +425,18 @@ type document
 The `models` helper provides a convenient, self-paginated method for retrieving all the authorization models in a store:
 
 ```php
-
-// List all models using the helper
 $authModels = models($client, $storeId);
 
 foreach ($authModels as $model) {
     echo "Model ID: {$model->getId()}\n";
     echo "Schema Version: {$model->getSchemaVersion()->value}\n\n";
 }
-
-// List models manually with pagination
 ```
 
 Alternatively you can call the Client `listAuthorizationModels` method directly:
 
 ```php
+$pageSize = 10;
 $continuationToken = null;
 
 do {
@@ -465,10 +462,6 @@ do {
         break;
     }
 } while (null !== $continuationToken && '' !== $continuationToken);
-
-// Get a specific model and convert to DSL
-if (isset($_ENV['FGA_MODEL_ID'])) {
-    $modelResult = $client->getAuthorizationModel(
 ```
 
 
@@ -477,6 +470,9 @@ if (isset($_ENV['FGA_MODEL_ID'])) {
 ### Get a specific model
 
 ```php
+if (isset($_ENV['FGA_MODEL_ID'])) {
+    $modelResult = $client->getAuthorizationModel(
+        store: $storeId,
         model: $_ENV['FGA_MODEL_ID'],
     );
 
