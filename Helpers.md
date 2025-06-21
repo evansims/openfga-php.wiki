@@ -417,8 +417,6 @@ foreach ($results as $correlationId => $allowed) {
 
 ### Creating results
 
-**Helper usage:**
-
 ```php
 use function OpenFGA\{ok, err};
 
@@ -429,26 +427,12 @@ $success = ok('Operation completed');
 $failure = err(new Exception('Operation failed'));
 ```
 
-**Standard long-form:**
-
-```php
-use OpenFGA\Results\{Failure, Success};
-
-// Create a Success
-$success = new Success('Operation completed');
-
-// Create a Failure
-$failure = new Failure(new Exception('Operation failed'));
-```
-
 
 <br />
 
 ### Working with results
 
 The `result()` helper provides unified handling:
-
-**Helper usage:**
 
 ```php
 use function OpenFGA\result;
@@ -461,26 +445,6 @@ $result = result(function () {
 
 // Unwrap a Result
 $value = result($someResult);
-```
-
-**Standard long-form:**
-
-```php
-use OpenFGA\Results\{Failure, Success};
-
-// Execute a closure safely
-try {
-    $value = performRiskyOperation();
-    $result = new Success($value);
-} catch (Throwable $e) {
-    $result = new Failure($e);
-}
-
-// Unwrap a Result
-if ($someResult->failed()) {
-    throw $someResult->err();
-}
-$value = $someResult->val();
 ```
 
 
@@ -506,219 +470,6 @@ failure($result, function ($error) {
 // Unwrap with fallback
 $value = unwrap($result, fn() => 'default value');
 ```
-
-**Standard long-form:**
-
-```php
-// Handle success
-if ($result->succeeded()) {
-    $value = $result->val();
-    echo "Success: $value\n";
-}
-
-// Handle failure
-if ($result->failed()) {
-    $error = $result->err();
-    echo "Error: " . $error->getMessage() . "\n";
-}
-
-// Unwrap with fallback
-$value = $result->unwrap(fn() => 'default value');
-```
-
-
-<p><br /></p>
-
-## Complete example: Building an authorization system
-
-Here's how helpers simplify building a complete authorization system:
-
-**Using helpers:**
-
-```php
-use function OpenFGA\{allowed, store, dsl, model, write, tuples, tuple};
-
-// 1. Create a store
-$storeId = store(client: $client, name: 'document-sharing-app');
-
-// 2. Define the authorization model
-$authModel = dsl(client: $client, dsl: '
-    model
-      schema 1.1
-
-    type user
-
-    type team
-      relations
-        define member: [user]
-
-    type document
-      relations
-        define owner: [user]
-        define editor: [user, team#member]
-        define viewer: [user, team#member] or editor
-');
-
-// 3. Create the model in the store
-$modelId = model(client: $client, store: $storeId, model: $authModel);
-
-// 4. Write relationships
-write(client: $client, store: $storeId, model: $modelId, tuples: tuples(
-    // Direct permissions
-    tuple('user:alice', 'owner', 'document:budget'),
-    tuple('user:bob', 'editor', 'document:budget'),
-
-    // Team membership
-    tuple('user:charlie', 'member', 'team:finance'),
-    tuple('user:david', 'member', 'team:finance'),
-
-    // Team permissions
-    tuple('team:finance#member', 'viewer', 'document:budget')
-));
-
-// 5. Check permissions
-$users = ['alice', 'bob', 'charlie', 'david', 'eve'];
-$relations = ['owner', 'editor', 'viewer'];
-
-foreach ($users as $user) {
-    foreach ($relations as $relation) {
-        if (allowed(client: $client, store: $storeId, model: $modelId, tupleKey: tuple("user:$user", $relation, 'document:budget'))) {
-            echo "$user can $relation document:budget\n";
-        }
-    }
-}
-```
-
-**Standard long-form equivalent:**
-
-```php
-use OpenFGA\Models\Collections\TupleKeys;
-use OpenFGA\Models\TupleKey;
-
-// 1. Create a store
-$storeResponse = $client->createStore(name: 'document-sharing-app')->unwrap();
-$storeId = $storeResponse->getId();
-
-// 2. Define the authorization model
-$authModel = $client->dsl('
-    model
-      schema 1.1
-
-    type user
-
-    type team
-      relations
-        define member: [user]
-
-    type document
-      relations
-        define owner: [user]
-        define editor: [user, team#member]
-        define viewer: [user, team#member] or editor
-')->unwrap();
-
-// 3. Create the model in the store
-$modelResponse = $client->createAuthorizationModel(
-    store: $storeId,
-    typeDefinitions: $authModel->getTypeDefinitions(),
-    conditions: $authModel->getConditions(),
-    schemaVersion: $authModel->getSchemaVersion()
-)->unwrap();
-$modelId = $modelResponse->getModel();
-
-// 4. Write relationships
-$client->writeTuples(
-    store: $storeId,
-    model: $modelId,
-    writes: new TupleKeys([
-        // Direct permissions
-        new TupleKey('user:alice', 'owner', 'document:budget'),
-        new TupleKey('user:bob', 'editor', 'document:budget'),
-
-        // Team membership
-        new TupleKey('user:charlie', 'member', 'team:finance'),
-        new TupleKey('user:david', 'member', 'team:finance'),
-
-        // Team permissions
-        new TupleKey('team:finance#member', 'viewer', 'document:budget')
-    ]),
-    transactional: true
-)->unwrap();
-
-// 5. Check permissions
-$users = ['alice', 'bob', 'charlie', 'david', 'eve'];
-$relations = ['owner', 'editor', 'viewer'];
-
-foreach ($users as $user) {
-    foreach ($relations as $relation) {
-        $checkResponse = $client->check(
-            store: $storeId,
-            model: $modelId,
-            tupleKey: new TupleKey("user:$user", $relation, 'document:budget')
-        )->unwrap();
-
-        if ($checkResponse->getAllowed()) {
-            echo "$user can $relation document:budget\n";
-        }
-    }
-}
-```
-
-
-<p><br /></p>
-
-## When to use helpers vs standard methods
-
-### Use helpers when:
-
-- You want concise, readable code
-- You're prototyping or exploring the API
-- You're writing scripts or simple applications
-- You prefer functional-style programming
-- You want to reduce boilerplate in tests
-- You want fail-safe behavior where errors default to "false/denied"
-- You're building UI components that need graceful degradation
-
-
-<br />
-
-### Use standard methods when:
-
-- You need fine-grained control over error handling
-- You're building complex error recovery logic
-- You want to access all response metadata (like trace information)
-- You need to distinguish between "permission denied" and "error occurred"
-- You're building abstractions on top of the SDK
-- Your team prefers explicit object construction
-- You want to handle different types of errors differently
-
-
-<p><br /></p>
-
-## Benefits of using helpers
-
-1. **Reduced Boilerplate**: Helpers eliminate repetitive code patterns
-2. **Improved Readability**: Authorization logic becomes more declarative
-3. **Faster Development**: Less typing means faster prototyping
-4. **Fewer Errors**: Less code means fewer opportunities for mistakes
-5. **Consistent Patterns**: Helpers enforce best practices by default
-
-
-<p><br /></p>
-
-## Performance considerations
-
-Helpers have minimal overhead - they're thin wrappers around the standard methods:
-
-- `tuple()` and `tuples()` are simple constructors
-- `write()`, `delete()` add one function call
-- `allowed()` and `objects()` add one function call plus try-catch overhead (negligible)
-- `writes()` and `checks()` delegate directly to the client's batch processing
-- Result helpers add negligible overhead for error handling
-
-For performance-critical paths, both approaches perform identically after PHP's optimizer runs.
-
-**Note**: The `allowed()` and `objects()` helpers' error-safe behavior does add a try-catch block, but this has no performance impact when no exceptions occur, which is the common case.
 
 
 <p><br /></p>
