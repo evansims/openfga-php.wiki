@@ -14,12 +14,10 @@ declare(strict_types=1);
 
 use OpenFGA\Client;
 
-// Initialize the OpenFGA client
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
 );
 
-// Store configuration
 $storeId = $_ENV['FGA_STORE_ID'];
 $modelId = $_ENV['FGA_MODEL_ID'];
 ```
@@ -42,6 +40,12 @@ write(
 echo "✓ Anne can now view the planning document\n";
 
 // Grant multiple permissions at once
+write(
+    tuple('user:bob', 'editor', 'document:planning-doc'),
+    $client,
+    $storeId,
+    $modelId,
+);
 ```
 
 
@@ -52,6 +56,8 @@ echo "✓ Anne can now view the planning document\n";
 Use the `delete` helper to take away access:
 
 ```php
+// Removing permissions using the delete() helper
+delete(
     tuple('user:anne', 'viewer', 'document:planning-doc'),
     $client,
     $storeId,
@@ -62,6 +68,11 @@ echo "✓ Anne's view access has been revoked\n";
 
 // Remove multiple permissions
 delete(
+    tuple('user:bob', 'editor', 'document:planning-doc'),
+    $client,
+    $storeId,
+    $modelId,
+);
 ```
 
 
