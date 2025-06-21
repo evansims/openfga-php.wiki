@@ -86,6 +86,7 @@ $storeId = store(
     client: $client,
 );
 
+echo "Created store: {$storeId}\n";
 ```
 
 
@@ -109,6 +110,7 @@ $dsl = <<<'DSL'
 $model = dsl(
     dsl: $dsl,
     client: $client,
+);
 ```
 
 
@@ -123,6 +125,7 @@ $modelId = model(
     client: $client,
 );
 
+echo "Created model: {$modelId}\n";
 ```
 
 
@@ -138,6 +141,7 @@ write(
     tuples: tuple('user:alice', 'viewer', 'document:readme'),
 );
 
+echo "Granted alice viewer permission on readme\n";
 ```
 
 
@@ -153,6 +157,7 @@ $canView = allowed(
     tuple: tuple('user:alice', 'viewer', 'document:readme'),
 );
 
+echo $canView ? '✅ Alice can view readme' : '❌ Access denied';
 ```
 
 
