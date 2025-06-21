@@ -42,11 +42,11 @@ echo "✓ Anne can now view the planning document\n";
 
 // Grant multiple permissions at once
 write(
-    tuples: tuple('user:bob', 'editor', 'document:planning-doc'),
+    tuples: tuples(
+        tuple('user:anne', 'viewer', 'document:planning-doc'),
+        tuple('user:bob', 'editor', 'document:planning-doc'),
+    ),
     client: $client,
-    store: $storeId,
-    model: $modelId,
-);
 ```
 
 
@@ -57,6 +57,9 @@ write(
 Use the `delete` helper to take away access:
 
 ```php
+    model: $modelId,
+);
+
 // Removing permissions using the delete() helper
 delete(
     tuples: tuple('user:anne', 'viewer', 'document:planning-doc'),
@@ -69,11 +72,8 @@ echo "✓ Anne's view access has been revoked\n";
 
 // Remove multiple permissions
 delete(
-    tuples: tuple('user:bob', 'editor', 'document:planning-doc'),
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-);
+    tuples: tuples(
+        tuple('user:anne', 'viewer', 'document:planning-doc'),
 ```
 
 
