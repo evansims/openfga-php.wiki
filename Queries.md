@@ -261,12 +261,12 @@ use function OpenFGA\{filter, users};
 
 // Find users with permission using the helper
 $viewers = users(
-    'document:budget',
-    'viewer',
-    filter('user'),
-    $client,
-    $storeId,
-    $modelId,
+    object: 'document:budget',
+    relation: 'viewer',
+    filters: filter('user'),
+    client: $client,
+    store: $storeId,
+    model: $modelId,
 );
 
 echo "Users who can view document:budget:\n";
@@ -372,6 +372,8 @@ if ($result2->succeeded()) {
 Test "what-if" scenarios without permanently saving relationships. Perfect for previewing permission changes.
 
 ```php
+use function OpenFGA\{tuple, tuples};
+
 // Test "what-if" scenarios without permanently saving relationships
 // What if anne was in the engineering team?
 $wouldHaveAccess = $client->check(
@@ -384,11 +386,9 @@ $wouldHaveAccess = $client->check(
 );
 
 if ($wouldHaveAccess->succeeded() && $wouldHaveAccess->unwrap()->getAllowed()) {
-    echo 'anne can view the report
-';
+    echo "Anne would have viewer access through team membership\n";
 } else {
-    echo 'anne cannot view the report
-';
+    echo "Anne would not have viewer access through team membership\n";
 }
 ```
 
@@ -400,23 +400,9 @@ if ($wouldHaveAccess->succeeded() && $wouldHaveAccess->unwrap()->getAllowed()) {
 For read-after-write scenarios, you might need stronger consistency:
 
 ```php
-<?php
-
-declare(strict_types=1);
-
-use OpenFGA\Client;
 use OpenFGA\Models\Enums\Consistency;
 
 use function OpenFGA\tuple;
-
-// Initialize the OpenFGA client
-$client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
-);
-
-// Store configuration
-$storeId = $_ENV['FGA_STORE_ID'];
-$modelId = $_ENV['FGA_MODEL_ID'];
 
 // Use MINIMIZE_LATENCY for fast reads (default)
 $result = $client->check(
@@ -433,16 +419,6 @@ $criticalCheck = $client->check(
     tupleKey: tuple('user:admin', 'owner', 'document:configuration'),
     consistency: Consistency::HIGHER_CONSISTENCY,
 );
-
-echo "Write completed\n";
-
-if ($criticalCheck->succeeded()) {
-    $allowed = $criticalCheck->unwrap()->getAllowed();
-    echo $allowed
-        ? 'Admin has owner permission (with high consistency)'
-        : 'Admin does not have owner permission';
-    echo "\n";
-}
 ```
 
 
@@ -453,7 +429,10 @@ if ($criticalCheck->succeeded()) {
 Use enum-based exceptions for more precise error handling with i18n support:
 
 ```php
-$modelId = $_ENV['FGA_MODEL_ID'];
+use OpenFGA\Exceptions\{AuthenticationException, ClientException, NetworkException};
+use OpenFGA\Exceptions\{ClientError, NetworkError};
+use OpenFGA\Models\TupleKey;
+use RuntimeException;
 
 // Advanced error handling service
 final class PermissionService
@@ -549,6 +528,13 @@ final class PermissionService
     private function logUnknownError(Throwable $error): void
     {
         error_log('Unknown error: ' . $error::class . ' - ' . $error->getMessage());
+    }
+
+    private function reconfigureStore(): void
+    {
+        // Attempt to reconfigure with valid store
+    }
+}
 ```
 
 
@@ -559,10 +545,6 @@ final class PermissionService
 ### Permission gates for routes
 
 ```php
-    }
-}
-
-// Usage
 $service = new PermissionService($client, $storeId, $modelId);
 $canAccess = $service->checkAccess('user:alice', 'viewer', 'document:roadmap');
 
@@ -595,14 +577,7 @@ final class FgaAuthMiddleware
         return $next($request);
     }
 
-```
-
-
-<br />
-
-### Efficient data filtering
-
-```php
+    private function mapHttpMethodToRelation(string $method): string
     {
         return match ($method) {
             'GET' => 'viewer',
@@ -612,8 +587,14 @@ final class FgaAuthMiddleware
         };
     }
 }
+```
 
-// Efficient data filtering
+
+<br />
+
+### Efficient data filtering
+
+```php
 function getEditableDocuments(Client $client, string $storeId, string $modelId, string $userId): array
 {
     // Get all documents the user can edit
@@ -625,14 +606,7 @@ function getEditableDocuments(Client $client, string $storeId, string $modelId, 
         type: 'document',
     );
 
-```
-
-
-<br />
-
-### Debugging permission issues
-
-```php
+    if ($result->failed()) {
         return [];
     }
 
@@ -649,8 +623,14 @@ function getEditableDocuments(Client $client, string $storeId, string $modelId, 
         $documentIds,
     );
 }
+```
 
-// Debugging permission issues
+
+<br />
+
+### Debugging permission issues
+
+```php
 function debugUserAccess(Client $client, string $storeId, string $modelId, string $user, string $object): void
 {
     echo "Debugging access for {$user} on {$object}\n";
@@ -707,4 +687,23 @@ function analyzeAccessPath($tree, $targetUser, $path = []): bool
         }
     }
 
+    // Check union nodes (OR relationships)
+    if (null !== $tree->getUnion()) {
+        $nodes = $tree->getUnion()->getNodes();
+
+        foreach ($nodes as $index => $node) {
+            $nodePath = $path;
+
+            if (1 < count($nodes)) {
+                $nodePath[] = "branch_{$index}";
+            }
+
+            if (analyzeAccessPath($node, $targetUser, $nodePath)) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
 ```
