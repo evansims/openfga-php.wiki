@@ -155,6 +155,9 @@ $result = writes(
     retryDelaySeconds: 1.0,       // Initial retry delay
     stopOnFirstError: false,       // Continue on failures
 );
+
+echo "Processed {$result->getTotalOperations()} operations\n";
+echo 'Success rate: ' . ($result->getSuccessfulChunks() / $result->getTotalChunks() * 100) . "%\n";
 ```
 
 
