@@ -30,6 +30,8 @@ $modelId = $_ENV['FGA_MODEL_ID'];
 Use the `write` helper to give someone access:
 
 ```php
+use function OpenFGA\{delete, tuple, tuples, write};
+
 // Granting permissions using the write() helper
 write(
     tuples: tuple('user:anne', 'viewer', 'document:planning-doc'),
@@ -90,6 +92,8 @@ delete(
 Use the `writes` helper to handle multiple permission changes in one transaction:
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
 // Bulk operations using the writes() helper
 writes(
     $client,
@@ -116,7 +120,7 @@ echo "✓ Bulk write completed successfully\n";
 Use the `read` [helper](Helpers) to check what permissions exist:
 
 ```php
-use function OpenFGA\{read};
+use function OpenFGA\read;
 
 // Reading all tuples for a specific object
 $tuples = read(
@@ -154,27 +158,6 @@ if ($userResult->succeeded()) {
 }
 ```
 
-```php
-// Find all documents a user can edit
-$editableResult = $client->readTuples(
-    store: $storeId,
-);
-
-echo "\nDocuments Bob can edit:\n";
-
-if ($editableResult->succeeded()) {
-    $response = $editableResult->unwrap();
-
-    foreach ($response->getTuples() as $tuple) {
-        if ('user:bob' === $tuple->getKey()->getUser()
-            && 'editor' === $tuple->getKey()->getRelation()
-            && str_starts_with($tuple->getKey()->getObject(), 'document:')) {
-            echo "- {$tuple->getKey()->getObject()}\n";
-        }
-    }
-}
-```
-
 
 <p><br /></p>
 
@@ -185,6 +168,10 @@ if ($editableResult->succeeded()) {
 Use conditions to make permissions context-dependent:
 
 ```php
+use function OpenFGA\{tuple, tuples};
+
+// Conditional tuples - permissions with conditions
+// Note: The condition 'business_hours' must be defined in your authorization model
 $result = $client->writeTuples(
     store: $storeId,
     model: $modelId,
@@ -208,6 +195,23 @@ $result = $client->writeTuples(
 
 if ($result->succeeded()) {
     echo "✓ Contractor can view confidential report during business hours\n";
+}
+```
+
+```php
+// When checking permissions with conditions, provide context
+$checkResult = $client->check(
+    store: $storeId,
+    model: $modelId,
+    tuple: tuple('user:contractor', 'viewer', 'document:confidential-report'),
+    context: (object) [
+        'time_of_day' => new DateTimeImmutable('14:30'),
+        'timezone' => 'America/New_York',
+    ],
+);
+
+if ($checkResult->succeeded() && $checkResult->unwrap()->getAllowed()) {
+    echo "✓ Access granted (within business hours)\n";
 }
 ```
 
