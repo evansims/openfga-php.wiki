@@ -187,7 +187,7 @@ write(
 );
 ```
 
-It also supports writing multiple tuples at once:
+The helper also supports writing multiple tuples at once:
 
 ```php
 use function OpenFGA\{tuple, tuples, write};
@@ -255,7 +255,7 @@ if (allowed(
 }
 ```
 
-A number of options are supported:
+The helper supports a number of options:
 
 ```php
 use OpenFGA\Models\Enums\Consistency;
@@ -291,8 +291,6 @@ if (allowed(
 
 The `objects()` helper simplifies finding all objects a user has access to with guaranteed error-safe behavior. It returns an empty array on any error.
 
-**Helper usage:**
-
 ```php
 use function OpenFGA\objects;
 
@@ -304,10 +302,11 @@ $documents = objects(
     store: $storeId,
     model: $modelId,
 );
+
 // Returns array of accessible documents or [] on any error
 ```
 
-A number of options are supported:
+The helper supports a number of options:
 
 ```php
 use function OpenFGA\{objects, tuple, tuples};
@@ -336,12 +335,11 @@ $documents = objects(
 
 ### Listing authorization models
 
-The `models()` helper simplifies retrieving all authorization models with automatic pagination:
+The `models()` helper simplifies retrieving authorization models with automatic pagination:
 
 ```php
 use function OpenFGA\models;
 
-// Get all authorization models in a store
 $models = models(
     client: $client,
     store: $storeId,
@@ -357,7 +355,7 @@ foreach ($models as $model) {
 
 ### Batch write operations
 
-The `writes()` helper handles large-scale tuple operations with automatic chunking:
+The `writes()` helper handles large tuple operations with automatic chunking:
 
 ```php
 use function OpenFGA\{tuple, tuples, writes};
@@ -377,7 +375,7 @@ $result = writes(
             relation: 'viewer',
             object: 'document:2',
         ),
-        // ... hundreds more tuples
+        // ...
     ),
     maxParallelRequests: 10,
     maxTuplesPerChunk: 100,
@@ -395,143 +393,20 @@ echo "Success rate: " . ($result->getSuccessRate() * 100) . "%\n";
 
 The `checks()` helper simplifies performing multiple authorization checks in a single request:
 
-**Helper usage (with auto-generated correlation IDs):**
-
 ```php
-use function OpenFGA\{checks, check, tuple};
+use function OpenFGA\{checks, check};
 
-// Check multiple permissions using the check() helper with auto-generated correlation IDs
-$results = checks($client, $storeId, $modelId,
-    check(tuple('user:anne', 'viewer', 'document:budget')),
-    check(tuple('user:bob', 'editor', 'document:budget')),
-    check(tuple('user:charlie', 'owner', 'document:budget'))
-);
-// Returns: ['8a2c3e4f5d6...' => true, '9b3d4f5e6c7...' => false, 'a4e5f6d7c8...' => true]
-
-foreach ($results as $correlationId => $allowed) {
-    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "\n";
-}
-```
-
-**Helper usage (with explicit correlation IDs):**
-
-```php
-use function OpenFGA\{checks, check, tuple};
-
-// Check multiple permissions using the check() helper with explicit correlation IDs
-$results = checks($client, $storeId, $modelId,
-    check(tuple('user:anne', 'viewer', 'document:budget'), 'anne-check'),
-    check(tuple('user:bob', 'editor', 'document:budget'), 'bob-check'),
-    check(tuple('user:charlie', 'owner', 'document:budget'), 'charlie-check')
-);
-// Returns: ['anne-check' => true, 'bob-check' => false, 'charlie-check' => true]
-
-foreach ($results as $correlationId => $allowed) {
-    echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "\n";
-}
-```
-
-**Standard long-form:**
-
-```php
-use OpenFGA\Models\Collections\BatchCheckItems;
-use OpenFGA\Models\BatchCheckItem;
-
-$batchItems = new BatchCheckItems(
-    new BatchCheckItem(
-        tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
-        correlationId: 'anne-check'
-    ),
-    new BatchCheckItem(
-        tupleKey: new TupleKey('user:bob', 'editor', 'document:budget'),
-        correlationId: 'bob-check'
-    ),
-    new BatchCheckItem(
-        tupleKey: new TupleKey('user:charlie', 'owner', 'document:budget'),
-        correlationId: 'charlie-check'
-    )
-);
-
-$batchCheckItems = new BatchCheckItems($batchItems);
-$response = $client->batchCheck(
+$results = checks(
+    client: $client,
     store: $storeId,
     model: $modelId,
-    checks: $batchCheckItems
-)->unwrap();
-
-$results = [];
-foreach ($response->getResult() as $correlationId => $result) {
-    $results[$correlationId] = $result->getAllowed();
-}
+    check(user: 'user:anne', relation: 'viewer', object: 'document:budget'),
+    check(user: 'user:bob', relation: 'editor', object: 'document:budget'),
+    check(user: 'user:charlie', relation: 'owner', object: 'document:budget')
+);
 
 foreach ($results as $correlationId => $allowed) {
     echo "$correlationId: " . ($allowed ? 'allowed' : 'denied') . "\n";
-}
-```
-
-**Helper usage (with context and contextual tuples):**
-
-```php
-use function OpenFGA\{checks, check, tuple};
-
-// Check with context and contextual tuples using check() helper
-$results = checks($client, $storeId, $modelId,
-    check(
-        tupleKey: tuple('user:anne', 'viewer', 'document:budget'),
-        correlation: 'anne-budget-view'
-    ),
-    check(
-        tupleKey: tuple('user:bob', 'editor', 'document:budget'),
-        correlation: 'bob-budget-edit',
-        context: (object)['time' => '10:00', 'ip' => '192.168.1.1']
-    ),
-    check(
-        tupleKey: tuple('user:charlie', 'owner', 'document:budget'),
-        correlation: 'charlie-budget-own',
-        contextualTuples: tuples(
-            tuple('user:charlie', 'member', 'team:finance')
-        )
-    )
-);
-// Returns: ['anne-budget-view' => true, 'bob-budget-edit' => false, 'charlie-budget-own' => true]
-```
-
-**Standard long-form (with context and contextual tuples):**
-
-```php
-use OpenFGA\Models\Collections\BatchCheckItems;
-use OpenFGA\Models\{BatchCheckItem, TupleKey};
-
-$batchItems = [
-    new BatchCheckItem(
-        tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
-        correlationId: 'anne-budget-view'
-    ),
-    new BatchCheckItem(
-        tupleKey: new TupleKey('user:bob', 'editor', 'document:budget'),
-        correlationId: 'bob-budget-edit',
-        context: (object)['time' => '10:00', 'ip' => '192.168.1.1']
-    ),
-    new BatchCheckItem(
-        tupleKey: new TupleKey('user:charlie', 'owner', 'document:budget'),
-        correlationId: 'charlie-budget-own',
-        contextualTuples: new TupleKeys([
-            new TupleKey('user:charlie', 'member', 'team:finance')
-        ])
-    )
-];
-
-$batchCheckItems = new BatchCheckItems($batchItems);
-$results = [];
-
-$response = $client->batchCheck(
-    store: $storeId,
-    model: $modelId,
-    checks: $batchCheckItems
-)->unwrap();
-
-foreach ($response->getResult() as $correlationId => $result) {
-    $results[$correlationId] = $result->getAllowed();
 }
 ```
 
