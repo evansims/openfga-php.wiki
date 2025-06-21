@@ -30,6 +30,7 @@ $modelId = $_ENV['FGA_MODEL_ID'];
 Use the `write` helper to give someone access:
 
 ```php
+// Granting permissions using the write() helper
 write(
     tuple('user:anne', 'viewer', 'document:planning-doc'),
     $client,
