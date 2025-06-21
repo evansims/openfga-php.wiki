@@ -248,24 +248,6 @@ final class DocumentPermissionTests
 
 **Validate before deployment**: run assertions in your CI/CD pipeline to catch permission regressions before they reach production.
 
-```php
-// Reading existing assertions
-$assertions = $client->readAssertions()->unwrap();
-
-echo "Current test assertions:\n";
-
-foreach ($assertions->getAssertions() as $assertion) {
-    $status = $assertion->getExpectation() ? '✓' : '✗';
-    echo sprintf(
-        "%s %s %s %s\n",
-        $status,
-        $assertion->getUser(),
-        $assertion->getRelation(),
-        $assertion->getObject(),
-    );
-}
-```
-
 
 <p><br /></p>
 
@@ -374,7 +356,7 @@ final class AuthorizationTestRunner
             $checkResult = $this->getClient()->check(
                 store: $storeId,
                 model: $modelId,
-                tupleKey: tuple(
+                tuple: tuple(
                     user: $assertion->getUser(),
                     relation: $assertion->getRelation(),
                     object: $assertion->getObject(),
