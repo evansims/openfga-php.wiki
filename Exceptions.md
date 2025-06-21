@@ -48,7 +48,7 @@ Our error handling philosophy is built on three core principles:
 Traditional exception handling has several drawbacks:
 
 ```php
-// ❌ Traditional approach - errors are hidden
+// ❌ Errors are hidden
 try {
     $response = $client->check($user, $relation, $object);
     // How do we know what errors this might throw?
@@ -60,7 +60,7 @@ try {
 Our Result type makes errors explicit:
 
 ```php
-// ✅ Result approach - errors are visible in the type signature
+// ✅ Errors are visible in the type signature
 $result = $client->check(
     user: 'user:anne',
     relation: 'reader',
@@ -75,18 +75,13 @@ $result = $client->check(
 
 ## Using the Result Type
 
-The `Result` type represents either a successful value or a failure. It provides a rich API for handling both cases elegantly.
-
-
-<br />
-
-### Basic Usage
+The `Result` type represents a successful value or a failure, and provides a rich API for handling both cases elegantly.
 
 ```php
-// All SDK methods return Result types
+// All Client methods return Result types
 $result = $client->check(
-    tupleKey: tuple('user:anne', 'reader', 'document:budget')
-);
+    tupleKey: new TupleKey(user: 'user:anne', relation: 'reader', object: 'document:budget')
+)
 
 // Check if the operation succeeded
 if ($result->succeeded()) {
@@ -170,7 +165,7 @@ Use `rethrow()` to convert Result failures back to exceptions when needed:
 public function canUserRead(string $userId, string $documentId): bool
 {
     return $this->client->check(
-        tupleKey: tuple($userId, 'reader', $documentId)
+        tupleKey: new TupleKey(user: $userId, relation: 'reader', object: $documentId)
     )
     ->rethrow() // Throws the underlying exception if failed
     ->unwrap()
