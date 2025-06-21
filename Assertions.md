@@ -7,9 +7,19 @@
 
 Before working with assertions, ensure you have the following setup:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Client;
+
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
+
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
 ```
 
 
@@ -26,9 +36,9 @@ Assertions are test cases that specify expected outcomes for permission checks. 
 
 Let's say you're building a document management system. You want to test that owners can edit documents but viewers cannot:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/assertions-basic.php:16-44 -->
+```php
+// Snippet file not found: assertions-basic.php:16-44
 ```
 
 
@@ -38,9 +48,9 @@ Let's say you're building a document management system. You want to test that ow
 
 Complex authorization models often have inherited permissions. Test these relationships to ensure they work as expected:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/assertions-basic.php:47-67 -->
+```php
+// Snippet file not found: assertions-basic.php:47-67
 ```
 
 
@@ -50,9 +60,9 @@ Complex authorization models often have inherited permissions. Test these relati
 
 Test boundary conditions and special cases in your permission model:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/assertions-basic.php:70-99 -->
+```php
+// Snippet file not found: assertions-basic.php:70-99
 ```
 
 
@@ -62,9 +72,9 @@ Test boundary conditions and special cases in your permission model:
 
 Organize your assertions logically and keep them maintainable:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/assertions-test-class.php:6-81 -->
+```php
+// Snippet file not found: assertions-test-class.php:6-81
 ```
 
 
@@ -82,9 +92,9 @@ Organize your assertions logically and keep them maintainable:
 
 **Validate before deployment**: run assertions in your CI/CD pipeline to catch permission regressions before they reach production.
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/assertions-test-class.php:84-97 -->
+```php
+// Snippet file not found: assertions-test-class.php:84-97
 ```
 
 
@@ -150,9 +160,137 @@ jobs:
 
 ### Test Runner Script
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Client;
+
+use function OpenFGA\tuple;
+
+final class AuthorizationTestRunner
+{
+    private ?Client $client = null;
+
+    public function __construct(
+        private string $apiUrl,
+        private bool $verbose = false,
+    ) {
+    }
+
+    public function runTests(string $storeId, string $modelId): bool
+    {
+        $this->log("Running authorization tests...\n");
+
+        // Read and validate assertions
+        $result = $this->getClient()->readAssertions(
+            store: $storeId,
+            model: $modelId,
+        );
+
+        if ($result->failed()) {
+            $this->log('❌ Failed to read assertions: ' . $result->err()->getMessage());
+
+            return false;
+        }
+
+        $assertions = $result->unwrap()->getAssertions();
+        $this->log(sprintf("Found %d assertions to test\n", count($assertions)));
+
+        $passed = 0;
+        $failed = 0;
+
+        foreach ($assertions as $assertion) {
+            $checkResult = $this->getClient()->check(
+                store: $storeId,
+                model: $modelId,
+                tupleKey: tuple(
+                    user: $assertion->getUser(),
+                    relation: $assertion->getRelation(),
+                    object: $assertion->getObject(),
+                ),
+            );
+
+            if ($checkResult->failed()) {
+                $this->log(sprintf(
+                    "❌ Error checking %s %s %s: %s\n",
+                    $assertion->getUser(),
+                    $assertion->getRelation(),
+                    $assertion->getObject(),
+                    $checkResult->err()->getMessage(),
+                ));
+                $failed++;
+
+                continue;
+            }
+
+            $allowed = $checkResult->unwrap()->getAllowed();
+            $expected = $assertion->getExpectation();
+
+            if ($allowed === $expected) {
+                $passed++;
+
+                if ($this->verbose) {
+                    $this->log(sprintf(
+                        "✅ %s %s %s = %s (expected)\n",
+                        $assertion->getUser(),
+                        $assertion->getRelation(),
+                        $assertion->getObject(),
+                        $allowed ? 'allowed' : 'denied',
+                    ));
+                }
+            } else {
+                $failed++;
+                $this->log(sprintf(
+                    "❌ %s %s %s = %s (expected %s)\n",
+                    $assertion->getUser(),
+                    $assertion->getRelation(),
+                    $assertion->getObject(),
+                    $allowed ? 'allowed' : 'denied',
+                    $expected ? 'allowed' : 'denied',
+                ));
+            }
+        }
+
+        $this->log(sprintf(
+            "\nTest Results: %d passed, %d failed\n",
+            $passed,
+            $failed,
+        ));
+
+        return 0 === $failed;
+    }
+
+    private function getClient(): Client
+    {
+        if (null === $this->client) {
+            $this->client = new Client(
+                url: $this->apiUrl,
+            );
+        }
+
+        return $this->client;
+    }
+
+    private function log(string $message): void
+    {
+        echo $message;
+    }
+}
+
+// Usage in CI/CD
+$runner = new AuthorizationTestRunner(
+    apiUrl: $_ENV['OPENFGA_API_URL'] ?? 'http://localhost:8080',
+    verbose: $_ENV['VERBOSE'] ?? false,
+);
+
+$success = $runner->runTests(
+    storeId: $_ENV['FGA_STORE_ID'],
+    modelId: $_ENV['FGA_MODEL_ID'],
+);
+
+exit($success ? 0 : 1);
 ```
 
 
@@ -160,9 +298,82 @@ jobs:
 
 ### Model Assertions File Example
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Models\{Assertion, AssertionTupleKey};
+use OpenFGA\Models\Collections\Assertions;
+
+// authorization-models/document-system.assertions.php
+
+return new Assertions(
+    // Document ownership tests
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:alice',
+            relation: 'owner',
+            object: 'document:1',
+        ),
+        expectation: true,
+    ),
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:bob',
+            relation: 'owner',
+            object: 'document:1',
+        ),
+        expectation: false,
+    ),
+
+    // Inherited permissions tests
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:alice',
+            relation: 'editor',
+            object: 'document:1',
+        ),
+        expectation: true, // Owner can edit
+    ),
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:alice',
+            relation: 'viewer',
+            object: 'document:1',
+        ),
+        expectation: true, // Owner can view
+    ),
+
+    // Team permissions tests
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'team:engineering#member',
+            relation: 'viewer',
+            object: 'document:roadmap',
+        ),
+        expectation: true,
+    ),
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'team:marketing#member',
+            relation: 'viewer',
+            object: 'document:roadmap',
+        ),
+        expectation: false,
+    ),
+
+    // Conditional permissions tests
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:contractor',
+            relation: 'viewer',
+            object: 'document:sensitive',
+        ),
+        expectation: true,
+        // Note: Conditional assertions require context to be set during testing
+    ),
+);
 ```
 
 
@@ -172,9 +383,94 @@ jobs:
 
 #### PHPUnit Integration
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Client;
+use PHPUnit\Framework\TestCase;
+
+use function OpenFGA\{dsl, model, store, tuple};
+
+final class AuthorizationModelTest extends TestCase
+{
+    private Client $client;
+
+    private string $modelId;
+
+    private string $storeId;
+
+    protected function setUp(): void
+    {
+        $this->client = new Client(
+            url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+        );
+
+        // Create test store and model
+        $this->storeId = store(
+            name: 'test-' . uniqid(),
+            client: $this->client,
+        );
+
+        $authModel = dsl(file_get_contents(__DIR__ . '/../../authorization-models/main.fga'));
+
+        $this->modelId = model(
+            model: $authModel,
+            store: $this->storeId,
+            client: $this->client,
+        );
+    }
+
+    protected function tearDown(): void
+    {
+        // Clean up test store
+        $this->client->deleteStore($this->storeId);
+    }
+
+    public function testDocumentPermissions(): void
+    {
+        $assertions = require __DIR__ . '/../../authorization-models/document-system.assertions.php';
+
+        $result = $this->client->writeAssertions(
+            store: $this->storeId,
+            model: $this->modelId,
+            assertions: $assertions,
+        );
+
+        $this->assertTrue($result->succeeded());
+
+        // Verify the assertions by running checks
+        $checks = $this->client->readAssertions(
+            store: $this->storeId,
+            model: $this->modelId,
+        )->unwrap();
+
+        foreach ($checks->getAssertions() as $assertion) {
+            $checkResult = $this->client->check(
+                store: $this->storeId,
+                model: $this->modelId,
+                tupleKey: tuple(
+                    user: $assertion->getUser(),
+                    relation: $assertion->getRelation(),
+                    object: $assertion->getObject(),
+                ),
+            );
+
+            $this->assertTrue($checkResult->succeeded());
+            $this->assertEquals(
+                $assertion->getExpectation(),
+                $checkResult->unwrap()->getAllowed(),
+                sprintf(
+                    'Failed assertion: %s %s %s',
+                    $assertion->getUser(),
+                    $assertion->getRelation(),
+                    $assertion->getObject(),
+                ),
+            );
+        }
+    }
+}
 ```
 
 
@@ -182,9 +478,33 @@ jobs:
 
 ### Docker Compose for Local Testing
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+```yml
+# docker-compose.test.yml
+version: "3.8"
+
+services:
+  openfga:
+    image: openfga/openfga:latest
+    command: run --playground-enabled
+    ports:
+      - "8080:8080"
+    environment:
+      - OPENFGA_DATASTORE_ENGINE=memory
+
+  php-tests:
+    build: .
+    depends_on:
+      - openfga
+    environment:
+      - FGA_API_URL=http://openfga:8080
+    volumes:
+      - ./authorization-models:/app/authorization-models
+      - ./tests:/app/tests
+    command: |
+      sh -c "
+        composer install --no-interaction &&
+        vendor/bin/phpunit tests/Unit/AuthorizationModelTest.php
+      "
 ```
 
 Run with: `docker-compose -f docker-compose.test.yml up --build`

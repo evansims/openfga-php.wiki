@@ -7,9 +7,19 @@
 
 The examples in this guide assume you have the following setup:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Client;
+
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
+
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
 ```
 
 
@@ -19,9 +29,9 @@ The examples in this guide assume you have the following setup:
 
 Use the `write` helper to give someone access:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-basic.php:18-37 -->
+```php
+// Snippet file not found: tuples-basic.php:18-37
 ```
 
 
@@ -31,9 +41,9 @@ Use the `write` helper to give someone access:
 
 Use the `delete` helper to take away access:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-basic.php:39-58 -->
+```php
+// Snippet file not found: tuples-basic.php:39-58
 ```
 
 
@@ -43,9 +53,9 @@ Use the `delete` helper to take away access:
 
 Use the `writes` helper to handle multiple permission changes in one transaction:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-bulk.php:18-33 -->
+```php
+// Snippet file not found: tuples-bulk.php:18-33
 ```
 
 
@@ -55,21 +65,21 @@ Use the `writes` helper to handle multiple permission changes in one transaction
 
 Use the `read` [helper](../Features-Helpers) to check what permissions exist:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-reading.php:16-30 -->
+```php
+// Snippet file not found: tuples-reading.php:16-30
 ```
 
 Alternatively, use the Client's `readTuples` method for more control:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-reading.php:32-47 -->
+```php
+// Snippet file not found: tuples-reading.php:32-47
 ```
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-reading.php:49-66 -->
+```php
+// Snippet file not found: tuples-reading.php:49-66
 ```
 
 
@@ -81,9 +91,9 @@ Alternatively, use the Client's `readTuples` method for more control:
 
 Use conditions to make permissions context-dependent:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-conditions.php:21-44 -->
+```php
+// Snippet file not found: tuples-conditions.php:21-44
 ```
 
 
@@ -93,9 +103,9 @@ Use conditions to make permissions context-dependent:
 
 Monitor permission changes over time for auditing:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-auditing.php:16-38 -->
+```php
+// Snippet file not found: tuples-auditing.php:16-38
 ```
 
 
@@ -105,9 +115,9 @@ Monitor permission changes over time for auditing:
 
 Use the `write` helper to grant permissions to groups instead of individual users:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-groups.php:19-32 -->
+```php
+// Snippet file not found: tuples-groups.php:19-32
 ```
 
 Now Anne can edit the technical specs because she's a member of the engineering team.
@@ -121,9 +131,9 @@ For checking permissions and querying relationships, see [Queries](Queries).
 
 The SDK has a powerful enum-based exception handling system that allows you to handle errors in a type-safe way.
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-error-handling.php:19-51 -->
+```php
+// Snippet file not found: tuples-error-handling.php:19-51
 ```
 
 
@@ -133,9 +143,9 @@ The SDK has a powerful enum-based exception handling system that allows you to h
 
 The error messages from tuple operations will automatically use the language configured in your client:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/tuples-multilang.php:20-32 -->
+```php
+// Snippet file not found: tuples-multilang.php:20-32
 ```
 
 

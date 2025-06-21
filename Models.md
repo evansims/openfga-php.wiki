@@ -7,9 +7,19 @@
 
 The examples in this guide assume you have the following setup:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Client;
+
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
+
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
 ```
 
 
@@ -48,9 +58,9 @@ The `or` keyword creates inheritance - owners automatically become editors, and 
 
 Use the SDK's `dsl` [helper](../Features-Helpers) to create a model, then use the `model` [helper](../Features-Helpers) to commit the model to the OpenFGA server:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/models-dsl.php:18-40 -->
+```php
+// Snippet file not found: models-dsl.php:18-40
 ```
 
 Save that returned `$modelId` — you'll need it for future API calls.
@@ -162,9 +172,9 @@ type document
 
 Define conditions when creating your model:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/models-conditions.php:20-37 -->
+```php
+// Snippet file not found: models-conditions.php:20-37
 ```
 
 
@@ -176,16 +186,16 @@ Define conditions when creating your model:
 
 The `allowed` [helper](../Features-Helpers#checking-permissions) provides a convenient shorthand for checking permissions, and returns a boolean:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/models-permissions.php:20-45 -->
+```php
+// Snippet file not found: models-permissions.php:20-45
 ```
 
 If you need greater control over the operation, use the Client `check` method directly:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/models-permissions.php:48-73 -->
+```php
+// Snippet file not found: models-permissions.php:48-73
 ```
 
 
@@ -195,16 +205,16 @@ If you need greater control over the operation, use the Client `check` method di
 
 The `objects` [helper](../Features-Helpers#listing-objects) provides a convenient shorthand for listing user's objects, and returns an array of object identifiers:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/models-list-objects.php:19-32 -->
+```php
+// Snippet file not found: models-list-objects.php:19-32
 ```
 
 If you need greater control over the operation, use the Client `streamedListObjects` or `listObjects` methods directly:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/models-list-objects.php:35-56 -->
+```php
+// Snippet file not found: models-list-objects.php:35-56
 ```
 
 
@@ -297,16 +307,16 @@ type document
 
 The `models` helper provides a convenient, self-paginated method for retrieving all the authorization models in a store:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/models-list-all.php:18-23 -->
+```php
+// Snippet file not found: models-list-all.php:18-23
 ```
 
 Alternatively you can call the Client `listAuthorizationModels` method directly:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/models-list-all.php:26-51 -->
+```php
+// Snippet file not found: models-list-all.php:26-51
 ```
 
 
@@ -314,9 +324,9 @@ Alternatively you can call the Client `listAuthorizationModels` method directly:
 
 ### Get a specific model
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/models-list-all.php:54-70 -->
+```php
+// Snippet file not found: models-list-all.php:54-70
 ```
 
 

@@ -9,9 +9,9 @@ This guide shows you how to configure the SDK for various authentication methods
 
 This is the recommended authentication method when using the SDK with [Auth0 FGA](https://auth0.com-fine-grained-authorization). This configuration, the SDK handles OAuth token management automatically.
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
+<!-- ERROR: Snippet file not found: examples/snippets/authentication-client-credentials.php:-17 -->
 ```
-// Snippet file not found: 
+// Snippet file not found: authentication-client-credentials.php:-17
 ```
 
 **Environment variables:**
@@ -31,9 +31,9 @@ FGA_AUDIENCE=https://api.us1.fga.dev/
 
 For simpler setups or self-hosted OpenFGA instances that support API tokens:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
+<!-- ERROR: Snippet file not found: examples/snippets/authentication-pre-shared-key.php:-14 -->
 ```
-// Snippet file not found: 
+// Snippet file not found: authentication-pre-shared-key.php:-14
 ```
 
 **Environment variables:**

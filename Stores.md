@@ -7,9 +7,16 @@
 
 The examples in this guide assume you have the following setup:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Client;
+
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
 ```
 
 
@@ -19,9 +26,9 @@ The examples in this guide assume you have the following setup:
 
 For a typical application, create one store per environment:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/stores-basic.php:11-26 -->
+```php
+// Snippet file not found: stores-basic.php:11-26
 ```
 
 Save the store ID in your environment configuration. You'll need it for future API calls.
@@ -33,9 +40,9 @@ Save the store ID in your environment configuration. You'll need it for future A
 
 For SaaS applications, create a store per customer to ensure complete data isolation:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/stores-multi-tenant.php:11-34 -->
+```php
+// Snippet file not found: stores-multi-tenant.php:11-34
 ```
 
 
@@ -45,9 +52,9 @@ For SaaS applications, create a store per customer to ensure complete data isola
 
 Keep your environments completely isolated:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/stores-management.php:11-28 -->
+```php
+// Snippet file not found: stores-management.php:11-28
 ```
 
 
@@ -57,16 +64,16 @@ Keep your environments completely isolated:
 
 Finding and managing existing stores:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/stores-management.php:31-43 -->
+```php
+// Snippet file not found: stores-management.php:31-43
 ```
 
 For pagination with many stores:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/stores-management.php:45-67 -->
+```php
+// Snippet file not found: stores-management.php:45-67
 ```
 
 

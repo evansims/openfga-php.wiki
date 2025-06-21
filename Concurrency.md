@@ -7,9 +7,19 @@ Learn how to leverage the OpenFGA PHP SDK's powerful concurrency features to dra
 
 All examples in this guide assume you have the following setup:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Client;
+
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
+
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
 ```
 
 With this setup established, the examples below focus on the concurrency features without repetitive boilerplate.
@@ -21,9 +31,9 @@ With this setup established, the examples below focus on the concurrency feature
 
 Transform slow sequential operations into blazing-fast parallel executions with just a few configuration changes:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/concurrency-parallel.php:16-50 -->
+```php
+// Snippet file not found: concurrency-parallel.php:16-50
 ```
 
 
@@ -56,9 +66,9 @@ The SDK uses PHP 8.1+ Fibers to provide true concurrency without the complexity 
 
 The writes helper function and `batchTuples` method process large sets of tuple operations efficiently:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/concurrency-bulk-basic.php:14-31 -->
+```php
+// Snippet file not found: concurrency-bulk-basic.php:14-31
 ```
 
 
@@ -68,9 +78,9 @@ The writes helper function and `batchTuples` method process large sets of tuple 
 
 Fine-tune bulk write behavior for your specific needs:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
-```
-// Snippet file not found: 
+<!-- ERROR: Snippet file not found: examples/snippets/concurrency-bulk-config.php:16-42 -->
+```php
+// Snippet file not found: concurrency-bulk-config.php:16-42
 ```
 
 
@@ -110,15 +120,12 @@ $result = writes(
 );
 
 // Detailed results
-echo "Chunks processed: {$result->getSuccessfulChunks()}/{$result->getTotalChunks()}
-";
-echo "Operations successful: {$result->getSuccessfulOperations()}/{$result->getTotalOperations()}
-";
+echo "Chunks processed: {$result->getSuccessfulChunks()}/{$result->getTotalChunks()}\n";
+echo "Operations successful: {$result->getSuccessfulOperations()}/{$result->getTotalOperations()}\n";
 
 // Handle any errors
 foreach ($result->getErrors() as $error) {
-    echo "Error in chunk: {$error->getMessage()}
-";
+    echo "Error in chunk: {$error->getMessage()}\n";
 }
 ```
 
@@ -201,12 +208,9 @@ $parallelResult = writes(
 );
 $parallelTime = microtime(true) - $start;
 
-echo "Sequential: {$sequentialTime}s
-";
-echo "Parallel: {$parallelTime}s
-";
-echo "Speedup: " . round($sequentialTime / $parallelTime, 2) . "x faster
-";
+echo "Sequential: {$sequentialTime}s\n";
+echo "Parallel: {$parallelTime}s\n";
+echo "Speedup: " . round($sequentialTime / $parallelTime, 2) . "x faster\n";
 ```
 
 
@@ -231,12 +235,10 @@ $result = writes(
 );
 
 if ($result->hasErrors()) {
-    echo "Completed with {$result->getFailedChunks()} failed chunks
-";
+    echo "Completed with {$result->getFailedChunks()} failed chunks\n";
 
     // Process successful operations
-    echo "Successfully processed: {$result->getSuccessfulOperations()} tuples
-";
+    echo "Successfully processed: {$result->getSuccessfulOperations()} tuples\n";
 
     // Handle failures
     foreach ($result->getErrors() as $error) {
@@ -311,12 +313,10 @@ function batchTuplesAsync($client, $storeId, $modelId, $writes, $deletes, $optio
 // Use in async context
 batchTuplesAsync($client, $storeId, $modelId, $writes, $deletes, ['maxParallelRequests' => 10])
     ->then(function ($result) {
-        echo "Batch completed: {$result->getSuccessfulOperations()} operations
-";
+        echo "Batch completed: {$result->getSuccessfulOperations()} operations\n";
     })
     ->catch(function ($error) {
-        echo "Batch failed: {$error->getMessage()}
-";
+        echo "Batch failed: {$error->getMessage()}\n";
     });
 ```
 
@@ -331,7 +331,7 @@ Integrate with Swoole coroutines:
 use Swoole\Coroutine;
 use function OpenFGA\writes;
 
-Coroutineun(function () use ($client, $storeId, $modelId, $tuplesToWrite) {
+Coroutine\run(function () use ($client, $storeId, $modelId, $tuplesToWrite) {
     $result = Coroutine::create(function () use ($client, $storeId, $modelId, $tuplesToWrite) {
         return writes(
             client: $client,
@@ -342,8 +342,7 @@ Coroutineun(function () use ($client, $storeId, $modelId, $tuplesToWrite) {
         );
     });
 
-    echo "Processed in coroutine: {$result->getTotalOperations()} tuples
-";
+    echo "Processed in coroutine: {$result->getTotalOperations()} tuples\n";
 });
 ```
 
@@ -397,8 +396,7 @@ $optimal = array_reduce(array_keys($results), function ($carry, $size) use ($res
     return $results[$size]['throughput'] > $results[$carry]['throughput'] ? $size : $carry;
 }, array_key_first($results));
 
-echo "Optimal chunk size: {$optimal} (throughput: {$results[$optimal]['throughput']} tuples/sec)
-";
+echo "Optimal chunk size: {$optimal} (throughput: {$results[$optimal]['throughput']} tuples/sec)\n";
 ```
 
 
@@ -442,8 +440,7 @@ function processLargeTupleSet($client, $storeId, $modelId, $totalTuples) {
         );
 
         $processed += $remaining;
-        echo "Processed: {$processed}/{$totalTuples}
-";
+        echo "Processed: {$processed}/{$totalTuples}\n";
 
         // Allow garbage collection between batches
         unset($batchTuples, $tuplesToWrite, $result);
@@ -493,12 +490,9 @@ class BatchMetrics {
 
 // Use metrics to compare strategies
 $metrics = BatchMetrics::track($client, $storeId, $modelId, $tuplesToWrite, ['parallelism' => 10]);
-echo "Throughput: {$metrics['throughput']} tuples/sec
-";
-echo "Memory usage: {$metrics['memory_mb']} MB
-";
-echo "Efficiency: " . ($metrics['efficiency'] * 100) . "%
-";
+echo "Throughput: {$metrics['throughput']} tuples/sec\n";
+echo "Memory usage: {$metrics['memory_mb']} MB\n";
+echo "Efficiency: " . ($metrics['efficiency'] * 100) . "%\n";
 ```
 
 
@@ -603,10 +597,8 @@ $result = writes(
 $cpuAfter = sys_getloadavg()[0];
 $memAfter = memory_get_usage(true);
 
-echo "CPU load increase: " . ($cpuAfter - $cpuBefore) . "
-";
-echo "Memory increase: " . (($memAfter - $memBefore) / 1024 / 1024) . " MB
-";
+echo "CPU load increase: " . ($cpuAfter - $cpuBefore) . "\n";
+echo "Memory increase: " . (($memAfter - $memBefore) / 1024 / 1024) . " MB\n";
 ```
 
 

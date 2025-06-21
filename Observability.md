@@ -380,15 +380,12 @@ try {
     )->unwrap();
 
     echo "Authorization check complete. Anne can view document: " .
-         ($allowed->getAllowed() ? 'Yes' : 'No') . "
-";
-    echo "Documents Anne can view: " . count($documents->getObjects()) . "
-";
+         ($allowed->getAllowed() ? 'Yes' : 'No') . "\n";
+    echo "Documents Anne can view: " . count($documents->getObjects()) . "\n";
 
 } catch (Throwable $e) {
     // Errors are automatically recorded in spans
-    echo "Authorization failed: " . $e->getMessage() . "
-";
+    echo "Authorization failed: " . $e->getMessage() . "\n";
 }
 ```
 
@@ -446,11 +443,9 @@ try {
    // Add debug output
    $telemetry = TelemetryFactory::create('test-service');
    if ($telemetry instanceof \OpenFGA\Observability\OpenTelemetryProvider) {
-       echo "Using OpenTelemetry provider
-";
+       echo "Using OpenTelemetry provider\n";
    } elseif ($telemetry === null) {
-       echo "No telemetry configured
-";
+       echo "No telemetry configured\n";
    }
    ```
 
@@ -525,29 +520,25 @@ final class LoggingEventListener
 {
     public function onHttpRequestSent(HttpRequestSentEvent $event): void
     {
-        echo "[{$event->getOperation()}] HTTP Request: {$event->getRequest()->getMethod()} {$event->getRequest()->getUri()}
-";
+        echo "[{$event->getOperation()}] HTTP Request: {$event->getRequest()->getMethod()} {$event->getRequest()->getUri()}\n";
     }
 
     public function onHttpResponseReceived(HttpResponseReceivedEvent $event): void
     {
         $status = $event->getResponse() ? $event->getResponse()->getStatusCode() : 'N/A';
         $success = $event->isSuccessful() ? '✅' : '❌';
-        echo "[{$event->getOperation()}] HTTP Response: {$success} {$status}
-";
+        echo "[{$event->getOperation()}] HTTP Response: {$success} {$status}\n";
     }
 
     public function onOperationStarted(OperationStartedEvent $event): void
     {
-        echo "[{$event->getOperation()}] Started - Store: {$event->getStoreId()}
-";
+        echo "[{$event->getOperation()}] Started - Store: {$event->getStoreId()}\n";
     }
 
     public function onOperationCompleted(OperationCompletedEvent $event): void
     {
         $success = $event->isSuccessful() ? '✅' : '❌';
-        echo "[{$event->getOperation()}] Completed: {$success}
-";
+        echo "[{$event->getOperation()}] Completed: {$success}\n";
     }
 }
 
@@ -573,8 +564,7 @@ final class MetricsEventListener
         // Track timing
         if (isset($this->operationTimes[$event->getEventId()])) {
             $duration = microtime(true) - $this->operationTimes[$event->getEventId()];
-            echo "[{$operation}] completed in " . round($duration * 1000, 2) . "ms
-";
+            echo "[{$operation}] completed in " . round($duration * 1000, 2) . "ms\n";
             unset($this->operationTimes[$event->getEventId()]);
         }
     }
@@ -659,8 +649,7 @@ write($client, $storeId, $modelId, tuple('user:alice', 'viewer', 'document:repor
 $canView = allowed($client, $storeId, $modelId, tuple('user:alice', 'viewer', 'document:report'));
 
 // View collected metrics
-echo "Collected Metrics:
-";
+echo "Collected Metrics:\n";
 print_r($metricsListener->getMetrics());
 ```
 

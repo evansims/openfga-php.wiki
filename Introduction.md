@@ -59,9 +59,9 @@ In some cases you may need to [install additional dependencies](Installation) fo
 
 Begin integrating the SDK by initializing an SDK Client in your application:
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
+<!-- ERROR: Snippet file not found: examples/snippets/introduction-quickstart.php:1-11 -->
 ```
-// Snippet file not found: 
+// Snippet file not found: introduction-quickstart.php:1-11
 ```
 
 In a production environment you'll want [authentication](Authentication) and [error handling](Results).
@@ -71,9 +71,9 @@ In a production environment you'll want [authentication](Authentication) and [er
 
 #### 3.2. Create a Store
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
+<!-- ERROR: Snippet file not found: examples/snippets/introduction-quickstart.php:13-18 -->
 ```
-// Snippet file not found: 
+// Snippet file not found: introduction-quickstart.php:13-18
 ```
 
 
@@ -81,9 +81,9 @@ In a production environment you'll want [authentication](Authentication) and [er
 
 #### 3.3 Define a Model
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
+<!-- ERROR: Snippet file not found: examples/snippets/introduction-quickstart.php:20-35 -->
 ```
-// Snippet file not found: 
+// Snippet file not found: introduction-quickstart.php:20-35
 ```
 
 
@@ -91,9 +91,9 @@ In a production environment you'll want [authentication](Authentication) and [er
 
 #### 3.4 Create a Model
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
+<!-- ERROR: Snippet file not found: examples/snippets/introduction-quickstart.php:37-43 -->
 ```
-// Snippet file not found: 
+// Snippet file not found: introduction-quickstart.php:37-43
 ```
 
 
@@ -101,9 +101,9 @@ In a production environment you'll want [authentication](Authentication) and [er
 
 #### 3.5 Grant Permission
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
+<!-- ERROR: Snippet file not found: examples/snippets/introduction-quickstart.php:45-52 -->
 ```
-// Snippet file not found: 
+// Snippet file not found: introduction-quickstart.php:45-52
 ```
 
 
@@ -111,9 +111,9 @@ In a production environment you'll want [authentication](Authentication) and [er
 
 #### 3.6 Check Permission
 
-<!-- ERROR: Snippet file not found: examples/snippets/ -->
+<!-- ERROR: Snippet file not found: examples/snippets/introduction-quickstart.php:54-61 -->
 ```
-// Snippet file not found: 
+// Snippet file not found: introduction-quickstart.php:54-61
 ```
 
 

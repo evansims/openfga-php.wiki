@@ -100,8 +100,7 @@ if ($result->success()) {
     $responses = $result->value()->getResults();
     foreach ($responses as $response) {
         echo $response->getCorrelationId() . ': ' .
-             ($response->getAllowed() ? 'ALLOWED' : 'DENIED') . "
-";
+             ($response->getAllowed() ? 'ALLOWED' : 'DENIED') . "\n";
     }
 }
 
@@ -608,11 +607,9 @@ $result = $client->listObjects(
 
 if ($result->success()) {
     $objects = $result->value()->getObjects();
-    echo "Anne can view " . count($objects) . " documents:
-";
+    echo "Anne can view " . count($objects) . " documents:\n";
     foreach ($objects as $object) {
-        echo "- {$object}
-";
+        echo "- {$object}\n";
     }
 }
 
@@ -775,11 +772,9 @@ $result = $client->listUsers(
 
 if ($result->success()) {
     $users = $result->value()->getUsers();
-    echo "Users who can view the budget document:
-";
+    echo "Users who can view the budget document:\n";
     foreach ($users as $user) {
-        echo "- {$user}
-";
+        echo "- {$user}\n";
     }
 }
 
@@ -1050,14 +1045,11 @@ $result = $client->writeTuples(
 
 $result->success(function($response) {
     if ($response->isCompleteSuccess()) {
-        echo "All operations succeeded
-";
+        echo "All operations succeeded\n";
     } elseif ($response->isPartialSuccess()) {
-        echo "Partial success: {$response->getSuccessfulChunks()}/{$response->getTotalChunks()} chunks
-";
+        echo "Partial success: {$response->getSuccessfulChunks()}/{$response->getTotalChunks()} chunks\n";
         foreach ($response->getErrors() as $error) {
-            echo "Error: " . $error->getMessage() . "
-";
+            echo "Error: " . $error->getMessage() . "\n";
         }
     }
 });
