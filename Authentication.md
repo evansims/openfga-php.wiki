@@ -7,7 +7,7 @@ This guide shows you how to configure the SDK for various authentication methods
 
 ### Client Credentials (OIDC)
 
-This is the recommended authentication method when using the SDK with [Auth0 FGA](https://auth0.com-fine-grained-authorization). The SDK handles OAuth token management automatically.
+This is the recommended authentication method when using the SDK with [Auth0 FGA](https://auth0.com-fine-grained-authorization). This configuration, the SDK handles OAuth token management automatically.
 
 ```php
 <?php
@@ -89,7 +89,7 @@ FGA_API_TOKEN=your_api_token
 The SDK automatically refreshes tokens for Client Credentials authentication. If you're seeing expired token errors:
 
 - Check your system clock is accurate
-- Verify the audience URL matches your OpenFGA API endpoint exactly
+- Verify the audience URL is correct
 
 
 <br />
@@ -104,16 +104,9 @@ If authentication isn't working locally:
 
 <br />
 
-### Handling authentication errors
-
-For comprehensive error handling patterns including authentication failures, see the **Results** guide which covers specific error handling for authentication errors.
-
-
-<br />
-
 ### Environment variable loading
 
-Use a package like [vlucas/phpdotenv](https://github.com/vlucas-phpdotenv) for development:
+To load environment variables from a `.env` file, use a package like [vlucas/phpdotenv](https://github.com/vlucas-phpdotenv):
 
 ```php
 if (file_exists(__DIR__ . '/.env')) {
