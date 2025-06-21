@@ -180,9 +180,6 @@ if ($editableResult->succeeded()) {
 Use conditions to make permissions context-dependent:
 
 ```php
-
-// Conditional tuples - permissions with conditions
-// Note: The condition 'business_hours' must be defined in your authorization model
 $result = $client->writeTuples(
     store: $storeId,
     model: $modelId,
@@ -202,6 +199,11 @@ $result = $client->writeTuples(
             ),
         ),
     ),
+);
+
+if ($result->succeeded()) {
+    echo "✓ Contractor can view confidential report during business hours\n";
+}
 ```
 
 
@@ -212,6 +214,7 @@ $result = $client->writeTuples(
 Monitor permission changes over time for auditing:
 
 ```php
+echo "Recent permission changes:\n";
 
 // Use the client directly to avoid potential issues with the helper
 $result = $client->listTupleChanges(
@@ -229,6 +232,12 @@ if ($result->succeeded()) {
             $timestamp = $change->getTimestamp()->format('Y-m-d H:i:s');
             $operation = $change->getOperation()->value; // Get the string value of the enum
 
+            echo "[{$timestamp}] {$operation}: {$tuple->getUser()} {$tuple->getRelation()} {$tuple->getObject()}\n";
+        }
+    } else {
+        echo "No changes found in the store.\n";
+    }
+}
 ```
 
 
