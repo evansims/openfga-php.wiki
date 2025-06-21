@@ -133,7 +133,10 @@ foreach ($tuples as $tuple) {
 }
 ```
 
+Alternatively, use the Client's `readTuples` method for more control:
+
 ```php
+// Reading permissions by user
 $userResult = $client->readTuples(
     store: $storeId,
 );
@@ -149,7 +152,9 @@ if ($userResult->succeeded()) {
         }
     }
 }
+```
 
+```php
 // Find all documents a user can edit
 $editableResult = $client->readTuples(
     store: $storeId,
