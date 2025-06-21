@@ -35,13 +35,25 @@ The `tuple()` helper simplifies creating relationship tuples:
 **Helper usage:**
 
 ```php
-$tuple = tuple('user:anne', 'viewer', 'document:budget');
+use function OpenFGA\tuple;
+
+$tuple = tuple(
+    user: 'user:anne',
+    relation: 'viewer',
+    object: 'document:budget',
+);
 ```
 
 **Standard long-form:**
 
 ```php
-$tuple = new TupleKey('user:anne', 'viewer', 'document:budget');
+use OpenFGA\Models\TupleKey;
+
+$tuple = new TupleKey(
+    user: 'user:anne',
+    relation: 'viewer',
+    object: 'document:budget',
+);
 ```
 
 With conditions:
@@ -49,15 +61,28 @@ With conditions:
 **Helper usage:**
 
 ```php
-$condition = new Condition(name: 'in_office_hours');
-$tuple = tuple('user:anne', 'viewer', 'document:budget', $condition);
+use OpenFGA\Models\Condition;
+use function OpenFGA\tuple;
+
+$tuple = tuple(
+    user: 'user:anne',
+    relation: 'viewer',
+    object: 'document:budget',
+    condition: new Condition(name: 'in_office_hours', expression: /* ... */),
+);
 ```
 
 **Standard long-form:**
 
 ```php
-$condition = new Condition(name: 'in_office_hours');
-$tuple = new TupleKey('user:anne', 'viewer', 'document:budget', $condition);
+use OpenFGA\Models\{Condition, TupleKey};
+
+$tuple = new TupleKey(
+    user: 'user:anne',
+    relation: 'viewer',
+    object: 'document:budget',
+    condition: new Condition(name: 'in_office_hours', expression: /* ... */),
+);
 ```
 
 
@@ -70,20 +95,49 @@ The `tuples()` helper creates collections for batch operations:
 **Helper usage:**
 
 ```php
+use function OpenFGA\{tuple, tuples};
+
 $tupleCollection = tuples(
-    tuple('user:anne', 'viewer', 'document:budget'),
-    tuple('user:bob', 'editor', 'document:budget'),
-    tuple('user:charlie', 'owner', 'document:budget')
+    tuple(
+        user: 'user:anne',
+        relation: 'viewer',
+        object: 'document:budget',
+    ),
+    tuple(
+        user: 'user:bob',
+        relation: 'editor',
+        object: 'document:budget',
+    ),
+    tuple(
+        user: 'user:charlie',
+        relation: 'owner',
+        object: 'document:budget',
+    ),
 );
 ```
 
 **Standard long-form:**
 
 ```php
+use OpenFGA\Models\TupleKey;
+use OpenFGA\Models\Collections\TupleKeys;
+
 $tupleCollection = new TupleKeys([
-    new TupleKey('user:anne', 'viewer', 'document:budget'),
-    new TupleKey('user:bob', 'editor', 'document:budget'),
-    new TupleKey('user:charlie', 'owner', 'document:budget')
+    new TupleKey(
+        user: 'user:anne',
+        relation: 'viewer',
+        object: 'document:budget',
+    ),
+    new TupleKey(
+        user: 'user:bob',
+        relation: 'editor',
+        object: 'document:budget',
+    ),
+    new TupleKey(
+        user: 'user:charlie',
+        relation: 'owner',
+        object: 'document:budget',
+    ),
 ]);
 ```
 
@@ -97,16 +151,28 @@ The `check()` helper creates BatchCheckItem instances for batch authorization ch
 **Helper usage (with auto-generated correlation ID):**
 
 ```php
+use function OpenFGA\{check, tuple};
+
 $checkItem = check(
-    tupleKey: tuple('user:anne', 'viewer', 'document:budget')
+    tupleKey: tuple(
+        user: 'user:anne',
+        relation: 'viewer',
+        object: 'document:budget',
+    )
 );
 ```
 
 **Helper usage (with explicit correlation ID):**
 
 ```php
+use function OpenFGA\{check, tuple};
+
 $checkItem = check(
-    tupleKey: tuple('user:anne', 'viewer', 'document:budget'),
+    tupleKey: tuple(
+        user: 'user:anne',
+        relation: 'viewer',
+        object: 'document:budget',
+    ),
     correlation: 'anne-budget-check'
 );
 ```
@@ -114,8 +180,14 @@ $checkItem = check(
 **Standard long-form:**
 
 ```php
+use OpenFGA\Models\{BatchCheckItem, TupleKey};
+
 $checkItem = new BatchCheckItem(
-    tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
+    tupleKey: new TupleKey(
+        user: 'user:anne',
+        relation: 'viewer',
+        object: 'document:budget',
+    ),
     correlationId: 'anne-budget-check'
 );
 ```
@@ -123,11 +195,21 @@ $checkItem = new BatchCheckItem(
 **With context and contextual tuples:**
 
 ```php
+use function OpenFGA\{check, tuple, tuples};
+
 $checkItem = check(
-    tupleKey: tuple('user:bob', 'editor', 'document:budget'),
+    tupleKey: tuple(
+        user: 'user:bob',
+        relation: 'editor',
+        object: 'document:budget',
+    ),
     correlation: 'bob-budget-edit',
     contextualTuples: tuples(
-        tuple('user:bob', 'member', 'team:finance')
+        tuple(
+            user: 'user:bob',
+            relation: 'member',
+            object: 'team:finance',
+        )
     ),
     context: (object)['time' => '10:00', 'department' => 'finance']
 );
@@ -136,11 +218,21 @@ $checkItem = check(
 **Standard long-form (with context and contextual tuples):**
 
 ```php
+use OpenFGA\Models\{BatchCheckItem, TupleKey, TupleKeys};
+
 $checkItem = new BatchCheckItem(
-    tupleKey: new TupleKey('user:bob', 'editor', 'document:budget'),
+    tupleKey: new TupleKey(
+        user: 'user:bob',
+        relation: 'editor',
+        object: 'document:budget',
+    ),
     correlationId: 'bob-budget-edit',
     contextualTuples: new TupleKeys([
-        new TupleKey('user:bob', 'member', 'team:finance')
+        new TupleKey(
+            user: 'user:bob',
+            relation: 'member',
+            object: 'team:finance',
+        )
     ]),
     context: (object)['time' => '10:00', 'department' => 'finance']
 );
@@ -156,7 +248,12 @@ The `store()` helper creates a store and returns its ID directly:
 **Helper usage:**
 
 ```php
-$storeId = store($client, 'my-application');
+use function OpenFGA\store;
+
+$storeId = store(
+    name: 'my-application',
+    client: $client,
+);
 ```
 
 **Standard long-form:**
@@ -176,16 +273,21 @@ The `dsl()` helper parses DSL strings into authorization models:
 **Helper usage:**
 
 ```php
-$model = dsl($client, '
-    model
-      schema 1.1
-    type user
-    type document
-      relations
-        define viewer: [user]
-        define editor: [user]
-        define owner: [user]
-');
+use function OpenFGA\dsl;
+
+$model = dsl(
+    client: $client,
+    dsl: '
+        model
+        schema 1.1
+        type user
+        type document
+        relations
+            define viewer: [user]
+            define editor: [user]
+            define owner: [user]
+    ',
+);
 ```
 
 **Standard long-form:**
@@ -213,7 +315,13 @@ The `model()` helper creates an authorization model and returns its ID:
 **Helper usage:**
 
 ```php
-$modelId = model($client, $storeId, $authModel);
+use function OpenFGA\model;
+
+$modelId = model(
+    model: $model,
+    client: $client,
+    store: $storeId,
+);
 ```
 
 **Standard long-form:**
@@ -225,6 +333,7 @@ $response = $client->createAuthorizationModel(
     conditions: $authModel->getConditions(),
     schemaVersion: $authModel->getSchemaVersion()
 )->unwrap();
+
 $modelId = $response->getModel();
 ```
 
@@ -240,16 +349,37 @@ The `write()` helper provides the simplest way to write tuples:
 **Helper usage (single tuple):**
 
 ```php
-write($client, $storeId, $modelId, tuple('user:anne', 'viewer', 'document:budget'));
+use function OpenFGA\{tuple, tuples, write};
+
+write(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    tuples: tuples(
+        tuple(
+            user: 'user:anne',
+            relation: 'viewer',
+            object: 'document:budget',
+        ),
+    ),
+);
 ```
 
 **Standard long-form (single tuple):**
 
 ```php
+use OpenFGA\Models\{TupleKey, TupleKeys};
+
 $client->writeTuples(
     store: $storeId,
     model: $modelId,
-    writes: new TupleKeys([new TupleKey('user:anne', 'viewer', 'document:budget')]),
+    writes: new TupleKeys(
+        new TupleKey(
+            user: 'user:anne',
+            relation: 'viewer',
+            object: 'document:budget',
+        )
+    ),
     transactional: true
 )->unwrap();
 ```
@@ -257,21 +387,46 @@ $client->writeTuples(
 **Helper usage (multiple tuples):**
 
 ```php
-write($client, $storeId, $modelId, tuples(
-    tuple('user:anne', 'viewer', 'document:budget'),
-    tuple('user:bob', 'editor', 'document:forecast')
-));
+use function OpenFGA\{tuple, tuples, write};
+
+write(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    tuples: tuples(
+        tuple(
+            user: 'user:anne',
+            relation: 'viewer',
+            object: 'document:budget',
+        ),
+        tuple(
+            user: 'user:bob',
+            relation: 'editor',
+            object: 'document:forecast',
+        ),
+    ),
+);
 ```
 
 **Standard long-form (multiple tuples):**
 
 ```php
+use OpenFGA\Models\{TupleKey, TupleKeys};
+
 $client->writeTuples(
     store: $storeId,
     model: $modelId,
     writes: new TupleKeys([
-        new TupleKey('user:anne', 'viewer', 'document:budget'),
-        new TupleKey('user:bob', 'editor', 'document:forecast')
+        new TupleKey(
+            user: 'user:anne',
+            relation: 'viewer',
+            object: 'document:budget',
+        ),
+        new TupleKey(
+            user: 'user:bob',
+            relation: 'editor',
+            object: 'document:forecast',
+        ),
     ]),
     transactional: true
 )->unwrap();
@@ -281,7 +436,13 @@ $client->writeTuples(
 
 ```php
 // Helper - allows partial success
-write($client, $storeId, $modelId, $tuples, transactional: false);
+write(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    tuples: $tuples,
+    transactional: false,
+);
 
 // Standard - allows partial success
 $client->writeTuples(
@@ -302,16 +463,35 @@ The `delete()` helper simplifies tuple deletion:
 **Helper usage:**
 
 ```php
-delete($client, $storeId, $modelId, tuple('user:anne', 'viewer', 'document:budget'));
+use function OpenFGA\{tuple, delete};
+
+delete(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    tuple: tuple(
+        user: 'user:anne',
+        relation: 'viewer',
+        object: 'document:budget',
+    ),
+);
 ```
 
 **Standard long-form:**
 
 ```php
+use OpenFGA\Models\{TupleKey, TupleKeys};
+
 $client->writeTuples(
     store: $storeId,
     model: $modelId,
-    deletes: new TupleKeys([new TupleKey('user:anne', 'viewer', 'document:budget')]),
+    deletes: new TupleKeys(
+        new TupleKey(
+            user: 'user:anne',
+            relation: 'viewer',
+            object: 'document:budget',
+        ),
+    ),
     transactional: true
 )->unwrap();
 ```
@@ -326,14 +506,44 @@ The `allowed()` helper returns a boolean directly with guaranteed error-safe beh
 **Helper usage:**
 
 ```php
+use function OpenFGA\{tuple, allowed};
+
 // Returns true only if explicitly allowed, false for denied or any error
-if (allowed($client, $storeId, $modelId, tuple('user:anne', 'viewer', 'document:budget'))) {
+if (allowed(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    tuple: tuple(
+        user: 'user:anne',
+        relation: 'viewer',
+        object: 'document:budget',
+    ),
+)) {
     // User has access
 }
 
 // Safe to use even with network issues, invalid stores, etc.
-$canRead = allowed($client, $storeId, $modelId, tuple('user:anne', 'reader', 'document:budget'));
-$canEdit = allowed($client, $storeId, $modelId, tuple('user:anne', 'editor', 'document:budget'));
+$canRead = allowed(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    tuple: tuple(
+        user: 'user:anne',
+        relation: 'reader',
+        object: 'document:budget',
+    ),
+);
+
+$canEdit = allowed(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    tuple: tuple(
+        user: 'user:anne',
+        relation: 'editor',
+        object: 'document:budget',
+    ),
+);
 
 // Both will return false if there are any errors (network, auth, validation, etc.)
 ```
@@ -341,12 +551,18 @@ $canEdit = allowed($client, $storeId, $modelId, tuple('user:anne', 'editor', 'do
 **Standard long-form:**
 
 ```php
+use OpenFGA\Models\TupleKey;
+
 // Standard approach requires explicit error handling
 try {
     $response = $client->check(
         store: $storeId,
         model: $modelId,
-        tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget')
+        tupleKey: new TupleKey(
+            user: 'user:anne',
+            relation: 'viewer',
+            object: 'document:budget',
+        )
     )->unwrap();
 
     if ($response->getAllowed()) {
@@ -361,6 +577,8 @@ try {
 **With advanced options:**
 
 ```php
+use function OpenFGA\{tuple, allowed};
+
 // Helper with all options - still error-safe
 $hasAccess = allowed(
     $client,
@@ -370,23 +588,37 @@ $hasAccess = allowed(
     trace: true,
     context: (object)['time' => '2024-01-15T10:00:00Z'],
     contextualTuples: tuples(
-        tuple('user:anne', 'member', 'team:engineering')
+        tuple(
+            user: 'user:anne',
+            relation: 'member',
+            object: 'team:engineering',
+        )
     ),
     consistency: Consistency::FULL
 );
 // Returns false for any error, true only if explicitly allowed
+
+use OpenFGA\Models\{TupleKey, TupleKeys};
 
 // Standard long-form - requires error handling
 try {
     $response = $client->check(
         store: $storeId,
         model: $modelId,
-        tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
+        tupleKey: new TupleKey(
+            user: 'user:anne',
+            relation: 'viewer',
+            object: 'document:budget',
+        ),
         trace: true,
         context: (object)['time' => '2024-01-15T10:00:00Z'],
-        contextualTuples: new TupleKeys([
-            new TupleKey('user:anne', 'member', 'team:engineering')
-        ]),
+        contextualTuples: new TupleKeys(
+            new TupleKey(
+                user: 'user:anne',
+                relation: 'member',
+                object: 'team:engineering',
+            )
+        ),
         consistency: Consistency::FULL
     )->unwrap();
     $hasAccess = $response->getAllowed();
@@ -406,22 +638,47 @@ The `objects()` helper simplifies finding all objects a user has access to with 
 **Helper usage:**
 
 ```php
+use function OpenFGA\objects;
+
 // Find all documents Anne can view - returns empty array on any error
-$documents = objects($client, $storeId, $modelId, 'document', 'viewer', 'user:anne');
+$documents = objects(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    type: 'document',
+    relation: 'viewer',
+    user: 'user:anne',
+);
 // Returns: ['document:budget', 'document:forecast', 'document:report'] or [] on error
 
 // Find all folders Bob owns - safe to use even with network issues
-$folders = objects($client, $storeId, $modelId, 'folder', 'owner', 'user:bob');
+$folders = objects(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    type: 'folder',
+    relation: 'owner',
+    user: 'user:bob',
+);
 // Returns: ['folder:shared', 'folder:personal'] or [] on error
 
 // Safe to use even with invalid stores, authentication failures, etc.
-$userDocs = objects($client, $invalidStore, $modelId, 'document', 'viewer', 'user:anne');
+$userDocs = objects(
+    client: $client,
+    store: $invalidStore,
+    model: $modelId,
+    type: 'document',
+    relation: 'viewer',
+    user: 'user:anne',
+);
 // Will return [] instead of throwing an exception
 ```
 
 **Standard long-form:**
 
 ```php
+$documents = [];
+
 // Standard approach requires explicit error handling
 try {
     $generator = $client->streamedListObjects(
@@ -432,20 +689,19 @@ try {
         user: 'user:anne'
     )->unwrap();
 
-    $documents = [];
     foreach ($generator as $streamedResponse) {
         $documents[] = $streamedResponse->getObject();
     }
 } catch (Throwable $error) {
     // Handle network issues, authentication failures, etc.
-    // Must decide what to do with errors
-    $documents = []; // or throw, or log, etc.
 }
 ```
 
 **With advanced options:**
 
 ```php
+use function OpenFGA\{objects, tuple, tuples};
+
 // Helper with contextual tuples and consistency - still error-safe
 $accessibleDocs = objects(
     $client,
@@ -456,11 +712,19 @@ $accessibleDocs = objects(
     'user:anne',
     context: (object)['department' => 'engineering'],
     contextualTuples: tuples(
-        tuple('user:anne', 'member', 'team:engineering')
+        tuple(
+            user: 'user:anne',
+            relation: 'member',
+            object: 'team:engineering',
+        )
     ),
     consistency: Consistency::HIGHER_CONSISTENCY
 );
 // Returns array of accessible documents or [] on any error
+
+use OpenFGA\Models\{TupleKey, TupleKeys};
+
+$accessibleDocs = [];
 
 // Standard long-form equivalent - requires error handling
 try {
@@ -471,19 +735,21 @@ try {
         relation: 'viewer',
         user: 'user:anne',
         context: (object)['department' => 'engineering'],
-        contextualTuples: new TupleKeys([
-            new TupleKey('user:anne', 'member', 'team:engineering')
-        ]),
+        contextualTuples: new TupleKeys(
+            new TupleKey(
+                user: 'user:anne',
+                relation: 'member',
+                object: 'team:engineering',
+            )
+        ),
         consistency: Consistency::HIGHER_CONSISTENCY
     )->unwrap();
 
-    $accessibleDocs = [];
     foreach ($generator as $streamedResponse) {
         $accessibleDocs[] = $streamedResponse->getObject();
     }
 } catch (Throwable $error) {
     // Handle errors explicitly
-    $accessibleDocs = []; // or throw, or log, etc.
 }
 ```
 
@@ -497,15 +763,25 @@ The `models()` helper simplifies retrieving all authorization models with automa
 **Helper usage:**
 
 ```php
+use function OpenFGA\models;
+
 // Get all authorization models in a store
-$allModels = models($client, $storeId);
+$allModels = models(
+    client: $client,
+    store: $storeId,
+);
+
 foreach ($allModels as $model) {
     echo "Model: {$model->getId()}\n";
 }
 
 // Find the latest authorization model
-$allModels = models($client, $store);
-$latestModel = end($allModels); // Models are typically returned in chronological order
+$allModels = models(
+    client: $client,
+    store: $storeId,
+);
+
+$latestModel = end($allModels);
 ```
 
 **Standard long-form:**
@@ -544,13 +820,23 @@ The `writes()` helper handles large-scale tuple operations with automatic chunki
 **Helper usage:**
 
 ```php
+use function OpenFGA\{tuple, tuples, writes};
+
 $result = writes(
     client: $client,
     store: $storeId,
     model: $modelId,
     writes: tuples(
-        tuple('user:anne', 'viewer', 'document:1'),
-        tuple('user:bob', 'viewer', 'document:2'),
+        tuple(
+            user: 'user:anne',
+            relation: 'viewer',
+            object: 'document:1',
+        ),
+        tuple(
+            user: 'user:bob',
+            relation: 'viewer',
+            object: 'document:2',
+        ),
         // ... hundreds more tuples
     ),
     maxParallelRequests: 10,
@@ -565,14 +851,24 @@ echo "Success rate: " . ($result->getSuccessRate() * 100) . "%\n";
 **Standard long-form:**
 
 ```php
+use OpenFGA\Models\{TupleKey, TupleKeys};
+
 $result = $client->writeTuples(
     store: $storeId,
     model: $modelId,
-    writes: new TupleKeys([
-        new TupleKey('user:anne', 'viewer', 'document:1'),
-        new TupleKey('user:bob', 'viewer', 'document:2'),
+    writes: new TupleKeys(
+        new TupleKey(
+            user: 'user:anne',
+            relation: 'viewer',
+            object: 'document:1',
+        ),
+        new TupleKey(
+            user: 'user:bob',
+            relation: 'viewer',
+            object: 'document:2',
+        ),
         // ... hundreds more tuples
-    ]),
+    ),
     transactional: false,
     maxParallelRequests: 10,
     maxTuplesPerChunk: 100,
@@ -594,6 +890,8 @@ The `checks()` helper simplifies performing multiple authorization checks in a s
 **Helper usage (with auto-generated correlation IDs):**
 
 ```php
+use function OpenFGA\{checks, check, tuple};
+
 // Check multiple permissions using the check() helper with auto-generated correlation IDs
 $results = checks($client, $storeId, $modelId,
     check(tuple('user:anne', 'viewer', 'document:budget')),
@@ -610,6 +908,8 @@ foreach ($results as $correlationId => $allowed) {
 **Helper usage (with explicit correlation IDs):**
 
 ```php
+use function OpenFGA\{checks, check, tuple};
+
 // Check multiple permissions using the check() helper with explicit correlation IDs
 $results = checks($client, $storeId, $modelId,
     check(tuple('user:anne', 'viewer', 'document:budget'), 'anne-check'),
@@ -626,7 +926,10 @@ foreach ($results as $correlationId => $allowed) {
 **Standard long-form:**
 
 ```php
-$batchItems = [
+use OpenFGA\Models\Collections\BatchCheckItems;
+use OpenFGA\Models\BatchCheckItem;
+
+$batchItems = new BatchCheckItems(
     new BatchCheckItem(
         tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
         correlationId: 'anne-check'
@@ -639,7 +942,7 @@ $batchItems = [
         tupleKey: new TupleKey('user:charlie', 'owner', 'document:budget'),
         correlationId: 'charlie-check'
     )
-];
+);
 
 $batchCheckItems = new BatchCheckItems($batchItems);
 $response = $client->batchCheck(
@@ -661,6 +964,8 @@ foreach ($results as $correlationId => $allowed) {
 **Helper usage (with context and contextual tuples):**
 
 ```php
+use function OpenFGA\{checks, check, tuple};
+
 // Check with context and contextual tuples using check() helper
 $results = checks($client, $storeId, $modelId,
     check(
@@ -686,6 +991,9 @@ $results = checks($client, $storeId, $modelId,
 **Standard long-form (with context and contextual tuples):**
 
 ```php
+use OpenFGA\Models\Collections\BatchCheckItems;
+use OpenFGA\Models\{BatchCheckItem, TupleKey};
+
 $batchItems = [
     new BatchCheckItem(
         tupleKey: new TupleKey('user:anne', 'viewer', 'document:budget'),
@@ -706,13 +1014,14 @@ $batchItems = [
 ];
 
 $batchCheckItems = new BatchCheckItems($batchItems);
+$results = [];
+
 $response = $client->batchCheck(
     store: $storeId,
     model: $modelId,
     checks: $batchCheckItems
 )->unwrap();
 
-$results = [];
 foreach ($response->getResult() as $correlationId => $result) {
     $results[$correlationId] = $result->getAllowed();
 }
@@ -728,6 +1037,8 @@ foreach ($response->getResult() as $correlationId => $result) {
 **Helper usage:**
 
 ```php
+use function OpenFGA\{ok, err};
+
 // Create a Success
 $success = ok('Operation completed');
 
@@ -738,6 +1049,8 @@ $failure = err(new Exception('Operation failed'));
 **Standard long-form:**
 
 ```php
+use OpenFGA\Results\{Failure, Success};
+
 // Create a Success
 $success = new Success('Operation completed');
 
@@ -755,6 +1068,8 @@ The `result()` helper provides unified handling:
 **Helper usage:**
 
 ```php
+use function OpenFGA\result;
+
 // Execute a closure safely
 $result = result(function () {
     // Some operation that might throw
@@ -768,6 +1083,8 @@ $value = result($someResult);
 **Standard long-form:**
 
 ```php
+use OpenFGA\Results\{Failure, Success};
+
 // Execute a closure safely
 try {
     $value = performRiskyOperation();
@@ -791,6 +1108,8 @@ $value = $someResult->val();
 **Helper usage:**
 
 ```php
+use function OpenFGA\{success, failure, unwrap};
+
 // Handle success
 success($result, function ($value) {
     echo "Success: $value\n";
@@ -834,11 +1153,13 @@ Here's how helpers simplify building a complete authorization system:
 **Using helpers:**
 
 ```php
+use function OpenFGA\{allowed, store, dsl, model, write, tuples, tuple};
+
 // 1. Create a store
-$storeId = store($client, 'document-sharing-app');
+$storeId = store(client: $client, name: 'document-sharing-app');
 
 // 2. Define the authorization model
-$authModel = dsl($client, '
+$authModel = dsl(client: $client, dsl: '
     model
       schema 1.1
 
@@ -856,10 +1177,10 @@ $authModel = dsl($client, '
 ');
 
 // 3. Create the model in the store
-$modelId = model($client, $storeId, $authModel);
+$modelId = model(client: $client, store: $storeId, model: $authModel);
 
 // 4. Write relationships
-write($client, $storeId, $modelId, tuples(
+write(client: $client, store: $storeId, model: $modelId, tuples: tuples(
     // Direct permissions
     tuple('user:alice', 'owner', 'document:budget'),
     tuple('user:bob', 'editor', 'document:budget'),
@@ -878,7 +1199,7 @@ $relations = ['owner', 'editor', 'viewer'];
 
 foreach ($users as $user) {
     foreach ($relations as $relation) {
-        if (allowed($client, $storeId, $modelId, tuple("user:$user", $relation, 'document:budget'))) {
+        if (allowed(client: $client, store: $storeId, model: $modelId, tupleKey: tuple("user:$user", $relation, 'document:budget'))) {
             echo "$user can $relation document:budget\n";
         }
     }
@@ -888,6 +1209,9 @@ foreach ($users as $user) {
 **Standard long-form equivalent:**
 
 ```php
+use OpenFGA\Models\Collections\TupleKeys;
+use OpenFGA\Models\TupleKey;
+
 // 1. Create a store
 $storeResponse = $client->createStore(name: 'document-sharing-app')->unwrap();
 $storeId = $storeResponse->getId();
