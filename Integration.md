@@ -75,13 +75,13 @@ Add to your `config/openfga.php`:
 
 ```php
 return [
-    'url' => env('OPENFGA_URL', 'http://localhost:8080'),
-    'store_id' => env('OPENFGA_STORE_ID'),
-    'model_id' => env('OPENFGA_MODEL_ID'),
-    'client_id' => env('OPENFGA_CLIENT_ID'),
-    'client_secret' => env('OPENFGA_CLIENT_SECRET'),
-    'issuer' => env('OPENFGA_ISSUER'),
-    'audience' => env('OPENFGA_AUDIENCE'),
+    'url' => env('FGA_API_URL', 'http://localhost:8080'),
+    'store_id' => env('FGA_STORE_ID'),
+    'model_id' => env('FGA_MODEL_ID'),
+    'client_id' => env('FGA_CLIENT_ID'),
+    'client_secret' => env('FGA_CLIENT_SECRET'),
+    'issuer' => env('FGA_ISSUER'),
+    'audience' => env('FGA_AUDIENCE'),
 ];
 ```
 
@@ -273,20 +273,20 @@ services:
   OpenFGA\ClientInterface:
     class: OpenFGA\Client
     arguments:
-      $url: "%env(OPENFGA_URL)%"
+      $url: "%env(FGA_API_URL)%"
       $authentication: "@openfga.authentication"
 
   openfga.authentication:
     class: OpenFGA\Authentication\ClientCredentialAuthentication
     arguments:
-      $clientId: "%env(OPENFGA_CLIENT_ID)%"
-      $clientSecret: "%env(OPENFGA_CLIENT_SECRET)%"
-      $issuer: "%env(OPENFGA_ISSUER)%"
-      $audience: "%env(OPENFGA_AUDIENCE)%"
+      $clientId: "%env(FGA_CLIENT_ID)%"
+      $clientSecret: "%env(FGA_CLIENT_SECRET)%"
+      $issuer: "%env(FGA_ISSUER)%"
+      $audience: "%env(FGA_AUDIENCE)%"
 
 parameters:
-  openfga.store_id: "%env(OPENFGA_STORE_ID)%"
-  openfga.model_id: "%env(OPENFGA_MODEL_ID)%"
+  openfga.store_id: "%env(FGA_STORE_ID)%"
+  openfga.model_id: "%env(FGA_MODEL_ID)%"
 ```
 
 
@@ -471,13 +471,13 @@ Usage:
 ```php
 // Bootstrap
 $config = [
-    'url' => $_ENV['OPENFGA_URL'],
-    'store_id' => $_ENV['OPENFGA_STORE_ID'],
-    'model_id' => $_ENV['OPENFGA_MODEL_ID'],
-    'client_id' => $_ENV['OPENFGA_CLIENT_ID'],
-    'client_secret' => $_ENV['OPENFGA_CLIENT_SECRET'],
-    'issuer' => $_ENV['OPENFGA_ISSUER'],
-    'audience' => $_ENV['OPENFGA_AUDIENCE'],
+    'url' => $_ENV['FGA_API_URL'],
+    'store_id' => $_ENV['FGA_STORE_ID'],
+    'model_id' => $_ENV['FGA_MODEL_ID'],
+    'client_id' => $_ENV['FGA_CLIENT_ID'],
+    'client_secret' => $_ENV['FGA_CLIENT_SECRET'],
+    'issuer' => $_ENV['FGA_ISSUER'],
+    'audience' => $_ENV['FGA_AUDIENCE'],
 ];
 
 $auth = new AuthorizationService($config);
