@@ -27,6 +27,7 @@ $client = new Client(
         audience: $_ENV['FGA_AUDIENCE'] ?? 'https://api.your-service.com',
     ),
 );
+
 ```
 
 **Environment variables:**
