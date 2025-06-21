@@ -155,7 +155,7 @@ if ($result->success()) {
 public function check(
     OpenFGA\Models\StoreInterface|string $store,
     OpenFGA\Models\AuthorizationModelInterface|string $model,
-    OpenFGA\Models\TupleKeyInterface $tupleKey,
+    OpenFGA\Models\TupleKeyInterface $tuple,
     ?bool $trace = NULL,
     ?object $context = NULL,
     ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL,
@@ -172,7 +172,7 @@ Checks if a user has a specific relationship with an object. Performs an authori
 $result = $client->check(
     store: 'store-id',
     model: 'model-id',
-    tupleKey: new TupleKey('user:anne', 'reader', 'document:budget')
+    tuple: new TupleKey('user:anne', 'reader', 'document:budget')
 );
 
 if ($result->success()) {
@@ -194,7 +194,7 @@ $contextualTuples = new TupleKeys([
 $result = $client->check(
     store: 'store-id',
     model: 'model-id',
-    tupleKey: new TupleKey('user:anne', 'reader', 'document:budget'),
+    tuple: new TupleKey('user:anne', 'reader', 'document:budget'),
     contextualTuples: $contextualTuples
 );
 
@@ -211,7 +211,7 @@ $result = $client->check(
 | ------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------- |
 | `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store to check against                  |
 | `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The authorization model to use              |
-| `$tupleKey`         | [`TupleKeyInterface`](Models-TupleKeyInterface)                                     | The relationship to check                   |
+| `$tuple`            | [`TupleKeyInterface`](Models-TupleKeyInterface)                                     | The relationship to check                   |
 | `$trace`            | `bool` &#124; `null`                                                                   | Whether to include a trace in the response  |
 | `$context`          | `object` &#124; `null`                                                                 | Additional context for the check            |
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`         | Additional tuples for contextual evaluation |
@@ -421,7 +421,7 @@ if ($result->success()) {
 ```php
 public function expand(
     OpenFGA\Models\StoreInterface|string $store,
-    OpenFGA\Models\TupleKeyInterface $tupleKey,
+    OpenFGA\Models\TupleKeyInterface $tuple,
     ?OpenFGA\Models\AuthorizationModelInterface|string|null $model = NULL,
     ?OpenFGA\Models\Collections\TupleKeysInterface $contextualTuples = NULL,
     ?OpenFGA\Models\Enums\Consistency $consistency = NULL,
@@ -441,7 +441,7 @@ Expands a relationship tuple to show all users that have the relationship.
 | Name                | Type                                                                                                               | Description                                 |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
 | `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store containing the tuple              |
-| `$tupleKey`         | [`TupleKeyInterface`](Models-TupleKeyInterface)                                                                 | The tuple to expand                         |
+| `$tuple`            | [`TupleKeyInterface`](Models-TupleKeyInterface)                                                                 | The tuple to expand                         |
 | `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use              |
 | `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation |
 | `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                                         | Override the default consistency level      |
@@ -932,7 +932,7 @@ Retrieves assertions for an authorization model.
 ```php
 public function readTuples(
     OpenFGA\Models\StoreInterface|string $store,
-    ?OpenFGA\Models\TupleKeyInterface $tupleKey = NULL,
+    ?OpenFGA\Models\TupleKeyInterface $tuple = NULL,
     ?string $continuationToken = NULL,
     ?int $pageSize = NULL,
     ?OpenFGA\Models\Enums\Consistency $consistency = NULL,
@@ -952,7 +952,7 @@ Reads relationship tuples from a store with optional filtering and pagination.
 | Name                 | Type                                                             | Description                                    |
 | -------------------- | ---------------------------------------------------------------- | ---------------------------------------------- |
 | `$store`             | [`StoreInterface`](Models-StoreInterface) &#124; `string`     | The store to read from                         |
-| `$tupleKey`          | [`TupleKeyInterface`](Models-TupleKeyInterface) &#124; `null` | Filter tuples by this key (return all if null) |
+| `$tuple`             | [`TupleKeyInterface`](Models-TupleKeyInterface) &#124; `null` | Filter tuples by this key (return all if null) |
 | `$continuationToken` | `string` &#124; `null`                                           | Token for pagination                           |
 | `$pageSize`          | `int` &#124; `null`                                              | Maximum number of tuples to return             |
 | `$consistency`       | [`Consistency`](Models/Enums-Consistency) &#124; `null`       | Override the default consistency level         |

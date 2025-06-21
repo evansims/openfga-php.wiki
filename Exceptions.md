@@ -543,14 +543,16 @@ The OpenFGA PHP SDK fully supports internationalization of error messages. This 
 ### Setting the Language
 
 ```php
+use OpenFGA\Language;
+
 // Create a client with Spanish error messages
 $client = new Client(
     url: 'https://api.openfga.example',
-    language: 'es' // Spanish
+    language: Language::Spanish
 );
 
 // Or set the language later
-$client->setLanguage('fr'); // Switch to French
+$client->setLanguage(Language::French); // Switch to French
 ```
 
 
@@ -561,9 +563,11 @@ $client->setLanguage('fr'); // Switch to French
 This shows how the same error appears differently based on language context:
 
 ```php
+use OpenFGA\Language;
+
 // Create clients with different languages
-$englishClient = new Client(url: 'https://api.openfga.example', language: 'en');
-$spanishClient = new Client(url: 'https://api.openfga.example', language: 'es');
+$englishClient = new Client(url: 'https://api.openfga.example', language: Language::English);
+$spanishClient = new Client(url: 'https://api.openfga.example', language: Language::Spanish);
 
 try {
     // Try an invalid operation with English client
@@ -626,7 +630,7 @@ class AuthorizationService
     public function checkAccess(string $userId, string $resource): AccessResult
     {
         return $this->client->check(
-            tupleKey: tuple($userId, 'reader', $resource)
+            tupleKey: new TupleKey($userId, 'reader', $resource)
         )
         ->then(function ($response) {
             // Transform successful response
@@ -675,8 +679,8 @@ class AuthorizationService
     public function grantAccess(string $userId, string $resource): void
     {
         $this->client->writeTuples(
-            writes: tuples(
-                tuple($userId, 'reader', $resource)
+            writes: new TupleKeys(
+                new TupleKey($userId, 'reader', $resource)
             )
         )
         ->failure(function ($error) use ($userId, $resource) {
@@ -741,63 +745,6 @@ class AuthorizationServiceTest extends TestCase
         // Should deny on validation errors
         expect($result->allowed)->toBeFalse();
         expect($result->reason)->toBe('UNKNOWN_ERROR');
-    }
-}
-```
-
-
-<br />
-
-### Real SDK Method Example
-
-Here's how the SDK itself handles errors internally:
-
-```php
-namespace OpenFGA;
-
-class Client implements ClientInterface
-{
-    public function check(
-        TupleKeyInterface $tupleKey,
-        ?string $model = null,
-    ): ResultInterface {
-        try {
-            // Build and send request
-            $request = $this->buildCheckRequest($tupleKey, $model);
-            $response = $this->httpClient->sendRequest($request);
-
-            // Handle response
-            return match($response->getStatusCode()) {
-                200 => new Success($this->parseCheckResponse($response)),
-                400 => new Failure(NetworkException::fromResponse(
-                    NetworkError::Invalid,
-                    $request,
-                    $response
-                )),
-                401 => new Failure(NetworkException::fromResponse(
-                    NetworkError::Unauthenticated,
-                    $request,
-                    $response
-                )),
-                default => new Failure(NetworkException::fromResponse(
-                    NetworkError::Unexpected,
-                    $request,
-                    $response
-                )),
-            };
-        } catch (NetworkExceptionInterface $e) {
-            // Network-level failures
-            return new Failure(new NetworkException(
-                kind: NetworkError::Request,
-                request: $request ?? null,
-                previous: $e
-            ));
-        } catch (Throwable $e) {
-            // Unexpected failures
-            return new Failure(ClientError::Network->exception(
-                previous: $e
-            ));
-        }
     }
 }
 ```
