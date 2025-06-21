@@ -196,8 +196,6 @@ Define conditions when creating your model:
 
 ```php
 // Creating a model with conditional types
-// Note: The PHP SDK's DSL parser currently doesn't support the 'with' syntax for conditions
-// This example shows the model structure that would use conditions
 $modelWithConditions = <<<'DSL'
         model
             schema 1.1
@@ -216,10 +214,6 @@ $authorizationModel = dsl($modelWithConditions, $client);
 $modelId = model($authorizationModel, $client, $storeId);
 
 echo "Created model with conditional type: {$modelId}\n";
-
-// Note: To use conditions in OpenFGA, you would typically use the API directly
-// with condition parameters in your check requests. The DSL parser in this SDK
-// will be updated in future versions to support the 'with' syntax for conditions.
 ```
 
 
@@ -303,12 +297,12 @@ The `objects` [helper](../Features-Helpers#listing-objects) provides a convenien
 ```php
 // List objects a user can access using the helper
 $documents = objects(
-    'document',
-    'viewer',
-    'user:anne',
-    $client,
-    $storeId,
-    $modelId,
+    type: 'document',
+    relation: 'viewer',
+    user: 'user:anne',
+    client: $client,
+    store: $storeId,
+    model: $modelId,
 );
 
 echo "Anne can view the following documents:\n";

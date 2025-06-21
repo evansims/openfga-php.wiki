@@ -115,6 +115,7 @@ function createEnvironmentStore(Client $client, string $environment): string
 Finding and managing existing stores:
 
 ```php
+// Store management - list all stores
 $result = $client->listStores();
 
 if ($result->succeeded()) {
