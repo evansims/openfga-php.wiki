@@ -267,9 +267,6 @@ $result = write(
 
 echo "✓ Anne added to engineering team\n";
 echo "✓ Engineering team granted editor access to technical specs\n";
-
-// Now Anne can edit the technical specs because she's a member of the engineering team
-// Let's verify this:
 ```
 
 Now Anne can edit the technical specs because she's a member of the engineering team.
