@@ -87,18 +87,18 @@ echo "Store for ACME Corp: {$acmeStoreId}\n";
 Keep your environments completely isolated:
 
 ```php
+
+use RuntimeException;
+
+// Environment separation
 function createEnvironmentStore(Client $client, string $environment): string
 {
     $result = $client->createStore(
         name: sprintf('app-%s-%s', $environment, date('Y-m-d')),
     );
 
-    if ($result->succeeded()) {
-        return $result->unwrap()->getId();
-    }
-
-    throw new RuntimeException('Failed to create store: ' . $result->err()->getMessage());
-}
+    failure($result, function (Throwable $e): void {
+        throw new RuntimeException('Failed to create store: ' . $e->getMessage());
 ```
 
 
@@ -109,6 +109,10 @@ function createEnvironmentStore(Client $client, string $environment): string
 Finding and managing existing stores:
 
 ```php
+    return $result->unwrap()->getId();
+}
+
+// Store management - list all stores
 $result = $client->listStores();
 
 if ($result->succeeded()) {
@@ -118,15 +122,15 @@ if ($result->succeeded()) {
 
     foreach ($stores as $store) {
         echo "- {$store->getName()} (ID: {$store->getId()})\n";
-        echo "  Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}\n";
-        echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}\n";
-    }
-}
 ```
 
 For pagination with many stores:
 
 ```php
+    }
+}
+
+// Pagination with continuation tokens
 $stores = [];
 $continuationToken = null;
 
@@ -145,10 +149,6 @@ do {
         $continuationToken = $response->getContinuationToken();
     } else {
         break;
-    }
-} while (null !== $continuationToken);
-
-echo 'Total stores: ' . count($stores) . "\n";
 ```
 
 
