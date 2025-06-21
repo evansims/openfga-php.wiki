@@ -60,20 +60,20 @@ Use the SDK's `dsl` [helper](../Features-Helpers) to create a model, then use th
 
 ```php
 $dslContent = <<<'DSL'
-    model
-        schema 1.1
+        model
+            schema 1.1
 
-    type user
+        type user
 
-    type document
-        relations
-        define owner: [user]
-        define editor: [user] or owner
-        define viewer: [user] or editor
-        define can_delete: owner
-        define can_edit: editor
-        define can_view: viewer
-DSL;
+        type document
+            relations
+            define owner: [user]
+            define editor: [user] or owner
+            define viewer: [user] or editor
+            define can_delete: owner
+            define can_edit: editor
+            define can_view: viewer
+    DSL;
 
 // Convert DSL to authorization model
 $authorizationModel = dsl($dslContent, $client);
@@ -195,17 +195,17 @@ Define conditions when creating your model:
 
 ```php
 $modelWithConditions = <<<'DSL'
-    model
-        schema 1.1
+        model
+            schema 1.1
 
-    type user
+        type user
 
-    type document
-        relations
-        define owner: [user]
-        define viewer: [user] or owner
-        define editor: [user] or owner
-DSL;
+        type document
+            relations
+            define owner: [user]
+            define viewer: [user] or owner
+            define editor: [user] or owner
+    DSL;
 
 // Create model with conditions
 $authorizationModel = dsl($modelWithConditions, $client);
@@ -326,7 +326,7 @@ if ($result->succeeded()) {
         $objects[] = $streamedResponse->getObject();
     }
 
-    echo "Bob can edit " . count($objects) . " documents:\n";
+    echo 'Bob can edit ' . count($objects) . " documents:\n";
 
     foreach ($objects as $objectId) {
         echo "- {$objectId}\n";

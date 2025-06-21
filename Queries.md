@@ -195,6 +195,7 @@ if ($result->succeeded()) {
 Use the `objects` helper to retrieve a list of objects a user can access.
 
 ```php
+use function OpenFGA\{objects, tuple, tuples};
 
 // List accessible objects using the helper
 $documents = objects(
@@ -235,7 +236,7 @@ if ($result->succeeded()) {
         $objects[] = $streamedResponse->getObject();
     }
 
-    echo "Bob owns " . count($objects) . " documents:\n";
+    echo 'Bob owns ' . count($objects) . " documents:\n";
 
     foreach ($objects as $object) {
         echo "- {$object}\n";
@@ -253,7 +254,10 @@ if ($result->succeeded()) {
 Use the `users` helper to retrieve a list of users who have a specific permission on an object.
 
 ```php
-$modelId = $_ENV['FGA_MODEL_ID'];
+use OpenFGA\Models\Collections\UserTypeFilters;
+use OpenFGA\Models\UserTypeFilter;
+
+use function OpenFGA\{filter, users};
 
 // Find users with permission using the helper
 $viewers = users(
@@ -270,14 +274,6 @@ echo "Users who can view document:budget:\n";
 foreach ($viewers as $user) {
     echo "- {$user}\n";
 }
-
-// Find users using the client directly
-$result = $client->listUsers(
-    store: $storeId,
-    model: $modelId,
-    object: 'document:budget-2024',
-    relation: 'editor',
-    userFilters: new UserTypeFilters([
 ```
 
 > The `users` helper wraps the Client `listUsers` method and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
@@ -286,6 +282,13 @@ $result = $client->listUsers(
 <summary>Use the Client <code>listUsers</code> method directly if you need more control over the operation…</summary>
 
 ```php
+$result = $client->listUsers(
+    store: $storeId,
+    model: $modelId,
+    object: 'document:budget-2024',
+    relation: 'editor',
+    userFilters: new UserTypeFilters([
+        new UserTypeFilter('user'),
         new UserTypeFilter('team', 'member'),
     ]),
 );
@@ -318,7 +321,7 @@ if ($result->succeeded()) {
 When permissions aren't working as expected, use the `expand` helper to discovery why. It returns the complete relationship tree, and is useful for debugging complex permission structures or understanding why a user has (or doesn't have) access.
 
 ```php
-$modelId = $_ENV['FGA_MODEL_ID'];
+use function OpenFGA\tuple;
 
 // Expand relationships using the client
 $result = $client->expand(
@@ -330,8 +333,9 @@ $result = $client->expand(
 if ($result->succeeded()) {
     $tree = $result->unwrap()->getTree();
 } else {
-    echo 'Error expanding: ' . $result->getError()->getMessage();
+    echo 'Error expanding: ' . $result->err()->getMessage();
     $tree = null;
+}
 ```
 
 The `expand` helper wraps the Client `expand` method and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
@@ -340,9 +344,6 @@ The `expand` helper wraps the Client `expand` method and is intended for situati
 <summary>Use the Client <code>expand</code> method directly if you need more control over the operation…</summary>
 
 ```php
-}
-
-// Expand another relationship
 $result2 = $client->expand(
     store: $storeId,
     model: $modelId,
@@ -354,10 +355,9 @@ if ($result2->succeeded()) {
     $tree = $response->getTree();
 
     // Process the tree structure
-    echo '
-Expanded permission tree:
-';
+    echo "Expanded permission tree:\n";
     printTree($tree->getRoot());
+}
 ```
 
 </details>

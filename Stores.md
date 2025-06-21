@@ -87,10 +87,10 @@ echo "Store for ACME Corp: {$acmeStoreId}\n";
 Keep your environments completely isolated:
 
 ```php
-use function OpenFGA\failure;
-
 use RuntimeException;
 use Throwable;
+
+use function OpenFGA\failure;
 
 // Environment separation
 function createEnvironmentStore(Client $client, string $environment): string
