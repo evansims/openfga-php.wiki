@@ -221,10 +221,9 @@ Monitor permission changes over time for auditing:
 ```php
 echo "Recent permission changes:\n";
 
-// Use the client directly to avoid potential issues with the helper
 $result = $client->listTupleChanges(
     store: $storeId,
-    pageSize: 2, // Very small page size
+    pageSize: 2,
 );
 
 if ($result->succeeded()) {
@@ -235,7 +234,7 @@ if ($result->succeeded()) {
         foreach ($changes as $change) {
             $tuple = $change->getTupleKey();
             $timestamp = $change->getTimestamp()->format('Y-m-d H:i:s');
-            $operation = $change->getOperation()->value; // Get the string value of the enum
+            $operation = $change->getOperation()->value;
 
             echo "[{$timestamp}] {$operation}: {$tuple->getUser()} {$tuple->getRelation()} {$tuple->getObject()}\n";
         }
