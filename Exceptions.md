@@ -8,31 +8,18 @@ This guide explains how to properly handle errors in the OpenFGA PHP SDK using o
 The examples in this guide assume you have the following imports and setup:
 
 ```php
+<?php
+
 declare(strict_types=1);
 
-use OpenFGA\{Client, ClientInterface, Messages};
-use OpenFGA\Exceptions\{
-    AuthenticationError,
-    AuthenticationException,
-    ClientError,
-    ClientException,
-    ConfigurationError,
-    ConfigurationException,
-    NetworkError,
-    NetworkException,
-    SerializationError,
-    SerializationException
-};
-use OpenFGA\Results\{Failure, ResultInterface, Success};
-use OpenFGA\Translation\Translator;
-use function OpenFGA\{tuple, tuples};
+use OpenFGA\Client;
 
-// Basic client setup
-$client = new Client([
-    'url' => 'https://api.openfga.example',
-    'storeId' => 'your-store-id',
-    'authenticationToken' => 'your-token'
-]);
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+);
+
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
 ```
 
 
