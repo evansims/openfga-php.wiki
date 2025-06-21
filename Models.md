@@ -61,19 +61,19 @@ Use the SDK's `dsl` [helper](../Features-Helpers) to create a model, then use th
 ```php
 $dslContent = <<<'DSL'
     model
-      schema 1.1
+        schema 1.1
 
     type user
 
     type document
-      relations
+        relations
         define owner: [user]
         define editor: [user] or owner
         define viewer: [user] or editor
         define can_delete: owner
         define can_edit: editor
         define can_view: viewer
-    DSL;
+DSL;
 
 // Convert DSL to authorization model
 $authorizationModel = dsl($dslContent, $client);
