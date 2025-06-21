@@ -81,6 +81,11 @@ In a production environment you'll want [authentication](Authentication) and [er
 #### 3.2. Create a Store
 
 ```php
+$storeId = store(
+    name: 'example-document-system',
+    client: $client,
+);
+
 ```
 
 
@@ -89,6 +94,21 @@ In a production environment you'll want [authentication](Authentication) and [er
 #### 3.3 Define a Model
 
 ```php
+$dsl = <<<'DSL'
+        model
+            schema 1.1
+
+        type user
+
+        type document
+            relations
+            define viewer: [user]
+            define editor: [user]
+    DSL;
+
+$model = dsl(
+    dsl: $dsl,
+    client: $client,
 ```
 
 
@@ -97,6 +117,12 @@ In a production environment you'll want [authentication](Authentication) and [er
 #### 3.4 Create a Model
 
 ```php
+$modelId = model(
+    model: $model,
+    store: $storeId,
+    client: $client,
+);
+
 ```
 
 
@@ -105,6 +131,13 @@ In a production environment you'll want [authentication](Authentication) and [er
 #### 3.5 Grant Permission
 
 ```php
+write(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    tuples: tuple('user:alice', 'viewer', 'document:readme'),
+);
+
 ```
 
 
@@ -113,6 +146,13 @@ In a production environment you'll want [authentication](Authentication) and [er
 #### 3.6 Check Permission
 
 ```php
+$canView = allowed(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    tuple: tuple('user:alice', 'viewer', 'document:readme'),
+);
+
 ```
 
 
