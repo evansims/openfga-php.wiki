@@ -71,6 +71,7 @@ use function OpenFGA\{allowed, dsl, model, store, tuple, write};
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
 );
+
 ```
 
 In a production environment you'll want [authentication](Authentication) and [error handling](Results).
