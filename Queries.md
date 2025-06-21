@@ -75,7 +75,7 @@ if ($canView) {
 $result = $client->check(
     store: $storeId,
     model: $modelId,
-    tupleKey: tuple('user:anne', 'viewer', 'document:roadmap'),
+    tuple: tuple('user:anne', 'viewer', 'document:roadmap'),
 );
 
 if ($result->succeeded()) {
@@ -89,6 +89,21 @@ if ($result->succeeded()) {
 } else {
     // Handle failure
     echo "Error checking permission\n";
+}
+
+// Check with contextual tuples
+$contextualResult = $client->check(
+    store: $storeId,
+    model: $modelId,
+    tuple: tuple('user:anne', 'viewer', 'document:budget'),
+    contextualTuples: tuples(
+        tuple('group:finance#member', 'member', 'user:anne'),
+        tuple('document:budget', 'parent', 'folder:finance'),
+    ),
+);
+
+if ($contextualResult->succeeded() && $contextualResult->unwrap()->getAllowed()) {
+    echo "Anne can view budget with additional context\n";
 }
 ```
 
@@ -143,6 +158,7 @@ foreach ($permissions as $key => $allowed) {
 <summary>Use the Client <code>batchCheck</code> method directly if you need more control over the operation…</summary>
 
 ```php
+// Batch check using client directly
 $result = $client->batchCheck(
     store: $storeId,
     model: $modelId,
@@ -212,6 +228,20 @@ echo "Documents Anne can view:\n";
 foreach ($documents as $documentId) {
     echo "- {$documentId}\n";
 }
+
+// List objects with specific permissions
+$editableDocuments = objects(
+    'document',
+    'editor',
+    'user:anne',
+    $client,
+    $storeId,
+    $modelId,
+    null, // context
+    tuples(
+        tuple('team:engineering#member', 'member', 'user:anne'),
+    ),
+);
 ```
 
 > The `objects` helper wraps the Client `streamedListObjects` method and is intended for situations where graceful degradation is preferred over exception handling. It will silently ignore errors.
@@ -220,6 +250,7 @@ foreach ($documents as $documentId) {
 <summary>Use the Client <code>streamedListObjects</code> or <code>listObjects</code> methods directly if you need more control over the operation…</summary>
 
 ```php
+// List objects using the client directly
 $result = $client->streamedListObjects(
     store: $storeId,
     model: $modelId,
@@ -282,6 +313,7 @@ foreach ($viewers as $user) {
 <summary>Use the Client <code>listUsers</code> method directly if you need more control over the operation…</summary>
 
 ```php
+// Find users using the client directly
 $result = $client->listUsers(
     store: $storeId,
     model: $modelId,
@@ -327,7 +359,7 @@ use function OpenFGA\tuple;
 $result = $client->expand(
     store: $storeId,
     model: $modelId,
-    tupleKey: tuple('', 'viewer', 'document:planning-doc'),
+    tuple: tuple('', 'viewer', 'document:planning-doc'),
 );
 
 if ($result->succeeded()) {
@@ -335,6 +367,11 @@ if ($result->succeeded()) {
 } else {
     echo 'Error expanding: ' . $result->err()->getMessage();
     $tree = null;
+}
+
+if (null !== $tree) {
+    echo "user:anne has owner access through:\n";
+    printTree($tree->getRoot());
 }
 ```
 
@@ -355,7 +392,7 @@ use function OpenFGA\{tuple, tuples};
 $wouldHaveAccess = $client->check(
     store: $storeId,
     model: $modelId,
-    tupleKey: tuple('user:anne', 'viewer', 'document:report'),
+    tuple: tuple('user:anne', 'viewer', 'document:report'),
     contextualTuples: tuples(
         tuple('user:anne', 'member', 'team:engineering'),
     ),
@@ -384,7 +421,7 @@ use function OpenFGA\tuple;
 $result = $client->check(
     store: $storeId,
     model: $modelId,
-    tupleKey: tuple('user:anne', 'viewer', 'document:report'),
+    tuple: tuple('user:anne', 'viewer', 'document:report'),
     consistency: Consistency::MINIMIZE_LATENCY,
 );
 
@@ -392,9 +429,19 @@ $result = $client->check(
 $criticalCheck = $client->check(
     store: $storeId,
     model: $modelId,
-    tupleKey: tuple('user:admin', 'owner', 'document:configuration'),
+    tuple: tuple('user:admin', 'owner', 'document:configuration'),
     consistency: Consistency::HIGHER_CONSISTENCY,
 );
+
+echo "Write completed\n";
+
+if ($criticalCheck->succeeded()) {
+    $allowed = $criticalCheck->unwrap()->getAllowed();
+    echo $allowed
+        ? 'Admin has owner permission (with high consistency)'
+        : 'Admin does not have owner permission';
+    echo "\n";
+}
 ```
 
 
@@ -405,11 +452,6 @@ $criticalCheck = $client->check(
 Use enum-based exceptions for more precise error handling with i18n support:
 
 ```php
-use OpenFGA\Exceptions\{AuthenticationException, ClientException, NetworkException};
-use OpenFGA\Exceptions\{ClientError, NetworkError};
-use OpenFGA\Models\TupleKey;
-use RuntimeException;
-
 // Advanced error handling service
 final class PermissionService
 {
@@ -425,7 +467,7 @@ final class PermissionService
         $result = $this->client->check(
             store: $this->storeId,
             model: $this->modelId,
-            tupleKey: new TupleKey($user, $relation, $object),
+            tuple: new TupleKey($user, $relation, $object),
         );
 
         // Handle specific error cases
@@ -521,6 +563,7 @@ final class PermissionService
 ### Permission gates for routes
 
 ```php
+// Usage
 $service = new PermissionService($client, $storeId, $modelId);
 $canAccess = $service->checkAccess('user:alice', 'viewer', 'document:roadmap');
 
@@ -543,7 +586,7 @@ final class FgaAuthMiddleware
         $allowed = $this->client->check(
             store: $this->storeId,
             model: $this->modelId,
-            tupleKey: new TupleKey("user:{$user->id}", $action, "document:{$resource}"),
+            tuple: new TupleKey("user:{$user->id}", $action, "document:{$resource}"),
         )->unwrap()->getAllowed();
 
         if (! $allowed) {
@@ -571,6 +614,7 @@ final class FgaAuthMiddleware
 ### Efficient data filtering
 
 ```php
+// Efficient data filtering
 function getEditableDocuments(Client $client, string $storeId, string $modelId, string $userId): array
 {
     // Get all documents the user can edit
@@ -607,6 +651,7 @@ function getEditableDocuments(Client $client, string $storeId, string $modelId, 
 ### Debugging permission issues
 
 ```php
+// Debugging permission issues
 function debugUserAccess(Client $client, string $storeId, string $modelId, string $user, string $object): void
 {
     echo "Debugging access for {$user} on {$object}\n";
@@ -618,7 +663,7 @@ function debugUserAccess(Client $client, string $storeId, string $modelId, strin
         $result = $client->check(
             store: $storeId,
             model: $modelId,
-            tupleKey: new TupleKey($user, $relation, $object),
+            tuple: new TupleKey($user, $relation, $object),
         );
 
         if ($result->succeeded()) {
@@ -629,7 +674,7 @@ function debugUserAccess(Client $client, string $storeId, string $modelId, strin
                 // Expand to see why they have access
                 $tree = $client->expand(
                     store: $storeId,
-                    tupleKey: new TupleKey($user, $relation, $object),
+                    tuple: new TupleKey($user, $relation, $object),
                     model: $modelId,
                 )->unwrap()->getTree();
 

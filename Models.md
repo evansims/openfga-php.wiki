@@ -59,6 +59,7 @@ The `or` keyword creates inheritance - owners automatically become editors, and 
 Use the SDK's `dsl` [helper](Helpers) to create a model, then use the `model` [helper](Helpers) to commit the model to the OpenFGA server:
 
 ```php
+// Creating a model from DSL
 $dslContent = <<<'DSL'
         model
             schema 1.1
@@ -194,6 +195,9 @@ type document
 Define conditions when creating your model:
 
 ```php
+// Creating a model with conditional types
+// Note: The PHP SDK's DSL parser currently doesn't support the 'with' syntax for conditions
+// This example shows the model structure that would use conditions
 $modelWithConditions = <<<'DSL'
         model
             schema 1.1
@@ -212,6 +216,10 @@ $authorizationModel = dsl($modelWithConditions, $client);
 $modelId = model($authorizationModel, $client, $storeId);
 
 echo "Created model with conditional type: {$modelId}\n";
+
+// Note: To use conditions in OpenFGA, you would typically use the API directly
+// with condition parameters in your check requests. The DSL parser in this SDK
+// will be updated in future versions to support the 'with' syntax for conditions.
 ```
 
 
@@ -224,6 +232,7 @@ echo "Created model with conditional type: {$modelId}\n";
 The `allowed` [helper](../Features-Helpers#checking-permissions) provides a convenient shorthand for checking permissions, and returns a boolean:
 
 ```php
+// Check permissions using the allowed() helper
 $canEdit = allowed(
     user: 'user:anne',
     relation: 'editor',
@@ -255,10 +264,11 @@ echo "Created model with advanced permissions: {$modelId}\n";
 If you need greater control over the operation, use the Client `check` method directly:
 
 ```php
+// Check permissions using the client directly
 $result = $client->check(
     store: $storeId,
     model: $modelId,
-    tupleKey: tuple('user:bob', 'viewer', 'document:strategy-2024'),
+    tuple: tuple('user:bob', 'viewer', 'document:strategy-2024'),
 );
 
 // Handle the result
@@ -291,6 +301,7 @@ if ($result->succeeded()) {
 The `objects` [helper](../Features-Helpers#listing-objects) provides a convenient shorthand for listing user's objects, and returns an array of object identifiers:
 
 ```php
+// List objects a user can access using the helper
 $documents = objects(
     'document',
     'viewer',
@@ -310,6 +321,7 @@ foreach ($documents as $document) {
 If you need greater control over the operation, use the Client `streamedListObjects` or `listObjects` methods directly:
 
 ```php
+// List objects using the client directly
 $result = $client->streamedListObjects(
     store: $storeId,
     model: $modelId,
@@ -425,6 +437,9 @@ type document
 The `models` helper provides a convenient, self-paginated method for retrieving all the authorization models in a store:
 
 ```php
+use function OpenFGA\models;
+
+// List all models using the helper
 $authModels = models($client, $storeId);
 
 foreach ($authModels as $model) {
@@ -436,6 +451,7 @@ foreach ($authModels as $model) {
 Alternatively you can call the Client `listAuthorizationModels` method directly:
 
 ```php
+// List models manually with pagination
 $pageSize = 10;
 $continuationToken = null;
 
@@ -470,6 +486,7 @@ do {
 ### Get a specific model
 
 ```php
+// Get a specific model and convert to DSL
 if (isset($_ENV['FGA_MODEL_ID'])) {
     $modelResult = $client->getAuthorizationModel(
         store: $storeId,
