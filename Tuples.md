@@ -223,6 +223,7 @@ if ($checkResult->succeeded() && $checkResult->unwrap()->getAllowed()) {
 Monitor permission changes over time for auditing:
 
 ```php
+// Simple example to demonstrate listing changes
 echo "Recent permission changes:\n";
 
 $result = $client->listTupleChanges(
@@ -256,6 +257,9 @@ if ($result->succeeded()) {
 Use the `write` helper to grant permissions to groups instead of individual users:
 
 ```php
+use function OpenFGA\{allowed,tuple, tuples, write};
+
+// Working with groups using write() helper
 $result = write(
     tuples: tuples(
         // Add user to a group
@@ -270,6 +274,19 @@ $result = write(
 
 echo "✓ Anne added to engineering team\n";
 echo "✓ Engineering team granted editor access to technical specs\n";
+
+// Now Anne can edit the technical specs because she's a member of the engineering team
+// Let's verify this:
+$canEdit = allowed(
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+    tuple: tuple('user:anne', 'editor', 'document:technical-specs'),
+);
+
+if ($canEdit) {
+    echo "✓ Confirmed: Anne can edit technical-specs through team membership\n";
+}
 ```
 
 Now Anne can edit the technical specs because she's a member of the engineering team.
@@ -284,6 +301,10 @@ For checking permissions and querying relationships, see [Queries](Queries).
 The SDK has a powerful enum-based exception handling system that allows you to handle errors in a type-safe way.
 
 ```php
+use OpenFGA\Exceptions\{ClientError, ClientException};
+use Throwable;
+use function OpenFGA\{result, tuple, write};
+
 // Example: Writing tuples with robust error handling
 function addUserToDocument(Client $client, string $storeId, string $modelId, string $userId, string $documentId, string $role = 'viewer'): bool
 {
@@ -327,6 +348,25 @@ if ($success) {
 The error messages from tuple operations will automatically use the language configured in your client:
 
 ```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\{Client, Language};
+use OpenFGA\Exceptions\{ClientError, ClientException};
+
+use function OpenFGA\{tuple, tuples, write};
+
+// Create a client with Spanish error messages
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    language: Language::Spanish,
+);
+
+// Store configuration
+$storeId = $_ENV['FGA_STORE_ID'];
+$modelId = $_ENV['FGA_MODEL_ID'];
+
 // Attempt to write an invalid tuple
 try {
     // This will throw a validation exception because of invalid identifier format
@@ -338,6 +378,34 @@ try {
     // But the error enum remains the same for consistent handling
     if (ClientError::Validation === $e->kind()) {
         echo "Validation error detected\n";
+    }
+}
+
+// Switch to French for another example
+$frenchClient = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    language: Language::French,
+);
+
+$frenchResult = $frenchClient->writeTuples(
+    store: $storeId,
+    model: $modelId,
+    writes: tuples(
+        tuple('user:bob', 'invalid_relation', 'document:test'),
+    ),
+);
+
+if ($frenchResult->failed()) {
+    $error = $frenchResult->err();
+
+    if ($error instanceof ClientException) {
+        // Error message in French
+        echo "Error (French): {$error->getMessage()}\n";
+
+        // Same enum-based handling works regardless of language
+        if (ClientError::Validation === $error->kind()) {
+            echo "✓ Invalid relation error detected\n";
+        }
     }
 }
 ```
