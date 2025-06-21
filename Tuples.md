@@ -283,39 +283,24 @@ The SDK has a powerful enum-based exception handling system that allows you to h
 // Example: Writing tuples with robust error handling
 function addUserToDocument(Client $client, string $storeId, string $modelId, string $userId, string $documentId, string $role = 'viewer'): bool
 {
-    // Use result helper for cleaner error handling
     return result(fn () => write(
-        tuple("user:{$userId}", $role, "document:{$documentId}"),
-        $client,
-        $storeId,
-        $modelId,
+        tuples: tuple("user:{$userId}", $role, "document:{$documentId}"),
+        client: $client,
+        store: $storeId,
+        model: $modelId,
     ))
         ->success(function () use ($userId, $documentId, $role): void {
             echo "✓ Access granted: {$userId} as {$role} on {$documentId}\n";
         })
         ->then(fn () => true)
         ->failure(function (Throwable $error): void {
-            // Enum-based error handling with match expression
             if ($error instanceof ClientException) {
                 match ($error->kind()) {
-                    // Handle validation errors specifically
-                    ClientError::Validation => print (
-                        '⚠️  Validation error granting access: ' .
-                        json_encode($error->context()) . PHP_EOL
-                    ),
-
-                    // Handle authorization model mismatches
-                    ClientError::Configuration => print (
-                        "❌ Model configuration error: {$error->getMessage()}\n"
-                    ),
-
-                    // Default case for other client errors
-                    default => print (
-                        "❌ Failed to grant access: {$error->kind()->name}\n"
-                    ),
+                    ClientError::Validation => print ('⚠️  Validation error granting access: ' . json_encode($error->context()) . PHP_EOL),
+                    ClientError::Configuration => print ("❌ Model configuration error: {$error->getMessage()}\n"),
+                    default => print ("❌ Failed to grant access: {$error->kind()->name}\n"),
                 };
             } else {
-                // Handle unexpected errors
                 print "❌ Unexpected error: {$error->getMessage()}\n";
             }
         })
@@ -338,6 +323,8 @@ if ($success) {
 The error messages from tuple operations will automatically use the language configured in your client:
 
 ```php
+// Attempt to write an invalid tuple
+try {
     // This will throw a validation exception because of invalid identifier format
     $tupleKey = tuple('user: anne', 'viewer', 'document:report');
 } catch (ClientException $e) {
@@ -346,17 +333,9 @@ The error messages from tuple operations will automatically use the language con
 
     // But the error enum remains the same for consistent handling
     if (ClientError::Validation === $e->kind()) {
-        echo 'Validation error detected
-';
+        echo "Validation error detected\n";
     }
 }
-
-// Switch to French for another example
-$frenchClient = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
-    language: Language::French,
-);
-
 ```
 
 
