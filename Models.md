@@ -58,9 +58,30 @@ The `or` keyword creates inheritance - owners automatically become editors, and 
 
 Use the SDK's `dsl` [helper](../Features-Helpers) to create a model, then use the `model` [helper](../Features-Helpers) to commit the model to the OpenFGA server:
 
-<!-- ERROR: Snippet file not found: examples/snippets/models-dsl.php:18-40 -->
 ```php
-// Snippet file not found: models-dsl.php:18-40
+$dslContent = <<<'DSL'
+        model
+            schema 1.1
+
+        type user
+
+        type document
+            relations
+            define owner: [user]
+            define editor: [user] or owner
+            define viewer: [user] or editor
+            define can_delete: owner
+            define can_edit: editor
+            define can_view: viewer
+    DSL;
+
+// Convert DSL to authorization model
+$authorizationModel = dsl($dslContent, $client);
+
+// Create the model in your store
+$modelId = model($authorizationModel, $client, $storeId);
+
+echo "Created authorization model: {$modelId}\n";
 ```
 
 Save that returned `$modelId` — you'll need it for future API calls.
@@ -172,9 +193,25 @@ type document
 
 Define conditions when creating your model:
 
-<!-- ERROR: Snippet file not found: examples/snippets/models-conditions.php:20-37 -->
 ```php
-// Snippet file not found: models-conditions.php:20-37
+$modelWithConditions = <<<'DSL'
+        model
+            schema 1.1
+
+        type user
+
+        type document
+            relations
+            define owner: [user]
+            define viewer: [user] or owner
+            define editor: [user] or owner
+    DSL;
+
+// Create model with conditions
+$authorizationModel = dsl($modelWithConditions, $client);
+$modelId = model($authorizationModel, $client, $storeId);
+
+echo "Created model with conditional type: {$modelId}\n";
 ```
 
 
@@ -186,16 +223,64 @@ Define conditions when creating your model:
 
 The `allowed` [helper](../Features-Helpers#checking-permissions) provides a convenient shorthand for checking permissions, and returns a boolean:
 
-<!-- ERROR: Snippet file not found: examples/snippets/models-permissions.php:20-45 -->
 ```php
-// Snippet file not found: models-permissions.php:20-45
+$canEdit = allowed(
+    user: 'user:anne',
+    relation: 'editor',
+    object: 'document:planning-doc',
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+);
+
+if ($canEdit) {
+    echo "Anne CAN edit the planning document\n";
+} else {
+    echo "Anne CANNOT edit the planning document\n";
+}
+
+// Check viewer permissions
+$canView = allowed(
+    user: 'user:contractor',
+    relation: 'viewer',
+    object: 'document:project-spec',
+    client: $client,
+    store: $storeId,
+    model: $modelId,
+);
+
+echo "Created model with advanced permissions: {$modelId}\n";
 ```
 
 If you need greater control over the operation, use the Client `check` method directly:
 
-<!-- ERROR: Snippet file not found: examples/snippets/models-permissions.php:48-73 -->
 ```php
-// Snippet file not found: models-permissions.php:48-73
+$result = $client->check(
+    store: $storeId,
+    model: $modelId,
+    tupleKey: tuple('user:bob', 'viewer', 'document:strategy-2024'),
+);
+
+// Handle the result
+if ($result->succeeded()) {
+    $response = $result->unwrap();
+
+    if ($response->getAllowed()) {
+        echo "Bob CAN view the document\n";
+    } else {
+        echo "Bob CANNOT view the document\n";
+    }
+} else {
+    $error = $result->err();
+    echo "Error checking permission: {$error->getMessage()}\n";
+
+    // Check specific error types
+    if ($error instanceof NetworkException) {
+        echo "Network issue - retry later\n";
+    } elseif ($error instanceof AuthenticationException) {
+        echo "Authentication failed - check credentials\n";
+    }
+}
 ```
 
 
@@ -205,16 +290,48 @@ If you need greater control over the operation, use the Client `check` method di
 
 The `objects` [helper](../Features-Helpers#listing-objects) provides a convenient shorthand for listing user's objects, and returns an array of object identifiers:
 
-<!-- ERROR: Snippet file not found: examples/snippets/models-list-objects.php:19-32 -->
 ```php
-// Snippet file not found: models-list-objects.php:19-32
+$documents = objects(
+    'document',
+    'viewer',
+    'user:anne',
+    $client,
+    $storeId,
+    $modelId,
+);
+
+echo "Anne can view the following documents:\n";
+
+foreach ($documents as $document) {
+    echo "- {$document}\n";
+}
 ```
 
 If you need greater control over the operation, use the Client `streamedListObjects` or `listObjects` methods directly:
 
-<!-- ERROR: Snippet file not found: examples/snippets/models-list-objects.php:35-56 -->
 ```php
-// Snippet file not found: models-list-objects.php:35-56
+$result = $client->streamedListObjects(
+    store: $storeId,
+    model: $modelId,
+    user: 'user:bob',
+    relation: 'editor',
+    type: 'document',
+);
+
+if ($result->succeeded()) {
+    $generator = $result->unwrap();
+    $objects = [];
+
+    foreach ($generator as $streamedResponse) {
+        $objects[] = $streamedResponse->getObject();
+    }
+
+    echo 'Bob can edit ' . count($objects) . " documents:\n";
+
+    foreach ($objects as $objectId) {
+        echo "- {$objectId}\n";
+    }
+}
 ```
 
 
@@ -307,16 +424,44 @@ type document
 
 The `models` helper provides a convenient, self-paginated method for retrieving all the authorization models in a store:
 
-<!-- ERROR: Snippet file not found: examples/snippets/models-list-all.php:18-23 -->
 ```php
-// Snippet file not found: models-list-all.php:18-23
+$authModels = models($client, $storeId);
+
+foreach ($authModels as $model) {
+    echo "Model ID: {$model->getId()}\n";
+    echo "Schema Version: {$model->getSchemaVersion()->value}\n\n";
+}
 ```
 
 Alternatively you can call the Client `listAuthorizationModels` method directly:
 
-<!-- ERROR: Snippet file not found: examples/snippets/models-list-all.php:26-51 -->
 ```php
-// Snippet file not found: models-list-all.php:26-51
+$pageSize = 10;
+$continuationToken = null;
+
+do {
+    $result = $client->listAuthorizationModels(
+        store: $storeId,
+        pageSize: $pageSize,
+        continuationToken: $continuationToken,
+    );
+
+    if ($result->succeeded()) {
+        $response = $result->unwrap();
+        $models = $response->getModels();
+
+        foreach ($models as $model) {
+            echo "Model ID: {$model->getId()}\n";
+            echo "Schema Version: {$model->getSchemaVersion()->value}\n\n";
+        }
+
+        $continuationToken = $response->getContinuationToken();
+    } else {
+        echo "Error listing models: {$result->err()->getMessage()}\n";
+
+        break;
+    }
+} while (null !== $continuationToken && '' !== $continuationToken);
 ```
 
 
@@ -324,9 +469,24 @@ Alternatively you can call the Client `listAuthorizationModels` method directly:
 
 ### Get a specific model
 
-<!-- ERROR: Snippet file not found: examples/snippets/models-list-all.php:54-70 -->
 ```php
-// Snippet file not found: models-list-all.php:54-70
+if (isset($_ENV['FGA_MODEL_ID'])) {
+    $modelResult = $client->getAuthorizationModel(
+        store: $storeId,
+        model: $_ENV['FGA_MODEL_ID'],
+    );
+
+    if ($modelResult->succeeded()) {
+        $model = $modelResult->unwrap()->getModel();
+
+        echo "Retrieved model: {$model->getId()}\n";
+        echo "Types in model:\n";
+
+        foreach ($model->getTypeDefinitions() as $typeDef) {
+            echo "  - {$typeDef->getType()}\n";
+        }
+    }
+}
 ```
 
 

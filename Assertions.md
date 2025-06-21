@@ -36,9 +36,36 @@ Assertions are test cases that specify expected outcomes for permission checks. 
 
 Let's say you're building a document management system. You want to test that owners can edit documents but viewers cannot:
 
-<!-- ERROR: Snippet file not found: examples/snippets/assertions-basic.php:16-44 -->
 ```php
-// Snippet file not found: assertions-basic.php:16-44
+use OpenFGA\Models\{Assertion, AssertionTupleKey};
+use OpenFGA\Models\Collections\Assertions;
+
+// Write your first test
+$result = $client->writeAssertions(
+    store: $storeId,
+    model: $modelId,
+    assertions: new Assertions(
+        // Document owners can edit their documents
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:alice', 'can_edit', 'document:strategy'),
+            expectation: true,
+        ),
+        // Users without any relationship cannot edit
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:bob', 'can_edit', 'document:strategy'),
+            expectation: false,
+        ),
+        // Viewers cannot edit documents
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:charlie', 'can_edit', 'document:strategy'),
+            expectation: false,
+        ),
+    ),
+);
+
+if ($result->succeeded()) {
+    echo "✓ Assertions written successfully\n";
+}
 ```
 
 
@@ -48,9 +75,28 @@ Let's say you're building a document management system. You want to test that ow
 
 Complex authorization models often have inherited permissions. Test these relationships to ensure they work as expected:
 
-<!-- ERROR: Snippet file not found: examples/snippets/assertions-basic.php:47-67 -->
 ```php
-// Snippet file not found: assertions-basic.php:47-67
+$result = $client->writeAssertions(
+    store: $storeId,
+    model: $modelId,
+    assertions: new Assertions(
+        // Team members can access workspace documents
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:alice', 'can_view', 'document:q4-report'),
+            expectation: true,
+        ),
+        // Non-team members cannot access workspace documents
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:external', 'can_view', 'document:q4-report'),
+            expectation: false,
+        ),
+        // Workspace admins can delete documents
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:admin', 'can_delete', 'document:q4-report'),
+            expectation: true,
+        ),
+    ),
+);
 ```
 
 
@@ -60,9 +106,37 @@ Complex authorization models often have inherited permissions. Test these relati
 
 Test boundary conditions and special cases in your permission model:
 
-<!-- ERROR: Snippet file not found: examples/snippets/assertions-basic.php:70-99 -->
 ```php
-// Snippet file not found: assertions-basic.php:70-99
+$edgeCases = $client->writeAssertions(
+    store: $storeId,
+    model: $modelId,
+    assertions: new Assertions(
+        // Users cannot edit their own profile indirectly through groups
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:alice', 'can_edit', 'profile:alice'),
+            expectation: false,
+        ),
+        // Super admins can access all resources
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:superadmin', 'can_manage', 'system:settings'),
+            expectation: true,
+        ),
+        // Deleted users lose all permissions
+        new Assertion(
+            tupleKey: new AssertionTupleKey('user:deleted_user', 'can_view', 'document:any'),
+            expectation: false,
+        ),
+        // Service accounts have limited permissions
+        new Assertion(
+            tupleKey: new AssertionTupleKey('service:backup', 'can_read', 'database:production'),
+            expectation: true,
+        ),
+        new Assertion(
+            tupleKey: new AssertionTupleKey('service:backup', 'can_write', 'database:production'),
+            expectation: false,
+        ),
+    ),
+);
 ```
 
 
@@ -72,9 +146,83 @@ Test boundary conditions and special cases in your permission model:
 
 Organize your assertions logically and keep them maintainable:
 
-<!-- ERROR: Snippet file not found: examples/snippets/assertions-test-class.php:6-81 -->
 ```php
-// Snippet file not found: assertions-test-class.php:6-81
+use OpenFGA\Models\{Assertion, AssertionTupleKey};
+
+final class DocumentPermissionTests
+{
+    public function __construct(
+        private Client $client,
+    ) {
+    }
+
+    public function getAssertions(): array
+    {
+        return [
+            // Owner permissions
+            new Assertion(
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:document_owner',
+                    relation: 'owner',
+                    object: 'document:strategy_2024',
+                ),
+                expectation: true,
+            ),
+            new Assertion(
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:document_owner',
+                    relation: 'can_edit',
+                    object: 'document:strategy_2024',
+                ),
+                expectation: true,
+            ),
+            new Assertion(
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:document_owner',
+                    relation: 'can_share',
+                    object: 'document:strategy_2024',
+                ),
+                expectation: true,
+            ),
+
+            // Editor permissions
+            new Assertion(
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:editor',
+                    relation: 'can_edit',
+                    object: 'document:strategy_2024',
+                ),
+                expectation: true,
+            ),
+            new Assertion(
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:editor',
+                    relation: 'can_share',
+                    object: 'document:strategy_2024',
+                ),
+                expectation: false, // Editors cannot share
+            ),
+
+            // Viewer permissions
+            new Assertion(
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:viewer',
+                    relation: 'can_view',
+                    object: 'document:strategy_2024',
+                ),
+                expectation: true,
+            ),
+            new Assertion(
+                tupleKey: new AssertionTupleKey(
+                    user: 'user:viewer',
+                    relation: 'can_edit',
+                    object: 'document:strategy_2024',
+                ),
+                expectation: false,
+            ),
+        ];
+    }
+}
 ```
 
 
@@ -92,9 +240,21 @@ Organize your assertions logically and keep them maintainable:
 
 **Validate before deployment**: run assertions in your CI/CD pipeline to catch permission regressions before they reach production.
 
-<!-- ERROR: Snippet file not found: examples/snippets/assertions-test-class.php:84-97 -->
 ```php
-// Snippet file not found: assertions-test-class.php:84-97
+$assertions = $client->readAssertions()->unwrap();
+
+echo "Current test assertions:\n";
+
+foreach ($assertions->getAssertions() as $assertion) {
+    $status = $assertion->getExpectation() ? '✓' : '✗';
+    echo sprintf(
+        "%s %s %s %s\n",
+        $status,
+        $assertion->getUser(),
+        $assertion->getRelation(),
+        $assertion->getObject(),
+    );
+}
 ```
 
 

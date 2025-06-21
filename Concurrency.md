@@ -31,9 +31,42 @@ With this setup established, the examples below focus on the concurrency feature
 
 Transform slow sequential operations into blazing-fast parallel executions with just a few configuration changes:
 
-<!-- ERROR: Snippet file not found: examples/snippets/concurrency-parallel.php:16-50 -->
 ```php
-// Snippet file not found: concurrency-parallel.php:16-50
+use function OpenFGA\{tuple, tuples, writes};
+
+// Create some sample tuples
+$tuplesToWrite = tuples(
+    tuple('user:anne', 'reader', 'document:budget'),
+    tuple('user:bob', 'editor', 'document:budget'),
+    tuple('user:charlie', 'viewer', 'document:report'),
+    // ... imagine 1000 more tuples
+);
+
+// Sequential: ~10 seconds for 1000 tuples
+$startTime = microtime(true);
+$result = writes(
+    $client,
+    $storeId,
+    $modelId,
+    writes: $tuplesToWrite,
+    maxParallelRequests: 1,
+);
+$sequentialTime = microtime(true) - $startTime;
+
+// Parallel: ~2 seconds for 1000 tuples (5x faster!)
+$startTime = microtime(true);
+$result = writes(
+    $client,
+    $storeId,
+    $modelId,
+    writes: $tuplesToWrite,
+    maxParallelRequests: 10,
+);
+$parallelTime = microtime(true) - $startTime;
+
+echo "Sequential time: " . round($sequentialTime, 2) . " seconds\n";
+echo "Parallel time: " . round($parallelTime, 2) . " seconds\n";
+echo "Speed improvement: " . round($sequentialTime / $parallelTime, 1) . "x faster!\n";
 ```
 
 
@@ -66,9 +99,25 @@ The SDK uses PHP 8.1+ Fibers to provide true concurrency without the complexity 
 
 The writes helper function and `batchTuples` method process large sets of tuple operations efficiently:
 
-<!-- ERROR: Snippet file not found: examples/snippets/concurrency-bulk-basic.php:14-31 -->
 ```php
-// Snippet file not found: concurrency-bulk-basic.php:14-31
+use function OpenFGA\{tuple, tuples, writes};
+
+$writes = [];
+
+for ($i = 0; 1000 > $i; $i++) {
+    $writes[] = tuple("user:user_{$i}", 'reader', "document:doc_{$i}");
+}
+
+$result = writes(
+    $client,
+    writes: tuples(...$writes),
+    store: $storeId,
+    model: $modelId,
+);
+
+echo "Successful: {$result->getSuccessfulChunks()}\n";
+echo "Failed: {$result->getFailedChunks()}\n";
+echo "Total operations: {$result->getTotalOperations()}\n";
 ```
 
 
@@ -78,9 +127,34 @@ The writes helper function and `batchTuples` method process large sets of tuple 
 
 Fine-tune bulk write behavior for your specific needs:
 
-<!-- ERROR: Snippet file not found: examples/snippets/concurrency-bulk-config.php:16-42 -->
 ```php
-// Snippet file not found: concurrency-bulk-config.php:16-42
+use function OpenFGA\{tuple, tuples, writes};
+
+// Prepare write and delete operations
+$writeTuples = tuples(
+    tuple('user:anne', 'reader', 'document:budget'),
+    tuple('user:bob', 'editor', 'document:report'),
+    // ... more write tuples
+);
+
+$deleteTuples = tuples(
+    tuple('user:charlie', 'viewer', 'document:old-doc'),
+    // ... more delete tuples
+);
+
+// Fine-tune bulk write behavior for your specific needs
+$result = writes(
+    $client,
+    $storeId,
+    $modelId,
+    writes: $writeTuples,
+    deletes: $deleteTuples,
+    maxParallelRequests: 10,      // Concurrent requests (default: 1)
+    maxTuplesPerChunk: 50,        // Tuples per request (max: 100)
+    maxRetries: 3,                // Retry attempts per chunk
+    retryDelaySeconds: 1.0,       // Initial retry delay
+    stopOnFirstError: false,       // Continue on failures
+);
 ```
 
 

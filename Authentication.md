@@ -9,9 +9,24 @@ This guide shows you how to configure the SDK for various authentication methods
 
 This is the recommended authentication method when using the SDK with [Auth0 FGA](https://auth0.com-fine-grained-authorization). This configuration, the SDK handles OAuth token management automatically.
 
-<!-- ERROR: Snippet file not found: examples/snippets/authentication-client-credentials.php:-17 -->
-```
-// Snippet file not found: authentication-client-credentials.php:-17
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Authentication\ClientCredentialAuthentication;
+use OpenFGA\Client;
+
+// Configure OpenFGA client with OAuth2 client credentials
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    authentication: new ClientCredentialAuthentication(
+        clientId: $_ENV['FGA_CLIENT_ID'] ?? 'your-client-id',
+        clientSecret: $_ENV['FGA_CLIENT_SECRET'] ?? 'your-client-secret',
+        issuer: $_ENV['FGA_ISSUER'] ?? 'https://your-auth-server.com',
+        audience: $_ENV['FGA_AUDIENCE'] ?? 'https://api.your-service.com',
+    ),
+);
 ```
 
 **Environment variables:**
@@ -31,9 +46,21 @@ FGA_AUDIENCE=https://api.us1.fga.dev/
 
 For simpler setups or self-hosted OpenFGA instances that support API tokens:
 
-<!-- ERROR: Snippet file not found: examples/snippets/authentication-pre-shared-key.php:-14 -->
-```
-// Snippet file not found: authentication-pre-shared-key.php:-14
+```php
+<?php
+
+declare(strict_types=1);
+
+use OpenFGA\Authentication\TokenAuthentication;
+use OpenFGA\Client;
+
+// Configure OpenFGA client with pre-shared API key
+$client = new Client(
+    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    authentication: new TokenAuthentication(
+        token: $_ENV['FGA_API_TOKEN'] ?? 'your-api-token',
+    ),
+);
 ```
 
 **Environment variables:**

@@ -26,9 +26,21 @@ $client = new Client(
 
 For a typical application, create one store per environment:
 
-<!-- ERROR: Snippet file not found: examples/snippets/stores-basic.php:11-26 -->
 ```php
-// Snippet file not found: stores-basic.php:11-26
+use OpenFGA\Responses\CreateStoreResponse;
+
+use function OpenFGA\{failure, success};
+
+$result = $client->createStore(name: 'my-app-store');
+
+failure($result, function (Throwable $e): void {
+    throw new RuntimeException("Error creating store: {$e->getMessage()}");
+});
+
+success($result, function (CreateStoreResponse $store): void {
+    echo "Created store: {$store->getId()}\n";
+    echo "Store name: {$store->getName()}\n";
+});
 ```
 
 Save the store ID in your environment configuration. You'll need it for future API calls.
@@ -40,9 +52,31 @@ Save the store ID in your environment configuration. You'll need it for future A
 
 For SaaS applications, create a store per customer to ensure complete data isolation:
 
-<!-- ERROR: Snippet file not found: examples/snippets/stores-multi-tenant.php:11-34 -->
 ```php
-// Snippet file not found: stores-multi-tenant.php:11-34
+use function OpenFGA\store;
+
+final class TenantStoreManager
+{
+    public function __construct(
+        private readonly Client $client,
+        private array $cache = [],
+    ) {
+    }
+
+    public function getStoreForTenant(string $tenantId): string
+    {
+        if (! array_key_exists($tenantId, $this->cache)) {
+            $this->cache[$tenantId] = store("tenant-{$tenantId}", $this->client);
+        }
+
+        return $this->cache[$tenantId];
+    }
+}
+
+$tenantManager = new TenantStoreManager($client);
+
+$acmeStoreId = $tenantManager->getStoreForTenant('acme-corp');
+echo "Store for ACME Corp: {$acmeStoreId}\n";
 ```
 
 
@@ -52,9 +86,25 @@ For SaaS applications, create a store per customer to ensure complete data isola
 
 Keep your environments completely isolated:
 
-<!-- ERROR: Snippet file not found: examples/snippets/stores-management.php:11-28 -->
 ```php
-// Snippet file not found: stores-management.php:11-28
+use RuntimeException;
+use Throwable;
+
+use function OpenFGA\failure;
+
+// Environment separation
+function createEnvironmentStore(Client $client, string $environment): string
+{
+    $result = $client->createStore(
+        name: sprintf('app-%s-%s', $environment, date('Y-m-d')),
+    );
+
+    failure($result, function (Throwable $e): void {
+        throw new RuntimeException('Failed to create store: ' . $e->getMessage());
+    });
+
+    return $result->unwrap()->getId();
+}
 ```
 
 
@@ -64,16 +114,48 @@ Keep your environments completely isolated:
 
 Finding and managing existing stores:
 
-<!-- ERROR: Snippet file not found: examples/snippets/stores-management.php:31-43 -->
 ```php
-// Snippet file not found: stores-management.php:31-43
+$result = $client->listStores();
+
+if ($result->succeeded()) {
+    $stores = $result->unwrap()->getStores();
+
+    echo "Available stores:\n";
+
+    foreach ($stores as $store) {
+        echo "- {$store->getName()} (ID: {$store->getId()})\n";
+        echo "  Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}\n";
+        echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}\n";
+    }
+}
 ```
 
 For pagination with many stores:
 
-<!-- ERROR: Snippet file not found: examples/snippets/stores-management.php:45-67 -->
 ```php
-// Snippet file not found: stores-management.php:45-67
+// Pagination with continuation tokens
+$stores = [];
+$continuationToken = null;
+
+do {
+    $result = $client->listStores(
+        pageSize: 10,
+        continuationToken: $continuationToken,
+    );
+
+    if ($result->succeeded()) {
+        $response = $result->unwrap();
+
+        foreach ($response->getStores() as $store) {
+            $stores[] = $store;
+        }
+        $continuationToken = $response->getContinuationToken();
+    } else {
+        break;
+    }
+} while (null !== $continuationToken);
+
+echo 'Total stores: ' . count($stores) . "\n";
 ```
 
 
