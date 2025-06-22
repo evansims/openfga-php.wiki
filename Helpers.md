@@ -22,6 +22,78 @@ $client = new Client(
 
 <p><br /></p>
 
+## Context helper
+
+The `context()` helper sets ambient values that other helpers can use implicitly, eliminating the need to pass client, store, and model parameters to every function call. This is especially powerful when combined with other helpers.
+
+
+<br />
+
+### Basic usage
+
+```php
+use function OpenFGA\{context, allowed, write, tuple};
+
+$result = context(function() {
+    // All helpers within this context can omit client/store/model parameters
+    $canView = allowed(
+        user: 'user:anne',
+        relation: 'viewer',
+        object: 'document:budget'
+    );
+    
+    if (!$canView) {
+        write(tuple('user:anne', 'viewer', 'document:budget'));
+    }
+    
+    return $canView;
+}, client: $client, store: $storeId, model: $modelId);
+```
+
+
+<br />
+
+### Nested contexts with inheritance
+
+Child contexts automatically inherit values from their parent context unless explicitly overridden:
+
+```php
+use function OpenFGA\{context, users, filter};
+
+context(function() {
+    // Uses outer context's client and store
+    $viewers = users('document:public', 'viewer', filter('user'));
+    
+    context(function() {
+        // Inherits client/store from parent, but uses different model
+        $editors = users('document:private', 'editor', filter('user'));
+    }, model: $privateModelId);
+    
+}, client: $client, store: $storeId, model: $publicModelId);
+```
+
+
+<br />
+
+### Partial context overrides
+
+```php
+use function OpenFGA\{context, allowed, tuple};
+
+context(function() {
+    // Set base client and store for user operations
+    
+    context(function() {
+        // Override just the store for admin operations
+        $isAdmin = allowed(tuple: tuple('user:anne', 'admin', 'system:settings'));
+    }, store: $adminStoreId);
+    
+}, client: $client, store: $userStoreId, model: $modelId);
+```
+
+
+<p><br /></p>
+
 ## Model helpers
 
 ### Creating tuples
@@ -469,6 +541,214 @@ failure($result, function ($error) {
 
 // Unwrap with fallback
 $value = unwrap($result, fn() => 'default value');
+```
+
+
+<p><br /></p>
+
+## Reading tuples
+
+The `read()` helper provides a simplified way to read tuples with automatic pagination:
+
+```php
+use function OpenFGA\{read, tuple};
+
+// Read all tuples in a store
+$allTuples = read(
+    client: $client,
+    store: $storeId
+);
+
+// Read tuples filtered by user
+$userTuples = read(
+    client: $client,
+    store: $storeId,
+    tuple: tuple('user:anne', '', '')  // Empty relation and object act as wildcards
+);
+
+// Read with custom page size and consistency
+use OpenFGA\Models\Enums\Consistency;
+
+$tuples = read(
+    client: $client,
+    store: $storeId,
+    pageSize: 100,
+    consistency: Consistency::HigherConsistency
+);
+
+// Using with context
+context(function() {
+    $allTuples = read();  // Uses ambient client/store from context
+    foreach ($allTuples as $tuple) {
+        echo "{$tuple->getUser()} {$tuple->getRelation()} {$tuple->getObject()}\n";
+    }
+}, client: $client, store: $storeId);
+```
+
+
+<p><br /></p>
+
+## Listing tuple changes
+
+The `changes()` helper retrieves all tuple changes with automatic pagination:
+
+```php
+use function OpenFGA\changes;
+
+// Get all changes in a store
+$allChanges = changes(
+    client: $client,
+    store: $storeId
+);
+
+foreach ($allChanges as $change) {
+    echo "Change: {$change->getOperation()->value} at {$change->getTimestamp()->format('Y-m-d H:i:s')}\n";
+}
+
+// Filter changes by object type
+$documentChanges = changes(
+    client: $client,
+    store: $storeId,
+    type: 'document'
+);
+
+// Get recent changes since yesterday
+$recentChanges = changes(
+    client: $client,
+    store: $storeId,
+    startTime: new DateTimeImmutable('-1 day')
+);
+
+// Using with context and custom page size
+context(function() {
+    $changes = changes(pageSize: 100);
+    echo "Total changes: " . count($changes) . "\n";
+}, client: $client, store: $storeId);
+```
+
+
+<p><br /></p>
+
+## Finding users with access
+
+The `users()` helper lists all users who have a specific relationship with an object:
+
+```php
+use function OpenFGA\{users, filter, filters};
+
+// Find all users who can view a document
+$viewers = users(
+    object: 'document:budget',
+    relation: 'viewer',
+    filters: filter('user'),
+    client: $client,
+    store: $storeId,
+    model: $modelId
+);
+// Returns: ['user:anne', 'user:bob', 'user:charlie']
+
+// Find both users and groups with edit access
+$editors = users(
+    object: 'document:budget',
+    relation: 'editor',
+    filters: filters(
+        filter('user'),
+        filter('group')
+    ),
+    client: $client,
+    store: $storeId,
+    model: $modelId
+);
+// Returns: ['user:anne', 'group:engineering', 'user:david']
+
+// Filter by relation type
+$teamMembers = users(
+    object: 'document:technical-spec',
+    relation: 'editor',
+    filters: filter('team', 'member'),  // Only team members
+    client: $client,
+    store: $storeId,
+    model: $modelId
+);
+
+// Using with context and contextual tuples
+context(function() {
+    use function OpenFGA\{tuple, tuples};
+    
+    $editors = users(
+        object: 'document:technical-spec',
+        relation: 'editor',
+        filters: filter('user'),
+        contextualTuples: tuples(
+            tuple('user:anne', 'member', 'team:engineering')
+        )
+    );
+}, client: $client, store: $storeId, model: $modelId);
+```
+
+
+<p><br /></p>
+
+## User type filters
+
+The `filter()` and `filters()` helpers create user type filters for queries:
+
+```php
+use function OpenFGA\{filter, filters};
+
+// Single user type filter
+$userFilter = filter('user');
+
+// Filter with relation
+$groupMemberFilter = filter('group', 'member');
+
+// Multiple filters collection
+$mixedFilters = filters(
+    filter('user'),
+    filter('group'),
+    filter('service_account'),
+    filter('team', 'member')
+);
+```
+
+
+<p><br /></p>
+
+## Language helpers
+
+The `lang()` and `trans()` helpers simplify working with internationalization:
+
+```php
+use OpenFGA\Language;
+use OpenFGA\Messages;
+use function OpenFGA\{lang, trans};
+
+// Get language enum by locale
+$german = lang('de');           // Returns Language::German
+$portuguese = lang('pt_BR');    // Returns Language::PortugueseBrazilian
+$default = lang();              // Returns Language::English (default)
+
+// Translate messages
+$message = trans(Messages::NO_LAST_REQUEST_FOUND);
+
+// Translate with parameters
+$error = trans(
+    Messages::NETWORK_ERROR,
+    ['message' => 'Connection timeout']
+);
+
+// Translate with specific language
+$germanError = trans(
+    Messages::AUTH_USER_MESSAGE_TOKEN_EXPIRED,
+    [],
+    Language::German
+);
+
+// Using in client configuration
+$client = new Client(
+    url: $url,
+    language: lang('de')
+);
 ```
 
 

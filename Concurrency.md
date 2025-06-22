@@ -121,7 +121,6 @@ echo 'Success rate: ' . ($result->getSuccessfulChunks() / $result->getTotalChunk
 use OpenFGA\Models\Collections\TupleKeys;
 use OpenFGA\Models\TupleKey;
 use OpenFGA\Responses\WriteTuplesResponseInterface;
-use Throwable;
 
 $writes = [];
 $deletes = [];

@@ -21,10 +21,10 @@ use OpenFGA\Client;
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
     authentication: new ClientCredentialAuthentication(
-        clientId: $_ENV['FGA_CLIENT_ID'],
-        clientSecret: $_ENV['FGA_CLIENT_SECRET'],
-        issuer: $_ENV['FGA_ISSUER'],
-        audience: $_ENV['FGA_AUDIENCE'],
+        clientId: $_ENV['FGA_CLIENT_ID'] ?? 'test-client-id',
+        clientSecret: $_ENV['FGA_CLIENT_SECRET'] ?? 'test-client-secret',
+        issuer: $_ENV['FGA_ISSUER'] ?? 'https://test-issuer.com',
+        audience: $_ENV['FGA_AUDIENCE'] ?? 'https://test-audience.com',
     ),
 );
 
@@ -59,7 +59,7 @@ use OpenFGA\Client;
 $client = new Client(
     url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
     authentication: new TokenAuthentication(
-        token: $_ENV['FGA_API_TOKEN'],
+        token: $_ENV['FGA_API_TOKEN'] ?? 'test-api-token',
     ),
 );
 

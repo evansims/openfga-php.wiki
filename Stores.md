@@ -27,7 +27,7 @@ $client = new Client(
 For a typical application, create one store per environment:
 
 ```php
-use OpenFGA\Responses\CreateStoreResponse;
+use OpenFGA\Models\Store;
 
 use function OpenFGA\{failure, success};
 
@@ -37,7 +37,7 @@ failure($result, function (Throwable $e): void {
     throw new RuntimeException("Error creating store: {$e->getMessage()}");
 });
 
-success($result, function (CreateStoreResponse $store): void {
+success($result, function (Store $store): void {
     echo "Created store: {$store->getId()}\n";
     echo "Store name: {$store->getName()}\n";
 });

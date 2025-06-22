@@ -303,6 +303,7 @@ The SDK has a powerful enum-based exception handling system that allows you to h
 ```php
 use OpenFGA\Exceptions\{ClientError, ClientException};
 use Throwable;
+
 use function OpenFGA\{result, tuple, write};
 
 // Example: Writing tuples with robust error handling

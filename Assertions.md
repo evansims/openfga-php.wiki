@@ -317,8 +317,10 @@ jobs:
 declare(strict_types=1);
 
 use OpenFGA\Client;
+use OpenFGA\Models\{Assertion, AssertionTupleKey};
+use OpenFGA\Models\Collections\Assertions;
 
-use function OpenFGA\tuple;
+use function OpenFGA\{tuple, tuples, write};
 
 final class AuthorizationTestRunner
 {
@@ -357,18 +359,18 @@ final class AuthorizationTestRunner
                 store: $storeId,
                 model: $modelId,
                 tuple: tuple(
-                    user: $assertion->getUser(),
-                    relation: $assertion->getRelation(),
-                    object: $assertion->getObject(),
+                    user: $assertion->getTupleKey()->getUser(),
+                    relation: $assertion->getTupleKey()->getRelation(),
+                    object: $assertion->getTupleKey()->getObject(),
                 ),
             );
 
             if ($checkResult->failed()) {
                 $this->log(sprintf(
                     "❌ Error checking %s %s %s: %s\n",
-                    $assertion->getUser(),
-                    $assertion->getRelation(),
-                    $assertion->getObject(),
+                    $assertion->getTupleKey()->getUser(),
+                    $assertion->getTupleKey()->getRelation(),
+                    $assertion->getTupleKey()->getObject(),
                     $checkResult->err()->getMessage(),
                 ));
                 $failed++;
@@ -385,9 +387,9 @@ final class AuthorizationTestRunner
                 if ($this->verbose) {
                     $this->log(sprintf(
                         "✅ %s %s %s = %s (expected)\n",
-                        $assertion->getUser(),
-                        $assertion->getRelation(),
-                        $assertion->getObject(),
+                        $assertion->getTupleKey()->getUser(),
+                        $assertion->getTupleKey()->getRelation(),
+                        $assertion->getTupleKey()->getObject(),
                         $allowed ? 'allowed' : 'denied',
                     ));
                 }
@@ -395,9 +397,9 @@ final class AuthorizationTestRunner
                 $failed++;
                 $this->log(sprintf(
                     "❌ %s %s %s = %s (expected %s)\n",
-                    $assertion->getUser(),
-                    $assertion->getRelation(),
-                    $assertion->getObject(),
+                    $assertion->getTupleKey()->getUser(),
+                    $assertion->getTupleKey()->getRelation(),
+                    $assertion->getTupleKey()->getObject(),
                     $allowed ? 'allowed' : 'denied',
                     $expected ? 'allowed' : 'denied',
                 ));
@@ -433,8 +435,39 @@ final class AuthorizationTestRunner
 // Usage in CI/CD
 $runner = new AuthorizationTestRunner(
     apiUrl: $_ENV['OPENFGA_API_URL'] ?? 'http://localhost:8080',
-    verbose: $_ENV['VERBOSE'] ?? false,
+    verbose: true, // Set to true for demonstration
 );
+
+// Setup: Create some assertions for demonstration
+if (isset($_ENV['FGA_STORE_ID'], $_ENV['FGA_MODEL_ID'])) {
+    $client = new Client(url: $_ENV['OPENFGA_API_URL'] ?? 'http://localhost:8080');
+
+    // Create some sample assertions
+    $client->writeAssertions(
+        store: $_ENV['FGA_STORE_ID'],
+        model: $_ENV['FGA_MODEL_ID'],
+        assertions: new Assertions(
+            new Assertion(
+                tupleKey: new AssertionTupleKey('user:alice', 'viewer', 'document:budget'),
+                expectation: true,
+            ),
+            new Assertion(
+                tupleKey: new AssertionTupleKey('user:bob', 'editor', 'document:budget'),
+                expectation: false,
+            ),
+        ),
+    );
+
+    // Write some actual tuples to match the assertions
+    write(
+        client: $client,
+        store: $_ENV['FGA_STORE_ID'],
+        model: $_ENV['FGA_MODEL_ID'],
+        tuples: tuples(
+            tuple('user:alice', 'viewer', 'document:budget'),
+        ),
+    );
+}
 
 $success = $runner->runTests(
     storeId: $_ENV['FGA_STORE_ID'],
