@@ -31,8 +31,8 @@ This documentation provides a complete reference for all classes, interfaces, an
 ### Authentication & Security
 
 * **[Authentication](./Authentication-README)** - OAuth 2.0 and API key authentication
-  * [`OAuth2ClientCredentials`](./Authentication-OAuth2ClientCredentials) - OAuth 2.0 client credentials flow
-  * [`PresharedKeyAuth`](./Authentication-PresharedKeyAuth) - Pre-shared key authentication
+  * [`ClientCredentialAuthentication`](./Authentication-ClientCredentialAuthentication) - OAuth 2.0 client credentials flow
+  * [`TokenAuthentication`](./Authentication-TokenAuthentication) - Pre-shared key authentication
 
 
 <br />
@@ -80,8 +80,8 @@ This documentation provides a complete reference for all classes, interfaces, an
 
 ### Advanced Features
 
-* **[Language](./Language-README)** - DSL parser for human-readable models
-  * [`DslTransformer`](./Language-DslTransformer) - DSL to API model transformer
+* **[Language](.-Language)** - DSL parser for human-readable models
+  * [`Transformer`](.-Transformer) - DSL to API model transformer
 * **[Translation](./Translation-README)** - Internationalization support
   * [`Messages`](.-Messages) - All translatable messages in the SDK
 * **[Integration](./Integration-README)** - Framework integration helpers
