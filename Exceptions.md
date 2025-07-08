@@ -43,7 +43,7 @@ Our error handling philosophy is built on three core principles:
 
 <br />
 
-### Why Result Types?
+### Why result types
 
 Traditional exception handling has several drawbacks:
 
@@ -73,7 +73,7 @@ $result = $client->check(
 
 <p><br /></p>
 
-## Using the Result Type
+## Using the result type
 
 The `Result` type represents a successful value or a failure, and provides a rich API for handling both cases elegantly.
 
@@ -99,7 +99,7 @@ if ($result->failed()) {
 
 <br />
 
-### Chaining Operations
+### Chaining operations
 
 Result types support fluent chaining for elegant error handling:
 
@@ -136,7 +136,7 @@ $accessStatus = $result->unwrap(); // 'GRANTED', 'DENIED', or 'UNKNOWN'
 
 <br />
 
-### Unwrapping Patterns
+### Unwrapping patterns
 
 There are several ways to extract values from Results:
 
@@ -157,7 +157,7 @@ $allowed = match(true) {
 
 <br />
 
-### Error Propagation
+### Error propagation
 
 Use `rethrow()` to convert Result failures back to exceptions when needed:
 
@@ -176,14 +176,14 @@ public function canUserRead(string $userId, string $documentId): bool
 
 <p><br /></p>
 
-## Enum-Based Exception System
+## Enum-based exception system
 
 The SDK uses enum-backed exceptions for type-safe error handling. Each exception type extends from specific enum cases:
 
 
 <br />
 
-### Exception Hierarchy
+### Exception hierarchy
 
 ```
 ClientThrowable (interface)
@@ -228,7 +228,7 @@ ClientThrowable (interface)
 
 <br />
 
-### When to Use Each Exception Type
+### When to use each exception type
 
 #### ClientException
 
@@ -323,14 +323,14 @@ if (!is_array($data)) {
 
 <p><br /></p>
 
-## Pattern Matching with `match`
+## Pattern matching with `match`
 
 PHP 8.3's match expression provides elegant error handling:
 
 
 <br />
 
-### Basic Pattern Matching
+### Basic pattern matching
 
 ```php
 $result = $client->check(/* ... */);
@@ -345,7 +345,7 @@ $accessLevel = match(true) {
 
 <br />
 
-### Matching on Exception Types
+### Matching on exception types
 
 ```php
 $result->failure(function ($error) {
@@ -361,7 +361,7 @@ $result->failure(function ($error) {
 
 <br />
 
-### Matching on Error Enums
+### Matching on error enums
 
 ```php
 $result->failure(function ($error) {
@@ -380,7 +380,7 @@ $result->failure(function ($error) {
 
 <br />
 
-### Exhaustive Matching
+### Exhaustive matching
 
 Use match for exhaustive error handling:
 
@@ -401,7 +401,7 @@ public function translateError(ClientException $error): string
 
 <br />
 
-### Benefits Over if/else
+### Benefits over if/else
 
 ```php
 // ❌ Verbose if/else chains
@@ -427,9 +427,9 @@ return match([$error::class, $error->kind ?? null]) {
 
 <p><br /></p>
 
-## Anti-Patterns to Avoid
+## Anti-patterns to avoid
 
-### ❌ String Comparison
+### ❌ String comparison
 
 Never compare error messages as strings:
 
@@ -456,7 +456,7 @@ $result->failure(function ($error) {
 
 <br />
 
-### ❌ Catching Generic Exception
+### ❌ Catching generic exception
 
 Avoid catching overly broad exception types:
 
@@ -482,7 +482,7 @@ $client->check(/* ... */)
 
 <br />
 
-### ❌ Ignoring Result Types
+### ❌ Ignoring result types
 
 Never ignore the Result wrapper:
 
@@ -503,7 +503,7 @@ if ($result->succeeded()) {
 
 <br />
 
-### ❌ String-Based Error Handling
+### ❌ String-based error handling
 
 Avoid string-based error detection due to i18n:
 
@@ -523,14 +523,14 @@ if ($error instanceof AuthenticationException &&
 
 <p><br /></p>
 
-## Internationalization (i18n) Support
+## Internationalization (i18n) support
 
 The OpenFGA PHP SDK fully supports internationalization of error messages. This means your application can display error messages in multiple languages without changing your error handling logic.
 
 
 <br />
 
-### How i18n Works
+### How i18n works
 
 1. Error messages are defined in YAML translation files (`translations/messages.{locale}.yaml`)
 2. Exceptions use translation keys instead of hardcoded messages
@@ -540,7 +540,7 @@ The OpenFGA PHP SDK fully supports internationalization of error messages. This 
 
 <br />
 
-### Setting the Language
+### Setting the language
 
 ```php
 use OpenFGA\Language;
@@ -558,7 +558,7 @@ $client->setLanguage(Language::French); // Switch to French
 
 <br />
 
-### Example: Same Error in Multiple Languages
+### Example: Same error in multiple languages
 
 This shows how the same error appears differently based on language context:
 
@@ -591,7 +591,7 @@ try {
 
 <br />
 
-### Type-Safe Error Handling With i18n
+### Type-safe error handling with i18n
 
 The enum-based approach ensures that error handling remains consistent regardless of language:
 
@@ -614,9 +614,9 @@ $result->failure(function ($error) {
 
 <p><br /></p>
 
-## Code Examples
+## Code examples
 
-### Complete Error Handling Flow
+### Complete error handling flow
 
 Here's a real-world example showing proper error handling:
 
@@ -702,7 +702,7 @@ class AuthorizationService
 
 <br />
 
-### Testing Error Conditions
+### Testing error conditions
 
 ```php
 // Note: The following example assumes a testing environment like Pest or PHPUnit,
@@ -752,7 +752,7 @@ class AuthorizationServiceTest extends TestCase
 
 <p><br /></p>
 
-## Best Practices Summary
+## Best practices summary
 
 1. **Always handle Result types** - Never call `unwrap()` without checking success first
 2. **Use enum comparisons** - Compare error types and kinds, not message strings

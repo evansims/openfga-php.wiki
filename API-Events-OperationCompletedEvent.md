@@ -79,7 +79,7 @@ public function getEventId(): string
 
 Get the unique identifier for this event.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L37)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L40)
 
 
 <br />
@@ -100,7 +100,7 @@ public function getEventType(): string
 
 Get the name/type of this event.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L43)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L49)
 
 
 <br />
@@ -115,28 +115,11 @@ Get the name/type of this event.
 ### getException
 
 ```php
-public function getException(): ?Throwable
+public function getException(): Throwable|null
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L55)
-
-
-<br />
-
-#### Returns
-
-`Throwable` &#124; `null`
-
-
-<br />
-
-### getModelId
-
-```php
-public function getModelId(): ?string
-
-```
+Get the exception if the operation failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L60)
 
@@ -145,7 +128,28 @@ public function getModelId(): ?string
 
 #### Returns
 
-`string` &#124; `null`
+`Throwable` &#124; `null` — The exception or null if the operation succeeded
+
+
+<br />
+
+### getModelId
+
+```php
+public function getModelId(): string|null
+
+```
+
+Get the model ID for the operation.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L70)
+
+
+<br />
+
+#### Returns
+
+`string` &#124; `null` — The model ID or null if not applicable
 
 
 <br />
@@ -159,7 +163,7 @@ public function getOccurredAt(): DateTimeImmutable
 
 Get when this event occurred.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L49)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L58)
 
 
 <br />
@@ -178,14 +182,16 @@ public function getOperation(): string
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L65)
+Get the OpenFGA operation name.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L80)
 
 
 <br />
 
 #### Returns
 
-`string`
+`string` — The operation name (for example, &#039;check&#039;, &#039;write&#039;, &#039;read&#039;)
 
 
 <br />
@@ -199,7 +205,7 @@ public function getPayload(): array
 
 Get the event payload data.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L55)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L67)
 
 
 <br />
@@ -218,14 +224,16 @@ public function getResult(): mixed
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L70)
+Get the result of the operation.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L90)
 
 
 <br />
 
 #### Returns
 
-`mixed`
+`mixed` — The operation result (typically a Response object) or null if failed
 
 
 <br />
@@ -233,18 +241,20 @@ public function getResult(): mixed
 ### getStoreId
 
 ```php
-public function getStoreId(): ?string
+public function getStoreId(): string|null
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L75)
+Get the store ID for the operation.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L100)
 
 
 <br />
 
 #### Returns
 
-`string` &#124; `null`
+`string` &#124; `null` — The store ID or null if not applicable
 
 
 <br />
@@ -258,7 +268,7 @@ public function isPropagationStopped(): bool
 
 Check if event propagation should be stopped.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L61)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L76)
 
 
 <br />
@@ -277,14 +287,16 @@ public function isSuccessful(): bool
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L80)
+Check if the operation completed successfully.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-OperationCompletedEvent.php#L110)
 
 
 <br />
 
 #### Returns
 
-`bool`
+`bool` — True if the operation succeeded, false otherwise
 
 
 <br />
@@ -298,7 +310,7 @@ public function stopPropagation(): void
 
 Stop event propagation to remaining listeners.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L67)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-AbstractEvent.php#L85)
 
 
 <br />

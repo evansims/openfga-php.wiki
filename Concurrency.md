@@ -27,7 +27,7 @@ With this setup established, the examples below focus on the concurrency feature
 
 <p><br /></p>
 
-## Quick Start
+## Quickstart
 
 Transform slow sequential operations into blazing-fast parallel executions with just a few configuration changes:
 
@@ -72,9 +72,9 @@ echo 'Speed improvement: ' . round($sequentialTime / $parallelTime, 1) . "x fast
 
 <p><br /></p>
 
-## Core Concepts
+## Core concepts
 
-### Why Concurrency Matters
+### Why concurrency matters
 
 When managing thousands or millions of authorization tuples, sequential processing becomes a bottleneck. The SDK's concurrency features let you:
 
@@ -86,14 +86,14 @@ When managing thousands or millions of authorization tuples, sequential processi
 
 <br />
 
-### PHP Fibers: Modern Async Without the Complexity
+### PHP Fibers: Modern async without the complexity
 
 The SDK uses PHP 8.1+ Fibers to provide true concurrency without the complexity of promises or callbacks. Fibers allow cooperative multitasking where operations yield control when waiting for I/O, enabling other operations to proceed.
 
 
 <p><br /></p>
 
-## Bulk Write Operations
+## Bulk write operations
 
 Use the `writes` helper function or `writeTuples` method to process large sets of tuple operations efficiently:
 
@@ -147,7 +147,7 @@ $result = $client->writeTuples(
 
 <br />
 
-### Configuration Options
+### Configuration options
 
 Fine-tune bulk write behavior for your specific needs:
 
@@ -187,9 +187,9 @@ echo 'Success rate: ' . ($result->getSuccessfulChunks() / $result->getTotalChunk
 
 <p><br /></p>
 
-## Parallel Processing Patterns
+## Parallel processing patterns
 
-### Optimal Parallelism Levels
+### Optimal parallelism levels
 
 Choose parallelism based on your infrastructure and requirements:
 
@@ -227,9 +227,9 @@ $result = writes(
 
 <p><br /></p>
 
-## Error Handling and Resilience
+## Error handling and resilience
 
-### Partial Success Handling
+### Partial success handling
 
 In non-transactional mode (which the `writes` helper defaults to) the SDK will continue processing even when some operations fail:
 
@@ -258,7 +258,7 @@ if ($result->hasErrors()) {
 
 <br />
 
-### Retry Strategies
+### Retry strategies
 
 Configure retry behavior for transient failures:
 
@@ -284,7 +284,7 @@ $result = writes(
 
 <p><br /></p>
 
-## Integration with Async Frameworks
+## Integration with async frameworks
 
 ### Using with ReactPHP
 
@@ -356,9 +356,9 @@ Coroutine\run(function () use ($client, $storeId, $modelId, $tuplesToWrite) {
 
 <p><br /></p>
 
-## Performance Optimization
+## Performance optimization
 
-### Chunk Size Optimization
+### Chunk size optimization
 
 Find the optimal chunk size for your use case:
 
@@ -409,7 +409,7 @@ echo "Optimal chunk size: {$optimal} (throughput: {$results[$optimal]['throughpu
 
 <br />
 
-### Memory Management
+### Memory management
 
 Handle large datasets efficiently:
 
@@ -458,9 +458,9 @@ function processLargeTupleSet($client, $storeId, $modelId, $totalTuples) {
 
 <p><br /></p>
 
-## Monitoring and Debugging
+## Monitoring and debugging
 
-### Performance Metrics
+### Performance metrics
 
 Track performance metrics for optimization:
 
@@ -505,7 +505,7 @@ echo "Efficiency: " . ($metrics['efficiency'] * 100) . "%\n";
 
 <br />
 
-### Debug Logging
+### Debug logging
 
 Enable detailed logging for troubleshooting:
 
@@ -539,9 +539,9 @@ class BatchLogger {
 
 <p><br /></p>
 
-## Best Practices
+## Best practices
 
-### 1. Start Conservative, Scale Up
+### 1. Start conservative, scale up
 
 Begin with lower parallelism and increase based on monitoring:
 
@@ -561,7 +561,7 @@ $parallelism = 10;
 
 <br />
 
-### 2. Handle Rate Limits Gracefully
+### 2. Handle rate limits gracefully
 
 Implement backoff when hitting rate limits:
 
@@ -581,7 +581,7 @@ $result = writes(
 
 <br />
 
-### 3. Monitor Resource Usage
+### 3. Monitor resource usage
 
 Keep an eye on system resources:
 
@@ -611,7 +611,7 @@ echo "Memory increase: " . (($memAfter - $memBefore) / 1024 / 1024) . " MB\n";
 
 <br />
 
-### 4. Use Appropriate Chunk Sizes
+### 4. Use appropriate chunk sizes
 
 Balance between API limits and efficiency:
 
@@ -622,7 +622,7 @@ Balance between API limits and efficiency:
 
 <br />
 
-### 5. Implement Circuit Breakers
+### 5. Implement circuit breakers
 
 Protect against cascading failures:
 

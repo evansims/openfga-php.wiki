@@ -25,7 +25,7 @@ $modelId = $_ENV['FGA_MODEL_ID'];
 
 <p><br /></p>
 
-## Granting Permissions
+## Granting permissions
 
 Use the `write` helper to give someone access:
 
@@ -57,7 +57,7 @@ write(
 
 <p><br /></p>
 
-## Removing Permissions
+## Removing permissions
 
 Use the `delete` helper to take away access:
 
@@ -87,7 +87,7 @@ delete(
 
 <p><br /></p>
 
-## Bulk Operations
+## Bulk operations
 
 Use the `writes` helper to handle multiple permission changes in one transaction:
 
@@ -115,7 +115,7 @@ echo "✓ Bulk write completed successfully\n";
 
 <p><br /></p>
 
-## Reading Existing Permissions
+## Reading existing permissions
 
 Use the `read` [helper](Helpers) to check what permissions exist:
 
@@ -161,9 +161,9 @@ if ($userResult->succeeded()) {
 
 <p><br /></p>
 
-## Advanced Patterns
+## Advanced patterns
 
-### Conditional Tuples
+### Conditional tuples
 
 Use conditions to make permissions context-dependent:
 
@@ -218,7 +218,7 @@ if ($checkResult->succeeded() && $checkResult->unwrap()->getAllowed()) {
 
 <br />
 
-### Auditing Changes
+### Auditing changes
 
 Monitor permission changes over time for auditing:
 
@@ -252,7 +252,7 @@ if ($result->succeeded()) {
 
 <br />
 
-### Working with Groups
+### Working with groups
 
 Use the `write` helper to grant permissions to groups instead of individual users:
 
@@ -296,7 +296,7 @@ For checking permissions and querying relationships, see [Queries](Queries).
 
 <p><br /></p>
 
-## Error Handling with Tuples
+## Error handling with tuples
 
 The SDK has a powerful enum-based exception handling system that allows you to handle errors in a type-safe way.
 
@@ -344,7 +344,7 @@ if ($success) {
 
 <br />
 
-### Supporting Multiple Languages
+### Supporting multiple languages
 
 The error messages from tuple operations will automatically use the language configured in your client:
 
@@ -414,6 +414,6 @@ if ($frenchResult->failed()) {
 
 <p><br /></p>
 
-## What's Next?
+## What's next
 
 After writing tuples to grant permissions, you'll want to verify those permissions are working correctly. The [Queries](Queries) guide covers how to check permissions, list user access, and discover relationships using the tuples you've created.

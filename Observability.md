@@ -7,7 +7,7 @@ The OpenFGA PHP SDK includes comprehensive OpenTelemetry support for observabili
 
 <p><br /></p>
 
-## What You Get
+## What you get
 
 The SDK automatically instruments and provides telemetry for:
 
@@ -73,7 +73,7 @@ $modelId = $_ENV['FGA_MODEL_ID'] ?? 'your-model-id';
 
 <p><br /></p>
 
-## Quick Start
+## Quickstart
 
 For production use with a telemetry backend, install the OpenTelemetry packages and configure them:
 
@@ -118,9 +118,9 @@ $result = $client->listObjects(
 
 <p><br /></p>
 
-## Telemetry Data Collected
+## Telemetry data collected
 
-### HTTP Request Telemetry
+### HTTP request telemetry
 
 Every HTTP request to the OpenFGA API is automatically instrumented:
 
@@ -151,7 +151,7 @@ openfga.sdk.version: 1.0.0
 
 <br />
 
-### OpenFGA Operation Telemetry
+### OpenFGA operation telemetry
 
 Business-level operations provide higher-level observability:
 
@@ -179,7 +179,7 @@ openfga.sdk.version: 1.0.0
 
 <br />
 
-### Retry and Reliability Telemetry
+### Retry and reliability telemetry
 
 The SDK automatically tracks retry attempts and circuit breaker behavior:
 
@@ -200,9 +200,9 @@ The SDK automatically tracks retry attempts and circuit breaker behavior:
 
 <p><br /></p>
 
-## Configuration Options
+## Configuration options
 
-### Service Identification
+### Service identification
 
 Configure your service information for better observability:
 
@@ -216,7 +216,7 @@ $telemetry = TelemetryFactory::create(
 
 <br />
 
-### Custom Telemetry Providers
+### Custom telemetry Providers
 
 You can provide your own configured OpenTelemetry tracer and meter:
 
@@ -237,9 +237,9 @@ $client = new Client(
 
 <p><br /></p>
 
-## Common Integration Patterns
+## Common integration Patterns
 
-### Jaeger (Local Development)
+### Jaeger (Local development)
 
 For local development with Jaeger:
 
@@ -273,7 +273,7 @@ $telemetry = TelemetryFactory::create('my-service', '1.0.0');
 
 <br />
 
-### Cloud Providers
+### Cloud providers
 
 For cloud-based observability services:
 
@@ -286,7 +286,7 @@ $exporter = new SpanExporter($_ENV['OTEL_EXPORTER_OTLP_ENDPOINT']);
 
 <br />
 
-### Existing OpenTelemetry Setup
+### Existing openTelemetry Setup
 
 If you already have OpenTelemetry configured in your application:
 
@@ -305,7 +305,7 @@ $client = new Client(
 
 <p><br /></p>
 
-## Example: Complete Authorization Workflow with Tracing
+## Example: Complete authorization workflow with tracing
 
 Here's a complete example showing how telemetry works throughout an authorization workflow:
 
@@ -373,9 +373,9 @@ try {
 
 <p><br /></p>
 
-## Viewing Your Telemetry Data
+## Viewing your Telemetry Data
 
-### In Jaeger UI
+### In jaeger UI
 
 1. Open http://localhost:16686 in your browser
 2. Select your service name from the dropdown
@@ -385,7 +385,7 @@ try {
 
 <br />
 
-### Key Things to Look For
+### Key things to Look For
 
 **Performance Analysis:**
 
@@ -410,7 +410,7 @@ try {
 
 ## Troubleshooting
 
-### No Telemetry Data
+### No telemetry Data
 
 1. **Check if OpenTelemetry is properly installed:**
 
@@ -439,7 +439,7 @@ try {
 
 <br />
 
-### Performance Impact
+### Performance impact
 
 The telemetry overhead is minimal in production:
 
@@ -450,7 +450,7 @@ The telemetry overhead is minimal in production:
 
 <br />
 
-### Environment Variables
+### Environment variables
 
 Common OpenTelemetry environment variables that work with the SDK:
 
@@ -471,14 +471,14 @@ export OTEL_TRACES_SAMPLER_ARG="0.1"  # Sample 10% of traces
 
 <p><br /></p>
 
-## Event-Driven Telemetry
+## Event-driven telemetry
 
 The SDK provides a powerful event-driven telemetry system that allows you to create custom observability solutions without tight coupling to the main client functionality. This approach lets you build specialized listeners for different concerns like logging, metrics collection, alerting, or custom analytics.
 
 
 <br />
 
-### Available Events
+### Available events
 
 The SDK emits events at key points during operation execution:
 
@@ -490,7 +490,7 @@ The SDK emits events at key points during operation execution:
 
 <br />
 
-### Creating Custom Event Listeners
+### Creating custom Event Listeners
 
 Here's how to create and register custom event listeners:
 
@@ -563,7 +563,7 @@ final class MetricsEventListener
 
 <br />
 
-### Registering Event Listeners
+### Registering event Listeners
 
 Register your listeners with the event dispatcher:
 
@@ -590,7 +590,7 @@ $eventDispatcher->addListener(OperationCompletedEvent::class, [$metricsListener,
 
 <br />
 
-### Complete Event-Driven Example
+### Complete event-Driven Example
 
 Here's a complete example showing event-driven telemetry in action:
 
@@ -637,7 +637,7 @@ print_r($metricsListener->getMetrics());
 
 <br />
 
-### Production Use Cases
+### Production use Cases
 
 **Custom Alerting:**
 
@@ -758,7 +758,7 @@ final class PerformanceEventListener
 
 <br />
 
-### Benefits of Event-Driven Telemetry
+### Benefits of event-driven telemetry
 
 - **Decoupling:** Observability logic is separate from business logic
 - **Flexibility:** Add multiple listeners for the same events
@@ -770,7 +770,7 @@ final class PerformanceEventListener
 
 <br />
 
-### Integration with Dependency Injection
+### Integration with dependency injection
 
 In production applications, register listeners through your DI container:
 
@@ -801,9 +801,9 @@ $container->singleton(Client::class, function ($container) {
 
 <p><br /></p>
 
-## Advanced OpenTelemetry Integration
+## Advanced openTelemetry Integration
 
-### Custom Attributes
+### Custom attributes
 
 Add custom context to your authorization operations:
 
@@ -829,7 +829,7 @@ $result = $client->check(
 
 <br />
 
-### Correlation with Application Traces
+### Correlation with application traces
 
 The SDK integrates with your application's existing traces:
 
@@ -848,7 +848,7 @@ $result = $client->check(
 
 <br />
 
-### Distributed Tracing Across Services
+### Distributed tracing Across Services
 
 When your authorization spans multiple services:
 
@@ -876,7 +876,7 @@ $allowed = $client->check(
 
 <br />
 
-### Metrics-Only Mode
+### Metrics-only mode
 
 If you only want metrics without distributed tracing:
 
@@ -896,7 +896,7 @@ $telemetry = TelemetryFactory::create('my-service');
 
 <br />
 
-### Custom Sampling Strategies
+### Custom sampling Strategies
 
 For high-traffic applications, implement custom sampling:
 
@@ -917,9 +917,9 @@ $tracerProvider = new TracerProvider([
 
 <p><br /></p>
 
-## Advanced Monitoring Patterns
+## Advanced monitoring Patterns
 
-### Circuit Breaker Monitoring
+### Circuit breaker Monitoring
 
 Monitor and alert on circuit breaker state changes:
 
@@ -1015,9 +1015,9 @@ final class SLAEventListener
 
 <p><br /></p>
 
-## Testing Advanced Observability
+## Testing advanced Observability
 
-### Unit Testing Event Listeners
+### Unit testing Event Listeners
 
 ```php
 use PHPUnit\Framework\TestCase;
@@ -1047,7 +1047,7 @@ class SecurityEventListenerTest extends TestCase
 
 <br />
 
-### Integration Testing with Telemetry
+### Integration testing with Telemetry
 
 ```php
 class TelemetryIntegrationTest extends TestCase

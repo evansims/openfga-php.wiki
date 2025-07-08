@@ -14,6 +14,7 @@ This is the recommended authentication method when using the SDK with [Auth0 FGA
 
 declare(strict_types=1);
 
+// intro
 use OpenFGA\Authentication\ClientCredentialAuthentication;
 use OpenFGA\Client;
 
@@ -52,6 +53,7 @@ For simpler setups or self-hosted OpenFGA instances that support API tokens:
 
 declare(strict_types=1);
 
+// intro
 use OpenFGA\Authentication\TokenAuthentication;
 use OpenFGA\Client;
 

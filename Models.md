@@ -85,7 +85,7 @@ $modelId = model($authorizationModel, $client, $storeId);
 echo "Created authorization model: {$modelId}\n";
 ```
 
-Save that returned `$modelId` — you'll need it for future API calls.
+Save that returned `$modelId`—you'll need it for future API calls.
 
 
 <p><br /></p>
@@ -176,7 +176,7 @@ type document
     define viewer: [user, group#member] or owner
 ```
 
-The `group#member` syntax means "users who are members of the group".
+The `group#member` syntax means "users who are members of the group."
 
 
 <p><br /></p>
@@ -292,7 +292,7 @@ if ($result->succeeded()) {
 
 ### List user's objects
 
-The `objects` [helper](../Features-Helpers#listing-objects) provides a convenient shorthand for listing user's objects, and returns an array of object identifiers:
+The `objects` [helper](Helpers) provides a convenient shorthand for listing user's objects, and returns an array of object identifiers:
 
 ```php
 // List objects a user can access using the helper
@@ -503,11 +503,11 @@ if (isset($_ENV['FGA_MODEL_ID'])) {
 
 <p><br /></p>
 
-## Troubleshooting Common Issues
+## Troubleshooting common issues
 
 ### "My permissions aren't working as expected"
 
-- Use [`expand()`](Queries#expand-relationships-debugging) to see the permission tree
+- Use [`expand()`](Queries) to see the permission tree
 - Check if you're using the correct model ID in your checks
 - Verify your authorization model DSL syntax
 
@@ -532,6 +532,6 @@ if (isset($_ENV['FGA_MODEL_ID'])) {
 
 <p><br /></p>
 
-## What's Next?
+## What's next
 
 Once you've created your authorization model, it's crucial to test it thoroughly. The [Assertions guide](Assertions) shows you how to write comprehensive tests for your authorization models, ensuring they behave exactly as expected before deploying to production.

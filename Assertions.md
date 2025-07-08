@@ -153,6 +153,7 @@ Organize your assertions logically and keep them maintainable:
 
 declare(strict_types=1);
 
+// intro
 use OpenFGA\Client;
 use OpenFGA\Models\{Assertion, AssertionTupleKey};
 
@@ -258,7 +259,7 @@ Integrate assertion testing into your deployment pipeline to catch permission re
 
 <br />
 
-### GitHub Actions Example
+### GitHub actions example
 
 ```yaml
 # .github/workflows/authorization-tests.yml
@@ -309,7 +310,7 @@ jobs:
 
 <br />
 
-### Test Runner Script
+### Test runner script
 
 ```php
 <?php
@@ -481,7 +482,7 @@ exit($success ? 0 : 1);
 
 <br />
 
-### Model Assertions File Example
+### Model assertions file example
 
 ```php
 <?php

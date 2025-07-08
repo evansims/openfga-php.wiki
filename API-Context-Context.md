@@ -65,7 +65,7 @@ public function current(): self
 
 Get the current ambient context.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L19)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L26)
 
 
 <br />
@@ -88,14 +88,14 @@ public function depth(): int
 
 Get the current nesting depth of contexts.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L24)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L33)
 
 
 <br />
 
 #### Returns
 
-`int`
+`int` — The number of active contexts in the stack
 
 
 <br />
@@ -105,20 +105,20 @@ Get the current nesting depth of contexts.
 *<small>Implements Context\ContextInterface</small>*
 
 ```php
-public function getClient(): ?OpenFGA\ClientInterface
+public function getClient(): ClientInterface|null
 
 ```
 
 Get the current client.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L29)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L40)
 
 
 <br />
 
 #### Returns
 
-[`ClientInterface`](ClientInterface) &#124; `null`
+[`ClientInterface`](ClientInterface) &#124; `null` — The current client instance or null if not set
 
 
 <br />
@@ -128,20 +128,20 @@ Get the current client.
 *<small>Implements Context\ContextInterface</small>*
 
 ```php
-public function getModel(): ?OpenFGA\Models\AuthorizationModelInterface|string|null
+public function getModel(): AuthorizationModelInterface|string|null
 
 ```
 
 Get the current authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L34)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L47)
 
 
 <br />
 
 #### Returns
 
-[`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null`
+[`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` — The current model instance, model ID, or null if not set
 
 
 <br />
@@ -157,7 +157,7 @@ public function getPrevious(): ?self
 
 Get the previous context in the stack.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L39)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L52)
 
 
 <br />
@@ -174,20 +174,20 @@ Get the previous context in the stack.
 *<small>Implements Context\ContextInterface</small>*
 
 ```php
-public function getStore(): ?OpenFGA\Models\StoreInterface|string|null
+public function getStore(): StoreInterface|string|null
 
 ```
 
 Get the current store.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L59)
 
 
 <br />
 
 #### Returns
 
-[`StoreInterface`](Models-StoreInterface) &#124; `null` &#124; `string` &#124; `null`
+[`StoreInterface`](Models-StoreInterface) &#124; `string` &#124; `null` — The current store instance, store ID, or null if not set
 
 
 <br />
@@ -203,14 +203,14 @@ public function hasContext(): bool
 
 Check if an ambient context is currently active.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L49)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L66)
 
 
 <br />
 
 #### Returns
 
-`bool`
+`bool` — True if at least one context is active, false otherwise
 
 
 <br />
@@ -231,7 +231,7 @@ public function with(
 
 Execute a callable within a new ambient context.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L65)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php#L82)
 
 
 <br />

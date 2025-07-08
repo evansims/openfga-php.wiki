@@ -12,7 +12,7 @@ This guide takes you through building your first authorization. You'll install t
 
 <p><br /></p>
 
-## Anatomy of Authorization
+## Anatomy of authorization
 
 Authorization with OpenFGA boils down to three things:
 
@@ -29,7 +29,7 @@ With those elements in place, you can then use [permission queries](Queries) to 
 
 ### 1. Start OpenFGA
 
-The quickest method is Docker — one command gets you up and running:
+The quickest method is Docker—one command gets you up and running:
 
 ```bash
 docker run -d -p 8080:8080 --name openfga openfga/openfga run
@@ -64,6 +64,7 @@ Begin integrating the SDK by initializing an SDK Client in your application:
 
 declare(strict_types=1);
 
+// intro
 use OpenFGA\Client;
 
 use function OpenFGA\{allowed, dsl, model, store, tuple, write};

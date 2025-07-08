@@ -17,11 +17,11 @@
 
 Build your authorization integration
 
-- [Introduction](Introduction)<br />
+- [Introduction](Getting Started-Introduction)<br />
   Start here to get your first authorization check working.
-- [Installation](Installation)<br />
+- [Installation](Getting Started-Installation)<br />
   Install the SDK and set up required dependencies for your environment.
-- [Authentication](Authentication)<br />
+- [Authentication](Getting Started-Authentication)<br />
   Set up authentication for production environments and managed services.
 
 
@@ -31,15 +31,15 @@ Build your authorization integration
 
 Learn the core concepts and patterns
 
-- [Stores](Stores)<br />
+- [Stores](Essentials-Stores)<br />
   Manage authorization stores for multi-tenant applications and environment separation.
-- [Authorization Models](Models)<br />
+- [Authorization Models](Essentials-Models)<br />
   Learn how to define your permission rules using OpenFGA's intuitive DSL.
-- [Relationship Tuples](Tuples)<br />
+- [Relationship Tuples](Essentials-Tuples)<br />
   Understand how to grant and revoke specific permissions between users and resources.
-- [Permission Queries](Queries)<br />
+- [Permission Queries](Essentials-Queries)<br />
   Master the four types of queries: check permissions, list objects, find users, and expand relationships.
-- [Assertions](Assertions)<br />
+- [Assertions](Essentials-Assertions)<br />
   Define test cases to verify your authorization model.
 
 
@@ -49,15 +49,15 @@ Learn the core concepts and patterns
 
 Explore advanced features and patterns
 
-- [Helper Functions](Helpers)<br />
+- [Helper Functions](Features-Helpers)<br />
   Simplify your code with convenient helper functions for common authorization operations.
-- [Concurrency](Concurrency)<br />
+- [Concurrency](Features-Concurrency)<br />
   Leveraging the SDK's powerful concurrency features to improve performance when working with large-scale authorization operations.
-- [Exceptions](Exceptions)<br />
+- [Exceptions](Features-Exceptions)<br />
   Handling errors and exceptions in your authorization system.
-- [Integration](Integration)<br />
+- [Integration](Features-Integration)<br />
   Integrating OpenFGA with your existing systems and frameworks.
-- [Observability](Observability)<br />
+- [Observability](Features-Observability)<br />
   Essential tracing and metrics to monitor your authorization system, including advanced event-driven telemetry and custom monitoring patterns.
-- [Results](Results)<br />
+- [Results](Features-Results)<br />
   Building robust applications with proper response handling using the SDK's Result pattern.

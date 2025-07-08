@@ -10,7 +10,7 @@
 
 | Name | Description |
 |------|-------------|
-| [`ContextInterface`](.-ContextInterface) |  |
+| [`ContextInterface`](.-ContextInterface) | Manages ambient context for OpenFGA operations. This interface provides a way to manage and acces... |
 
 
 <p><br /></p>
