@@ -163,9 +163,9 @@ public function recordCircuitBreakerState(
 
 ```
 
-Record circuit breaker state changes. Records metrics about circuit breaker state transitions and failure rates. This helps monitor the health of individual API endpoints and the SDK&#039;s resilience mechanisms.
+Record circuit breaker state changes. Records metrics about circuit breaker state transitions and failure rates. This helps monitor the health of individual API endpoints and the SDK&#039;s resilience mechanisms. The client has no circuit breaker and never calls this, so `openfga.circuit_breaker.state_changes.total` is emitted only when your own code calls it.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L97)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L101)
 
 
 <br />
@@ -204,7 +204,7 @@ public function recordOperationMetrics(
 
 Record performance metrics for OpenFGA operations. Records timing and throughput metrics for OpenFGA API operations, allowing monitoring of operation latency and identifying performance bottlenecks or degradations.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L117)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L121)
 
 
 <br />
@@ -244,7 +244,7 @@ public function recordRetryAttempt(
 
 Record retry attempt metrics. Records metrics about retry attempts, including the retry count, delay, and eventual outcome. This helps track the reliability and performance of API requests under various network conditions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L138)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L142)
 
 
 <br />
@@ -278,7 +278,7 @@ public function recordSpan(string $name, array<string, mixed> $attributes = []):
 
 Record a telemetry span with attributes. Records a complete telemetry span for events that don&#039;t require start/end semantics. This is useful for event-driven telemetry where the event represents a point in time rather than a duration.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L156)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L160)
 
 
 <br />
@@ -309,7 +309,7 @@ public function startHttpRequest(RequestInterface $request): object|null
 
 Start tracing an HTTP request. Creates a new trace span for an outgoing HTTP request to the OpenFGA API. The span should follow OpenTelemetry semantic conventions for HTTP client operations, including standard HTTP attributes.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L168)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L172)
 
 
 <br />
@@ -344,7 +344,7 @@ public function startOperation(
 
 Start tracing an OpenFGA API operation. Creates a new trace span for a high-level OpenFGA operation such as check, expand, or write operations. The span should include relevant attributes such as store ID, authorization model ID, and operation-specific metadata.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L183)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryInterface.php#L187)
 
 
 <br />

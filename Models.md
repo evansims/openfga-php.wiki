@@ -15,11 +15,11 @@ declare(strict_types=1);
 use OpenFGA\Client;
 
 $client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    url: getenv('FGA_API_URL') ?: 'http://localhost:8080',
 );
 
-$storeId = $_ENV['FGA_STORE_ID'];
-$modelId = $_ENV['FGA_MODEL_ID'];
+$storeId = getenv('FGA_STORE_ID') ?: throw new RuntimeException('Set FGA_STORE_ID to your store ID.');
+$modelId = getenv('FGA_MODEL_ID') ?: throw new RuntimeException('Set FGA_MODEL_ID to your model ID.');
 ```
 
 
@@ -56,36 +56,33 @@ The `or` keyword creates inheritance - owners automatically become editors, and 
 
 ## Creating your model
 
-Use the SDK's `dsl` [helper](Helpers) to create a model, then use the `model` [helper](Helpers) to commit the model to the OpenFGA server:
+Use the SDK's `dsl` [helper](../Features-Helpers#creating-authorization-models-from-dsl) to turn the DSL into a model, then the `model` [helper](../Features-Helpers#creating-models-in-a-store) to create it on the OpenFGA server. Both throw when they fail:
 
 ```php
-// Creating a model from DSL
 $dslContent = <<<'DSL'
-        model
-            schema 1.1
+    model
+      schema 1.1
 
-        type user
+    type user
 
-        type document
-            relations
-            define owner: [user]
-            define editor: [user] or owner
-            define viewer: [user] or editor
-            define can_delete: owner
-            define can_edit: editor
-            define can_view: viewer
+    type document
+      relations
+        define owner: [user]
+        define editor: [user] or owner
+        define viewer: [user] or editor
+        define can_delete: owner
+        define can_edit: editor
+        define can_view: viewer
     DSL;
 
-// Convert DSL to authorization model
-$authorizationModel = dsl($dslContent, $client);
+$authorizationModel = dsl(dsl: $dslContent, client: $client);
 
-// Create the model in your store
-$modelId = model($authorizationModel, $client, $storeId);
+$modelId = model(model: $authorizationModel, client: $client, store: $storeId);
 
 echo "Created authorization model: {$modelId}\n";
 ```
 
-Save that returned `$modelId`—you'll need it for future API calls.
+Save the returned `$modelId` and pass it to your checks and writes, so they keep using this model after you publish a new one. If you leave the model out, the server uses the store's latest model.
 
 
 <p><br /></p>
@@ -115,8 +112,8 @@ Relations that inherit from other relations:
 type document
   relations
     define owner: [user]
-    define editor: owner  // All owners are editors
-    define viewer: editor // All editors are viewers
+    define editor: owner  # All owners are editors
+    define viewer: editor # All editors are viewers
 ```
 
 
@@ -130,8 +127,8 @@ Multiple ways to get the same permission:
 type document
   relations
     define owner: [user]
-    define editor: [user] or owner     // Direct editors OR owners
-    define viewer: [user] or editor    // Direct viewers OR editors
+    define editor: [user] or owner     # Direct editors OR owners
+    define viewer: [user] or editor    # Direct viewers OR editors
 ```
 
 
@@ -183,38 +180,154 @@ The `group#member` syntax means "users who are members of the group."
 
 ## Working with conditions
 
-Add context-aware permissions using conditions:
+Conditions make a permission depend on facts you only know when you check it, such as the time of day or the network a request comes from. Name a condition after `with` in a type restriction, then define it in a `condition` block after your types:
+
+```yaml
+model
+  schema 1.1
+
+type user
+
+type document
+  relations
+    define owner: [user]
+    define editor: [user with business_hours] or owner
+    define viewer: [user with valid_ip] or editor
+
+condition business_hours(current_time: timestamp, timezone: string, start_hour: int, end_hour: int) {
+  current_time.getHours(timezone) >= start_hour && current_time.getHours(timezone) < end_hour
+}
+
+condition valid_ip(user_ip: ipaddress, office_network: string) {
+  user_ip.in_cidr(office_network)
+}
+```
+
+The `dsl` helper reads the conditions along with your types, and the `model` helper sends both to the server:
+
+```php
+$modelWithConditions = <<<'DSL'
+    model
+      schema 1.1
+
+    type user
+
+    type document
+      relations
+        define owner: [user]
+        define editor: [user with business_hours] or owner
+        define viewer: [user with valid_ip] or editor
+
+    condition business_hours(current_time: timestamp, timezone: string, start_hour: int, end_hour: int) {
+      current_time.getHours(timezone) >= start_hour && current_time.getHours(timezone) < end_hour
+    }
+
+    condition valid_ip(user_ip: ipaddress, office_network: string) {
+      user_ip.in_cidr(office_network)
+    }
+    DSL;
+
+$authorizationModel = dsl(dsl: $modelWithConditions, client: $client);
+$modelId = model(model: $authorizationModel, client: $client, store: $storeId);
+
+echo "Created model with conditional type: {$modelId}\n";
+```
+
+To grant access under a condition, write the tuple with a `RelationshipCondition` that names it, and supply the remaining parameters when you check. The [Tuples guide](Tuples) walks through it.
+
+
+<p><br /></p>
+
+## Conditions in the DSL
+
+The `dsl` helper reads condition blocks as the OpenFGA CLI writes them. Here's what to know when you write one by hand.
+
+
+<br />
+
+### The block
+
+A block is the word `condition`, a name, its parameters in parentheses, and a [CEL](https://openfga.dev/docs/modeling-conditions) expression in braces. Spread it over as many lines as you like:
+
+```yaml
+condition in_region(
+  region: string,
+  allowed_regions: list<string>
+) {
+  region in allowed_regions
+}
+```
+
+A condition or parameter name starts with a letter or `_`, continues with letters, digits, `_`, or `-`, and isn't a parameter type such as `int` or `map`.
+
+
+<br />
+
+### Parameter types
+
+Write each parameter as `name: type`. The type is `bool`, `string`, `int`, `uint`, `double`, `duration`, `timestamp`, or `ipaddress`, or a `list` or `map` of one of them, such as `list<string>` or `map<int>`.
+
+
+<br />
+
+### Where blocks go
+
+Condition blocks follow every type definition. Between and after them, only blank lines and comments may appear, so `dsl` refuses a `type` that comes after a block. Any type restriction can name a condition: `[user with in_region]`, `[user:* with in_region]`, or `[group#member with in_region]`.
+
+
+<br />
+
+### Comments
+
+A line that starts with `#` is a comment, unless it falls inside a triple-quoted string, the one kind of string that can span lines. So is a blank followed by `#` at the end of a line, outside a string or a `//` comment. In `group#member`, with no blank before it, `#` joins the type and the relation. Inside an expression, a `#` outside a string or a `//` comment starts a comment that runs to the end of the line, and `dsl` drops it. CEL's own `//` comments stay in the expression and reach the server. A `#`, a brace, or the word `condition` inside a string literal is part of the string:
 
 ```yaml
 type document
   relations
-    define viewer: [user with valid_ip]
-    define editor: [user with business_hours]
+    define viewer: [user with in_region] # readers in an allowed region
+
+# Regions are compared exactly, so "EU" is not "eu"
+condition in_region(region: string, allowed_regions: list<string>) {
+  # dsl drops this line
+  region != "#unset" && region in allowed_regions // the server keeps this comment
+}
 ```
 
-Define conditions when creating your model:
+
+<br />
+
+### What `dsl` refuses
+
+Rather than guess, `dsl` throws a `SerializationException` whose message quotes the line or term it couldn't read. You'll see one for:
+
+- A line that isn't part of a model, such as `typ user`, `module billing`, or a `define` before the first `type`
+- A block that isn't written `condition name(parameter: type) { expression }`, leaves a string or brace open, or has anything but a comment or another block after its closing brace
+- A parameter type outside the list above, such as `any` or `list<list<string>>`
+- A type declared twice, a relation defined twice in one type, a condition defined twice, or a parameter defined twice in one condition
+- An operator that isn't written in lower case, such as `OR` or `But Not`, since the OpenFGA CLI reads only `or`, `and`, and `but not`
+- A type restriction list with an empty item, such as `[user, ]`
+- A keyword of the DSL, such as `and`, `with`, or `in`, as a type or relation name, or as the condition named after `with`
+
+`dsl` doesn't check the CEL itself, or that each condition named after `with` has a block. The server checks both when you create the model, so either mistake comes back as an error from `model`.
+
+
+<br />
+
+### Writing a model back as DSL
+
+A model's `dsl()` method writes it back as DSL, condition blocks and `with` included. `Transformer::toDsl()` does the same. Read that text with the `dsl` helper and you get the same types, relations, and conditions again:
 
 ```php
-// Creating a model with conditional types
-$modelWithConditions = <<<'DSL'
-        model
-            schema 1.1
+$stored = $client->getAuthorizationModel(store: $storeId, model: $modelId)->unwrap()->getModel();
 
-        type user
+$written = $stored->dsl();
+echo $written . "\n";
 
-        type document
-            relations
-            define owner: [user]
-            define viewer: [user] or owner
-            define editor: [user] or owner
-    DSL;
-
-// Create model with conditions
-$authorizationModel = dsl($modelWithConditions, $client);
-$modelId = model($authorizationModel, $client, $storeId);
-
-echo "Created model with conditional type: {$modelId}\n";
+$reread = dsl(dsl: $written, client: $client);
+echo 'Conditions read back: ' . count($reread->getConditions() ?? []) . "\n";
 ```
+
+The text can differ from what you first wrote. Conditions and their parameters come out sorted by name, and `#` comments are gone, since `dsl` dropped them when it read the model. CEL's `//` comments stay. A model read back from the server lists each type's relations in the order the server returns them.
 
 
 <p><br /></p>
@@ -223,10 +336,9 @@ echo "Created model with conditional type: {$modelId}\n";
 
 ### Check permissions
 
-The `allowed` [helper](../Features-Helpers#checking-permissions) provides a convenient shorthand for checking permissions, and returns a boolean:
+The `allowed` [helper](../Features-Helpers#checking-permissions) provides a convenient shorthand for checking permissions, and returns a boolean. It returns `false` when the user has no access, and also when the check itself fails, for example because the store ID is wrong or the server is down:
 
 ```php
-// Check permissions using the allowed() helper
 $canEdit = allowed(
     user: 'user:anne',
     relation: 'editor',
@@ -237,53 +349,27 @@ $canEdit = allowed(
 );
 
 if ($canEdit) {
-    echo "Anne CAN edit the planning document\n";
+    echo "Anne can edit the planning document\n";
 } else {
-    echo "Anne CANNOT edit the planning document\n";
+    echo "Anne can't edit the planning document, or the check failed\n";
 }
-
-// Check viewer permissions
-$canView = allowed(
-    user: 'user:contractor',
-    relation: 'viewer',
-    object: 'document:project-spec',
-    client: $client,
-    store: $storeId,
-    model: $modelId,
-);
-
-echo "Created model with advanced permissions: {$modelId}\n";
 ```
 
-If you need greater control over the operation, use the Client `check` method directly:
+When you need to tell a denial from a failure, use the Client `check` method. It returns a `Failure` you can handle when the check can't be made:
 
 ```php
-// Check permissions using the client directly
 $result = $client->check(
     store: $storeId,
     model: $modelId,
     tuple: tuple('user:bob', 'viewer', 'document:strategy-2024'),
 );
 
-// Handle the result
-if ($result->succeeded()) {
-    $response = $result->unwrap();
-
-    if ($response->getAllowed()) {
-        echo "Bob CAN view the document\n";
-    } else {
-        echo "Bob CANNOT view the document\n";
-    }
+if ($result->failed()) {
+    echo "Couldn't check Bob's access: {$result->err()->getMessage()}\n";
+} elseif ($result->unwrap()->getAllowed()) {
+    echo "Bob can view the strategy document\n";
 } else {
-    $error = $result->err();
-    echo "Error checking permission: {$error->getMessage()}\n";
-
-    // Check specific error types
-    if ($error instanceof NetworkException) {
-        echo "Network issue - retry later\n";
-    } elseif ($error instanceof AuthenticationException) {
-        echo "Authentication failed - check credentials\n";
-    }
+    echo "Bob can't view the strategy document\n";
 }
 ```
 
@@ -292,10 +378,9 @@ if ($result->succeeded()) {
 
 ### List user's objects
 
-The `objects` [helper](Helpers) provides a convenient shorthand for listing user's objects, and returns an array of object identifiers:
+The `objects` [helper](../Features-Helpers#finding-accessible-objects) provides a convenient shorthand for listing a user's objects, and returns an array of object identifiers. It throws when the request fails, so an empty array always means the user has access to nothing:
 
 ```php
-// List objects a user can access using the helper
 $documents = objects(
     type: 'document',
     relation: 'viewer',
@@ -312,30 +397,24 @@ foreach ($documents as $document) {
 }
 ```
 
-If you need greater control over the operation, use the Client `streamedListObjects` or `listObjects` methods directly:
+If you need greater control over the operation, use the Client `streamedListObjects` or `listObjects` methods directly. They return a `Failure` instead of throwing:
 
 ```php
-// List objects using the client directly
 $result = $client->streamedListObjects(
     store: $storeId,
     model: $modelId,
-    user: 'user:bob',
-    relation: 'editor',
     type: 'document',
+    relation: 'editor',
+    user: 'user:bob',
 );
 
-if ($result->succeeded()) {
-    $generator = $result->unwrap();
-    $objects = [];
+if ($result->failed()) {
+    echo "Couldn't list Bob's documents: {$result->err()->getMessage()}\n";
+} else {
+    echo "Bob can edit the following documents:\n";
 
-    foreach ($generator as $streamedResponse) {
-        $objects[] = $streamedResponse->getObject();
-    }
-
-    echo 'Bob can edit ' . count($objects) . " documents:\n";
-
-    foreach ($objects as $objectId) {
-        echo "- {$objectId}\n";
+    foreach ($result->unwrap() as $streamedResponse) {
+        echo "- {$streamedResponse->getObject()}\n";
     }
 }
 ```
@@ -393,6 +472,10 @@ type document
   relations
     define owner: [user]
     define viewer: [user with during_work_hours] or owner
+
+condition during_work_hours(current_time: timestamp) {
+  current_time.getHours("America/New_York") >= 9 && current_time.getHours("America/New_York") < 17
+}
 ```
 
 
@@ -428,13 +511,12 @@ type document
 
 ### List all models
 
-The `models` helper provides a convenient, self-paginated method for retrieving all the authorization models in a store:
+The `models` [helper](../Features-Helpers#listing-authorization-models) fetches every page for you and returns all the authorization models in a store, newest first. It throws when a request fails:
 
 ```php
 use function OpenFGA\models;
 
-// List all models using the helper
-$authModels = models($client, $storeId);
+$authModels = models(client: $client, store: $storeId);
 
 foreach ($authModels as $model) {
     echo "Model ID: {$model->getId()}\n";
@@ -442,10 +524,9 @@ foreach ($authModels as $model) {
 }
 ```
 
-Alternatively you can call the Client `listAuthorizationModels` method directly:
+To read one page at a time, call the Client `listAuthorizationModels` method and pass each page's continuation token to the next call. On the last page, `getContinuationToken()` returns `null`. An empty token fails with `ClientError::Validation`, so start with `null`:
 
 ```php
-// List models manually with pagination
 $pageSize = 10;
 $continuationToken = null;
 
@@ -471,7 +552,7 @@ do {
 
         break;
     }
-} while (null !== $continuationToken && '' !== $continuationToken);
+} while (null !== $continuationToken);
 ```
 
 
@@ -479,24 +560,19 @@ do {
 
 ### Get a specific model
 
+Fetch one model by its ID:
+
 ```php
-// Get a specific model and convert to DSL
-if (isset($_ENV['FGA_MODEL_ID'])) {
-    $modelResult = $client->getAuthorizationModel(
-        store: $storeId,
-        model: $_ENV['FGA_MODEL_ID'],
-    );
+$model = $client->getAuthorizationModel(
+    store: $storeId,
+    model: $modelId,
+)->unwrap()->getModel();
 
-    if ($modelResult->succeeded()) {
-        $model = $modelResult->unwrap()->getModel();
+echo "Retrieved model: {$model->getId()}\n";
+echo "Types in model:\n";
 
-        echo "Retrieved model: {$model->getId()}\n";
-        echo "Types in model:\n";
-
-        foreach ($model->getTypeDefinitions() as $typeDef) {
-            echo "  - {$typeDef->getType()}\n";
-        }
-    }
+foreach ($model->getTypeDefinitions() as $typeDef) {
+    echo "  - {$typeDef->getType()}\n";
 }
 ```
 
@@ -505,10 +581,10 @@ if (isset($_ENV['FGA_MODEL_ID'])) {
 
 ## Troubleshooting common issues
 
-### "My permissions aren't working as expected"
+### "Permissions aren't working as expected"
 
 - Use [`expand()`](Queries) to see the permission tree
-- Check if you're using the correct model ID in your checks
+- Check if you're using the correct model ID in your checks. Without one, checks use the store's latest model
 - Verify your authorization model DSL syntax
 
 

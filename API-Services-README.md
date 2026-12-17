@@ -19,7 +19,7 @@ Business logic services that orchestrate between repositories and external syste
 | [`ModelServiceInterface`](.-ModelServiceInterface) | Service interface for managing OpenFGA authorization models. This service provides business-focus... |
 | [`StoreServiceInterface`](.-StoreServiceInterface) | Service interface for high-level store operations. This interface provides a business-focused abs... |
 | [`TelemetryServiceInterface`](.-TelemetryServiceInterface) | Service interface for managing telemetry and observability in OpenFGA operations. This service pr... |
-| [`TupleFilterServiceInterface`](.-TupleFilterServiceInterface) | Service for filtering and deduplicating tuple operations. This service encapsulates the business ... |
+| [`TupleFilterServiceInterface`](.-TupleFilterServiceInterface) | Service for filtering and deduplicating tuple operations. Use it before sending a write request s... |
 | [`TupleServiceInterface`](.-TupleServiceInterface) | Service interface for managing OpenFGA relationship tuples. This service provides business-focuse... |
 
 
@@ -37,6 +37,6 @@ Business logic services that orchestrate between repositories and external syste
 | [`ModelService`](.-ModelService) | Service implementation for managing OpenFGA authorization models. Provides business-focused opera... |
 | [`StoreService`](.-StoreService) | Service implementation for high-level store operations. This service provides business-focused ab... |
 | [`TelemetryService`](.-TelemetryService) | Service implementation for managing telemetry and observability in OpenFGA operations. Provides a... |
-| [`TupleFilterService`](.-TupleFilterService) | Default implementation of TupleFilterServiceInterface. Provides efficient duplicate filtering for... |
+| [`TupleFilterService`](.-TupleFilterService) | Default implementation of TupleFilterServiceInterface. Deduplicates writes on the whole tuple key... |
 | [`TupleService`](.-TupleService) | Service implementation for managing OpenFGA relationship tuples. Provides business-focused operat... |
 

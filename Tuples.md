@@ -15,11 +15,11 @@ declare(strict_types=1);
 use OpenFGA\Client;
 
 $client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    url: getenv('FGA_API_URL') ?: 'http://localhost:8080',
 );
 
-$storeId = $_ENV['FGA_STORE_ID'];
-$modelId = $_ENV['FGA_MODEL_ID'];
+$storeId = getenv('FGA_STORE_ID') ?: throw new RuntimeException('Set FGA_STORE_ID to your store ID.');
+$modelId = getenv('FGA_MODEL_ID') ?: throw new RuntimeException('Set FGA_MODEL_ID to your model ID.');
 ```
 
 
@@ -45,14 +45,16 @@ echo "✓ Anne can now view the planning document\n";
 // Grant multiple permissions at once
 write(
     tuples: tuples(
-        tuple('user:anne', 'viewer', 'document:planning-doc'),
         tuple('user:bob', 'editor', 'document:planning-doc'),
+        tuple('user:charlie', 'viewer', 'document:planning-doc'),
     ),
     client: $client,
     store: $storeId,
     model: $modelId,
 );
 ```
+
+Passing `model` checks the tuples against that model. Leave it out, and the server uses the store's latest model.
 
 
 <p><br /></p>
@@ -75,88 +77,139 @@ echo "✓ Anne's view access has been revoked\n";
 // Remove multiple permissions
 delete(
     tuples: tuples(
-        tuple('user:anne', 'viewer', 'document:planning-doc'),
         tuple('user:bob', 'editor', 'document:planning-doc'),
+        tuple('user:charlie', 'viewer', 'document:planning-doc'),
     ),
     client: $client,
     store: $storeId,
     model: $modelId,
 );
 ```
+
+
+<p><br /></p>
+
+## Writing the same tuple twice
+
+By default, the server refuses a write of a tuple that's already stored, and a delete of a tuple that doesn't exist. A transactional write, the default, then fails as a whole, so none of its tuples are written. That's a safe default, but it gets in the way when your code can't know what's stored, such as a sync job that runs again after a crash.
+
+Pass `onDuplicateWrites: OnDuplicateWrites::IGNORE` to skip tuples that are already stored, and `onMissingDeletes: OnMissingDeletes::IGNORE` to skip deletes of tuples that are already gone:
+
+```php
+use OpenFGA\Models\Enums\{OnDuplicateWrites, OnMissingDeletes};
+
+// A nightly sync can grant and revoke the same access again without failing
+foreach (['first', 'second'] as $run) {
+    write(
+        tuples: tuple('user:anne', 'viewer', 'document:planning-doc'),
+        client: $client,
+        store: $storeId,
+        model: $modelId,
+        onDuplicateWrites: OnDuplicateWrites::IGNORE,
+    );
+
+    echo "✓ Anne can view the planning document ({$run} sync)\n";
+}
+
+foreach (['first', 'second'] as $run) {
+    delete(
+        tuples: tuple('user:anne', 'viewer', 'document:planning-doc'),
+        client: $client,
+        store: $storeId,
+        model: $modelId,
+        onMissingDeletes: OnMissingDeletes::IGNORE,
+    );
+
+    echo "✓ Anne's view access is revoked ({$run} sync)\n";
+}
+```
+
+`IGNORE` skips a stored tuple only when its condition matches. If the stored tuple has a different condition, or one has a condition and the other doesn't, the write still fails, with a `NetworkException` of kind `NetworkError::Conflict` (409). To change a tuple's condition, delete it in one request and write it with the new condition in the next.
+
+`write()` and `grant()` take `onDuplicateWrites`, `delete()` and `revoke()` take `onMissingDeletes`, and `writes()` and the Client's `writeTuples` method take both. Leaving them out, or passing `ERROR`, keeps the default.
 
 
 <p><br /></p>
 
 ## Bulk operations
 
-Use the `writes` helper to handle multiple permission changes in one transaction:
+Use the `writes` helper to send many permission changes in chunks of up to 100 tuples:
 
 ```php
 use function OpenFGA\{tuple, tuples, writes};
 
 // Bulk operations using the writes() helper
-writes(
-    $client,
-    writes: tuples(
-        // Add anne as viewer
-        tuple('user:anne', 'viewer', 'document:roadmap'),
-        // Add bob as editor
-        tuple('user:bob', 'editor', 'document:roadmap'),
-        // Make alice the owner
-        tuple('user:alice', 'owner', 'document:roadmap'),
-    ),
+$response = writes(
+    client: $client,
     store: $storeId,
     model: $modelId,
+    writes: tuples(
+        tuple('user:anne', 'viewer', 'document:roadmap'),
+        tuple('user:bob', 'editor', 'document:roadmap'),
+        tuple('user:alice', 'owner', 'document:roadmap'),
+    ),
 );
 
-echo "✓ Bulk write completed successfully\n";
+echo "✓ Wrote {$response->getSuccessfulChunks()} of {$response->getTotalChunks()} chunks\n";
+
+foreach ($response->getErrors() as $error) {
+    echo "✗ A chunk failed: {$error->getMessage()}\n";
+}
 ```
+
+The chunks are not one transaction. `writes()` returns the response as long as the server confirmed at least one chunk, `getFailedChunks()` gives the number of failed chunks, and `getErrors()` gives their errors. When no chunk was confirmed, it throws. An authentication failure part-way through also throws, even though earlier chunks may already have been written. Every chunk carries the `onDuplicateWrites` and `onMissingDeletes` settings you pass.
 
 
 <p><br /></p>
 
 ## Reading existing permissions
 
-Use the `read` [helper](Helpers) to check what permissions exist:
+Use the `read` [helper](Helpers) to check what permissions exist. It follows every page for you and returns the tuples as an array:
 
 ```php
-use function OpenFGA\read;
+use function OpenFGA\{read, tuple};
 
-// Reading all tuples for a specific object
+// Every tuple on one object, across all pages
 $tuples = read(
     client: $client,
     store: $storeId,
+    tuple: tuple(user: '', relation: '', object: 'document:planning-doc'),
 );
 
 echo "Permissions for planning-doc:\n";
 
 foreach ($tuples as $tuple) {
-    if ('document:planning-doc' === $tuple->getObject()) {
-        echo "- {$tuple->getUser()} has {$tuple->getRelation()} access\n";
-    }
+    echo "- {$tuple->getUser()} has {$tuple->getRelation()} access\n";
 }
 ```
 
-Alternatively, use the Client's `readTuples` method for more control:
+The `tuple` filter needs an object. Give a whole object, such as `document:planning-doc`, to read every tuple on it, or a user with an object type, such as `user:anne` and `document:`, to read that user's tuples on that type. Leave the filter out to read every tuple in the store.
+
+Use the Client's `readTuples` method to read one page at a time:
 
 ```php
-// Reading permissions by user
-$userResult = $client->readTuples(
-    store: $storeId,
-);
+// One user's tuples on one object type, a page at a time
+$continuationToken = null;
 
-echo "\nAnne's permissions:\n";
+echo "\nAnne's documents:\n";
 
-if ($userResult->succeeded()) {
-    $response = $userResult->unwrap();
+do {
+    $page = $client->readTuples(
+        store: $storeId,
+        tuple: tuple(user: 'user:anne', relation: '', object: 'document:'),
+        pageSize: 50,
+        continuationToken: $continuationToken,
+    )->unwrap();
 
-    foreach ($response->getTuples() as $tuple) {
-        if ('user:anne' === $tuple->getKey()->getUser()) {
-            echo "- {$tuple->getKey()->getRelation()} on {$tuple->getKey()->getObject()}\n";
-        }
+    foreach ($page->getTuples() as $tuple) {
+        echo "- {$tuple->getKey()->getRelation()} on {$tuple->getKey()->getObject()}\n";
     }
-}
+
+    $continuationToken = $page->getContinuationToken();
+} while (null !== $continuationToken);
 ```
+
+Pass each page's `getContinuationToken()` back to get the next one. On the last page it returns `null`.
 
 
 <p><br /></p>
@@ -165,14 +218,44 @@ if ($userResult->succeeded()) {
 
 ### Conditional tuples
 
-Use conditions to make permissions context-dependent:
+Use conditions to make permissions context-dependent. First, define the condition in your model:
 
 ```php
+use function OpenFGA\{dsl, model};
+
+$model = dsl(
+    dsl: <<<'DSL'
+        model
+          schema 1.1
+
+        type user
+
+        type document
+          relations
+            define viewer: [user, user with business_hours]
+
+        condition business_hours(current_time: timestamp, timezone: string, start_hour: int, end_hour: int) {
+          current_time.getHours(timezone) >= start_hour && current_time.getHours(timezone) < end_hour
+        }
+        DSL,
+    client: $client,
+);
+
+$modelId = model(
+    model: $model,
+    client: $client,
+    store: $storeId,
+);
+```
+
+Then attach the condition to the tuple with a `RelationshipCondition`, giving it the values you know when you grant access:
+
+```php
+use OpenFGA\Models\RelationshipCondition;
+
 use function OpenFGA\{tuple, tuples};
 
-// Conditional tuples - permissions with conditions
-// Note: The condition 'business_hours' must be defined in your authorization model
-$result = $client->writeTuples(
+$client->writeTuples(
     store: $storeId,
     model: $modelId,
     writes: tuples(
@@ -180,9 +263,8 @@ $result = $client->writeTuples(
             'user:contractor',
             'viewer',
             'document:confidential-report',
-            new Condition(
+            new RelationshipCondition(
                 name: 'business_hours',
-                expression: '', // Expression is defined in the model
                 context: [
                     'timezone' => 'America/New_York',
                     'start_hour' => 9,
@@ -191,61 +273,62 @@ $result = $client->writeTuples(
             ),
         ),
     ),
-);
+)->unwrap();
 
-if ($result->succeeded()) {
-    echo "✓ Contractor can view confidential report during business hours\n";
-}
+echo "✓ Contractor can view the confidential report during business hours\n";
 ```
+
+When you check, pass the rest of the values as the check's `context`. The tuple you check carries no condition; the server finds the stored one.
 
 ```php
-// When checking permissions with conditions, provide context
-$checkResult = $client->check(
-    store: $storeId,
-    model: $modelId,
-    tuple: tuple('user:contractor', 'viewer', 'document:confidential-report'),
-    context: (object) [
-        'time_of_day' => new DateTimeImmutable('14:30'),
-        'timezone' => 'America/New_York',
-    ],
-);
+$afternoon = new DateTimeImmutable('2026-12-15 14:30', new DateTimeZone('America/New_York'));
 
-if ($checkResult->succeeded() && $checkResult->unwrap()->getAllowed()) {
-    echo "✓ Access granted (within business hours)\n";
+foreach (['2:30 PM' => $afternoon, '8:00 PM' => $afternoon->setTime(20, 0)] as $label => $time) {
+    $allowed = $client->check(
+        store: $storeId,
+        model: $modelId,
+        tuple: tuple('user:contractor', 'viewer', 'document:confidential-report'),
+        context: (object) ['current_time' => $time->format(DATE_RFC3339)],
+    )->unwrap()->getAllowed();
+
+    echo $allowed
+        ? "✓ Access granted at {$label} New York time\n"
+        : "✗ Access denied at {$label} New York time\n";
 }
 ```
+
+For the condition syntax and parameter types, see [Conditions in the DSL](Models#conditions-in-the-dsl).
 
 
 <br />
 
 ### Auditing changes
 
-Monitor permission changes over time for auditing:
+Use the `changes` helper to see who was granted or lost access, and when. It reads every page of the store's change log, oldest first:
 
 ```php
-// Simple example to demonstrate listing changes
-echo "Recent permission changes:\n";
+use function OpenFGA\changes;
 
-$result = $client->listTupleChanges(
+// Every change to documents in the last 24 hours, oldest first
+$recentChanges = changes(
+    client: $client,
     store: $storeId,
-    pageSize: 2,
+    type: 'document',
+    startTime: new DateTimeImmutable('-24 hours'),
 );
 
-if ($result->succeeded()) {
-    $response = $result->unwrap();
-    $changes = $response->getChanges();
+echo "Permission changes in the last 24 hours:\n";
 
-    if (0 < count($changes)) {
-        foreach ($changes as $change) {
-            $tuple = $change->getTupleKey();
-            $timestamp = $change->getTimestamp()->format('Y-m-d H:i:s');
-            $operation = $change->getOperation()->value;
+foreach ($recentChanges as $change) {
+    $tuple = $change->getTupleKey();
+    $timestamp = $change->getTimestamp()->format('Y-m-d H:i:s');
+    $operation = $change->getOperation()->value;
 
-            echo "[{$timestamp}] {$operation}: {$tuple->getUser()} {$tuple->getRelation()} {$tuple->getObject()}\n";
-        }
-    } else {
-        echo "No changes found in the store.\n";
-    }
+    echo "[{$timestamp}] {$operation}: {$tuple->getUser()} {$tuple->getRelation()} {$tuple->getObject()}\n";
+}
+
+if ([] === $recentChanges) {
+    echo "No changes found.\n";
 }
 ```
 
@@ -257,10 +340,10 @@ if ($result->succeeded()) {
 Use the `write` helper to grant permissions to groups instead of individual users:
 
 ```php
-use function OpenFGA\{allowed,tuple, tuples, write};
+use function OpenFGA\{allowed, tuple, tuples, write};
 
 // Working with groups using write() helper
-$result = write(
+write(
     tuples: tuples(
         // Add user to a group
         tuple('user:anne', 'member', 'team:engineering'),
@@ -275,8 +358,7 @@ $result = write(
 echo "✓ Anne added to engineering team\n";
 echo "✓ Engineering team granted editor access to technical specs\n";
 
-// Now Anne can edit the technical specs because she's a member of the engineering team
-// Let's verify this:
+// Anne can now edit the technical specs because she's a member of the engineering team
 $canEdit = allowed(
     client: $client,
     store: $storeId,
@@ -286,10 +368,12 @@ $canEdit = allowed(
 
 if ($canEdit) {
     echo "✓ Confirmed: Anne can edit technical-specs through team membership\n";
+} else {
+    echo "✗ Anne can't edit technical-specs, or the check failed\n";
 }
 ```
 
-Now Anne can edit the technical specs because she's a member of the engineering team.
+Now Anne can edit the technical specs because she's a member of the engineering team. `allowed()` returns `false` both when access is denied and when the check itself fails, which is why the example's message says so. See [Check permissions](Queries#check-permissions) for how to tell the two apart.
 
 For checking permissions and querying relationships, see [Queries](Queries).
 
@@ -298,55 +382,52 @@ For checking permissions and querying relationships, see [Queries](Queries).
 
 ## Error handling with tuples
 
-The SDK has a powerful enum-based exception handling system that allows you to handle errors in a type-safe way.
+A refused write never passes silently. `write()`, `grant()`, `delete()` and `revoke()` throw, and the Client's `writeTuples` method returns a `Failure`. With `transactional: false`, `writeTuples` returns a `Failure` only when no chunk was confirmed; otherwise check the response's `getFailedChunks()`.
+
+The server refuses a duplicate write or a missing delete (unless you set `IGNORE`), and an unknown type or relation. Those arrive as a `NetworkException` of kind `NetworkError::Invalid` (400). `getMessage()` is the generic status line. The server's explanation, such as `cannot write a tuple which already exists`, is in the exception's `context()['error']`, and its error code, such as `write_failed_due_to_invalid_input`, in `context()['code']`.
 
 ```php
-use OpenFGA\Exceptions\{ClientError, ClientException};
-use Throwable;
+use OpenFGA\Exceptions\{NetworkError, NetworkException};
 
-use function OpenFGA\{result, tuple, write};
+use function OpenFGA\{tuple, tuples};
 
-// Example: Writing tuples with robust error handling
-function addUserToDocument(Client $client, string $storeId, string $modelId, string $userId, string $documentId, string $role = 'viewer'): bool
-{
-    return result(fn () => write(
-        tuples: tuple("user:{$userId}", $role, "document:{$documentId}"),
-        client: $client,
+// Granting the same access twice: the second write is refused
+foreach (['first', 'second'] as $attempt) {
+    $client->writeTuples(
         store: $storeId,
         model: $modelId,
-    ))
-        ->success(function () use ($userId, $documentId, $role): void {
-            echo "✓ Access granted: {$userId} as {$role} on {$documentId}\n";
+        writes: tuples(tuple('user:anne', 'editor', 'document:budget-2024')),
+    )
+        ->success(function () use ($attempt): void {
+            echo "✓ Anne can edit budget-2024 ({$attempt} attempt)\n";
         })
-        ->then(fn () => true)
-        ->failure(function (Throwable $error): void {
-            if ($error instanceof ClientException) {
-                match ($error->kind()) {
-                    ClientError::Validation => print ('⚠️  Validation error granting access: ' . json_encode($error->context()) . PHP_EOL),
-                    ClientError::Configuration => print ("❌ Model configuration error: {$error->getMessage()}\n"),
-                    default => print ("❌ Failed to grant access: {$error->kind()->name}\n"),
-                };
-            } else {
-                print "❌ Unexpected error: {$error->getMessage()}\n";
+        ->failure(function (Throwable $error) use ($attempt): void {
+            if (! $error instanceof NetworkException) {
+                echo "✗ The write wasn't sent ({$attempt} attempt): {$error->getMessage()}\n";
+
+                return;
             }
-        })
-        ->unwrap();
-}
 
-// Usage example
-$success = addUserToDocument($client, $storeId, $modelId, 'anne', 'budget-2024', 'editor');
+            $reason = match ($error->kind()) {
+                NetworkError::Invalid => 'the server refused the request',
+                NetworkError::Conflict => 'it conflicts with a tuple already stored',
+                default => $error->getMessage(),
+            };
 
-if ($success) {
-    echo "Permission successfully granted!\n";
+            echo "✗ Couldn't grant access ({$attempt} attempt): {$reason}\n";
+            echo '  ' . ($error->context()['error'] ?? 'No details from the server') . "\n";
+        });
 }
 ```
+
+The SDK refuses some requests before sending them, such as one that writes the same tuple twice with different conditions. Those fail with a `ClientException` of kind `ClientError::Validation`.
 
 
 <br />
 
 ### Supporting multiple languages
 
-The error messages from tuple operations will automatically use the language configured in your client:
+The SDK's own messages follow the language you give the client, while the error kind stays the same, so your handling code works in every language:
 
 ```php
 <?php
@@ -354,62 +435,47 @@ The error messages from tuple operations will automatically use the language con
 declare(strict_types=1);
 
 use OpenFGA\{Client, Language};
-use OpenFGA\Exceptions\{ClientError, ClientException};
+use OpenFGA\Exceptions\{NetworkError, NetworkException};
 
-use function OpenFGA\{tuple, tuples, write};
+use function OpenFGA\{tuple, tuples};
 
-// Create a client with Spanish error messages
+$storeId = getenv('FGA_STORE_ID') ?: throw new RuntimeException('Set FGA_STORE_ID to your store ID.');
+$modelId = getenv('FGA_MODEL_ID') ?: throw new RuntimeException('Set FGA_MODEL_ID to your model ID.');
+
+// A client whose messages are in Spanish
 $client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    url: getenv('FGA_API_URL') ?: 'http://localhost:8080',
     language: Language::Spanish,
 );
 
-// Store configuration
-$storeId = $_ENV['FGA_STORE_ID'];
-$modelId = $_ENV['FGA_MODEL_ID'];
+$grant = tuples(tuple('user:anne', 'viewer', 'document:report'));
 
-// Attempt to write an invalid tuple
-try {
-    // This will throw a validation exception because of invalid identifier format
-    $tupleKey = tuple('user: anne', 'viewer', 'document:report');
-} catch (ClientException $e) {
-    // The error message will be in Spanish
-    echo "Error (Spanish): {$e->getMessage()}\n";
+$client->writeTuples(store: $storeId, model: $modelId, writes: $grant)->unwrap();
 
-    // But the error enum remains the same for consistent handling
-    if (ClientError::Validation === $e->kind()) {
-        echo "Validation error detected\n";
-    }
-}
+// Writing the same tuple again is refused
+$client->writeTuples(store: $storeId, model: $modelId, writes: $grant)
+    ->failure(function (Throwable $error): void {
+        echo "Error (Spanish): {$error->getMessage()}\n";
 
-// Switch to French for another example
+        // The error kind is the same in every language
+        if ($error instanceof NetworkException && NetworkError::Invalid === $error->kind()) {
+            echo "✓ Duplicate write detected\n";
+        }
+    });
+
+// The same refusal from a client that speaks French
 $frenchClient = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    url: getenv('FGA_API_URL') ?: 'http://localhost:8080',
     language: Language::French,
 );
 
-$frenchResult = $frenchClient->writeTuples(
-    store: $storeId,
-    model: $modelId,
-    writes: tuples(
-        tuple('user:bob', 'invalid_relation', 'document:test'),
-    ),
-);
-
-if ($frenchResult->failed()) {
-    $error = $frenchResult->err();
-
-    if ($error instanceof ClientException) {
-        // Error message in French
+$frenchClient->writeTuples(store: $storeId, model: $modelId, writes: $grant)
+    ->failure(function (Throwable $error): void {
         echo "Error (French): {$error->getMessage()}\n";
-
-        // Same enum-based handling works regardless of language
-        if (ClientError::Validation === $error->kind()) {
-            echo "✓ Invalid relation error detected\n";
-        }
-    }
-}
+    });
 ```
+
+The client's language applies during that client's calls. The server's explanation stays in English, and an exception thrown outside a client call, such as by `tuple()`, uses the default language.
 
 
 <p><br /></p>

@@ -41,8 +41,9 @@ Represents an ABAC (Attribute-Based Access Control) condition in your authorizat
 ## Implements
 
 - [`ConditionInterface`](ConditionInterface)
-- `JsonSerializable`
 - [`ModelInterface`](ModelInterface)
+- `JsonSerializable`
+- [`RelationshipConditionInterface`](RelationshipConditionInterface)
 
 
 <p><br /></p>
@@ -157,7 +158,7 @@ public function getParameters(): ?OpenFGA\Models\Collections\ConditionParameters
 
 ```
 
-Get the parameters available to the condition expression. These parameters define the typed inputs that can be used within the condition expression, enabling dynamic evaluation based on contextual data provided during authorization checks.
+Get the parameters available to the condition expression. These parameters define the typed inputs that can be used within the condition expression, enabling dynamic evaluation based on contextual data provided during authorization checks. They are keyed by the name the expression uses, such as `region` in `region in allowed`.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Condition.php#L102)
 
@@ -166,7 +167,7 @@ Get the parameters available to the condition expression. These parameters defin
 
 #### Returns
 
-[`ConditionParametersInterface`](Models/Collections-ConditionParametersInterface) &#124; `null` — The condition parameters, or null if the condition uses no parameters
+[`ConditionParametersInterface`](Models/Collections-ConditionParametersInterface) &#124; `null` — The parameters keyed by name, or null if none were given
 
 
 <br />

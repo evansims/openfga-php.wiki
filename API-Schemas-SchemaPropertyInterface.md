@@ -117,16 +117,16 @@ public function getFormat(): string|null
 
 ```
 
-Get the additional format constraint for this property.
+Get the additional format constraint for this property. `date` on a `string` property requires a date such as `2024-01-31`, and `datetime` a date and time such as `2024-01-31T10:00:00Z`. `map` on an `object` property also accepts an array whose keys are all integers, because a decoded JSON object with numeric keys, such as `{&quot;1&quot;: &quot;a&quot;}`, cannot be told from a list.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L54)
 
 
 <br />
 
 #### Returns
 
-`string` &#124; `null` — Format constraint (for example &#039;date&#039;, &#039;datetime&#039;) or null if none
+`string` &#124; `null` — The format constraint (&#039;date&#039;, &#039;datetime&#039; or &#039;map&#039;), or null if none
 
 
 <br />
@@ -140,7 +140,7 @@ public function getItems(): ?array
 
 Get the type specification for array items.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L61)
 
 
 <br />
@@ -161,7 +161,7 @@ public function getName(): string
 
 Get the property name as it appears in the data.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L64)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L68)
 
 
 <br />
@@ -182,7 +182,7 @@ public function getParameterName(): string|null
 
 Get the alternative parameter name for constructor mapping.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L71)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L75)
 
 
 <br />
@@ -203,7 +203,7 @@ public function getType(): string
 
 Get the data type for this property.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L78)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L82)
 
 
 <br />
@@ -224,7 +224,7 @@ public function isRequired(): bool
 
 Check if this property is required for validation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L85)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L89)
 
 
 <br />

@@ -15,11 +15,11 @@ declare(strict_types=1);
 use OpenFGA\Client;
 
 $client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    url: getenv('FGA_API_URL') ?: 'http://localhost:8080',
 );
 
-$storeId = $_ENV['FGA_STORE_ID'];
-$modelId = $_ENV['FGA_MODEL_ID'];
+$storeId = getenv('FGA_STORE_ID') ?: throw new RuntimeException('Set FGA_STORE_ID to your store ID.');
+$modelId = getenv('FGA_MODEL_ID') ?: throw new RuntimeException('Set FGA_MODEL_ID to your model ID.');
 ```
 
 
@@ -27,77 +27,123 @@ $modelId = $_ENV['FGA_MODEL_ID'];
 
 ## What are assertions
 
-Assertions are test cases that specify expected outcomes for permission checks. Each assertion says "user X should (or shouldn't) have permission Y on resource Z" and verifies this against your authorization model.
+Assertions are test cases that specify expected outcomes for permission checks. Each assertion says "user X should (or shouldn't) have permission Y on resource Z." You store them with a model and run them against it.
+
+An assertion can carry contextual tuples: the relationships that exist for that one check. Give each assertion the tuples it needs, so it tests your model rather than whatever happens to be stored.
 
 
 <p><br /></p>
 
 ## Writing your first test
 
-Let's say you're building a document management system. You want to test that owners can edit documents but viewers cannot:
+Let's say you're building a document management system. You want to test that owners can edit documents but viewers can't. Write the assertions with `writeAssertions()`, which stores them with the model:
 
 ```php
 use OpenFGA\Models\{Assertion, AssertionTupleKey};
 use OpenFGA\Models\Collections\Assertions;
 
-// Write your first test
-$result = $client->writeAssertions(
+use function OpenFGA\{tuple, tuples};
+
+// Owners can edit their documents, viewers can't
+$client->writeAssertions(
     store: $storeId,
     model: $modelId,
     assertions: new Assertions(
-        // Document owners can edit their documents
         new Assertion(
-            tupleKey: new AssertionTupleKey('user:alice', 'can_edit', 'document:strategy'),
+            tupleKey: new AssertionTupleKey('user:alice', 'editor', 'document:strategy'),
             expectation: true,
+            contextualTuples: tuples(tuple('user:alice', 'owner', 'document:strategy')),
         ),
-        // Users without any relationship cannot edit
         new Assertion(
-            tupleKey: new AssertionTupleKey('user:bob', 'can_edit', 'document:strategy'),
+            tupleKey: new AssertionTupleKey('user:charlie', 'editor', 'document:strategy'),
             expectation: false,
+            contextualTuples: tuples(tuple('user:charlie', 'viewer', 'document:strategy')),
         ),
-        // Viewers cannot edit documents
+        // No relationship, no access
         new Assertion(
-            tupleKey: new AssertionTupleKey('user:charlie', 'can_edit', 'document:strategy'),
+            tupleKey: new AssertionTupleKey('user:bob', 'viewer', 'document:strategy'),
             expectation: false,
         ),
     ),
-);
+)->unwrap();
 
-if ($result->succeeded()) {
-    echo "✓ Assertions written successfully\n";
-}
+echo "✓ Assertions saved\n";
 ```
+
+`writeAssertions()` replaces every assertion stored for the model, so always pass the complete set.
+
+
+<p><br /></p>
+
+## Running your assertions
+
+`executeAssertions()` runs a model's stored assertions and reports what passed:
+
+```php
+$report = $client->executeAssertions(
+    store: $storeId,
+    model: $modelId,
+)->unwrap();
+
+foreach ($report['results'] as $result) {
+    if ($result['passed']) {
+        continue;
+    }
+
+    $key = $result['assertion']->getTupleKey();
+    $expected = $result['expected'] ? 'allowed' : 'denied';
+
+    echo "✗ {$key->getUser()} {$key->getRelation()} {$key->getObject()}: expected {$expected}";
+    echo null === $result['error'] ? "\n" : ", error: {$result['error']}\n";
+}
+
+echo "{$report['passed']} of {$report['total']} assertions passed\n";
+```
+
+It checks each assertion against the tuples in the store plus the assertion's contextual tuples, 50 assertions per request. The report holds `total`, `passed`, `failed`, `success_rate` and `results`. Each result holds the `assertion`, what was `expected`, the server's `actual` answer, whether it `passed`, and the server's `error` when it couldn't check it, such as for a relation the model doesn't define. Test `failed === 0` rather than `success_rate`, which is rounded.
+
+Pass `assertions:` to run a set without storing it, as the next examples do.
 
 
 <p><br /></p>
 
 ## Testing permission inheritance
 
-Complex authorization models often have inherited permissions. Test these relationships to ensure they work as expected:
+Complex authorization models often have inherited permissions. Test that access flows through teams and from stronger relations to weaker ones:
 
 ```php
-// Test permission inheritance
-$result = $client->writeAssertions(
-    store: $storeId,
-    model: $modelId,
-    assertions: new Assertions(
-        // Team members can access workspace documents
-        new Assertion(
-            tupleKey: new AssertionTupleKey('user:alice', 'can_view', 'document:q4-report'),
-            expectation: true,
-        ),
-        // Non-team members cannot access workspace documents
-        new Assertion(
-            tupleKey: new AssertionTupleKey('user:external', 'can_view', 'document:q4-report'),
-            expectation: false,
-        ),
-        // Workspace admins can delete documents
-        new Assertion(
-            tupleKey: new AssertionTupleKey('user:admin', 'can_delete', 'document:q4-report'),
-            expectation: true,
+// Access that comes through a team, or through a stronger relation
+$inheritance = new Assertions(
+    // Team members can edit what their team can edit
+    new Assertion(
+        tupleKey: new AssertionTupleKey('user:alice', 'editor', 'document:q4-report'),
+        expectation: true,
+        contextualTuples: tuples(
+            tuple('user:alice', 'member', 'team:finance'),
+            tuple('team:finance#member', 'editor', 'document:q4-report'),
         ),
     ),
+    // Editors can view
+    new Assertion(
+        tupleKey: new AssertionTupleKey('user:alice', 'viewer', 'document:q4-report'),
+        expectation: true,
+        contextualTuples: tuples(tuple('user:alice', 'editor', 'document:q4-report')),
+    ),
+    // People outside the team get nothing
+    new Assertion(
+        tupleKey: new AssertionTupleKey('user:external', 'viewer', 'document:q4-report'),
+        expectation: false,
+        contextualTuples: tuples(tuple('team:finance#member', 'editor', 'document:q4-report')),
+    ),
 );
+
+$report = $client->executeAssertions(
+    store: $storeId,
+    model: $modelId,
+    assertions: $inheritance,
+)->unwrap();
+
+echo "Inheritance: {$report['passed']} of {$report['total']} passed\n";
 ```
 
 
@@ -108,37 +154,34 @@ $result = $client->writeAssertions(
 Test boundary conditions and special cases in your permission model:
 
 ```php
-// Test edge cases
-$edgeCases = $client->writeAssertions(
-    store: $storeId,
-    model: $modelId,
-    assertions: new Assertions(
-        // Users cannot edit their own profile indirectly through groups
-        new Assertion(
-            tupleKey: new AssertionTupleKey('user:alice', 'can_edit', 'profile:alice'),
-            expectation: false,
-        ),
-        // Super admins can access all resources
-        new Assertion(
-            tupleKey: new AssertionTupleKey('user:superadmin', 'can_manage', 'system:settings'),
-            expectation: true,
-        ),
-        // Deleted users lose all permissions
-        new Assertion(
-            tupleKey: new AssertionTupleKey('user:deleted_user', 'can_view', 'document:any'),
-            expectation: false,
-        ),
-        // Service accounts have limited permissions
-        new Assertion(
-            tupleKey: new AssertionTupleKey('service:backup', 'can_read', 'database:production'),
-            expectation: true,
-        ),
-        new Assertion(
-            tupleKey: new AssertionTupleKey('service:backup', 'can_write', 'database:production'),
-            expectation: false,
-        ),
+$edgeCases = new Assertions(
+    // Viewing a document doesn't let you edit it
+    new Assertion(
+        tupleKey: new AssertionTupleKey('user:charlie', 'editor', 'document:roadmap'),
+        expectation: false,
+        contextualTuples: tuples(tuple('user:charlie', 'viewer', 'document:roadmap')),
+    ),
+    // Owning a folder doesn't grant its documents: this model doesn't link them
+    new Assertion(
+        tupleKey: new AssertionTupleKey('user:dana', 'viewer', 'document:roadmap'),
+        expectation: false,
+        contextualTuples: tuples(tuple('user:dana', 'owner', 'folder:planning')),
+    ),
+    // Access to one document doesn't leak to another
+    new Assertion(
+        tupleKey: new AssertionTupleKey('user:alice', 'viewer', 'document:payroll'),
+        expectation: false,
+        contextualTuples: tuples(tuple('user:alice', 'owner', 'document:q4-report')),
     ),
 );
+
+$report = $client->executeAssertions(
+    store: $storeId,
+    model: $modelId,
+    assertions: $edgeCases,
+)->unwrap();
+
+echo "Edge cases: {$report['passed']} of {$report['total']} passed\n";
 ```
 
 
@@ -146,92 +189,87 @@ $edgeCases = $client->writeAssertions(
 
 ## Managing test data
 
-Organize your assertions logically and keep them maintainable:
+As your suite grows, group assertions by role in one class, so each role's expectations sit together:
 
 ```php
-<?php
+use OpenFGA\Models\{Assertion, AssertionTupleKey, TupleKeyInterface};
+use OpenFGA\Models\Collections\Assertions;
 
-declare(strict_types=1);
+use function OpenFGA\{tuple, tuples};
 
-// intro
-use OpenFGA\Client;
-use OpenFGA\Models\{Assertion, AssertionTupleKey};
-
-final class DocumentPermissionTests
+final class DocumentPermissionAssertions
 {
-    public function __construct(
-        private Client $client,
-    ) {
+    private const string DOCUMENT = 'document:strategy-2025';
+
+    public static function all(): Assertions
+    {
+        return new Assertions(...self::owners(), ...self::editors(), ...self::viewers());
     }
 
-    public function getAssertions(): array
+    private static function editors(): array
     {
+        $editor = tuple('user:erin', 'editor', self::DOCUMENT);
+
         return [
-            // Owner permissions
-            new Assertion(
-                tupleKey: new AssertionTupleKey(
-                    user: 'user:document_owner',
-                    relation: 'owner',
-                    object: 'document:strategy_2024',
-                ),
-                expectation: true,
-            ),
-            new Assertion(
-                tupleKey: new AssertionTupleKey(
-                    user: 'user:document_owner',
-                    relation: 'can_edit',
-                    object: 'document:strategy_2024',
-                ),
-                expectation: true,
-            ),
-            new Assertion(
-                tupleKey: new AssertionTupleKey(
-                    user: 'user:document_owner',
-                    relation: 'can_share',
-                    object: 'document:strategy_2024',
-                ),
-                expectation: true,
-            ),
+            self::expect('user:erin', 'viewer', true, $editor),
+            self::expect('user:erin', 'owner', false, $editor),
+        ];
+    }
 
-            // Editor permissions
-            new Assertion(
-                tupleKey: new AssertionTupleKey(
-                    user: 'user:editor',
-                    relation: 'can_edit',
-                    object: 'document:strategy_2024',
-                ),
-                expectation: true,
-            ),
-            new Assertion(
-                tupleKey: new AssertionTupleKey(
-                    user: 'user:editor',
-                    relation: 'can_share',
-                    object: 'document:strategy_2024',
-                ),
-                expectation: false, // Editors cannot share
-            ),
+    private static function expect(string $user, string $relation, bool $allowed, TupleKeyInterface $given): Assertion
+    {
+        return new Assertion(
+            tupleKey: new AssertionTupleKey($user, $relation, self::DOCUMENT),
+            expectation: $allowed,
+            contextualTuples: tuples($given),
+        );
+    }
 
-            // Viewer permissions
-            new Assertion(
-                tupleKey: new AssertionTupleKey(
-                    user: 'user:viewer',
-                    relation: 'can_view',
-                    object: 'document:strategy_2024',
-                ),
-                expectation: true,
-            ),
-            new Assertion(
-                tupleKey: new AssertionTupleKey(
-                    user: 'user:viewer',
-                    relation: 'can_edit',
-                    object: 'document:strategy_2024',
-                ),
-                expectation: false,
-            ),
+    private static function owners(): array
+    {
+        $owner = tuple('user:dana', 'owner', self::DOCUMENT);
+
+        return [
+            self::expect('user:dana', 'editor', true, $owner),
+            self::expect('user:dana', 'viewer', true, $owner),
+        ];
+    }
+
+    private static function viewers(): array
+    {
+        $viewer = tuple('user:finn', 'viewer', self::DOCUMENT);
+
+        return [
+            self::expect('user:finn', 'viewer', true, $viewer),
+            self::expect('user:finn', 'editor', false, $viewer),
         ];
     }
 }
+```
 
+Store them and read them back with `readAssertions()`:
+
+```php
+$client->writeAssertions(
+    store: $storeId,
+    model: $modelId,
+    assertions: DocumentPermissionAssertions::all(),
+)->unwrap();
+
+// Read back what's stored for the model
+$stored = $client->readAssertions(
+    store: $storeId,
+    model: $modelId,
+)->unwrap()->getAssertions();
+
+echo count($stored) . " assertions stored:\n";
+
+foreach ($stored as $assertion) {
+    $key = $assertion->getTupleKey();
+    $expected = $assertion->getExpectation() ? 'allowed' : 'denied';
+
+    echo "- {$key->getUser()} {$key->getRelation()} {$key->getObject()}: {$expected}\n";
+}
 ```
 
 
@@ -249,17 +287,19 @@ final class DocumentPermissionTests
 
 **Validate before deployment**: run assertions in your CI/CD pipeline to catch permission regressions before they reach production.
 
+**Give each assertion its own tuples**: `executeAssertions()` also sees the tuples in the store. A suite built on contextual tuples, run in a new store as the script below does, gives the same answer every time.
+
 
 <p><br /></p>
 
-## CI/CD Integration
+## CI/CD integration
 
-Integrate assertion testing into your deployment pipeline to catch permission regressions before they reach production.
+Integrate assertion testing into your deployment pipeline to catch permission regressions before they reach production. These examples keep the model in `authorization-models/main.fga` and its assertions in `authorization-models/document-system.assertions.php`.
 
 
 <br />
 
-### GitHub actions example
+### GitHub Actions example
 
 ```yaml
 # .github/workflows/authorization-tests.yml
@@ -294,7 +334,7 @@ jobs:
         run: |
           docker run -d --name openfga \
             -p 8080:8080 \
-            openfga/openfga:latest \
+            openfga/openfga:v1.23.1 \
             run --playground-enabled
 
       - name: Wait for OpenFGA
@@ -312,171 +352,95 @@ jobs:
 
 ### Test runner script
 
+The script creates a store, writes the model, runs the assertions, deletes the store, and exits with `1` when any assertion fails. Set `FGA_MODEL_FILE` and `FGA_ASSERTIONS_FILE` to read other files:
+
 ```php
 <?php
 
 declare(strict_types=1);
 
+// tests/authorization/run-assertions.php
+require __DIR__ . '/../../vendor/autoload.php';
+
 use OpenFGA\Client;
-use OpenFGA\Models\{Assertion, AssertionTupleKey};
-use OpenFGA\Models\Collections\Assertions;
 
-use function OpenFGA\{tuple, tuples, write};
+use function OpenFGA\{dsl, model, store};
 
-final class AuthorizationTestRunner
-{
-    private ?Client $client = null;
-
-    public function __construct(
-        private string $apiUrl,
-        private bool $verbose = false,
-    ) {
-    }
-
-    public function runTests(string $storeId, string $modelId): bool
-    {
-        $this->log("Running authorization tests...\n");
-
-        // Read and validate assertions
-        $result = $this->getClient()->readAssertions(
-            store: $storeId,
-            model: $modelId,
-        );
-
-        if ($result->failed()) {
-            $this->log('❌ Failed to read assertions: ' . $result->err()->getMessage());
-
-            return false;
-        }
-
-        $assertions = $result->unwrap()->getAssertions();
-        $this->log(sprintf("Found %d assertions to test\n", count($assertions)));
-
-        $passed = 0;
-        $failed = 0;
-
-        foreach ($assertions as $assertion) {
-            $checkResult = $this->getClient()->check(
-                store: $storeId,
-                model: $modelId,
-                tuple: tuple(
-                    user: $assertion->getTupleKey()->getUser(),
-                    relation: $assertion->getTupleKey()->getRelation(),
-                    object: $assertion->getTupleKey()->getObject(),
-                ),
-            );
-
-            if ($checkResult->failed()) {
-                $this->log(sprintf(
-                    "❌ Error checking %s %s %s: %s\n",
-                    $assertion->getTupleKey()->getUser(),
-                    $assertion->getTupleKey()->getRelation(),
-                    $assertion->getTupleKey()->getObject(),
-                    $checkResult->err()->getMessage(),
-                ));
-                $failed++;
-
-                continue;
-            }
-
-            $allowed = $checkResult->unwrap()->getAllowed();
-            $expected = $assertion->getExpectation();
-
-            if ($allowed === $expected) {
-                $passed++;
-
-                if ($this->verbose) {
-                    $this->log(sprintf(
-                        "✅ %s %s %s = %s (expected)\n",
-                        $assertion->getTupleKey()->getUser(),
-                        $assertion->getTupleKey()->getRelation(),
-                        $assertion->getTupleKey()->getObject(),
-                        $allowed ? 'allowed' : 'denied',
-                    ));
-                }
-            } else {
-                $failed++;
-                $this->log(sprintf(
-                    "❌ %s %s %s = %s (expected %s)\n",
-                    $assertion->getTupleKey()->getUser(),
-                    $assertion->getTupleKey()->getRelation(),
-                    $assertion->getTupleKey()->getObject(),
-                    $allowed ? 'allowed' : 'denied',
-                    $expected ? 'allowed' : 'denied',
-                ));
-            }
-        }
-
-        $this->log(sprintf(
-            "\nTest Results: %d passed, %d failed\n",
-            $passed,
-            $failed,
-        ));
-
-        return 0 === $failed;
-    }
-
-    private function getClient(): Client
-    {
-        if (null === $this->client) {
-            $this->client = new Client(
-                url: $this->apiUrl,
-            );
-        }
-
-        return $this->client;
-    }
-
-    private function log(string $message): void
-    {
-        echo $message;
-    }
-}
-
-// Usage in CI/CD
-$apiUrl = $_ENV['FGA_API_URL'] ?? 'http://localhost:8080';
-$runner = new AuthorizationTestRunner(
-    apiUrl: $apiUrl,
-    verbose: true, // Set to true for demonstration
+$client = new Client(
+    url: getenv('FGA_API_URL') ?: 'http://localhost:8080',
 );
 
-// Setup: Create some assertions for demonstration
-if (isset($_ENV['FGA_STORE_ID'], $_ENV['FGA_MODEL_ID'])) {
-    $client = new Client(url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080');
+$modelFile = getenv('FGA_MODEL_FILE') ?: 'authorization-models/main.fga';
+$assertionsFile = getenv('FGA_ASSERTIONS_FILE') ?: 'authorization-models/document-system.assertions.php';
 
-    // Create some sample assertions
-    $client->writeAssertions(
-        store: $_ENV['FGA_STORE_ID'],
-        model: $_ENV['FGA_MODEL_ID'],
-        assertions: new Assertions(
-            new Assertion(
-                tupleKey: new AssertionTupleKey('user:alice', 'viewer', 'document:budget'),
-                expectation: true,
-            ),
-            new Assertion(
-                tupleKey: new AssertionTupleKey('user:bob', 'editor', 'document:budget'),
-                expectation: false,
-            ),
+// A new store for each run, so no stored tuple can change the results
+$storeId = store(
+    name: 'authorization-tests',
+    client: $client,
+);
+
+try {
+    $modelId = model(
+        model: dsl(
+            dsl: file_get_contents($modelFile),
+            client: $client,
         ),
-    );
-
-    // Write some actual tuples to match the assertions
-    write(
         client: $client,
-        store: $_ENV['FGA_STORE_ID'],
-        model: $_ENV['FGA_MODEL_ID'],
-        tuples: tuples(
-            tuple('user:alice', 'viewer', 'document:budget'),
-        ),
+        store: $storeId,
     );
+
+    $report = $client->executeAssertions(
+        store: $storeId,
+        model: $modelId,
+        assertions: require $assertionsFile,
+    )->unwrap();
+} finally {
+    $client->deleteStore(store: $storeId);
 }
 
-$success = $runner->runTests(
-    storeId: $_ENV['FGA_STORE_ID'],
-    modelId: $_ENV['FGA_MODEL_ID'],
-);
+foreach ($report['results'] as $result) {
+    if ($result['passed']) {
+        continue;
+    }
 
-exit($success ? 0 : 1);
+    $key = $result['assertion']->getTupleKey();
+    $expected = $result['expected'] ? 'allowed' : 'denied';
+
+    echo "✗ {$key->getUser()} {$key->getRelation()} {$key->getObject()}: expected {$expected}";
+    echo null === $result['error'] ? "\n" : ", error: {$result['error']}\n";
+}
+
+echo "{$report['passed']} of {$report['total']} assertions passed\n";
+
+exit(0 === $report['failed'] ? 0 : 1);
+```
+
+
+<br />
+
+### Model file example
+
+```fga
+model
+  schema 1.1
+
+type user
+
+type team
+  relations
+    define member: [user]
+
+type document
+  relations
+    define viewer: [user, team#member] or editor
+    define editor: [user, team#member] or owner
+    define owner: [user]
+
+type folder
+  relations
+    define viewer: [user, team#member] or editor
+    define editor: [user, team#member] or owner
+    define owner: [user]
 ```
 
 
@@ -489,20 +453,38 @@ exit($success ? 0 : 1);
 
 declare(strict_types=1);
 
+// authorization-models/document-system.assertions.php
 use OpenFGA\Models\{Assertion, AssertionTupleKey};
 use OpenFGA\Models\Collections\Assertions;
 
-// authorization-models/document-system.assertions.php
+use function OpenFGA\{tuple, tuples};
+
+$aliceOwnsDocument = tuples(tuple('user:alice', 'owner', 'document:1'));
+
+$engineeringCanViewRoadmap = tuples(
+    tuple('user:carol', 'member', 'team:engineering'),
+    tuple('team:engineering#member', 'viewer', 'document:roadmap'),
+);
 
 return new Assertions(
-    // Document ownership tests
+    // Owners inherit every other relation
     new Assertion(
         tupleKey: new AssertionTupleKey(
             user: 'user:alice',
-            relation: 'owner',
+            relation: 'editor',
             object: 'document:1',
         ),
         expectation: true,
+        contextualTuples: $aliceOwnsDocument,
+    ),
+    new Assertion(
+        tupleKey: new AssertionTupleKey(
+            user: 'user:alice',
+            relation: 'viewer',
+            object: 'document:1',
+        ),
+        expectation: true,
+        contextualTuples: $aliceOwnsDocument,
     ),
     new Assertion(
         tupleKey: new AssertionTupleKey(
@@ -511,53 +493,27 @@ return new Assertions(
             object: 'document:1',
         ),
         expectation: false,
+        contextualTuples: $aliceOwnsDocument,
     ),
 
-    // Inherited permissions tests
+    // Team permissions reach members, and only members
     new Assertion(
         tupleKey: new AssertionTupleKey(
-            user: 'user:alice',
-            relation: 'editor',
-            object: 'document:1',
-        ),
-        expectation: true, // Owner can edit
-    ),
-    new Assertion(
-        tupleKey: new AssertionTupleKey(
-            user: 'user:alice',
-            relation: 'viewer',
-            object: 'document:1',
-        ),
-        expectation: true, // Owner can view
-    ),
-
-    // Team permissions tests
-    new Assertion(
-        tupleKey: new AssertionTupleKey(
-            user: 'team:engineering#member',
+            user: 'user:carol',
             relation: 'viewer',
             object: 'document:roadmap',
         ),
         expectation: true,
+        contextualTuples: $engineeringCanViewRoadmap,
     ),
     new Assertion(
         tupleKey: new AssertionTupleKey(
-            user: 'team:marketing#member',
+            user: 'user:dave',
             relation: 'viewer',
             object: 'document:roadmap',
         ),
         expectation: false,
-    ),
-
-    // Conditional permissions tests
-    new Assertion(
-        tupleKey: new AssertionTupleKey(
-            user: 'user:contractor',
-            relation: 'viewer',
-            object: 'document:sensitive',
-        ),
-        expectation: true,
-        // Note: Conditional assertions require context to be set during testing
+        contextualTuples: $engineeringCanViewRoadmap,
     ),
 );
 ```
@@ -565,19 +521,20 @@ return new Assertions(
 
 <br />
 
-### Integration with Testing Frameworks
+### Integration with testing frameworks
 
-#### PHPUnit Integration
+#### PHPUnit integration
 
 ```php
 <?php
 
 declare(strict_types=1);
 
+// tests/Unit/AuthorizationModelTest.php
 use OpenFGA\Client;
 use PHPUnit\Framework\TestCase;
 
-use function OpenFGA\{dsl, model, store, tuple};
+use function OpenFGA\{dsl, model, store};
 
 final class AuthorizationModelTest extends TestCase
 {
@@ -590,71 +547,48 @@ final class AuthorizationModelTest extends TestCase
     protected function setUp(): void
     {
         $this->client = new Client(
-            url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+            url: getenv('FGA_API_URL') ?: 'http://localhost:8080',
         );
 
-        // Create test store and model
+        // A new store and model for each test
         $this->storeId = store(
             name: 'test-' . uniqid(),
             client: $this->client,
         );
 
-        $authModel = dsl(file_get_contents(__DIR__ . '/../../authorization-models/main.fga'));
-
         $this->modelId = model(
-            model: $authModel,
-            store: $this->storeId,
+            model: dsl(
+                dsl: file_get_contents(__DIR__ . '/../../authorization-models/main.fga'),
+                client: $this->client,
+            ),
             client: $this->client,
+            store: $this->storeId,
         );
     }
 
     protected function tearDown(): void
     {
-        // Clean up test store
-        $this->client->deleteStore($this->storeId);
+        $this->client->deleteStore(store: $this->storeId);
     }
 
     public function testDocumentPermissions(): void
     {
-        $assertions = require __DIR__ . '/../../authorization-models/document-system.assertions.php';
-
-        $result = $this->client->writeAssertions(
+        $report = $this->client->executeAssertions(
             store: $this->storeId,
             model: $this->modelId,
-            assertions: $assertions,
-        );
-
-        $this->assertTrue($result->succeeded());
-
-        // Verify the assertions by running checks
-        $checks = $this->client->readAssertions(
-            store: $this->storeId,
-            model: $this->modelId,
+            assertions: require __DIR__ . '/../../authorization-models/document-system.assertions.php',
         )->unwrap();
 
-        foreach ($checks->getAssertions() as $assertion) {
-            $checkResult = $this->client->check(
-                store: $this->storeId,
-                model: $this->modelId,
-                tupleKey: tuple(
-                    user: $assertion->getUser(),
-                    relation: $assertion->getRelation(),
-                    object: $assertion->getObject(),
-                ),
-            );
+        $failures = [];
 
-            $this->assertTrue($checkResult->succeeded());
-            $this->assertEquals(
-                $assertion->getExpectation(),
-                $checkResult->unwrap()->getAllowed(),
-                sprintf(
-                    'Failed assertion: %s %s %s',
-                    $assertion->getUser(),
-                    $assertion->getRelation(),
-                    $assertion->getObject(),
-                ),
-            );
+        foreach ($report['results'] as $result) {
+            if (! $result['passed']) {
+                $key = $result['assertion']->getTupleKey();
+                $failures[] = "{$key->getUser()} {$key->getRelation()} {$key->getObject()}";
+            }
         }
+
+        $this->assertSame([], $failures, 'Failed assertions');
     }
 }
 ```
@@ -662,15 +596,13 @@ final class AuthorizationModelTest extends TestCase
 
 <br />
 
-### Docker Compose for Local Testing
+### Docker Compose for local testing
 
 ```yml
 # docker-compose.test.yml
-version: "3.8"
-
 services:
   openfga:
-    image: openfga/openfga:latest
+    image: openfga/openfga:v1.23.1
     command: run --playground-enabled
     ports:
       - "8080:8080"
@@ -693,6 +625,4 @@ services:
       "
 ```
 
-Run with: `docker-compose -f docker-compose.test.yml up --build`
-
-Remember: assertions replace all existing tests for a model when you call `writeAssertions()`. Always include your complete test suite in each call.
+Run with: `docker compose -f docker-compose.test.yml up --build`

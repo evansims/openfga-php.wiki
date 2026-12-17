@@ -3,7 +3,7 @@
 
 Type-safe collections for managing groups of domain objects.
 
-**Total Components:** 42
+**Total Components:** 44
 
 
 <p><br /></p>
@@ -16,7 +16,8 @@ Type-safe collections for managing groups of domain objects.
 | [`AuthorizationModelsInterface`](.-AuthorizationModelsInterface) | Collection interface for OpenFGA authorization model objects. This interface defines a collection... |
 | [`BatchCheckItemsInterface`](.-BatchCheckItemsInterface) | Collection of batch check items for batch authorization requests. This collection maintains a lis... |
 | [`ComputedsInterface`](.-ComputedsInterface) |  |
-| [`ConditionParametersInterface`](.-ConditionParametersInterface) |  |
+| [`ConditionGenericTypesInterface`](.-ConditionGenericTypesInterface) | The generic types of a condition parameter's list or map type, in order. Use this to give the ele... |
+| [`ConditionParametersInterface`](.-ConditionParametersInterface) | The typed parameters of a condition, keyed by parameter name. A condition's expression reads its ... |
 | [`ConditionsInterface`](.-ConditionsInterface) | Collection interface for OpenFGA condition objects. This interface defines a collection that hold... |
 | [`IndexedCollectionInterface`](.-IndexedCollectionInterface) | Represents a type-safe collection indexed by integers, similar to a JSON array. This interface pr... |
 | [`KeyedCollectionInterface`](.-KeyedCollectionInterface) | Represents a collection that is indexed by a string, like a JSON object. |
@@ -46,7 +47,8 @@ Type-safe collections for managing groups of domain objects.
 | [`AuthorizationModels`](.-AuthorizationModels) | Collection implementation for OpenFGA authorization model objects. This class provides a concrete... |
 | [`BatchCheckItems`](.-BatchCheckItems) | Collection of batch check items for batch authorization requests. This collection maintains a lis... |
 | [`Computeds`](.-Computeds) |  |
-| [`ConditionParameters`](.-ConditionParameters) |  |
+| [`ConditionGenericTypes`](.-ConditionGenericTypes) | The generic types of a condition parameter's list or map type, in order. A `list<string>` paramet... |
+| [`ConditionParameters`](.-ConditionParameters) | The typed parameters of a condition, keyed by parameter name. A condition's CEL expression refers... |
 | [`Conditions`](.-Conditions) | Collection implementation for OpenFGA condition objects. This class provides a concrete implement... |
 | [`Nodes`](.-Nodes) |  |
 | [`RelationMetadataCollection`](.-RelationMetadataCollection) | Collection implementation for OpenFGA relation metadata objects. This class provides a concrete i... |

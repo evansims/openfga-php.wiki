@@ -15,7 +15,7 @@ declare(strict_types=1);
 use OpenFGA\Client;
 
 $client = new Client(
-    url: $_ENV['FGA_API_URL'] ?? 'http://localhost:8080',
+    url: getenv('FGA_API_URL') ?: 'http://localhost:8080',
 );
 ```
 
@@ -24,7 +24,7 @@ $client = new Client(
 
 ## Single application setup
 
-For a typical application, create one store per environment:
+For a typical application, create one store per environment. `createStore()` returns a `Success` holding the new store, or a `Failure` when it can't create one:
 
 ```php
 use OpenFGA\Models\Store;
@@ -50,110 +50,149 @@ Save the store ID in your environment configuration. You'll need it for future A
 
 ## Multi-tenant patterns
 
-For SaaS applications, create a store per customer to ensure complete data isolation:
+For SaaS applications, create a store per customer to ensure complete data isolation.
+
+OpenFGA doesn't require store names to be unique, so calling `createStore()` twice with one name gives you two stores. Look the store up by name first, and create it only when it's missing:
 
 ```php
 use function OpenFGA\store;
 
 final class TenantStoreManager
 {
+    /**
+     * @var array<string, string>
+     */
+    private array $storeIds = [];
+
     public function __construct(
         private readonly Client $client,
-        private array $cache = [],
     ) {
     }
 
     public function getStoreForTenant(string $tenantId): string
     {
-        if (! array_key_exists($tenantId, $this->cache)) {
-            $this->cache[$tenantId] = store("tenant-{$tenantId}", $this->client);
-        }
+        return $this->storeIds[$tenantId] ??= $this->findOrCreateStore("tenant-{$tenantId}");
+    }
 
-        return $this->cache[$tenantId];
+    private function findOrCreateStore(string $name): string
+    {
+        $existing = $this->client->listStores(name: $name)->unwrap()->getStores()->first();
+
+        return $existing?->getId() ?? store(name: $name, client: $this->client);
     }
 }
 
-$tenantManager = new TenantStoreManager($client);
+$tenantManager = new TenantStoreManager(client: $client);
 
-$acmeStoreId = $tenantManager->getStoreForTenant('acme-corp');
+$acmeStoreId = $tenantManager->getStoreForTenant(tenantId: 'acme-corp');
 echo "Store for ACME Corp: {$acmeStoreId}\n";
 ```
+
+The `store()` [helper](../Features-Helpers#creating-stores) creates a store and returns its ID, and throws when it can't create one. The manager's cache lasts only as long as the PHP process, so keep each tenant's store ID with the tenant's own record once you have it.
 
 
 <p><br /></p>
 
 ## Environment separation
 
-Keep your environments completely isolated:
+Give each environment its own store, so a test in staging can never change who has access in production. Looking each one up by name makes this safe to run again: a second run finds the stores the first one created.
 
 ```php
-use RuntimeException;
-use Throwable;
+use function OpenFGA\store;
 
-use function OpenFGA\failure;
-
-// Environment separation
-function createEnvironmentStore(Client $client, string $environment): string
+function storeForEnvironment(Client $client, string $environment): string
 {
-    $result = $client->createStore(
-        name: sprintf('app-%s-%s', $environment, date('Y-m-d')),
-    );
+    $name = "document-system-{$environment}";
+    $existing = $client->listStores(name: $name)->unwrap()->getStores()->first();
 
-    failure($result, function (Throwable $e): void {
-        throw new RuntimeException('Failed to create store: ' . $e->getMessage());
-    });
+    return $existing?->getId() ?? store(name: $name, client: $client);
+}
 
-    return $result->unwrap()->getId();
+foreach (['development', 'staging', 'production'] as $environment) {
+    $storeId = storeForEnvironment(client: $client, environment: $environment);
+    echo "FGA_STORE_ID for {$environment}: {$storeId}\n";
 }
 ```
+
+If several stores share an environment's name, `storeForEnvironment()` uses the first one `listStores()` returns.
 
 
 <p><br /></p>
 
 ## Store management
 
-Finding and managing existing stores:
+### List stores
+
+`listStores()` returns one page of stores:
 
 ```php
-// Store management - list all stores
-$result = $client->listStores();
+$stores = $client->listStores()->unwrap()->getStores();
 
-if ($result->succeeded()) {
-    $stores = $result->unwrap()->getStores();
+echo "Available stores:\n";
 
-    echo "Available stores:\n";
-
-    foreach ($stores as $store) {
-        echo "- {$store->getName()} (ID: {$store->getId()})\n";
-        echo "  Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}\n";
-        echo "  Updated: {$store->getUpdatedAt()->format('Y-m-d H:i:s')}\n";
-    }
+foreach ($stores as $store) {
+    echo "- {$store->getName()} (ID: {$store->getId()})\n";
+    echo "  Created: {$store->getCreatedAt()->format('Y-m-d H:i:s')}\n";
 }
 ```
 
-For pagination with many stores:
+
+<br />
+
+### Find a store by name
+
+Pass `name` to get only the stores with exactly that name. Because names can repeat, you can get more than one:
 
 ```php
-// Pagination with continuation tokens
+$matches = $client->listStores(name: 'document-system-production')->unwrap()->getStores();
+
+foreach ($matches as $store) {
+    echo "Found {$store->getName()}: {$store->getId()}\n";
+}
+```
+
+
+<br />
+
+### Delete a store
+
+`deleteStore()` fails with a `NetworkException` when the store doesn't exist. A deleted store no longer appears in `listStores()`, and `getStore()` fails for it:
+
+```php
+$retired = $client->listStores(name: 'document-system-preview')->unwrap()->getStores();
+
+foreach ($retired as $store) {
+    $client->deleteStore(store: $store)->unwrap();
+    echo "Deleted {$store->getName()} (ID: {$store->getId()})\n";
+}
+```
+
+This deletes every store with that name. Names can repeat, so in production delete by the store ID you saved instead.
+
+The server can still answer checks and reads for a deleted store's ID, so don't rely on deleting a store to revoke access. Remove the ID from your configuration as well.
+
+
+<br />
+
+### Page through every store
+
+To walk through every store, pass each page's continuation token to the next call. On the last page, `getContinuationToken()` returns `null`:
+
+```php
 $stores = [];
 $continuationToken = null;
 
 do {
-    $result = $client->listStores(
+    $response = $client->listStores(
         pageSize: 10,
         continuationToken: $continuationToken,
-    );
+    )->unwrap();
 
-    if ($result->succeeded()) {
-        $response = $result->unwrap();
-
-        foreach ($response->getStores() as $store) {
-            $stores[] = $store;
-        }
-        $continuationToken = $response->getContinuationToken();
-    } else {
-        break;
+    foreach ($response->getStores() as $store) {
+        $stores[] = $store;
     }
+
+    $continuationToken = $response->getContinuationToken();
 } while (null !== $continuationToken);
 
 echo 'Total stores: ' . count($stores) . "\n";
@@ -173,13 +212,13 @@ echo 'Total stores: ' . count($stores) . "\n";
 
 **When to use a single store:**
 
-- Different user roles (use authorization models instead)
+- Different user roles (model them as relations)
 - Different features in the same app (use object types)
-- A/B testing (use different object IDs)
+- A new version of your model (write it to the same store; the store keeps every version)
 
 **Pro tips:**
 
 - Start with one store per environment
 - Save store IDs in your configuration
-- Test your app works with store switching
+- Look a store up by name before you create it
 - Document which team owns each store

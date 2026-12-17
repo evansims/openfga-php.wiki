@@ -8,6 +8,7 @@
 
 | Directory | Description |
 |-----------|-------------|
+| [`AuthZen`](./AuthZen-README) |  |
 | [`Authentication`](./Authentication-README) | Authentication providers and token management for OpenFGA API access. |
 | [`Context`](./Context-README) |  |
 | [`Events`](./Events-README) | Event system for cross-cutting concerns like logging and metrics collection. |

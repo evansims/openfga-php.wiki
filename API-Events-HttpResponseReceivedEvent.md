@@ -1,5 +1,5 @@
 
-Event fired when an HTTP response is received from the OpenFGA API. This event contains both the request and response for complete telemetry tracking.
+Event fired when an HTTP response is received from the OpenFGA API. This event contains both the request and response for complete telemetry tracking. The request shows the values of the Authorization, Proxy-Authorization and Cookie headers as &#039;[redacted]&#039;.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -102,7 +102,7 @@ public function getException(): Throwable|null
 
 Get the exception if the request failed.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L53)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L66)
 
 
 <br />
@@ -123,7 +123,7 @@ public function getModelId(): string|null
 
 Get the model ID for the operation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L63)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L76)
 
 
 <br />
@@ -165,7 +165,7 @@ public function getOperation(): string
 
 Get the OpenFGA operation name.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L73)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L86)
 
 
 <br />
@@ -207,14 +207,14 @@ public function getRequest(): RequestInterface
 
 Get the HTTP request that was sent.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L83)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L96)
 
 
 <br />
 
 #### Returns
 
-[`RequestInterface`](Requests-RequestInterface) — The PSR-7 request object
+[`RequestInterface`](Requests-RequestInterface) — The PSR-7 request, with &#039;[redacted]&#039; in place of credential header values
 
 
 <br />
@@ -228,7 +228,7 @@ public function getResponse(): ResponseInterface|null
 
 Get the HTTP response received.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L93)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L106)
 
 
 <br />
@@ -249,7 +249,7 @@ public function getStoreId(): string|null
 
 Get the store ID for the operation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L103)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L116)
 
 
 <br />
@@ -291,7 +291,7 @@ public function isSuccessful(): bool
 
 Check if the HTTP request was successful.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L113)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-HttpResponseReceivedEvent.php#L126)
 
 
 <br />

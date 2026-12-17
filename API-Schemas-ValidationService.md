@@ -59,7 +59,7 @@ public function hasSchema(string $className): bool
 
 Check if a schema is registered for a class.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L41)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L40)
 
 
 <br />
@@ -83,13 +83,13 @@ Check if a schema is registered for a class.
 ### registerSchema
 
 ```php
-public function registerSchema(OpenFGA\Schemas\SchemaInterface $schema): self
+public function registerSchema(OpenFGA\Schemas\SchemaInterface $schema): OpenFGA\Schemas\ValidationService
 
 ```
 
 Register a schema for validation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L49)
 
 
 <br />
@@ -105,7 +105,7 @@ Register a schema for validation.
 
 #### Returns
 
-`self` — For method chaining
+[`ValidationService`](ValidationService) — For method chaining
 
 
 <br />
@@ -119,7 +119,7 @@ public function validate(mixed $data, string $className): array<string, mixed>
 
 Validate data against a schema. Validates the provided data against the schema for the specified class. This method only validates structure and types, it does not construct objects.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L66)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L65)
 
 
 <br />
@@ -150,7 +150,7 @@ public function validateProperty(mixed $value, OpenFGA\Schemas\SchemaPropertyInt
 
 Validate a property value against its schema definition.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L134)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L121)
 
 
 <br />

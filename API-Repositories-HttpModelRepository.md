@@ -11,6 +11,7 @@ HTTP implementation of the model repository. This repository handles authorizati
 
 - [`create()`](#create)
   - [`get()`](#get)
+  - [`getStoreId()`](#getstoreid)
   - [`list()`](#list)
 
 </details>
@@ -102,7 +103,34 @@ Get a specific authorization model by ID. Retrieves the complete authorization m
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the AuthorizationModelInterface, or Failure with error details
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+
+```php
+Success with the GetAuthorizationModelResponseInterface, or Failure
+with error details
+
+```
+
+
+<br />
+
+### getStoreId
+
+```php
+public function getStoreId(): string
+
+```
+
+Get the ID of the store this repository works with. Every request the repository sends goes to this store, so a caller can check it before acting on a store ID it was given.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-HttpModelRepository.php#L143)
+
+
+<br />
+
+#### Returns
+
+`string` — The store ID (for example &#039;01HVMMBCMGZNT3SED4Z17ECXCA&#039;)
 
 
 <br />
@@ -119,7 +147,7 @@ public function list(
 
 List authorization models in the store. Returns a paginated list of authorization models, ordered by creation time (newest first). Use pagination parameters to retrieve large lists efficiently.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-HttpModelRepository.php#L139)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-HttpModelRepository.php#L152)
 
 
 <br />
@@ -136,4 +164,11 @@ List authorization models in the store. Returns a paginated list of authorizatio
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with AuthorizationModelsInterface collection, or Failure with error details
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+
+```php
+Success with a ListAuthorizationModelsResponseInterface, or Failure
+with error details
+
+```
+

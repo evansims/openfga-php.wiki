@@ -48,9 +48,9 @@ public function execute(callable $operation, array $config = []): mixed
 
 ```
 
-Execute an operation with retry logic. Executes the given operation and retries it according to the strategy&#039;s implementation if it fails. The strategy determines when to retry, how long to wait between retries, and when to give up.
+Execute an operation with retry logic. Executes the given operation and retries it according to the strategy&#039;s implementation if it fails. The strategy determines when to retry, how long to wait between retries, and when to give up. The SDK calls this only for a request that is safe to repeat, and passes two config keys: `request`, the PSR-7 request with its credentials redacted, and `max_retries`, the number of retries left of the request&#039;s `httpMaxRetries` budget, which response retries share. A strategy must call the operation at most `max_retries` + 1 times, so a request is never sent more often than `httpMaxRetries` allows.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-ExponentialBackoffRetryStrategy.php#L65)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-ExponentialBackoffRetryStrategy.php#L67)
 
 
 <br />
@@ -81,7 +81,7 @@ public function getRetryDelay(int $attempt, array $config = []): int
 
 Get the delay before the next retry attempt.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-ExponentialBackoffRetryStrategy.php#L98)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-ExponentialBackoffRetryStrategy.php#L100)
 
 
 <br />
@@ -112,7 +112,7 @@ public function isRetryable(Throwable $exception): bool
 
 Determine if an exception is retryable.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-ExponentialBackoffRetryStrategy.php#L125)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-ExponentialBackoffRetryStrategy.php#L133)
 
 
 <br />

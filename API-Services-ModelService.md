@@ -59,9 +59,9 @@ public function cloneModel(string $modelId): OpenFGA\Results\FailureInterface|Op
 
 ```
 
-Clone an authorization model to another store. Copies a model from one store to another, useful for multi-tenant scenarios where you want to replicate a permission structure. The cloned model gets a new ID in the target store.
+Clone an authorization model as a new model. Reads the model through the service&#039;s repository and creates a copy of its type definitions, schema version and conditions through that same repository, so the copy gets a new ID in the store that repository serves. To copy a model into another store, read it here and create it with a service for that store. A repository failure is returned as it is. A read that does not answer with a GetAuthorizationModelResponseInterface holding a model is a ClientError::Serialization failure, and nothing is created.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L56)
 
 
 <br />
@@ -77,7 +77,7 @@ Clone an authorization model to another store. Copies a model from one store to 
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the cloned model, or Failure with error details
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with what the repository&#039;s create() returns, or Failure
 
 
 <br />
@@ -95,7 +95,7 @@ public function createModel(
 
 Create a new authorization model with validation. Creates an immutable authorization model from the provided type definitions and optional conditions. The model is validated before creation to ensure it conforms to OpenFGA&#039;s schema requirements.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L78)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L85)
 
 
 <br />
@@ -127,7 +127,7 @@ public function findModel(string $modelId): OpenFGA\Results\FailureInterface|Ope
 
 Find a specific authorization model by ID. Retrieves a model with enhanced error handling, providing clear messages when models are not found or other errors occur.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L98)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L105)
 
 
 <br />
@@ -143,7 +143,13 @@ Find a specific authorization model by ID. Retrieves a model with enhanced error
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the model, or Failure with detailed error information
+[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+
+```php
+Success with the repository&#039;s GetAuthorizationModelResponseInterface,
+or Failure with detailed error information
+
+```
 
 
 <br />
@@ -155,25 +161,31 @@ public function getLatestModel(OpenFGA\Models\StoreInterface|string $store): Fai
 
 ```
 
-Get the most recent authorization model for a store. Retrieves the latest model version, which is typically the active model being used for authorization decisions. This is a convenience method that avoids needing to list all models and manually find the newest one.
+Get the most recent authorization model for a store. Retrieves the latest model version, which is typically the active model being used for authorization decisions. This is a convenience method that avoids needing to list all models and manually find the newest one. A service built over an HttpModelRepository works with that repository&#039;s store only: asking about another store returns a Failure and sends no request.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L116)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L123)
 
 
 <br />
 
 #### Parameters
 
-| Name     | Type                                                         | Description                            |
-| -------- | ------------------------------------------------------------ | -------------------------------------- |
-| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to get the latest model from |
+| Name     | Type                                                         | Description                                                              |
+| -------- | ------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to get the latest model from (for example &#039;store-1&#039;) |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`Success`](Results-Success) — Success with the latest model, or Failure if no models exist
+[`FailureInterface`](Results-FailureInterface) &#124; [`Success`](Results-Success)
+
+```php
+Success with the newest AuthorizationModelInterface, or Failure when
+the store has no models, is not the repository&#039;s, or the request fails
+
+```
 
 
 <br />
@@ -190,7 +202,7 @@ public function listAllModels(
 
 List all authorization models for a store. Retrieves all models with automatic pagination handling. This method aggregates results across multiple pages up to the specified limit.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L147)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L172)
 
 
 <br />
@@ -224,7 +236,7 @@ public function validateModel(
 
 Validate type definitions before creating a model. Performs validation on type definitions to catch errors before attempting to create a model. This is useful for providing immediate feedback in user interfaces or validation pipelines.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L160)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-ModelService.php#L185)
 
 
 <br />

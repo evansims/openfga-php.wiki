@@ -1,0 +1,631 @@
+
+A list of the actions an AuthZEN action search returns. The searched subject may perform each action on the searched resource.
+
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [Namespace](#namespace)
+- [Source](#source)
+- [Implements](#implements)
+- [Related Classes](#related-classes)
+- [Methods](#methods)
+
+- [`add()`](#add)
+  - [`clear()`](#clear)
+  - [`count()`](#count)
+  - [`current()`](#current)
+  - [`every()`](#every)
+  - [`filter()`](#filter)
+  - [`first()`](#first)
+  - [`get()`](#get)
+  - [`isEmpty()`](#isempty)
+  - [`jsonSerialize()`](#jsonserialize)
+  - [`key()`](#key)
+  - [`next()`](#next)
+  - [`offsetExists()`](#offsetexists)
+  - [`offsetGet()`](#offsetget)
+  - [`offsetSet()`](#offsetset)
+  - [`offsetUnset()`](#offsetunset)
+  - [`reduce()`](#reduce)
+  - [`rewind()`](#rewind)
+  - [`some()`](#some)
+  - [`toArray()`](#toarray)
+  - [`valid()`](#valid)
+  - [`withItems()`](#withitems)
+
+</details>
+
+
+<p><br /></p>
+
+## Namespace
+
+`OpenFGA\AuthZen\Models\Collections`
+
+
+<p><br /></p>
+
+## Source
+
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Collections-ActionsInterface.php)
+
+
+<p><br /></p>
+
+## Implements
+
+- [`IndexedCollectionInterface`](Models/Collections-IndexedCollectionInterface)
+- `Traversable`
+- `JsonSerializable`
+- `Iterator`
+- `Countable`
+- `ArrayAccess`
+
+
+<p><br /></p>
+
+## Related Classes
+
+- [Actions](AuthZen/Models/Collections-Actions) (implementation)
+
+
+<p><br /></p>
+
+## Methods
+
+### add
+
+```php
+public function add(T $item): static
+
+```
+
+Add an item to the end of the collection. This method appends a new model object to the collection, automatically assigning it the next available integer index. The item is validated to ensure it matches the expected type for this collection, maintaining type safety throughout the authorization data processing pipeline. This operation modifies the current collection instance directly, making it suitable for building collections incrementally. For immutable operations, use the `withItems()` method instead, which creates new collection instances without modifying the original.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L95)
+
+
+<br />
+
+#### Parameters
+
+| Name    | Type | Description                                       |
+| ------- | ---- | ------------------------------------------------- |
+| `$item` | `T`  | The OpenFGA model object to add to the collection |
+
+
+<br />
+
+#### Returns
+
+`static`
+
+
+<br />
+
+### clear
+
+```php
+public function clear(): void
+
+```
+
+Remove all items from the collection. This method empties the collection, resetting it to its initial state with no items and a count of zero.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L103)
+
+
+<br />
+
+#### Returns
+
+`void`
+
+
+<br />
+
+### count
+
+```php
+public function count(): int<0, max>
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L109)
+
+
+<br />
+
+#### Returns
+
+`int&lt;`0`, `max`&gt;`
+
+
+<br />
+
+### current
+
+```php
+public function current(): T
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L116)
+
+
+<br />
+
+#### Returns
+
+`T`
+
+
+<br />
+
+### every
+
+```php
+public function every(callable $callback): bool
+
+```
+
+Check if all items in the collection match the given condition. This method tests whether all items in the collection satisfy the provided callback function. Returns true if all items pass the test, false if any item fails.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L128)
+
+
+<br />
+
+#### Parameters
+
+| Name        | Type       | Description |
+| ----------- | ---------- | ----------- |
+| `$callback` | `callable` |             |
+
+
+<br />
+
+#### Returns
+
+`bool` — True if all items match the condition, false otherwise
+
+
+<br />
+
+### filter
+
+```php
+public function filter(callable $callback): static
+
+```
+
+Create a new collection containing only items that match the condition. This method creates a new collection containing only the items from the current collection that satisfy the provided callback function.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L139)
+
+
+<br />
+
+#### Parameters
+
+| Name        | Type       | Description |
+| ----------- | ---------- | ----------- |
+| `$callback` | `callable` |             |
+
+
+<br />
+
+#### Returns
+
+`static` — A new collection containing only the matching items
+
+
+<br />
+
+### first
+
+```php
+public function first(?callable $callback = NULL): T|null
+
+```
+
+Get the first item in the collection, optionally matching a condition. When called without a callback, returns the first item in the collection. When called with a callback, returns the first item that satisfies the condition.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L150)
+
+
+<br />
+
+#### Parameters
+
+| Name        | Type                     | Description |
+| ----------- | ------------------------ | ----------- |
+| `$callback` | `callable` &#124; `null` |             |
+
+
+<br />
+
+#### Returns
+
+`T` &#124; `null` — The first matching item, or null if none found
+
+
+<br />
+
+### get
+
+```php
+public function get(int $offset): T|null
+
+```
+
+Get an item by its position in the collection. This method retrieves the item at the specified index position. Returns null if the index is out of bounds.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L161)
+
+
+<br />
+
+#### Parameters
+
+| Name      | Type  | Description                                |
+| --------- | ----- | ------------------------------------------ |
+| `$offset` | `int` | The index position of the item to retrieve |
+
+
+<br />
+
+#### Returns
+
+`T` &#124; `null` — The item at the specified position, or null if not found
+
+
+<br />
+
+### isEmpty
+
+```php
+public function isEmpty(): bool
+
+```
+
+Check if the collection contains no items. This method provides a convenient way to test whether the collection is empty without needing to check the count.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L171)
+
+
+<br />
+
+#### Returns
+
+`bool` — True if the collection is empty, false otherwise
+
+
+<br />
+
+### jsonSerialize
+
+```php
+public function jsonSerialize(): array<int|string, mixed>
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L177)
+
+
+<br />
+
+#### Returns
+
+`array&lt;int` &#124; `string, mixed&gt;`
+
+
+<br />
+
+### key
+
+```php
+public function key(): int
+
+```
+
+Get the current iterator key. This method returns the current position in the collection iteration, which is always an integer for indexed collections.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L188)
+
+
+<br />
+
+#### Returns
+
+`int` — The current iterator position
+
+
+<br />
+
+### next
+
+```php
+public function next(): void
+
+```
+
+Move the iterator to the next position. This method advances the internal iterator pointer to the next item in the collection sequence.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L197)
+
+
+<br />
+
+#### Returns
+
+`void`
+
+
+<br />
+
+### offsetExists
+
+```php
+public function offsetExists(mixed $offset): bool
+
+```
+
+Check if an offset exists in the collection. This method determines whether the collection contains an item at the specified offset position.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L209)
+
+
+<br />
+
+#### Parameters
+
+| Name      | Type    | Description                       |
+| --------- | ------- | --------------------------------- |
+| `$offset` | `mixed` | The offset to check for existence |
+
+
+<br />
+
+#### Returns
+
+`bool` — True if the offset exists, false otherwise
+
+
+<br />
+
+### offsetGet
+
+```php
+public function offsetGet(mixed $offset): T|null
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L217)
+
+
+<br />
+
+#### Parameters
+
+| Name      | Type    | Description |
+| --------- | ------- | ----------- |
+| `$offset` | `mixed` |             |
+
+
+<br />
+
+#### Returns
+
+`T` &#124; `null`
+
+
+<br />
+
+### offsetSet
+
+```php
+public function offsetSet(int|string|null $offset, T $value): void
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L226)
+
+
+<br />
+
+#### Parameters
+
+| Name      | Type                                | Description |
+| --------- | ----------------------------------- | ----------- |
+| `$offset` | `int` &#124; `string` &#124; `null` |             |
+| `$value`  | `T`                                 |             |
+
+
+<br />
+
+#### Returns
+
+`void`
+
+
+<br />
+
+### offsetUnset
+
+```php
+public function offsetUnset(mixed $offset): void
+
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L232)
+
+
+<br />
+
+#### Parameters
+
+| Name      | Type    | Description |
+| --------- | ------- | ----------- |
+| `$offset` | `mixed` |             |
+
+
+<br />
+
+#### Returns
+
+`void`
+
+
+<br />
+
+### reduce
+
+```php
+public function reduce(U $initial, callable $callback): U
+
+```
+
+Reduce the collection to a single value using a callback function. This method iteratively applies a callback function to accumulate the collection items into a single value, starting with an initial value.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L246)
+
+
+<br />
+
+#### Parameters
+
+| Name        | Type       | Description                              |
+| ----------- | ---------- | ---------------------------------------- |
+| `$initial`  | `U`        | The initial value to start the reduction |
+| `$callback` | `callable` |                                          |
+
+
+<br />
+
+#### Returns
+
+`U` — The final accumulated value
+
+
+<br />
+
+### rewind
+
+```php
+public function rewind(): void
+
+```
+
+Reset the iterator to the beginning of the collection. This method moves the internal iterator pointer back to the first item in the collection.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L255)
+
+
+<br />
+
+#### Returns
+
+`void`
+
+
+<br />
+
+### some
+
+```php
+public function some(callable $callback): bool
+
+```
+
+Check if at least one item in the collection matches the given condition. This method tests whether at least one item in the collection satisfies the provided callback function. Returns true if any item passes the test, false if all items fail.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L267)
+
+
+<br />
+
+#### Parameters
+
+| Name        | Type       | Description |
+| ----------- | ---------- | ----------- |
+| `$callback` | `callable` |             |
+
+
+<br />
+
+#### Returns
+
+`bool` — True if any item matches the condition, false otherwise
+
+
+<br />
+
+### toArray
+
+```php
+public function toArray(): array<int|string, T>
+
+```
+
+Convert the collection to a standard PHP array. This method creates a native PHP array containing all items in the collection, preserving their order and indexes.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L277)
+
+
+<br />
+
+#### Returns
+
+`array&lt;int` &#124; `string, T&gt;` — A standard PHP array containing all collection items
+
+
+<br />
+
+### valid
+
+```php
+public function valid(): bool
+
+```
+
+Check if the current iterator position is valid. This method determines whether the current iterator position points to a valid item in the collection.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L288)
+
+
+<br />
+
+#### Returns
+
+`bool` — True if the current position is valid, false otherwise
+
+
+<br />
+
+### withItems
+
+```php
+public function withItems(mixed $items): static
+
+```
+
+Create a new collection with the specified items. This method creates a fresh collection instance containing only the provided items, leaving the original collection unchanged.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-IndexedCollectionInterface.php#L302)
+
+
+<br />
+
+#### Parameters
+
+| Name     | Type  | Description |
+| -------- | ----- | ----------- |
+| `$items` | mixed |             |
+
+
+<br />
+
+#### Returns
+
+`static` — A new collection instance containing the specified items

@@ -11,12 +11,14 @@
 - **[Testing with Assertions](Assertions)**
 
 ## Features
+- **[AuthZEN](AuthZEN)**
 - **[Helper Functions](Helpers)**
 - **[Concurrency](Concurrency)**
 - **[Error Handling](Exceptions)**
 - **[Framework Integration](Integration)**
 - **[OpenTelemetry Observability](Observability)**
 - **[Result Pattern](Results)**
+- **[Retries and Limits](Retries)**
 
 ## API Reference
 
