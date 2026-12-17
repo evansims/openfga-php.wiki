@@ -159,7 +159,21 @@ foreach ($matches as $store) {
 `deleteStore()` fails with a `NetworkException` when the store doesn't exist. A deleted store no longer appears in `listStores()`, and `getStore()` fails for it:
 
 ```php
-$retired = $client->listStores(name: 'document-system-preview')->unwrap()->getStores();
+$retired = [];
+$continuationToken = null;
+
+do {
+    $response = $client->listStores(
+        name: 'document-system-preview',
+        continuationToken: $continuationToken,
+    )->unwrap();
+
+    foreach ($response->getStores() as $store) {
+        $retired[] = $store;
+    }
+
+    $continuationToken = $response->getContinuationToken();
+} while (null !== $continuationToken);
 
 foreach ($retired as $store) {
     $client->deleteStore(store: $store)->unwrap();
@@ -167,7 +181,7 @@ foreach ($retired as $store) {
 }
 ```
 
-This deletes every store with that name. Names can repeat, so in production delete by the store ID you saved instead.
+This deletes every store with that name. It reads every page of them before it deletes any, because deleting while you page through them can change the pages still to come. Names can repeat, so in production delete by the store ID you saved instead.
 
 The server can still answer checks and reads for a deleted store's ID, so don't rely on deleting a store to revoke access. Remove the ID from your configuration as well.
 
