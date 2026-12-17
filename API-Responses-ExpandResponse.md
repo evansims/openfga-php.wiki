@@ -28,23 +28,23 @@ Response containing the expanded userset tree for a relationship query. This res
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ExpandResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/ExpandResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ExpandResponseInterface`](ExpandResponseInterface)
-- [`ResponseInterface`](ResponseInterface)
+- [`ExpandResponseInterface`](API-Responses-ExpandResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ExpandResponseInterface](Responses-ExpandResponseInterface) (interface)
-- [ExpandRequest](Requests-ExpandRequest) (request)
+- [ExpandResponseInterface](API-Responses-ExpandResponseInterface) (interface)
+- [ExpandRequest](API-Requests-ExpandRequest) (request)
 
 
 <p><br /></p>
@@ -66,7 +66,7 @@ public function fromResponse(
 
 Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
 
 
 <br />
@@ -98,14 +98,14 @@ public function getTree(): ?OpenFGA\Models\UsersetTreeInterface
 
 Get the expansion tree for the queried relationship. Returns a hierarchical tree structure that represents all users and usersets that have the specified relationship with the target object. The tree shows both direct relationships and computed relationships through other relations.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ExpandResponse.php#L107)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ExpandResponse.php#L107)
 
 
 <br />
 
 #### Returns
 
-[`UsersetTreeInterface`](Models-UsersetTreeInterface) &#124; `null` — The relationship expansion tree, or null if no relationships found
+[`UsersetTreeInterface`](API-Models-UsersetTreeInterface) &#124; `null` — The relationship expansion tree, or null if no relationships found
 
 
 <br />
@@ -121,7 +121,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this response. Returns the schema that defines the structure and validation rules for relationship expansion response data, ensuring consistent parsing and validation of API responses.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ExpandResponseInterface.php#L34)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ExpandResponseInterface.php#L34)
 
 
 <br />

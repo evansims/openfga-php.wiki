@@ -31,23 +31,23 @@ Represents a condition that enables dynamic authorization in OpenFGA. Conditions
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`RelationshipConditionInterface`](RelationshipConditionInterface)
+- [`RelationshipConditionInterface`](API-Models-RelationshipConditionInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [Condition](Models-Condition) (implementation)
+- [Condition](API-Models-Condition) (implementation)
 
 
 <p><br /></p>
@@ -63,14 +63,14 @@ public function getContext(): array<string, mixed>|null
 
 Get the context for the condition. This provides additional runtime data that can be used by the condition&#039;s expression for dynamic evaluation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L59)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionInterface.php#L59)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` &#124; `null` — the context data, or null if not provided
+`array`&lt;`string`, `mixed`&gt; &#124; `null` — the context data, or null if not provided
 
 
 <br />
@@ -84,7 +84,7 @@ public function getExpression(): string
 
 Get the condition expression. This returns the logical expression that defines when this condition evaluates to true. The expression can reference parameters and context data to enable dynamic authorization decisions based on runtime information.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L70)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionInterface.php#L70)
 
 
 <br />
@@ -105,14 +105,14 @@ public function getMetadata(): ConditionMetadataInterface|null
 
 Get metadata about the condition definition. This provides additional information about where the condition was defined and how it should be processed, which is useful for tooling and debugging.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L80)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionInterface.php#L80)
 
 
 <br />
 
 #### Returns
 
-[`ConditionMetadataInterface`](ConditionMetadataInterface) &#124; `null` — The condition metadata, or null if not provided
+[`ConditionMetadataInterface`](API-Models-ConditionMetadataInterface) &#124; `null` — The condition metadata, or null if not provided
 
 
 <br />
@@ -126,7 +126,7 @@ public function getName(): string
 
 Get the name of the condition. This is a unique identifier for the condition within the authorization model, allowing it to be referenced from type definitions and other parts of the model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L91)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionInterface.php#L91)
 
 
 <br />
@@ -147,14 +147,14 @@ public function getParameters(): ConditionParametersInterface|null
 
 Get the parameters available to the condition expression. These parameters define the typed inputs that can be used within the condition expression, enabling dynamic evaluation based on contextual data provided during authorization checks. They are keyed by the name the expression uses, such as `region` in `region in allowed`.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L103)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionInterface.php#L103)
 
 
 <br />
 
 #### Returns
 
-[`ConditionParametersInterface`](Models/Collections-ConditionParametersInterface) &#124; `null` — The parameters keyed by name, or null if none were given
+[`ConditionParametersInterface`](API-Models-Collections-ConditionParametersInterface) &#124; `null` — The parameters keyed by name, or null if none were given
 
 
 <br />
@@ -168,11 +168,11 @@ public function jsonSerialize(): array<string, mixed>
 
 Serialize the condition for JSON encoding. This method prepares the condition data for API requests or storage, ensuring all components are properly formatted according to the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionInterface.php#L114)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionInterface.php#L114)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — The serialized condition data
+`array`&lt;`string`, `mixed`&gt; — The serialized condition data

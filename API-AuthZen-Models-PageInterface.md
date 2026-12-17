@@ -30,14 +30,14 @@ Represents where an AuthZEN search page sits in the full result set. A search re
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-PageInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/PageInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -45,7 +45,7 @@ Represents where an AuthZEN search page sits in the full result set. A search re
 
 ## Related Classes
 
-- [Page](Models-Page) (implementation)
+- [Page](API-AuthZen-Models-Page) (implementation)
 
 
 <p><br /></p>
@@ -61,7 +61,7 @@ public function getCount(): int
 
 Get the number of results in this page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-PageInterface.php#L30)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/PageInterface.php#L30)
 
 
 <br />
@@ -82,7 +82,7 @@ public function getNextToken(): string
 
 Get the token that fetches the next page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-PageInterface.php#L39)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/PageInterface.php#L39)
 
 
 <br />
@@ -103,7 +103,7 @@ public function getTotal(): int
 
 Get the total number of results across every page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-PageInterface.php#L48)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/PageInterface.php#L48)
 
 
 <br />
@@ -124,7 +124,7 @@ public function hasMore(): bool
 
 Check whether another page follows this one.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-PageInterface.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/PageInterface.php#L57)
 
 
 <br />
@@ -145,7 +145,7 @@ public function jsonSerialize(): array
 
 Serialize the page for JSON encoding.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-PageInterface.php#L67)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/PageInterface.php#L67)
 
 
 <br />

@@ -24,7 +24,7 @@ How a write treats a tuple that is already stored. OpenFGA rejects a write of a 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-OnDuplicateWrites.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums/OnDuplicateWrites.php)
 
 
 <p><br /></p>

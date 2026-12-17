@@ -29,23 +29,23 @@ Response containing a paginated list of tuple changes from the store. This respo
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListTupleChangesResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListTupleChangesResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ListTupleChangesResponseInterface`](ListTupleChangesResponseInterface)
-- [`ResponseInterface`](ResponseInterface)
+- [`ListTupleChangesResponseInterface`](API-Responses-ListTupleChangesResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ListTupleChangesResponseInterface](Responses-ListTupleChangesResponseInterface) (interface)
-- [ListTupleChangesRequest](Requests-ListTupleChangesRequest) (request)
+- [ListTupleChangesResponseInterface](API-Responses-ListTupleChangesResponseInterface) (interface)
+- [ListTupleChangesRequest](API-Requests-ListTupleChangesRequest) (request)
 
 
 <p><br /></p>
@@ -67,7 +67,7 @@ public function fromResponse(
 
 Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
 
 
 <br />
@@ -99,14 +99,14 @@ public function getChanges(): OpenFGA\Models\Collections\TupleChangesInterface
 
 Get the collection of tuple changes. Returns a type-safe collection containing the tuple change objects from the current page of results. Each change represents a modification (insert or delete) to the relationship data, including timestamps and operation details.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListTupleChangesResponse.php#L95)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListTupleChangesResponse.php#L95)
 
 
 <br />
 
 #### Returns
 
-[`TupleChangesInterface`](Models/Collections-TupleChangesInterface) — The collection of tuple changes
+[`TupleChangesInterface`](API-Models-Collections-TupleChangesInterface) — The collection of tuple changes
 
 
 <br />
@@ -120,7 +120,7 @@ public function getContinuationToken(): ?string
 
 Get the continuation token for pagination. Returns a token that can be used to retrieve the next page of results when the total number of tuple changes exceeds the page size limit. If null, there are no more results to fetch.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListTupleChangesResponse.php#L104)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListTupleChangesResponse.php#L104)
 
 
 <br />
@@ -143,7 +143,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this response. Returns the schema that defines the structure and validation rules for tuple changes listing response data, ensuring consistent parsing and validation of API responses.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListTupleChangesResponseInterface.php#L34)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListTupleChangesResponseInterface.php#L34)
 
 
 <br />

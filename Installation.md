@@ -16,7 +16,7 @@ Before installing the SDK, make sure your environment has:
 
 ## Installing the SDK
 
-The SDK doesn't ship its own HTTP client. It sends requests through the [PSR](https://www.php-fig.org/psr-) client your application already uses, so you install it together with one if your application doesn't have one yet. With [Guzzle](https://github.com/guzzle-guzzle):
+The SDK doesn't ship its own HTTP client. It sends requests through the [PSR](https://www.php-fig.org/psr/) client your application already uses, so you install it together with one if your application doesn't have one yet. With [Guzzle](https://github.com/guzzle/guzzle):
 
 ```bash
 composer require evansims/openfga-php guzzlehttp/guzzle
@@ -27,11 +27,11 @@ composer require evansims/openfga-php guzzlehttp/guzzle
 
 ## PSR dependencies
 
-The SDK is built on [PHP Standards Recommendations (PSRs)](https://www.php-fig.org/psr-) for maximum compatibility with your existing application stack. It needs implementations of:
+The SDK is built on [PHP Standards Recommendations (PSRs)](https://www.php-fig.org/psr/) for maximum compatibility with your existing application stack. It needs implementations of:
 
-- [PSR-7](https://www.php-fig.org/psr-psr-7), the HTTP message interfaces (requests and responses)
-- [PSR-17](https://www.php-fig.org/psr-psr-17), the HTTP factory interfaces (creating PSR-7 objects)
-- [PSR-18](https://www.php-fig.org/psr-psr-18), the HTTP client interface (sending HTTP requests)
+- [PSR-7](https://www.php-fig.org/psr/psr-7), the HTTP message interfaces (requests and responses)
+- [PSR-17](https://www.php-fig.org/psr/psr-17), the HTTP factory interfaces (creating PSR-7 objects)
+- [PSR-18](https://www.php-fig.org/psr/psr-18), the HTTP client interface (sending HTTP requests)
 
 If your application already uses a framework like Laravel, Symfony, or Slim, you likely have these implementations installed. If not, Composer refuses to install the SDK until you add them. The SDK finds the installed implementations on its own; to choose them yourself, pass them to the `Client` as `httpClient`, `httpRequestFactory`, `httpResponseFactory`, and `httpStreamFactory`.
 
@@ -40,7 +40,7 @@ If your application already uses a framework like Laravel, Symfony, or Slim, you
 
 ### Installing PSR implementations
 
-[Guzzle](https://github.com/guzzle-guzzle) is a popular choice, and provides all three PSR implementations you'll need:
+[Guzzle](https://github.com/guzzle/guzzle) is a popular choice, and provides all three PSR implementations you'll need:
 
 ```bash
 composer require guzzlehttp/guzzle
@@ -99,13 +99,13 @@ Most applications only need `url` and, in production, `authentication`. These ar
 | `authentication` | `null` | How to authenticate: a pre-shared key or client credentials. See [Authentication](Authentication). |
 | `httpClient` | Discovered | The PSR-18 client that sends requests. Set connect and read timeouts on it. |
 | `httpRequestFactory`, `httpResponseFactory`, `httpStreamFactory` | Discovered | The PSR-17 factories. |
-| `httpMaxRetries` | `3` | How many times one request may be sent again. Values are clamped to 0–15, `null` means 3, and `0` turns retries off. See [Retries and limits](../Features-Retries#limiting-the-number-of-retries). |
-| `httpMaxRetryAfterWait` | `null` | The most seconds one request may wait in all before resending refused responses, such as `2.0` in a web request. `0` turns those retries off. See [Failing fast in a web request](../Features-Retries#failing-fast-in-a-web-request). |
+| `httpMaxRetries` | `3` | How many times one request may be sent again. Values are clamped to 0–15, `null` means 3, and `0` turns retries off. See [Retries and limits](Retries#limiting-the-number-of-retries). |
+| `httpMaxRetryAfterWait` | `null` | The most seconds one request may wait in all before resending refused responses, such as `2.0` in a web request. `0` turns those retries off. See [Failing fast in a web request](Retries#failing-fast-in-a-web-request). |
 | `retryStrategy` | `ExponentialBackoffRetryStrategy` | Decides how long to wait between retries when the server doesn't say. |
-| `httpMaxResponseBytes` | `16_777_216` (16 MiB) | The largest response body the SDK reads. A value below 1 counts as 1. See [Response limits](../Features-Retries#response-limits). |
+| `httpMaxResponseBytes` | `16_777_216` (16 MiB) | The largest response body the SDK reads. A value below 1 counts as 1. See [Response limits](Retries#response-limits). |
 | `language` | `Language::English` | The language of the SDK's error messages. |
 | `telemetry` | `null` | An OpenTelemetry provider. See [Observability](Observability). |
-| `eventDispatcher` | A new `EventDispatcher` | Receives the SDK's events. See [Observability](../Features-Observability#event-driven-telemetry). |
+| `eventDispatcher` | A new `EventDispatcher` | Receives the SDK's events. See [Observability](Observability#event-driven-telemetry). |
 
 The remaining constructor arguments replace the SDK's internal services and repositories, which is mostly useful in tests.
 
@@ -114,7 +114,7 @@ The remaining constructor arguments replace the SDK's internal services and repo
 
 ### Response size and timeouts
 
-The SDK fails a call whose response is larger than `httpMaxResponseBytes`, and a few other limits are fixed. It sets no connect or read timeouts of its own, so set those on the PSR-18 client you pass as `httpClient`. [Response limits](../Features-Retries#response-limits) lists every limit and shows timeouts set on Guzzle.
+The SDK fails a call whose response is larger than `httpMaxResponseBytes`, and a few other limits are fixed. It sets no connect or read timeouts of its own, so set those on the PSR-18 client you pass as `httpClient`. [Response limits](Retries#response-limits) lists every limit and shows timeouts set on Guzzle.
 
 
 <br />
@@ -176,7 +176,7 @@ composer install
 composer test
 ```
 
-`composer test` includes the integration tests, which need Docker. The [contributing guidelines](https://github.com/evansims/openfga-php/blob/main/.github-CONTRIBUTING) cover the rest.
+`composer test` includes the integration tests, which need Docker. The [contributing guidelines](https://github.com/evansims/openfga-php/blob/main/.github/CONTRIBUTING.md) cover the rest.
 
 
 <p><br /></p>

@@ -31,23 +31,23 @@ The object an AuthZEN request asks about, such as a document, folder or reposito
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Resource.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Resource.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResourceInterface`](ResourceInterface)
+- [`ResourceInterface`](API-AuthZen-Models-ResourceInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ResourceInterface](Models-ResourceInterface) (interface)
+- [ResourceInterface](API-AuthZen-Models-ResourceInterface) (interface)
 
 
 <p><br /></p>
@@ -72,7 +72,7 @@ public function getId(): string
 
 Get the identifier of the resource within its type.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Resource.php#L69)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Resource.php#L69)
 
 
 <br />
@@ -93,7 +93,7 @@ public function getProperties(): ?array
 
 Get the attributes sent with the resource. Properties carry extra facts about the resource, such as `[&#039;owner&#039; =&gt; &#039;anne&#039;]`. They are always sent as a JSON object, `{}` included.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Resource.php#L80)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Resource.php#L80)
 
 
 <br />
@@ -114,7 +114,7 @@ public function getType(): string
 
 Get the type of the resource. The type is one of the types in your authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Resource.php#L91)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Resource.php#L91)
 
 
 <br />
@@ -135,7 +135,7 @@ public function jsonSerialize(): array
 
 Serialize the resource for JSON encoding. The resource is written as its type and id and, when they are set, its properties, which are always written as a JSON object.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Resource.php#L102)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Resource.php#L102)
 
 
 <br />
@@ -158,7 +158,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

@@ -26,7 +26,7 @@ Handles batch processing of write tuple requests. This class encapsulates the lo
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-BatchRequestProcessor.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Network/BatchRequestProcessor.php)
 
 
 <p><br /></p>
@@ -42,7 +42,7 @@ public function getLastRequest(): ?Psr\Http\Message\RequestInterface
 
 Get the last HTTP request made, with its credential headers redacted.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-BatchRequestProcessor.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/BatchRequestProcessor.php#L52)
 
 
 <br />
@@ -63,7 +63,7 @@ public function getLastResponse(): ?Psr\Http\Message\ResponseInterface
 
 Get the last HTTP response received.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-BatchRequestProcessor.php#L60)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/BatchRequestProcessor.php#L60)
 
 
 <br />
@@ -84,23 +84,23 @@ public function process(WriteTuplesRequest $request): FailureInterface|SuccessIn
 
 Process a write tuples request. An empty request is a Success with zero counts and sends nothing. A transactional write is sent again only when the server refuses it with 429, and is a Failure unless the server confirms it. A non-transactional write is sent in chunks, and a chunk is sent again only after a 409, 429, or 5xx answer. It is a Failure with the first error when no chunk was confirmed, a Failure with the authentication error when any chunk failed authentication, and otherwise a Success that counts the chunks and lists the errors of those that failed.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-BatchRequestProcessor.php#L80)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/BatchRequestProcessor.php#L80)
 
 
 <br />
 
 #### Parameters
 
-| Name       | Type                                                   | Description            |
-| ---------- | ------------------------------------------------------ | ---------------------- |
-| `$request` | [`WriteTuplesRequest`](Requests-WriteTuplesRequest) | The request to process |
+| Name       | Type                                                      | Description            |
+| ---------- | --------------------------------------------------------- | ---------------------- |
+| `$request` | [`WriteTuplesRequest`](API-Requests-WriteTuplesRequest) | The request to process |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with a WriteTuplesResponse when the server confirmed the

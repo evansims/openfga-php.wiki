@@ -36,7 +36,7 @@ Base interface for all OpenFGA SDK exceptions. Extends the standard PHP Throwabl
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientThrowable.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php)
 
 
 <p><br /></p>
@@ -60,14 +60,14 @@ public function context(): array<string, mixed>
 
 Get additional context information about the exception. Provides access to contextual data that was available when the exception occurred, such as parameter values, configuration details, API response data, or other relevant debugging information. This context is essential for understanding the circumstances that led to the error and can be used for logging, debugging, and error reporting.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientThrowable.php#L45)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php#L45)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — Associative array of context data including parameter values, error details, and debugging information
+`array`&lt;`string`, `mixed`&gt; — Associative array of context data including parameter values, error details, and debugging information
 
 
 <br />
@@ -193,14 +193,14 @@ public function kind(): AuthenticationError|ClientError|ConfigurationError|Netwo
 
 Get the specific error category for this exception. Returns the error classification that indicates the general category of the problem (authentication, configuration, network, etc.), allowing for categorized error handling and reporting. This categorization helps applications implement appropriate retry logic, user messaging, and error recovery strategies based on the type of failure.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientThrowable.php#L58)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php#L58)
 
 
 <br />
 
 #### Returns
 
-[`AuthenticationError`](AuthenticationError) &#124; [`ClientError`](ClientError) &#124; [`ConfigurationError`](ConfigurationError) &#124; [`NetworkError`](NetworkError) &#124; [`SerializationError`](SerializationError) — The error category enum indicating the type of failure
+[`AuthenticationError`](API-Exceptions-AuthenticationError) &#124; [`ClientError`](API-Exceptions-ClientError) &#124; [`ConfigurationError`](API-Exceptions-ConfigurationError) &#124; [`NetworkError`](API-Exceptions-NetworkError) &#124; [`SerializationError`](API-Exceptions-SerializationError) — The error category enum indicating the type of failure
 
 
 <br />
@@ -214,7 +214,7 @@ public function previous(): Throwable|null
 
 Get the previous exception that caused this one. Provides access to the exception chain for cases where this exception was triggered by another underlying exception. This maintains the full context of error propagation and is essential for root cause analysis when exceptions are wrapped or transformed during processing.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientThrowable.php#L70)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php#L70)
 
 
 <br />
@@ -235,14 +235,14 @@ public function request(): RequestInterface|null
 
 Get the HTTP request associated with this exception. Returns the PSR-7 HTTP request that was being processed when this exception occurred. This is particularly useful for debugging API call failures, allowing developers to inspect the request URL, headers, body, and method that led to the error condition.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientThrowable.php#L82)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php#L82)
 
 
 <br />
 
 #### Returns
 
-[`RequestInterface`](Requests-RequestInterface) &#124; `null` — The PSR-7 HTTP request that triggered the exception, or null if not applicable
+[`RequestInterface`](API-Requests-RequestInterface) &#124; `null` — The PSR-7 HTTP request that triggered the exception, or null if not applicable
 
 
 <br />
@@ -256,11 +256,11 @@ public function response(): ResponseInterface|null
 
 Get the HTTP response associated with this exception. Returns the PSR-7 HTTP response that was received when this exception occurred, providing access to status codes, headers, and response body for debugging. This is especially valuable for understanding API-level failures and can contain detailed error messages from the OpenFGA service.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientThrowable.php#L94)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php#L94)
 
 
 <br />
 
 #### Returns
 
-[`ResponseInterface`](Responses-ResponseInterface) &#124; `null` — The PSR-7 HTTP response received from the API, or null if no response was received
+[`ResponseInterface`](API-Responses-ResponseInterface) &#124; `null` — The PSR-7 HTTP response received from the API, or null if no response was received

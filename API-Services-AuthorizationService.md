@@ -31,21 +31,21 @@ Service implementation for authorization operations. This service handles all au
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Services/AuthorizationService.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`AuthorizationServiceInterface`](AuthorizationServiceInterface)
+- [`AuthorizationServiceInterface`](API-Services-AuthorizationServiceInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [AuthorizationServiceInterface](Services-AuthorizationServiceInterface) (interface)
+- [AuthorizationServiceInterface](API-Services-AuthorizationServiceInterface) (interface)
 
 
 <p><br /></p>
@@ -66,26 +66,26 @@ public function batchCheck(
 
 Performs multiple authorization checks in a single batch request. This method allows checking multiple user-object relationships simultaneously for better performance when multiple authorization decisions are needed. Each check in the batch has a correlation ID to map results back to the original requests.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L59)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/AuthorizationService.php#L59)
 
 
 <br />
 
 #### Parameters
 
-| Name           | Type                                                                                                               | Description                                            |
-| -------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
-| `$store`       | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store to check against                             |
-| `$model`       | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use, or null for the        |
-| `$checks`      | [`BatchCheckItemsInterface`](Models/Collections-BatchCheckItemsInterface)                                       | The batch check items with correlation IDs             |
-| `$consistency` | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                                         | Override the default consistency level for every check |
+| Name           | Type                                                                                                                  | Description                                            |
+| -------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `$store`       | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store to check against                             |
+| `$model`       | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use, or null for the        |
+| `$checks`      | [`BatchCheckItemsInterface`](API-Models-Collections-BatchCheckItemsInterface)                                       | The batch check items with correlation IDs             |
+| `$consistency` | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                                         | Override the default consistency level for every check |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with BatchCheckResponse, or Failure with error details
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with BatchCheckResponse, or Failure with error details
 
 
 <br />
@@ -107,29 +107,29 @@ public function check(
 
 Checks if a user has a specific relationship with an object. This method verifies whether the specified user has the given relationship (like &#039;reader&#039;, &#039;writer&#039;, or &#039;owner&#039;) with the target object. It&#039;s the core operation for making authorization decisions in your application.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L92)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/AuthorizationService.php#L92)
 
 
 <br />
 
 #### Parameters
 
-| Name                | Type                                                                                                               | Description                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store to check against                      |
-| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use, or null for the |
-| `$tupleKey`         | [`TupleKeyInterface`](Models-TupleKeyInterface)                                                                 | The relationship to check                       |
-| `$trace`            | `bool` &#124; `null`                                                                                               | Whether to include a trace in the response      |
-| `$context`          | `object` &#124; `null`                                                                                             | Additional context for the check                |
-| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation     |
-| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                                         | Override the default consistency level          |
+| Name                | Type                                                                                                                  | Description                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `$store`            | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store to check against                      |
+| `$model`            | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use, or null for the |
+| `$tupleKey`         | [`TupleKeyInterface`](API-Models-TupleKeyInterface)                                                                 | The relationship to check                       |
+| `$trace`            | `bool` &#124; `null`                                                                                                  | Whether to include a trace in the response      |
+| `$context`          | `object` &#124; `null`                                                                                                | Additional context for the check                |
+| `$contextualTuples` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation     |
+| `$consistency`      | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                                         | Override the default consistency level          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with CheckResponse, or Failure with error details
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with CheckResponse, or Failure with error details
 
 
 <br />
@@ -149,27 +149,27 @@ public function expand(
 
 Expands a relationship tuple to show all users that have the relationship. This method recursively expands a relationship to reveal all users who have access through direct assignment, group membership, or computed relationships. It&#039;s useful for understanding why a user has a particular permission.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L131)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/AuthorizationService.php#L131)
 
 
 <br />
 
 #### Parameters
 
-| Name                | Type                                                                                                               | Description                                 |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
-| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store containing the tuple              |
-| `$tupleKey`         | [`TupleKeyInterface`](Models-TupleKeyInterface)                                                                 | The tuple to expand                         |
-| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use              |
-| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation |
-| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                                         | Override the default consistency level      |
+| Name                | Type                                                                                                                  | Description                                 |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `$store`            | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store containing the tuple              |
+| `$tupleKey`         | [`TupleKeyInterface`](API-Models-TupleKeyInterface)                                                                 | The tuple to expand                         |
+| `$model`            | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use              |
+| `$contextualTuples` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation |
+| `$consistency`      | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                                         | Override the default consistency level      |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with ExpandResponse, or Failure with error details
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with ExpandResponse, or Failure with error details
 
 
 <br />
@@ -192,30 +192,30 @@ public function listObjects(
 
 Lists objects that have a specific relationship with a user. This method finds all objects of a given type that the specified user has a particular relationship with. It&#039;s useful for building filtered lists based on user permissions (for example &quot;show all documents the user can read&quot;).
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L166)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/AuthorizationService.php#L166)
 
 
 <br />
 
 #### Parameters
 
-| Name                | Type                                                                                                               | Description                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store to query                              |
-| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use, or null for the |
-| `$type`             | `string`                                                                                                           | The type of objects to list                     |
-| `$relation`         | `string`                                                                                                           | The relationship to check                       |
-| `$user`             | `string`                                                                                                           | The user to check relationships for             |
-| `$context`          | `object` &#124; `null`                                                                                             | Additional context for evaluation               |
-| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation     |
-| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                                         | Override the default consistency level          |
+| Name                | Type                                                                                                                  | Description                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `$store`            | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store to query                              |
+| `$model`            | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use, or null for the |
+| `$type`             | `string`                                                                                                              | The type of objects to list                     |
+| `$relation`         | `string`                                                                                                              | The relationship to check                       |
+| `$user`             | `string`                                                                                                              | The user to check relationships for             |
+| `$context`          | `object` &#124; `null`                                                                                                | Additional context for evaluation               |
+| `$contextualTuples` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation     |
+| `$consistency`      | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                                         | Override the default consistency level          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with ListObjectsResponse, or Failure with error details
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with ListObjectsResponse, or Failure with error details
 
 
 <br />
@@ -238,30 +238,30 @@ public function listUsers(
 
 Lists users that have a specific relationship with an object. This method finds all users (and optionally groups) that have a particular relationship with a specific object. It&#039;s useful for auditing access or building user interfaces that show who has permissions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L207)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/AuthorizationService.php#L207)
 
 
 <br />
 
 #### Parameters
 
-| Name                | Type                                                                                                               | Description                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store to query                              |
-| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use, or null for the |
-| `$object`           | `string`                                                                                                           | The object to check relationships for           |
-| `$relation`         | `string`                                                                                                           | The relationship to check                       |
-| `$userFilters`      | [`UserTypeFiltersInterface`](Models/Collections-UserTypeFiltersInterface)                                       | Filters for user types to include               |
-| `$context`          | `object` &#124; `null`                                                                                             | Additional context for evaluation               |
-| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation     |
-| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                                         | Override the default consistency level          |
+| Name                | Type                                                                                                                  | Description                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `$store`            | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store to query                              |
+| `$model`            | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use, or null for the |
+| `$object`           | `string`                                                                                                              | The object to check relationships for           |
+| `$relation`         | `string`                                                                                                              | The relationship to check                       |
+| `$userFilters`      | [`UserTypeFiltersInterface`](API-Models-Collections-UserTypeFiltersInterface)                                       | Filters for user types to include               |
+| `$context`          | `object` &#124; `null`                                                                                                | Additional context for evaluation               |
+| `$contextualTuples` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation     |
+| `$consistency`      | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                                         | Override the default consistency level          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with ListUsersResponse, or Failure with error details
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with ListUsersResponse, or Failure with error details
 
 
 <br />
@@ -284,27 +284,27 @@ public function streamedListObjects(
 
 Lists objects that a user has a specific relationship with using streaming. This method finds all objects of a given type where the specified user has the requested relationship, returning results as a stream for efficient processing of large datasets. The streaming approach is memory-efficient for large result sets.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-AuthorizationService.php#L248)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/AuthorizationService.php#L248)
 
 
 <br />
 
 #### Parameters
 
-| Name                | Type                                                                                                               | Description                                     |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store to query                              |
-| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use, or null for the |
-| `$type`             | `string`                                                                                                           | The object type to filter by                    |
-| `$relation`         | `string`                                                                                                           | The relationship to check                       |
-| `$user`             | `string`                                                                                                           | The user to check relationships for             |
-| `$context`          | `object` &#124; `null`                                                                                             | Additional context for evaluation               |
-| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation     |
-| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                                         | Override the default consistency level          |
+| Name                | Type                                                                                                                  | Description                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `$store`            | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store to query                              |
+| `$model`            | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model to use, or null for the |
+| `$type`             | `string`                                                                                                              | The object type to filter by                    |
+| `$relation`         | `string`                                                                                                              | The relationship to check                       |
+| `$user`             | `string`                                                                                                              | The user to check relationships for             |
+| `$context`          | `object` &#124; `null`                                                                                                | Additional context for evaluation               |
+| `$contextualTuples` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                                     | Additional tuples for contextual evaluation     |
+| `$consistency`      | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                                         | Override the default consistency level          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with Generator&lt;StreamedListObjectsResponse&gt;, or Failure with error details
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with Generator&lt;StreamedListObjectsResponse&gt;, or Failure with error details

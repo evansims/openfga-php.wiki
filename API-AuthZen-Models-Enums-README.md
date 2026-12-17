@@ -1,5 +1,5 @@
 
-[API Documentation](..-README) > AuthZen > Models > Enums
+[API Documentation](API-README) > AuthZen > Models > Enums
 
 **Total Components:** 1
 
@@ -10,5 +10,8 @@
 
 | Name | Description |
 |------|-------------|
-| [`EvaluationsSemantic`](.-EvaluationsSemantic) | How an AuthZEN batch evaluation proceeds after each decision. By default every evaluation in a ba... |
+| [`EvaluationsSemantic`](API-AuthZen-Models-Enums-EvaluationsSemantic) | How an AuthZEN batch evaluation proceeds after each decision. By default every evaluation in a ba... |
 
+---
+
+[← Back to API Documentation](API-README)

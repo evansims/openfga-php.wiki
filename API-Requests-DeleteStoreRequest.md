@@ -27,23 +27,23 @@ Request for permanently deleting a store and all its data. This request removes 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-DeleteStoreRequest.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests/DeleteStoreRequest.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`DeleteStoreRequestInterface`](DeleteStoreRequestInterface)
-- [`RequestInterface`](RequestInterface)
+- [`DeleteStoreRequestInterface`](API-Requests-DeleteStoreRequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [DeleteStoreResponse](Responses-DeleteStoreResponse) (response)
-- [DeleteStoreRequestInterface](Requests-DeleteStoreRequestInterface) (interface)
+- [DeleteStoreResponse](API-Responses-DeleteStoreResponse) (response)
+- [DeleteStoreRequestInterface](API-Requests-DeleteStoreRequestInterface) (interface)
 
 
 <p><br /></p>
@@ -59,7 +59,7 @@ public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactor
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-DeleteStoreRequest.php#L51)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/DeleteStoreRequest.php#L51)
 
 
 <br />
@@ -75,7 +75,7 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Returns
 
-[`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
 
 
 <br />
@@ -89,7 +89,7 @@ public function getStore(): string
 
 Get the ID of the store to delete. Returns the unique identifier of the store that will be permanently removed from OpenFGA. This operation will delete all data associated with the store, including relationship tuples, authorization models, and configuration settings. Important:** This is a destructive operation that cannot be reversed. Ensure you have the correct store ID and proper authorization before proceeding with the deletion.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-DeleteStoreRequest.php#L64)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/DeleteStoreRequest.php#L64)
 
 
 <br />

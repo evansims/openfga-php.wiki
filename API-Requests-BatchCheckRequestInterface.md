@@ -29,22 +29,22 @@ Request for performing multiple authorization checks in a single batch. This req
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-BatchCheckRequestInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests/BatchCheckRequestInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`RequestInterface`](RequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [BatchCheckResponseInterface](Responses-BatchCheckResponseInterface) (response)
-- [BatchCheckRequest](Requests-BatchCheckRequest) (implementation)
+- [BatchCheckResponseInterface](API-Responses-BatchCheckResponseInterface) (response)
+- [BatchCheckRequest](API-Requests-BatchCheckRequest) (implementation)
 
 
 <p><br /></p>
@@ -60,14 +60,14 @@ public function getChecks(): BatchCheckItemsInterface
 
 Get the collection of checks to perform in this batch. Each item contains a tuple key to check and a correlation ID to map the result back to this specific check.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-BatchCheckRequestInterface.php#L34)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/BatchCheckRequestInterface.php#L34)
 
 
 <br />
 
 #### Returns
 
-[`BatchCheckItemsInterface`](Models/Collections-BatchCheckItemsInterface) — The batch check items
+[`BatchCheckItemsInterface`](API-Models-Collections-BatchCheckItemsInterface) — The batch check items
 
 
 <br />
@@ -81,14 +81,14 @@ public function getConsistency(): Consistency|null
 
 Get the consistency level for every check in this batch. Use Consistency::HIGHER_CONSISTENCY when the checks must see tuples you just wrote, or Consistency::MINIMIZE_LATENCY when speed matters more than freshness.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-BatchCheckRequestInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/BatchCheckRequestInterface.php#L44)
 
 
 <br />
 
 #### Returns
 
-[`Consistency`](Models/Enums-Consistency) &#124; `null` — The consistency level, or null to use the server&#039;s default
+[`Consistency`](API-Models-Enums-Consistency) &#124; `null` — The consistency level, or null to use the server&#039;s default
 
 
 <br />
@@ -102,7 +102,7 @@ public function getModel(): string|null
 
 Get the authorization model ID every check in this batch is evaluated against. Pin a model ID for results that stay the same while the model changes, or leave it null to have the server use the store&#039;s latest model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-BatchCheckRequestInterface.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/BatchCheckRequestInterface.php#L54)
 
 
 <br />
@@ -123,7 +123,7 @@ public function getRequest(StreamFactoryInterface $streamFactory): RequestContex
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/RequestInterface.php#L57)
 
 
 <br />

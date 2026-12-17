@@ -30,23 +30,23 @@ The answer to one AuthZEN evaluation, as the server returns it. Read `getDecisio
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-EvaluationResult.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationResult.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`EvaluationResultInterface`](EvaluationResultInterface)
+- [`EvaluationResultInterface`](API-AuthZen-Models-EvaluationResultInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [EvaluationResultInterface](Models-EvaluationResultInterface) (interface)
+- [EvaluationResultInterface](API-AuthZen-Models-EvaluationResultInterface) (interface)
 
 
 <p><br /></p>
@@ -71,7 +71,7 @@ public function getContext(): ?array
 
 Get the context the server returned with the decision. The server may return details here, such as why an evaluation in a batch failed.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-EvaluationResult.php#L64)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationResult.php#L64)
 
 
 <br />
@@ -92,7 +92,7 @@ public function getDecision(): bool
 
 Get the decision.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-EvaluationResult.php#L75)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationResult.php#L75)
 
 
 <br />
@@ -113,7 +113,7 @@ public function jsonSerialize(): array
 
 Serialize the result for JSON encoding. The result is written as its decision and, when one is set, its context, which is always written as a JSON object.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-EvaluationResult.php#L86)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationResult.php#L86)
 
 
 <br />
@@ -136,7 +136,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

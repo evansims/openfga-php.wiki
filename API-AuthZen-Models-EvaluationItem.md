@@ -32,24 +32,24 @@ One evaluation in an AuthZEN batch request, setting only what differs from the r
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-EvaluationItem.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationItem.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`EvaluationItemInterface`](EvaluationItemInterface)
+- [`EvaluationItemInterface`](API-AuthZen-Models-EvaluationItemInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [EvaluationItemInterface](Models-EvaluationItemInterface) (interface)
-- [EvaluationItems](Models/Collections-EvaluationItems) (collection)
+- [EvaluationItemInterface](API-AuthZen-Models-EvaluationItemInterface) (interface)
+- [EvaluationItems](API-AuthZen-Models-Collections-EvaluationItems) (collection)
 
 
 <p><br /></p>
@@ -74,14 +74,14 @@ public function getAction(): ?OpenFGA\AuthZen\Models\ActionInterface
 
 Get the action this evaluation asks about.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-EvaluationItem.php#L71)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationItem.php#L71)
 
 
 <br />
 
 #### Returns
 
-[`ActionInterface`](ActionInterface) &#124; `null` — The action, or null to use the one the request sets
+[`ActionInterface`](API-AuthZen-Models-ActionInterface) &#124; `null` — The action, or null to use the one the request sets
 
 
 <br />
@@ -95,7 +95,7 @@ public function getContext(): ?object
 
 Get the context this evaluation is made with. The context supplies values that conditions in your authorization model read, such as the caller&#039;s IP address.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-EvaluationItem.php#L82)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationItem.php#L82)
 
 
 <br />
@@ -116,14 +116,14 @@ public function getResource(): ?OpenFGA\AuthZen\Models\ResourceInterface
 
 Get the resource this evaluation asks about.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-EvaluationItem.php#L93)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationItem.php#L93)
 
 
 <br />
 
 #### Returns
 
-[`ResourceInterface`](ResourceInterface) &#124; `null` — The resource, or null to use the one the request sets
+[`ResourceInterface`](API-AuthZen-Models-ResourceInterface) &#124; `null` — The resource, or null to use the one the request sets
 
 
 <br />
@@ -137,14 +137,14 @@ public function getSubject(): ?OpenFGA\AuthZen\Models\SubjectInterface
 
 Get the subject this evaluation asks about.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-EvaluationItem.php#L104)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationItem.php#L104)
 
 
 <br />
 
 #### Returns
 
-[`SubjectInterface`](SubjectInterface) &#124; `null` — The subject, or null to use the one the request sets
+[`SubjectInterface`](API-AuthZen-Models-SubjectInterface) &#124; `null` — The subject, or null to use the one the request sets
 
 
 <br />
@@ -158,7 +158,7 @@ public function jsonSerialize(): stdClass|array
 
 Serialize the evaluation for JSON encoding. Only the fields the item sets are written, and an item that sets nothing is written as `{}`. The context is passed to `json_encode()` as it is, as `check()` sends its context.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-EvaluationItem.php#L115)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationItem.php#L115)
 
 
 <br />
@@ -187,7 +187,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

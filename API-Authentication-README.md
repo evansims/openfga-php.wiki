@@ -1,5 +1,5 @@
 
-[API Documentation](..-README) > Authentication
+[API Documentation](API-README) > Authentication
 
 Authentication providers and token management for OpenFGA API access.
 
@@ -12,8 +12,8 @@ Authentication providers and token management for OpenFGA API access.
 
 | Name | Description |
 |------|-------------|
-| [`AccessTokenInterface`](.-AccessTokenInterface) | Represents an access token for OpenFGA API authentication. Access tokens are credentials used to ... |
-| [`AuthenticationInterface`](.-AuthenticationInterface) | Interface for OpenFGA authentication strategies. This interface defines the contract for differen... |
+| [`AccessTokenInterface`](API-Authentication-AccessTokenInterface) | Represents an access token for OpenFGA API authentication. Access tokens are credentials used to ... |
+| [`AuthenticationInterface`](API-Authentication-AuthenticationInterface) | Interface for OpenFGA authentication strategies. This interface defines the contract for differen... |
 
 
 <p><br /></p>
@@ -22,7 +22,10 @@ Authentication providers and token management for OpenFGA API access.
 
 | Name | Description |
 |------|-------------|
-| [`AccessToken`](.-AccessToken) | Immutable access token implementation for OpenFGA API authentication. This class represents an OA... |
-| [`ClientCredentialAuthentication`](.-ClientCredentialAuthentication) | OAuth 2.0 Client Credentials authentication strategy for OpenFGA client. This authentication stra... |
-| [`TokenAuthentication`](.-TokenAuthentication) | Token-based authentication strategy for OpenFGA client. This authentication strategy uses a pre-s... |
+| [`AccessToken`](API-Authentication-AccessToken) | Immutable access token implementation for OpenFGA API authentication. This class represents an OA... |
+| [`ClientCredentialAuthentication`](API-Authentication-ClientCredentialAuthentication) | OAuth 2.0 Client Credentials authentication strategy for OpenFGA client. This authentication stra... |
+| [`TokenAuthentication`](API-Authentication-TokenAuthentication) | Token-based authentication strategy for OpenFGA client. This authentication strategy uses a pre-s... |
 
+---
+
+[← Back to API Documentation](API-README)

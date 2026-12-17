@@ -30,14 +30,14 @@ Represents a tuple key that defines the components of a relationship in OpenFGA.
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleKeyInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -45,7 +45,7 @@ Represents a tuple key that defines the components of a relationship in OpenFGA.
 
 ## Related Classes
 
-- [TupleKey](Models-TupleKey) (implementation)
+- [TupleKey](API-Models-TupleKey) (implementation)
 
 
 <p><br /></p>
@@ -61,14 +61,14 @@ public function getCondition(): RelationshipConditionInterface|null
 
 Get the condition that constrains this relationship. Conditions enable dynamic authorization by allowing relationships to be conditional based on runtime context, such as time of day, resource attributes, or other factors. When a condition is present, the relationship is only valid when the condition evaluates to true. Write a tuple&#039;s condition as a `RelationshipCondition`, such as `new RelationshipCondition(&#039;in_region&#039;, [&#039;allowed&#039; =&gt; [&#039;us&#039;]])`: the name of a condition in the authorization model and the context stored with the tuple. A tuple read from the server holds a `RelationshipCondition`; a tuple you built returns the condition you gave it.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php#L58)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleKeyInterface.php#L58)
 
 
 <br />
 
 #### Returns
 
-[`RelationshipConditionInterface`](RelationshipConditionInterface) &#124; `null`
+[`RelationshipConditionInterface`](API-Models-RelationshipConditionInterface) &#124; `null`
 
 ```php
 The condition the relationship is written with, or null if it
@@ -88,7 +88,7 @@ public function getObject(): string
 
 Get the object in this relationship tuple. The object represents the resource or entity that the permission or relationship applies to. For example, in &quot;user:alice can view document:readme,&quot; the object would be &quot;document:readme.&quot; Objects are typically formatted as &quot;type:id&quot; where type describes the kind of resource.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php#L69)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleKeyInterface.php#L69)
 
 
 <br />
@@ -109,7 +109,7 @@ public function getRelation(): string
 
 Get the relation that defines the type of relationship. The relation describes what kind of permission or relationship exists between the user and object. For example, common relations include &quot;owner,&quot; &quot;viewer,&quot; &quot;editor,&quot; &quot;can_read,&quot; &quot;can_write.&quot; Relations are defined in your authorization model and determine what actions are permitted.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php#L80)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleKeyInterface.php#L80)
 
 
 <br />
@@ -130,7 +130,7 @@ public function getUser(): string
 
 Get the user (subject) in this relationship tuple. The user represents the entity that has the relationship to the object. This can be an individual user, a group, a role, or any other subject defined in your authorization model. For example, in &quot;user:alice can view document:readme,&quot; the user would be &quot;user:alice.&quot;
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php#L91)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleKeyInterface.php#L91)
 
 
 <br />
@@ -151,11 +151,11 @@ public function jsonSerialize(): array<string, mixed>
 
 Serialize the tuple key for JSON encoding. This method prepares the tuple key data for API requests or storage, ensuring all components (user, relation, object, and optional condition) are properly formatted according to the OpenFGA API specification. The condition is written as its name and, when it has one, its context as a JSON object, whatever class it is, so a `Condition` is sent without its expression or parameters.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleKeyInterface.php#L105)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleKeyInterface.php#L105)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — The serialized tuple key data ready for JSON encoding
+`array`&lt;`string`, `mixed`&gt; — The serialized tuple key data ready for JSON encoding

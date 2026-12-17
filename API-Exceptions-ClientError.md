@@ -27,7 +27,7 @@ General client error types for the OpenFGA SDK. Defines high-level error categor
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientError.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientError.php)
 
 
 <p><br /></p>
@@ -82,23 +82,23 @@ public function exception(
 
 Create a new ClientException for this error type. Factory method that creates a ClientException instance with the current error type and provided context information. This provides a convenient way to generate typed exceptions with proper error categorization and rich debugging context for OpenFGA API failures. The exception will automatically capture the correct file and line location where this method was called (typically where `throw` occurs), ensuring debuggers show the actual throw location rather than this factory method.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ClientError.php#L98)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientError.php#L98)
 
 
 <br />
 
 #### Parameters
 
-| Name        | Type                                                                | Description                                                        |
-| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `$request`  | [`RequestInterface`](Requests-RequestInterface) &#124; `null`    | The PSR-7 HTTP request that triggered the exception, if applicable |
-| `$response` | [`ResponseInterface`](Responses-ResponseInterface) &#124; `null` | The PSR-7 HTTP response received, if applicable                    |
-| `$context`  | `array&lt;`string`, `mixed`&gt;`                                    |                                                                    |
-| `$prev`     | `Throwable` &#124; `null`                                           | The previous throwable used for exception chaining, if any         |
+| Name        | Type                                                                   | Description                                                        |
+| ----------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `$request`  | [`RequestInterface`](API-Requests-RequestInterface) &#124; `null`    | The PSR-7 HTTP request that triggered the exception, if applicable |
+| `$response` | [`ResponseInterface`](API-Responses-ResponseInterface) &#124; `null` | The PSR-7 HTTP response received, if applicable                    |
+| `$context`  | `array`&lt;`string`, `mixed`&gt;                                       |                                                                    |
+| `$prev`     | `Throwable` &#124; `null`                                              | The previous throwable used for exception chaining, if any         |
 
 
 <br />
 
 #### Returns
 
-[`ClientException`](ClientException) — The newly created ClientException instance with comprehensive error context
+[`ClientException`](API-Exceptions-ClientException) — The newly created ClientException instance with comprehensive error context

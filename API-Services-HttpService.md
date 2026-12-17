@@ -28,21 +28,21 @@ Default implementation of HttpServiceInterface. This implementation delegates to
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-HttpService.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Services/HttpService.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`HttpServiceInterface`](HttpServiceInterface)
+- [`HttpServiceInterface`](API-Services-HttpServiceInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [HttpServiceInterface](Services-HttpServiceInterface) (interface)
+- [HttpServiceInterface](API-Services-HttpServiceInterface) (interface)
 
 
 <p><br /></p>
@@ -58,7 +58,7 @@ public function getLastRequest(): ?Psr\Http\Message\RequestInterface
 
 Get the last HTTP request sent. Returns the most recent HTTP request this service sent, useful for debugging and error reporting. A call that fails before its request is sent, such as one whose authentication fails while the request is built, leaves it as it was. The returned request shows `[redacted]` in place of credential headers, so it is for inspection and not for sending again. A token request to an identity provider is never recorded here.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-HttpService.php#L81)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/HttpService.php#L81)
 
 
 <br />
@@ -79,7 +79,7 @@ public function getLastResponse(): ?Psr\Http\Message\ResponseInterface
 
 Get the HTTP response to the last request sent. Returns the response to the request that getLastRequest() returns, useful for debugging and error reporting. A response with an error status, or with a body over the size limit, is still recorded. When that request got no response, for example because the connection failed, this is null. A call that fails before its request is sent leaves getLastRequest() and getLastResponse() as they were. A token request to an identity provider, and its response, are never recorded here.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-HttpService.php#L90)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/HttpService.php#L90)
 
 
 <br />
@@ -100,16 +100,16 @@ public function send(OpenFGA\Requests\RequestInterface $request): Psr\Http\Messa
 
 Send an HTTP request. Sends a request to the OpenFGA API and returns the response. This method handles all HTTP-level concerns including authentication, retries, and error handling. A response body larger than the configured limit fails with a NetworkException (NetworkError::Unexpected) whose context message names the limit; a streamed list of objects answered with 200 is exempt.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-HttpService.php#L104)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/HttpService.php#L104)
 
 
 <br />
 
 #### Parameters
 
-| Name       | Type                                               | Description                 |
-| ---------- | -------------------------------------------------- | --------------------------- |
-| `$request` | [`RequestInterface`](Requests-RequestInterface) | The OpenFGA request to send |
+| Name       | Type                                                  | Description                 |
+| ---------- | ----------------------------------------------------- | --------------------------- |
+| `$request` | [`RequestInterface`](API-Requests-RequestInterface) | The OpenFGA request to send |
 
 
 <br />

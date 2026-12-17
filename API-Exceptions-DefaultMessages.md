@@ -31,21 +31,21 @@ Maps exception error enums to their default message keys. This class provides th
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-DefaultMessages.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/DefaultMessages.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`DefaultMessagesInterface`](DefaultMessagesInterface)
+- [`DefaultMessagesInterface`](API-Exceptions-DefaultMessagesInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [DefaultMessagesInterface](Exceptions-DefaultMessagesInterface) (interface)
+- [DefaultMessagesInterface](API-Exceptions-DefaultMessagesInterface) (interface)
 
 
 <p><br /></p>
@@ -63,7 +63,7 @@ public function forAuthenticationError(AuthenticationError $error): Messages
 
 Get the default message key for an authentication error. Maps authentication-related error types (such as expired tokens or invalid credentials) to their corresponding message keys. These messages typically guide users on how to resolve authentication issues with the OpenFGA service.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-DefaultMessagesInterface.php#L40)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/DefaultMessagesInterface.php#L40)
 
 
 <br />
@@ -72,14 +72,14 @@ Get the default message key for an authentication error. Maps authentication-rel
 
 | Name     | Type                                            | Description                                          |
 | -------- | ----------------------------------------------- | ---------------------------------------------------- |
-| `$error` | [`AuthenticationError`](AuthenticationError) | The specific authentication error type that occurred |
+| `$error` | [`AuthenticationError`](API-Exceptions-AuthenticationError) | The specific authentication error type that occurred |
 
 
 <br />
 
 #### Returns
 
-[`Messages`](Messages) — The corresponding message enum case for translation
+[`Messages`](API-Messages) — The corresponding message enum case for translation
 
 
 <br />
@@ -95,7 +95,7 @@ public function forClientError(ClientError $error): Messages
 
 Get the default message key for a general client error. Maps high-level client error categories to their corresponding message keys. These are broad error classifications that encompass various types of SDK usage and operational failures.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-DefaultMessagesInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/DefaultMessagesInterface.php#L52)
 
 
 <br />
@@ -104,14 +104,14 @@ Get the default message key for a general client error. Maps high-level client e
 
 | Name     | Type                            | Description                                  |
 | -------- | ------------------------------- | -------------------------------------------- |
-| `$error` | [`ClientError`](ClientError) | The specific client error type that occurred |
+| `$error` | [`ClientError`](API-Exceptions-ClientError) | The specific client error type that occurred |
 
 
 <br />
 
 #### Returns
 
-[`Messages`](Messages) — The corresponding message enum case for translation
+[`Messages`](API-Messages) — The corresponding message enum case for translation
 
 
 <br />
@@ -127,7 +127,7 @@ public function forConfigurationError(ConfigurationError $error): Messages
 
 Get the default message key for a configuration error. Maps configuration-related error types (such as missing PSR components or invalid setup) to their corresponding message keys. These messages typically provide guidance on proper SDK configuration and setup.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-DefaultMessagesInterface.php#L64)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/DefaultMessagesInterface.php#L64)
 
 
 <br />
@@ -136,14 +136,14 @@ Get the default message key for a configuration error. Maps configuration-relate
 
 | Name     | Type                                          | Description                                         |
 | -------- | --------------------------------------------- | --------------------------------------------------- |
-| `$error` | [`ConfigurationError`](ConfigurationError) | The specific configuration error type that occurred |
+| `$error` | [`ConfigurationError`](API-Exceptions-ConfigurationError) | The specific configuration error type that occurred |
 
 
 <br />
 
 #### Returns
 
-[`Messages`](Messages) — The corresponding message enum case for translation
+[`Messages`](API-Messages) — The corresponding message enum case for translation
 
 
 <br />
@@ -161,7 +161,7 @@ public function forError(
 
 Get the default message key for any supported error type. Generic method that accepts any error enum type and routes it to the appropriate specific method. This provides a unified interface for error message lookup when the specific error type is not known at compile time.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-DefaultMessagesInterface.php#L77)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/DefaultMessagesInterface.php#L77)
 
 
 <br />
@@ -170,14 +170,14 @@ Get the default message key for any supported error type. Generic method that ac
 
 | Name     | Type                                                                                                                                                                                                                                      | Description                          |
 | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| `$error` | [`AuthenticationError`](AuthenticationError) &#124; [`ClientError`](ClientError) &#124; [`ConfigurationError`](ConfigurationError) &#124; [`NetworkError`](NetworkError) &#124; [`SerializationError`](SerializationError) | The error enum of any supported type |
+| `$error` | [`AuthenticationError`](API-Exceptions-AuthenticationError) &#124; [`ClientError`](API-Exceptions-ClientError) &#124; [`ConfigurationError`](API-Exceptions-ConfigurationError) &#124; [`NetworkError`](API-Exceptions-NetworkError) &#124; [`SerializationError`](API-Exceptions-SerializationError) | The error enum of any supported type |
 
 
 <br />
 
 #### Returns
 
-[`Messages`](Messages) — The corresponding message enum case for translation
+[`Messages`](API-Messages) — The corresponding message enum case for translation
 
 
 <br />
@@ -193,7 +193,7 @@ public function forNetworkError(NetworkError $error): Messages
 
 Get the default message key for a network error. Maps network and HTTP-related error types (such as timeouts, HTTP status codes, or connectivity issues) to their corresponding message keys. These messages often include information about retry strategies and network troubleshooting.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-DefaultMessagesInterface.php#L90)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/DefaultMessagesInterface.php#L90)
 
 
 <br />
@@ -202,14 +202,14 @@ Get the default message key for a network error. Maps network and HTTP-related e
 
 | Name     | Type                              | Description                                   |
 | -------- | --------------------------------- | --------------------------------------------- |
-| `$error` | [`NetworkError`](NetworkError) | The specific network error type that occurred |
+| `$error` | [`NetworkError`](API-Exceptions-NetworkError) | The specific network error type that occurred |
 
 
 <br />
 
 #### Returns
 
-[`Messages`](Messages) — The corresponding message enum case for translation
+[`Messages`](API-Messages) — The corresponding message enum case for translation
 
 
 <br />
@@ -225,7 +225,7 @@ public function forSerializationError(SerializationError $error): Messages
 
 Get the default message key for a serialization error. Maps data serialization and validation error types (such as JSON parsing failures or schema validation errors) to their corresponding message keys. These messages typically provide details about data format issues and validation failures.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-DefaultMessagesInterface.php#L103)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/DefaultMessagesInterface.php#L103)
 
 
 <br />
@@ -234,11 +234,11 @@ Get the default message key for a serialization error. Maps data serialization a
 
 | Name     | Type                                          | Description                                         |
 | -------- | --------------------------------------------- | --------------------------------------------------- |
-| `$error` | [`SerializationError`](SerializationError) | The specific serialization error type that occurred |
+| `$error` | [`SerializationError`](API-Exceptions-SerializationError) | The specific serialization error type that occurred |
 
 
 <br />
 
 #### Returns
 
-[`Messages`](Messages) — The corresponding message enum case for translation
+[`Messages`](API-Messages) — The corresponding message enum case for translation

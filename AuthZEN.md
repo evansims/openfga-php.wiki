@@ -364,4 +364,4 @@ if ($result->failed()
 - [Permission Queries](Queries) covers `check()`, `listObjects()`, and `listUsers()`, the stable way to ask the same questions.
 - [Results](Results) explains the `Success` and `Failure` every AuthZEN call returns.
 - [Exceptions](Exceptions) lists the error kinds, including `NetworkError::UndefinedEndpoint`.
-- The [OpenFGA AuthZEN documentation](https://openfga.dev/docs/interacting-authzen) and the [AuthZEN Authorization API](https://openid.net/specs-authorization-api-1_0.html) describe the protocol.
+- The [OpenFGA AuthZEN documentation](https://openfga.dev/docs/interacting/authzen) and the [AuthZEN Authorization API](https://openid.net/specs/authorization-api-1_0.html) describe the protocol.

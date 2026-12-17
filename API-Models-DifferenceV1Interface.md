@@ -28,14 +28,14 @@ Defines a difference operation between two usersets in authorization models. Dif
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-DifferenceV1Interface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/DifferenceV1Interface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -43,7 +43,7 @@ Defines a difference operation between two usersets in authorization models. Dif
 
 ## Related Classes
 
-- [DifferenceV1](Models-DifferenceV1) (implementation)
+- [DifferenceV1](API-Models-DifferenceV1) (implementation)
 
 
 <p><br /></p>
@@ -59,14 +59,14 @@ public function getBase(): UsersetInterface
 
 Get the base userset from which users will be subtracted. This represents the initial set of users or relationships from which the subtract userset will be removed to compute the final difference.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-DifferenceV1Interface.php#L31)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/DifferenceV1Interface.php#L31)
 
 
 <br />
 
 #### Returns
 
-[`UsersetInterface`](UsersetInterface) — The base userset for the difference operation
+[`UsersetInterface`](API-Models-UsersetInterface) — The base userset for the difference operation
 
 
 <br />
@@ -80,14 +80,14 @@ public function getSubtract(): UsersetInterface
 
 Get the userset of users to subtract from the base userset. This represents the set of users or relationships that should be removed from the base userset to compute the final result of the difference operation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-DifferenceV1Interface.php#L41)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/DifferenceV1Interface.php#L41)
 
 
 <br />
 
 #### Returns
 
-[`UsersetInterface`](UsersetInterface) — The userset to subtract from the base
+[`UsersetInterface`](API-Models-UsersetInterface) — The userset to subtract from the base
 
 
 <br />
@@ -99,7 +99,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-DifferenceV1Interface.php#L61)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/DifferenceV1Interface.php#L61)
 
 
 <br />

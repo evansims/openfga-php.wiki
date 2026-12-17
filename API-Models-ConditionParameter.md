@@ -30,24 +30,24 @@ Represents a parameter type definition for ABAC conditions. ConditionParameter d
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameter.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionParameter.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ConditionParameterInterface`](ConditionParameterInterface)
+- [`ConditionParameterInterface`](API-Models-ConditionParameterInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ConditionParameterInterface](Models-ConditionParameterInterface) (interface)
-- [ConditionParameters](Models/Collections-ConditionParameters) (collection)
+- [ConditionParameterInterface](API-Models-ConditionParameterInterface) (interface)
+- [ConditionParameters](API-Models-Collections-ConditionParameters) (collection)
 
 
 <p><br /></p>
@@ -72,14 +72,14 @@ public function getGenericTypes(): ?OpenFGA\Models\Collections\ConditionGenericT
 
 Get the generic type parameters for complex types like maps and lists. This provides the nested type information for complex parameter types. A list parameter&#039;s generic type is the type of its elements, and a map parameter&#039;s is the type of its values (map keys are always strings). The server sends an empty collection for a type with no generic types.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameter.php#L74)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionParameter.php#L74)
 
 
 <br />
 
 #### Returns
 
-[`ConditionGenericTypesInterface`](Models/Collections-ConditionGenericTypesInterface) &#124; `null`
+[`ConditionGenericTypesInterface`](API-Models-Collections-ConditionGenericTypesInterface) &#124; `null`
 
 
 <br />
@@ -93,14 +93,14 @@ public function getTypeName(): OpenFGA\Models\Enums\TypeName
 
 Get the primary type name of the parameter. This returns the fundamental type of the condition parameter, such as string, int, bool, list, map, etc. This type information is used during condition evaluation to ensure type safety.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameter.php#L83)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionParameter.php#L83)
 
 
 <br />
 
 #### Returns
 
-[`TypeName`](Models/Enums-TypeName) — The type name enum value for this parameter
+[`TypeName`](API-Models-Enums-TypeName) — The type name enum value for this parameter
 
 
 <br />
@@ -112,7 +112,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ConditionParameter.php#L92)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ConditionParameter.php#L92)
 
 
 <br />
@@ -135,7 +135,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

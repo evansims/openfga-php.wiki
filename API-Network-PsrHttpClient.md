@@ -25,14 +25,14 @@ PSR-18 compliant HTTP client implementation. This implementation wraps any PSR-1
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-PsrHttpClient.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Network/PsrHttpClient.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`HttpClientInterface`](HttpClientInterface)
+- [`HttpClientInterface`](API-Network-HttpClientInterface)
 
 
 <p><br /></p>
@@ -48,7 +48,7 @@ public function send(Psr\Http\Message\RequestInterface $request): Psr\Http\Messa
 
 Send an HTTP request and return the response.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-PsrHttpClient.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/PsrHttpClient.php#L56)
 
 
 <br />

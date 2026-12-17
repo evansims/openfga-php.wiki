@@ -33,14 +33,14 @@ Interface for schema property definitions. This interface defines the contract f
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaPropertyInterface.php)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SchemaProperty](Schemas-SchemaProperty) (implementation)
+- [SchemaProperty](API-Schemas-SchemaProperty) (implementation)
 
 
 <p><br /></p>
@@ -56,7 +56,7 @@ public function getClassName(): ?string
 
 Get the fully qualified class name for object types.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L29)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaPropertyInterface.php#L29)
 
 
 <br />
@@ -77,7 +77,7 @@ public function getDefault(): mixed
 
 Get the default value to use when property is missing.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L36)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaPropertyInterface.php#L36)
 
 
 <br />
@@ -98,14 +98,14 @@ public function getEnum(): array<string>|null
 
 Get the array of allowed values for enumeration validation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L43)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaPropertyInterface.php#L43)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`&gt;` &#124; `null` — Array of allowed values or null if not an enumeration
+`array`&lt;`string`&gt; &#124; `null` — Array of allowed values or null if not an enumeration
 
 
 <br />
@@ -119,7 +119,7 @@ public function getFormat(): string|null
 
 Get the additional format constraint for this property. `date` on a `string` property requires a date such as `2024-01-31`, and `datetime` a date and time such as `2024-01-31T10:00:00Z`. `map` on an `object` property also accepts an array whose keys are all integers, because a decoded JSON object with numeric keys, such as `{&quot;1&quot;: &quot;a&quot;}`, cannot be told from a list.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaPropertyInterface.php#L54)
 
 
 <br />
@@ -140,7 +140,7 @@ public function getItems(): ?array
 
 Get the type specification for array items.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L61)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaPropertyInterface.php#L61)
 
 
 <br />
@@ -161,7 +161,7 @@ public function getName(): string
 
 Get the property name as it appears in the data.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L68)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaPropertyInterface.php#L68)
 
 
 <br />
@@ -182,7 +182,7 @@ public function getParameterName(): string|null
 
 Get the alternative parameter name for constructor mapping.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L75)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaPropertyInterface.php#L75)
 
 
 <br />
@@ -203,7 +203,7 @@ public function getType(): string
 
 Get the data type for this property.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L82)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaPropertyInterface.php#L82)
 
 
 <br />
@@ -224,7 +224,7 @@ public function isRequired(): bool
 
 Check if this property is required for validation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaPropertyInterface.php#L89)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaPropertyInterface.php#L89)
 
 
 <br />

@@ -31,14 +31,14 @@ Represents a node in a userset tree structure. Nodes are fundamental building bl
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -46,7 +46,7 @@ Represents a node in a userset tree structure. Nodes are fundamental building bl
 
 ## Related Classes
 
-- [Node](Models-Node) (implementation)
+- [Node](API-Models-Node) (implementation)
 
 
 <p><br /></p>
@@ -62,14 +62,14 @@ public function getDifference(): ?OpenFGA\Models\UsersetTreeDifferenceInterface
 
 Get the difference operation for this node. The difference operation represents a set subtraction where users from one set are excluded from another set.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeInterface.php#L26)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeInterface.php#L26)
 
 
 <br />
 
 #### Returns
 
-[`UsersetTreeDifferenceInterface`](UsersetTreeDifferenceInterface) &#124; `null`
+[`UsersetTreeDifferenceInterface`](API-Models-UsersetTreeDifferenceInterface) &#124; `null`
 
 
 <br />
@@ -83,14 +83,14 @@ public function getIntersection(): NodeUnionInterface|self|null
 
 Get the intersection operation for this node. The intersection operation represents the common elements between multiple usersets in the authorization tree.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeInterface.php#L36)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeInterface.php#L36)
 
 
 <br />
 
 #### Returns
 
-[`NodeUnionInterface`](NodeUnionInterface) &#124; `self` &#124; `null` — The intersection node or null if not applicable
+[`NodeUnionInterface`](API-Models-NodeUnionInterface) &#124; `self` &#124; `null` — The intersection node or null if not applicable
 
 
 <br />
@@ -104,14 +104,14 @@ public function getLeaf(): ?OpenFGA\Models\LeafInterface
 
 Get the leaf node if this is a terminal node. Leaf nodes represent the actual users, computed usersets, or tuple-to-userset relationships at the end of the evaluation tree.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeInterface.php#L46)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeInterface.php#L46)
 
 
 <br />
 
 #### Returns
 
-[`LeafInterface`](LeafInterface) &#124; `null`
+[`LeafInterface`](API-Models-LeafInterface) &#124; `null`
 
 
 <br />
@@ -125,7 +125,7 @@ public function getName(): string
 
 Get the name identifier for this node. The name is used to identify the node within the authorization model and corresponds to relation names or other identifiers.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeInterface.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeInterface.php#L56)
 
 
 <br />
@@ -146,14 +146,14 @@ public function getUnion(): NodeUnionInterface|self|null
 
 Get the union operation for this node. The union operation represents the combination of multiple usersets where users from any of the sets are included in the result.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeInterface.php#L66)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeInterface.php#L66)
 
 
 <br />
 
 #### Returns
 
-[`NodeUnionInterface`](NodeUnionInterface) &#124; `self` &#124; `null` — The union node or null if not applicable
+[`NodeUnionInterface`](API-Models-NodeUnionInterface) &#124; `self` &#124; `null` — The union node or null if not applicable
 
 
 <br />
@@ -167,11 +167,11 @@ public function jsonSerialize(): array<string, mixed>
 
 Serialize the node to its JSON representation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeInterface.php#L74)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeInterface.php#L74)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — The serialized node data
+`array`&lt;`string`, `mixed`&gt; — The serialized node data

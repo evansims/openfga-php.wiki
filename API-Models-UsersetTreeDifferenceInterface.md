@@ -28,14 +28,14 @@ Defines a difference operation node in authorization evaluation trees. UsersetTr
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifferenceInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeDifferenceInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -43,7 +43,7 @@ Defines a difference operation node in authorization evaluation trees. UsersetTr
 
 ## Related Classes
 
-- [UsersetTreeDifference](Models-UsersetTreeDifference) (implementation)
+- [UsersetTreeDifference](API-Models-UsersetTreeDifference) (implementation)
 
 
 <p><br /></p>
@@ -59,14 +59,14 @@ public function getBase(): NodeInterface
 
 Get the base node from which the subtract node will be removed. This represents the initial node in the userset tree from which users will be subtracted to compute the final difference result.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifferenceInterface.php#L30)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeDifferenceInterface.php#L30)
 
 
 <br />
 
 #### Returns
 
-[`NodeInterface`](NodeInterface) — The base node for the difference operation
+[`NodeInterface`](API-Models-NodeInterface) — The base node for the difference operation
 
 
 <br />
@@ -80,14 +80,14 @@ public function getSubtract(): NodeInterface
 
 Get the node representing users to subtract from the base. This represents the node in the userset tree whose users should be removed from the base node to compute the final difference result.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifferenceInterface.php#L40)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeDifferenceInterface.php#L40)
 
 
 <br />
 
 #### Returns
 
-[`NodeInterface`](NodeInterface) — The node to subtract from the base
+[`NodeInterface`](API-Models-NodeInterface) — The node to subtract from the base
 
 
 <br />
@@ -99,11 +99,11 @@ public function jsonSerialize(): array<string, mixed>
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifferenceInterface.php#L46)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeDifferenceInterface.php#L46)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;`
+`array`&lt;`string`, `mixed`&gt;

@@ -30,14 +30,14 @@ Represents a single item in a batch check request. Each batch check item contain
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItemInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItemInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -45,7 +45,7 @@ Represents a single item in a batch check request. Each batch check item contain
 
 ## Related Classes
 
-- [BatchCheckItem](Models-BatchCheckItem) (implementation)
+- [BatchCheckItem](API-Models-BatchCheckItem) (implementation)
 
 
 <p><br /></p>
@@ -61,7 +61,7 @@ public function getContext(): ?object
 
 Get the context object for this check. This provides additional context data that can be used by conditions in the authorization model during evaluation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItemInterface.php#L31)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItemInterface.php#L31)
 
 
 <br />
@@ -82,14 +82,14 @@ public function getContextualTuples(): ?OpenFGA\Models\Collections\TupleKeysInte
 
 Get the contextual tuples for this check. These are additional tuples that are evaluated only for this specific check and are not persisted in the store.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItemInterface.php#L41)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItemInterface.php#L41)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`
+[`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`
 
 
 <br />
@@ -103,7 +103,7 @@ public function getCorrelationId(): string
 
 Get the correlation ID for this batch check item. This unique identifier maps the result back to this specific check. Must be alphanumeric characters or hyphens, maximum 36 characters.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItemInterface.php#L51)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItemInterface.php#L51)
 
 
 <br />
@@ -124,14 +124,14 @@ public function getTupleKey(): TupleKeyInterface
 
 Get the tuple key to be checked. This defines the user, relation, and object for the authorization check. The tuple is sent by its user, relation and object; a condition on it is not sent, because the API does not take one. Pass the values a condition needs as the context.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItemInterface.php#L62)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItemInterface.php#L62)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeyInterface`](TupleKeyInterface) — The tuple key for this check
+[`TupleKeyInterface`](API-Models-TupleKeyInterface) — The tuple key for this check
 
 
 <br />

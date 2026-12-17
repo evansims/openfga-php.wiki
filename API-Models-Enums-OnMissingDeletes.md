@@ -24,7 +24,7 @@ How a delete treats a tuple that does not exist in the store. OpenFGA rejects a 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-OnMissingDeletes.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums/OnMissingDeletes.php)
 
 
 <p><br /></p>

@@ -26,22 +26,22 @@ Interface for user listing response objects. This interface defines the contract
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListUsersResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListUsersResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ListUsersResponse](Responses-ListUsersResponse) (implementation)
-- [ListUsersRequestInterface](Requests-ListUsersRequestInterface) (request)
+- [ListUsersResponse](API-Responses-ListUsersResponse) (implementation)
+- [ListUsersRequestInterface](API-Requests-ListUsersRequestInterface) (request)
 
 
 <p><br /></p>
@@ -57,11 +57,11 @@ public function getUsers(): UsersInterface
 
 Get the collection of users with the specified relationship. Returns a type-safe collection containing the user objects that have the queried relationship with the specified object. Each user represents an entity that has been granted the specified permission or relationship.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListUsersResponseInterface.php#L46)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListUsersResponseInterface.php#L46)
 
 
 <br />
 
 #### Returns
 
-[`UsersInterface`](Models/Collections-UsersInterface) — The collection of users with the relationship
+[`UsersInterface`](API-Models-Collections-UsersInterface) — The collection of users with the relationship

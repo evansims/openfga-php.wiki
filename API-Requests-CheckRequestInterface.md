@@ -33,22 +33,22 @@ Interface for authorization check request specifications. This interface defines
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests/CheckRequestInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`RequestInterface`](RequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [CheckResponseInterface](Responses-CheckResponseInterface) (response)
-- [CheckRequest](Requests-CheckRequest) (implementation)
+- [CheckResponseInterface](API-Responses-CheckResponseInterface) (response)
+- [CheckRequest](API-Requests-CheckRequest) (implementation)
 
 
 <p><br /></p>
@@ -64,7 +64,7 @@ public function getAuthorizationModel(): string|null
 
 Get the authorization model ID to use for the check. This specifies which version of the authorization model should be used when evaluating the permission check. Using a specific model ID ensures consistent results; null lets the server use the store&#039;s latest model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L31)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/CheckRequestInterface.php#L31)
 
 
 <br />
@@ -85,14 +85,14 @@ public function getConsistency(): Consistency|null
 
 Get the consistency level for the check operation. This determines the read consistency requirement for the check operation, allowing you to balance between read performance and data consistency based on your application&#039;s needs.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L41)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/CheckRequestInterface.php#L41)
 
 
 <br />
 
 #### Returns
 
-[`Consistency`](Models/Enums-Consistency) &#124; `null` — The consistency level, or null to use the default consistency setting
+[`Consistency`](API-Models-Enums-Consistency) &#124; `null` — The consistency level, or null to use the default consistency setting
 
 
 <br />
@@ -106,7 +106,7 @@ public function getContext(): object|null
 
 Get additional context data for conditional evaluation. This provides contextual information that can be used in conditional expressions within the authorization model, enabling dynamic permission evaluation based on runtime data.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L51)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/CheckRequestInterface.php#L51)
 
 
 <br />
@@ -127,14 +127,14 @@ public function getContextualTuples(): TupleKeysInterface|null
 
 Get additional tuples to consider during the check. These contextual tuples are temporarily added to the authorization data during evaluation, allowing you to test permission scenarios with hypothetical or pending relationship changes.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L61)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/CheckRequestInterface.php#L61)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — Additional relationship tuples for evaluation, or null if none provided
+[`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null` — Additional relationship tuples for evaluation, or null if none provided
 
 
 <br />
@@ -148,7 +148,7 @@ public function getRequest(StreamFactoryInterface $streamFactory): RequestContex
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/RequestInterface.php#L57)
 
 
 <br />
@@ -178,7 +178,7 @@ public function getStore(): string
 
 Get the store ID containing the authorization data. This identifies which OpenFGA store contains the relationship tuples and configuration to use for the permission check.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L71)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/CheckRequestInterface.php#L71)
 
 
 <br />
@@ -199,7 +199,7 @@ public function getTrace(): bool|null
 
 Get whether to include evaluation trace in the response. When enabled, the response will include detailed information about how the permission decision was reached, which is useful for debugging authorization logic.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L81)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/CheckRequestInterface.php#L81)
 
 
 <br />
@@ -220,11 +220,11 @@ public function getTupleKey(): TupleKeyInterface
 
 Get the relationship tuple to check for permission. This defines the specific relationship (user, object, relation) to evaluate for authorization. For example, checking if &quot;user:alice&quot; has &quot;can_view&quot; permission on &quot;document:readme.&quot; The tuple is sent by its user, relation and object; a condition on it is not sent, because the API does not take one. Pass the values a condition needs as the check&#039;s context.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CheckRequestInterface.php#L93)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/CheckRequestInterface.php#L93)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeyInterface`](Models-TupleKeyInterface) — The relationship tuple specifying what permission to check
+[`TupleKeyInterface`](API-Models-TupleKeyInterface) — The relationship tuple specifying what permission to check

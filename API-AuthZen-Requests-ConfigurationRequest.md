@@ -27,23 +27,23 @@ Request for a store&#039;s AuthZEN configuration. The request is sent to `GET /.
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ConfigurationRequest.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ConfigurationRequest.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ConfigurationRequestInterface`](ConfigurationRequestInterface)
-- [`RequestInterface`](RequestInterface)
+- [`ConfigurationRequestInterface`](API-AuthZen-Requests-ConfigurationRequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ConfigurationResponse](Responses-ConfigurationResponse) (response)
-- [ConfigurationRequestInterface](Requests-ConfigurationRequestInterface) (interface)
+- [ConfigurationResponse](API-AuthZen-Responses-ConfigurationResponse) (response)
+- [ConfigurationRequestInterface](API-AuthZen-Requests-ConfigurationRequestInterface) (interface)
 
 
 <p><br /></p>
@@ -59,7 +59,7 @@ public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactor
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ConfigurationRequest.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ConfigurationRequest.php#L54)
 
 
 <br />
@@ -75,7 +75,7 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Returns
 
-[`RequestContext`](RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
 
 
 <br />
@@ -89,7 +89,7 @@ public function getStore(): string
 
 Get the store whose configuration to read.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ConfigurationRequest.php#L70)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ConfigurationRequest.php#L70)
 
 
 <br />

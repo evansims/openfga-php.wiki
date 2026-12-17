@@ -27,22 +27,22 @@ The subjects an AuthZEN subject search found, a page at a time. Read `getResults
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-SubjectSearchResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/SubjectSearchResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SubjectSearchResponse](Responses-SubjectSearchResponse) (implementation)
-- [SubjectSearchRequestInterface](Requests-SubjectSearchRequestInterface) (request)
+- [SubjectSearchResponse](API-AuthZen-Responses-SubjectSearchResponse) (implementation)
+- [SubjectSearchRequestInterface](API-AuthZen-Requests-SubjectSearchRequestInterface) (request)
 
 
 <p><br /></p>
@@ -58,7 +58,7 @@ public function getPage(): PageInterface|null
 
 Get the paging details of this page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-SubjectSearchResponseInterface.php#L42)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/SubjectSearchResponseInterface.php#L42)
 
 
 <br />
@@ -85,7 +85,7 @@ public function getResults(): SubjectsInterface
 
 Get the subjects in this page. Each subject may perform the searched action on the searched resource.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-SubjectSearchResponseInterface.php#L53)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/SubjectSearchResponseInterface.php#L53)
 
 
 <br />

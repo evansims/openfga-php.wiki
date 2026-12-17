@@ -29,14 +29,14 @@ Defines the contract for userset user specifications. A userset user represents 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetUserInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetUserInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -44,7 +44,7 @@ Defines the contract for userset user specifications. A userset user represents 
 
 ## Related Classes
 
-- [UsersetUser](Models-UsersetUser) (implementation)
+- [UsersetUser](API-Models-UsersetUser) (implementation)
 
 
 <p><br /></p>
@@ -60,7 +60,7 @@ public function getId(): string
 
 Get the object identifier in the userset reference. This represents the specific object instance that the userset refers to. For example, in &quot;group:eng#member,&quot; this would return &quot;eng.&quot;
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetUserInterface.php#L30)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetUserInterface.php#L30)
 
 
 <br />
@@ -81,7 +81,7 @@ public function getRelation(): string
 
 Get the relation name in the userset reference. This represents the specific relation on the referenced object that defines the userset. For example, in &quot;group:eng#member,&quot; this would return &quot;member.&quot;
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetUserInterface.php#L40)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetUserInterface.php#L40)
 
 
 <br />
@@ -102,7 +102,7 @@ public function getType(): string
 
 Get the object type in the userset reference. This represents the type of object that the userset refers to. For example, in &quot;group:eng#member,&quot; this would return &quot;group.&quot;
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetUserInterface.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetUserInterface.php#L50)
 
 
 <br />
@@ -121,7 +121,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetUserInterface.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetUserInterface.php#L56)
 
 
 <br />

@@ -33,14 +33,14 @@ Interface for building schema definitions using the builder pattern. This interf
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilderInterface.php)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SchemaBuilder](Schemas-SchemaBuilder) (implementation)
+- [SchemaBuilder](API-Schemas-SchemaBuilder) (implementation)
 
 
 <p><br /></p>
@@ -61,7 +61,7 @@ public function array(
 
 Add an array property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L46)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilderInterface.php#L46)
 
 
 <br />
@@ -94,7 +94,7 @@ public function boolean(string $name, bool $required = false, mixed|null $defaul
 
 Add a boolean property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilderInterface.php#L56)
 
 
 <br />
@@ -126,7 +126,7 @@ public function date(string $name, bool $required = false, mixed|null $default =
 
 Add a date property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L66)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilderInterface.php#L66)
 
 
 <br />
@@ -158,7 +158,7 @@ public function datetime(string $name, bool $required = false, mixed|null $defau
 
 Add a datetime property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L76)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilderInterface.php#L76)
 
 
 <br />
@@ -190,7 +190,7 @@ public function integer(string $name, bool $required = false, mixed|null $defaul
 
 Add an integer property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L86)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilderInterface.php#L86)
 
 
 <br />
@@ -222,7 +222,7 @@ public function number(string $name, bool $required = false, mixed|null $default
 
 Add a number (float) property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L96)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilderInterface.php#L96)
 
 
 <br />
@@ -254,7 +254,7 @@ public function object(string $name, string $className, bool $required = false):
 
 Add an object property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L106)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilderInterface.php#L106)
 
 
 <br />
@@ -286,14 +286,14 @@ public function register(): Schema
 
 Build and register the schema. Creates a Schema instance with all defined properties and registers it in the SchemaRegistry for use in validation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L116)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilderInterface.php#L116)
 
 
 <br />
 
 #### Returns
 
-[`Schema`](Schema) — The built and registered schema
+[`Schema`](API-Schemas-Schema) — The built and registered schema
 
 
 <br />
@@ -313,7 +313,7 @@ public function string(
 
 Add a string property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilderInterface.php#L128)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilderInterface.php#L128)
 
 
 <br />
@@ -325,7 +325,7 @@ Add a string property to the schema.
 | `$name`     | `string`                              | The property name                                                             |
 | `$required` | `bool`                                | Whether the property is required                                              |
 | `$format`   | `string` &#124; `null`                | String format constraint (for example &#039;date&#039;, &#039;datetime&#039;) |
-| `$enum`     | `array&lt;`string`&gt;` &#124; `null` | Array of allowed string values                                                |
+| `$enum`     | `array`&lt;`string`&gt; &#124; `null` | Array of allowed string values                                                |
 | `$default`  | `mixed`                               | Default value for optional properties                                         |
 
 

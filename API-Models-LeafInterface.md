@@ -29,14 +29,14 @@ Represents a leaf node in OpenFGA&#039;s userset tree structure. Leaf nodes are 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-LeafInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/LeafInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -44,7 +44,7 @@ Represents a leaf node in OpenFGA&#039;s userset tree structure. Leaf nodes are 
 
 ## Related Classes
 
-- [Leaf](Models-Leaf) (implementation)
+- [Leaf](API-Models-Leaf) (implementation)
 
 
 <p><br /></p>
@@ -60,14 +60,14 @@ public function getComputed(): ComputedInterface|null
 
 Get the computed userset specification for this leaf. When present, this defines a computed relationship that resolves to other usersets dynamically. This allows for indirect relationships where users are determined by following other relations.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-LeafInterface.php#L41)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/LeafInterface.php#L41)
 
 
 <br />
 
 #### Returns
 
-[`ComputedInterface`](ComputedInterface) &#124; `null` — The computed userset specification, or null if not used
+[`ComputedInterface`](API-Models-ComputedInterface) &#124; `null` — The computed userset specification, or null if not used
 
 
 <br />
@@ -81,14 +81,14 @@ public function getTupleToUserset(): UsersetTreeTupleToUsersetInterface|null
 
 Get the tuple-to-userset operation for this leaf. When present, this defines how to compute users by examining tuples and resolving them to usersets. This enables complex relationship patterns where users are derived from tuple relationships.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-LeafInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/LeafInterface.php#L52)
 
 
 <br />
 
 #### Returns
 
-[`UsersetTreeTupleToUsersetInterface`](UsersetTreeTupleToUsersetInterface) &#124; `null` — The tuple-to-userset operation, or null if not used
+[`UsersetTreeTupleToUsersetInterface`](API-Models-UsersetTreeTupleToUsersetInterface) &#124; `null` — The tuple-to-userset operation, or null if not used
 
 
 <br />
@@ -102,14 +102,14 @@ public function getUsers(): UsersListInterface|null
 
 Get the direct list of users for this leaf node. When present, this provides an explicit list of users who have access through this leaf. This is used for direct user assignments rather than computed or derived access patterns.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-LeafInterface.php#L63)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/LeafInterface.php#L63)
 
 
 <br />
 
 #### Returns
 
-[`UsersListInterface`](Models/Collections-UsersListInterface) &#124; `null` — The list of users with direct access, or null if not used
+[`UsersListInterface`](API-Models-Collections-UsersListInterface) &#124; `null` — The list of users with direct access, or null if not used
 
 
 <br />
@@ -121,11 +121,11 @@ public function jsonSerialize(): array<string, mixed>
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-LeafInterface.php#L69)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/LeafInterface.php#L69)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;`
+`array`&lt;`string`, `mixed`&gt;

@@ -28,14 +28,14 @@ Represents a user object in OpenFGA authorization model. User objects are typed 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObjectInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/UserObjectInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `Stringable`
 - `JsonSerializable`
 
@@ -44,7 +44,7 @@ Represents a user object in OpenFGA authorization model. User objects are typed 
 
 ## Related Classes
 
-- [UserObject](Models-UserObject) (implementation)
+- [UserObject](API-Models-UserObject) (implementation)
 
 
 <p><br /></p>
@@ -60,7 +60,7 @@ public function getId(): string
 
 Get the unique identifier of the user object. The ID is unique within the context of the object type and represents the specific instance of the typed object.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObjectInterface.php#L36)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserObjectInterface.php#L36)
 
 
 <br />
@@ -81,7 +81,7 @@ public function getType(): string
 
 Get the type of the user object. The type defines the category or class of the object (for example &#039;user&#039;, &#039;group&#039;, &#039;organization&#039;) and must be defined in the authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObjectInterface.php#L46)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserObjectInterface.php#L46)
 
 
 <br />
@@ -102,7 +102,7 @@ public function jsonSerialize(): array
 
 Serialize the user object to its JSON representation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserObjectInterface.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserObjectInterface.php#L54)
 
 
 <br />

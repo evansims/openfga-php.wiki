@@ -34,23 +34,23 @@ Request for a batch of AuthZEN access evaluations that share defaults. The reque
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequest.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequest.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`EvaluationsRequestInterface`](EvaluationsRequestInterface)
-- [`RequestInterface`](RequestInterface)
+- [`EvaluationsRequestInterface`](API-AuthZen-Requests-EvaluationsRequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [EvaluationsResponse](Responses-EvaluationsResponse) (response)
-- [EvaluationsRequestInterface](Requests-EvaluationsRequestInterface) (interface)
+- [EvaluationsResponse](API-AuthZen-Responses-EvaluationsResponse) (response)
+- [EvaluationsRequestInterface](API-AuthZen-Requests-EvaluationsRequestInterface) (interface)
 
 
 <p><br /></p>
@@ -66,14 +66,14 @@ public function getAction(): ?OpenFGA\AuthZen\Models\ActionInterface
 
 Get the action every evaluation uses unless it sets its own.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequest.php#L85)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequest.php#L85)
 
 
 <br />
 
 #### Returns
 
-[`ActionInterface`](Models-ActionInterface) &#124; `null` — The default action, or null when there is none
+[`ActionInterface`](API-AuthZen-Models-ActionInterface) &#124; `null` — The default action, or null when there is none
 
 
 <br />
@@ -87,7 +87,7 @@ public function getContext(): ?object
 
 Get the values for conditions in your model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequest.php#L96)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequest.php#L96)
 
 
 <br />
@@ -108,14 +108,14 @@ public function getEvaluations(): OpenFGA\AuthZen\Models\Collections\EvaluationI
 
 Get the evaluations to run. Each evaluation sets only what differs from the request, and the results come back in the same order.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequest.php#L107)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequest.php#L107)
 
 
 <br />
 
 #### Returns
 
-[`EvaluationItemsInterface`](Models/Collections-EvaluationItemsInterface) — The evaluations
+[`EvaluationItemsInterface`](API-AuthZen-Models-Collections-EvaluationItemsInterface) — The evaluations
 
 
 <br />
@@ -129,7 +129,7 @@ public function getModel(): ?string
 
 Get the authorization model the request is pinned to. The model ID is sent as the `Openfga-Authorization-Model-Id` header.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequest.php#L118)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequest.php#L118)
 
 
 <br />
@@ -150,7 +150,7 @@ public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactor
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequest.php#L131)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequest.php#L131)
 
 
 <br />
@@ -166,7 +166,7 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Returns
 
-[`RequestContext`](RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
 
 
 <br />
@@ -180,14 +180,14 @@ public function getResource(): ?OpenFGA\AuthZen\Models\ResourceInterface
 
 Get the resource every evaluation uses unless it sets its own.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequest.php#L158)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequest.php#L158)
 
 
 <br />
 
 #### Returns
 
-[`ResourceInterface`](Models-ResourceInterface) &#124; `null` — The default resource, or null when there is none
+[`ResourceInterface`](API-AuthZen-Models-ResourceInterface) &#124; `null` — The default resource, or null when there is none
 
 
 <br />
@@ -201,14 +201,14 @@ public function getSemantic(): ?OpenFGA\AuthZen\Models\Enums\EvaluationsSemantic
 
 Get how the server proceeds after each decision.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequest.php#L169)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequest.php#L169)
 
 
 <br />
 
 #### Returns
 
-[`EvaluationsSemantic`](Models/Enums-EvaluationsSemantic) &#124; `null` — The semantic, or null for the server&#039;s default of running every evaluation
+[`EvaluationsSemantic`](API-AuthZen-Models-Enums-EvaluationsSemantic) &#124; `null` — The semantic, or null for the server&#039;s default of running every evaluation
 
 
 <br />
@@ -222,7 +222,7 @@ public function getStore(): string
 
 Get the store to query.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequest.php#L180)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequest.php#L180)
 
 
 <br />
@@ -243,11 +243,11 @@ public function getSubject(): ?OpenFGA\AuthZen\Models\SubjectInterface
 
 Get the subject every evaluation uses unless it sets its own.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequest.php#L191)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequest.php#L191)
 
 
 <br />
 
 #### Returns
 
-[`SubjectInterface`](Models-SubjectInterface) &#124; `null` — The default subject, or null when there is none
+[`SubjectInterface`](API-AuthZen-Models-SubjectInterface) &#124; `null` — The default subject, or null when there is none

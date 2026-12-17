@@ -27,22 +27,22 @@ The actions an AuthZEN action search found, a page at a time. Read `getResults()
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ActionSearchResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ActionSearchResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ActionSearchResponse](Responses-ActionSearchResponse) (implementation)
-- [ActionSearchRequestInterface](Requests-ActionSearchRequestInterface) (request)
+- [ActionSearchResponse](API-AuthZen-Responses-ActionSearchResponse) (implementation)
+- [ActionSearchRequestInterface](API-AuthZen-Requests-ActionSearchRequestInterface) (request)
 
 
 <p><br /></p>
@@ -58,7 +58,7 @@ public function getPage(): PageInterface|null
 
 Get the paging details of this page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ActionSearchResponseInterface.php#L42)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ActionSearchResponseInterface.php#L42)
 
 
 <br />
@@ -85,7 +85,7 @@ public function getResults(): ActionsInterface
 
 Get the actions in this page. The searched subject may perform each action on the searched resource.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ActionSearchResponseInterface.php#L53)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ActionSearchResponseInterface.php#L53)
 
 
 <br />

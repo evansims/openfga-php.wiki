@@ -33,22 +33,22 @@ A store&#039;s AuthZEN configuration: the Policy Decision Point and the endpoint
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ConfigurationResponse](Responses-ConfigurationResponse) (implementation)
-- [ConfigurationRequestInterface](Requests-ConfigurationRequestInterface) (request)
+- [ConfigurationResponse](API-AuthZen-Responses-ConfigurationResponse) (implementation)
+- [ConfigurationRequestInterface](API-AuthZen-Requests-ConfigurationRequestInterface) (request)
 
 
 <p><br /></p>
@@ -64,7 +64,7 @@ public function getAccessEvaluationEndpoint(): string
 
 Get the URL of the access evaluation endpoint.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponseInterface.php#L41)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php#L41)
 
 
 <br />
@@ -91,7 +91,7 @@ public function getAccessEvaluationsEndpoint(): string|null
 
 Get the URL of the batch evaluations endpoint.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponseInterface.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php#L50)
 
 
 <br />
@@ -112,14 +112,14 @@ public function getCapabilities(): list<string>
 
 Get the capabilities the server supports.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponseInterface.php#L59)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php#L59)
 
 
 <br />
 
 #### Returns
 
-`list&lt;`string`&gt;` — The capabilities as URNs, empty when the server lists none
+`list`&lt;`string`&gt; — The capabilities as URNs, empty when the server lists none
 
 
 <br />
@@ -133,7 +133,7 @@ public function getPolicyDecisionPoint(): string
 
 Get the identifier of the Policy Decision Point.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponseInterface.php#L69)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php#L69)
 
 
 <br />
@@ -160,7 +160,7 @@ public function getSearchActionEndpoint(): string|null
 
 Get the URL of the action search endpoint.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponseInterface.php#L78)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php#L78)
 
 
 <br />
@@ -181,7 +181,7 @@ public function getSearchResourceEndpoint(): string|null
 
 Get the URL of the resource search endpoint.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponseInterface.php#L87)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php#L87)
 
 
 <br />
@@ -202,7 +202,7 @@ public function getSearchSubjectEndpoint(): string|null
 
 Get the URL of the subject search endpoint.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponseInterface.php#L96)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php#L96)
 
 
 <br />
@@ -223,7 +223,7 @@ public function getSignedMetadata(): string|null
 
 Get the signed metadata the server published.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponseInterface.php#L105)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php#L105)
 
 
 <br />

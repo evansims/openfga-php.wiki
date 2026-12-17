@@ -25,7 +25,7 @@ Repository interface for managing OpenFGA authorization model assertions. This i
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Repositories-AssertionRepositoryInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Repositories/AssertionRepositoryInterface.php)
 
 
 <p><br /></p>
@@ -41,7 +41,7 @@ public function read(string $authorizationModelId): FailureInterface|SuccessInte
 
 Read assertions from an authorization model. Retrieves all test assertions defined for the specified authorization model. Assertions validate that the model behaves correctly for specific scenarios.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-AssertionRepositoryInterface.php#L31)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories/AssertionRepositoryInterface.php#L31)
 
 
 <br />
@@ -57,7 +57,7 @@ Read assertions from an authorization model. Retrieves all test assertions defin
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with the ReadAssertionsResponseInterface, or Failure with error
@@ -77,21 +77,21 @@ public function write(string $authorizationModelId, AssertionsInterface $asserti
 
 Write assertions to an authorization model. Updates the test assertions for the specified authorization model. This replaces any existing assertions with the provided collection.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-AssertionRepositoryInterface.php#L43)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories/AssertionRepositoryInterface.php#L43)
 
 
 <br />
 
 #### Parameters
 
-| Name                    | Type                                                               | Description                          |
-| ----------------------- | ------------------------------------------------------------------ | ------------------------------------ |
-| `$authorizationModelId` | `string`                                                           | The authorization model ID to update |
-| `$assertions`           | [`AssertionsInterface`](Models/Collections-AssertionsInterface) | The assertions to write              |
+| Name                    | Type                                                                  | Description                          |
+| ----------------------- | --------------------------------------------------------------------- | ------------------------------------ |
+| `$authorizationModelId` | `string`                                                              | The authorization model ID to update |
+| `$assertions`           | [`AssertionsInterface`](API-Models-Collections-AssertionsInterface) | The assertions to write              |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success if written, or Failure with error details
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success if written, or Failure with error details

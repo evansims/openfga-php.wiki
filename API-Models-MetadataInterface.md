@@ -29,14 +29,14 @@ Represents metadata associated with OpenFGA authorization model components. Meta
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-MetadataInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/MetadataInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -44,7 +44,7 @@ Represents metadata associated with OpenFGA authorization model components. Meta
 
 ## Related Classes
 
-- [Metadata](Models-Metadata) (implementation)
+- [Metadata](API-Models-Metadata) (implementation)
 
 
 <p><br /></p>
@@ -60,7 +60,7 @@ public function getModule(): string|null
 
 Get the module name for this metadata. Modules provide a way to organize and namespace authorization model components, similar to packages in programming languages. This helps with model organization and prevents naming conflicts in large authorization systems.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-MetadataInterface.php#L33)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/MetadataInterface.php#L33)
 
 
 <br />
@@ -81,14 +81,14 @@ public function getRelations(): RelationMetadataCollection|null
 
 Get the collection of relation metadata. Relation metadata provides additional configuration and context for specific relations within a type definition. This can include documentation, constraints, or other relation-specific settings that enhance the authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-MetadataInterface.php#L45)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/MetadataInterface.php#L45)
 
 
 <br />
 
 #### Returns
 
-[`RelationMetadataCollection`](Models/Collections-RelationMetadataCollection) &#124; `null` — The relation metadata collection, or null if not specified
+[`RelationMetadataCollection`](API-Models-Collections-RelationMetadataCollection) &#124; `null` — The relation metadata collection, or null if not specified
 
 
 <br />
@@ -102,14 +102,14 @@ public function getSourceInfo(): SourceInfoInterface|null
 
 Get the source code information for this metadata. Source information provides debugging and development context by tracking where authorization model elements were defined. This is particularly useful for development tools and error reporting.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-MetadataInterface.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/MetadataInterface.php#L56)
 
 
 <br />
 
 #### Returns
 
-[`SourceInfoInterface`](SourceInfoInterface) &#124; `null` — The source information, or null if not available
+[`SourceInfoInterface`](API-Models-SourceInfoInterface) &#124; `null` — The source information, or null if not available
 
 
 <br />
@@ -121,7 +121,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-MetadataInterface.php#L62)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/MetadataInterface.php#L62)
 
 
 <br />

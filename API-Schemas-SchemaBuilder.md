@@ -34,21 +34,21 @@ Fluent builder for creating JSON schemas for data validation and transformation.
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilder.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilder.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`SchemaBuilderInterface`](SchemaBuilderInterface)
+- [`SchemaBuilderInterface`](API-Schemas-SchemaBuilderInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SchemaBuilderInterface](Schemas-SchemaBuilderInterface) (interface)
+- [SchemaBuilderInterface](API-Schemas-SchemaBuilderInterface) (interface)
 
 
 <p><br /></p>
@@ -69,7 +69,7 @@ public function array(
 
 Add an array property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilder.php#L39)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilder.php#L39)
 
 
 <br />
@@ -88,7 +88,7 @@ Add an array property to the schema.
 
 #### Returns
 
-[`SchemaBuilder`](SchemaBuilder) — Returns the builder instance for method chaining
+[`SchemaBuilder`](API-Schemas-SchemaBuilder) — Returns the builder instance for method chaining
 
 
 <br />
@@ -102,7 +102,7 @@ public function boolean(string $name, bool $required = false, mixed $default = N
 
 Add a boolean property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilder.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilder.php#L56)
 
 
 <br />
@@ -120,7 +120,7 @@ Add a boolean property to the schema.
 
 #### Returns
 
-[`SchemaBuilder`](SchemaBuilder) — Returns the builder instance for method chaining
+[`SchemaBuilder`](API-Schemas-SchemaBuilder) — Returns the builder instance for method chaining
 
 
 <br />
@@ -134,7 +134,7 @@ public function date(string $name, bool $required = false, mixed $default = NULL
 
 Add a date property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilder.php#L72)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilder.php#L72)
 
 
 <br />
@@ -152,7 +152,7 @@ Add a date property to the schema.
 
 #### Returns
 
-[`SchemaBuilder`](SchemaBuilder) — Returns the builder instance for method chaining
+[`SchemaBuilder`](API-Schemas-SchemaBuilder) — Returns the builder instance for method chaining
 
 
 <br />
@@ -166,7 +166,7 @@ public function datetime(string $name, bool $required = false, mixed $default = 
 
 Add a datetime property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilder.php#L89)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilder.php#L89)
 
 
 <br />
@@ -184,7 +184,7 @@ Add a datetime property to the schema.
 
 #### Returns
 
-[`SchemaBuilder`](SchemaBuilder) — Returns the builder instance for method chaining
+[`SchemaBuilder`](API-Schemas-SchemaBuilder) — Returns the builder instance for method chaining
 
 
 <br />
@@ -198,7 +198,7 @@ public function integer(string $name, bool $required = false, mixed $default = N
 
 Add an integer property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilder.php#L106)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilder.php#L106)
 
 
 <br />
@@ -216,7 +216,7 @@ Add an integer property to the schema.
 
 #### Returns
 
-[`SchemaBuilder`](SchemaBuilder) — Returns the builder instance for method chaining
+[`SchemaBuilder`](API-Schemas-SchemaBuilder) — Returns the builder instance for method chaining
 
 
 <br />
@@ -230,7 +230,7 @@ public function number(string $name, bool $required = false, mixed $default = NU
 
 Add a number (float) property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilder.php#L122)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilder.php#L122)
 
 
 <br />
@@ -248,7 +248,7 @@ Add a number (float) property to the schema.
 
 #### Returns
 
-[`SchemaBuilder`](SchemaBuilder) — Returns the builder instance for method chaining
+[`SchemaBuilder`](API-Schemas-SchemaBuilder) — Returns the builder instance for method chaining
 
 
 <br />
@@ -262,7 +262,7 @@ public function object(string $name, string $className, bool $required = false):
 
 Add an object property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilder.php#L138)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilder.php#L138)
 
 
 <br />
@@ -280,7 +280,7 @@ Add an object property to the schema.
 
 #### Returns
 
-[`SchemaBuilder`](SchemaBuilder) — Returns the builder instance for method chaining
+[`SchemaBuilder`](API-Schemas-SchemaBuilder) — Returns the builder instance for method chaining
 
 
 <br />
@@ -294,14 +294,14 @@ public function register(): OpenFGA\Schemas\Schema
 
 Build and register the schema. Creates a Schema instance with all defined properties and registers it in the SchemaRegistry for use in validation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilder.php#L154)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilder.php#L154)
 
 
 <br />
 
 #### Returns
 
-[`Schema`](Schema) — The built and registered schema
+[`Schema`](API-Schemas-Schema) — The built and registered schema
 
 
 <br />
@@ -321,7 +321,7 @@ public function string(
 
 Add a string property to the schema.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaBuilder.php#L166)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaBuilder.php#L166)
 
 
 <br />
@@ -341,4 +341,4 @@ Add a string property to the schema.
 
 #### Returns
 
-[`SchemaBuilder`](SchemaBuilder) — Returns the builder instance for method chaining
+[`SchemaBuilder`](API-Schemas-SchemaBuilder) — Returns the builder instance for method chaining

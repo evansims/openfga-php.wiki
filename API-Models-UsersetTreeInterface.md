@@ -27,14 +27,14 @@ Defines a tree structure for representing complex userset operations. UsersetTre
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -42,7 +42,7 @@ Defines a tree structure for representing complex userset operations. UsersetTre
 
 ## Related Classes
 
-- [UsersetTree](Models-UsersetTree) (implementation)
+- [UsersetTree](API-Models-UsersetTree) (implementation)
 
 
 <p><br /></p>
@@ -58,14 +58,14 @@ public function getRoot(): NodeInterface
 
 Get the root node of the userset tree structure. This returns the top-level node that represents the entry point for userset expansion. The tree structure allows for complex authorization logic including unions, intersections, and difference operations.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeInterface.php#L33)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeInterface.php#L33)
 
 
 <br />
 
 #### Returns
 
-[`NodeInterface`](NodeInterface) — The root node of the userset tree
+[`NodeInterface`](API-Models-NodeInterface) — The root node of the userset tree
 
 
 <br />
@@ -77,11 +77,11 @@ public function jsonSerialize(): array<string, mixed>
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeInterface.php#L39)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeInterface.php#L39)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;`
+`array`&lt;`string`, `mixed`&gt;

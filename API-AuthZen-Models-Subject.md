@@ -31,24 +31,24 @@ The user, service or other principal an AuthZEN request asks about. Create one w
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Subject.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Subject.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`SubjectInterface`](SubjectInterface)
+- [`SubjectInterface`](API-AuthZen-Models-SubjectInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [Subjects](Models/Collections-Subjects) (collection)
-- [SubjectInterface](Models-SubjectInterface) (interface)
+- [Subjects](API-AuthZen-Models-Collections-Subjects) (collection)
+- [SubjectInterface](API-AuthZen-Models-SubjectInterface) (interface)
 
 
 <p><br /></p>
@@ -73,7 +73,7 @@ public function getId(): string
 
 Get the identifier of the subject within its type.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Subject.php#L69)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Subject.php#L69)
 
 
 <br />
@@ -94,7 +94,7 @@ public function getProperties(): ?array
 
 Get the attributes sent with the subject. Properties carry extra facts about the subject, such as `[&#039;department&#039; =&gt; &#039;sales&#039;]`. They are always sent as a JSON object, `{}` included.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Subject.php#L80)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Subject.php#L80)
 
 
 <br />
@@ -115,7 +115,7 @@ public function getType(): string
 
 Get the type of the subject. The type is one of the types in your authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Subject.php#L91)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Subject.php#L91)
 
 
 <br />
@@ -136,7 +136,7 @@ public function jsonSerialize(): array
 
 Serialize the subject for JSON encoding. The subject is written as its type and id and, when they are set, its properties, which are always written as a JSON object.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Subject.php#L102)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Subject.php#L102)
 
 
 <br />
@@ -159,7 +159,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

@@ -26,7 +26,7 @@ Factory for creating RequestManager instances. This factory encapsulates the cre
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerFactory.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Network/RequestManagerFactory.php)
 
 
 <p><br /></p>
@@ -42,14 +42,14 @@ public function create(): RequestManager
 
 Create a RequestManager for normal operations.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerFactory.php#L87)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/RequestManagerFactory.php#L87)
 
 
 <br />
 
 #### Returns
 
-[`RequestManager`](RequestManager) — A RequestManager configured with default retry settings
+[`RequestManager`](API-Network-RequestManager) — A RequestManager configured with default retry settings
 
 
 <br />
@@ -63,14 +63,14 @@ public function createForBatch(): RequestManager
 
 Create a RequestManager for batch operations (no HTTP retries).
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerFactory.php#L111)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/RequestManagerFactory.php#L111)
 
 
 <br />
 
 #### Returns
 
-[`RequestManager`](RequestManager) — A RequestManager configured with retries disabled
+[`RequestManager`](API-Network-RequestManager) — A RequestManager configured with retries disabled
 
 
 <br />
@@ -84,7 +84,7 @@ public function createWithRetries(int $maxRetries): RequestManager
 
 Create a RequestManager with custom retry configuration.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RequestManagerFactory.php#L137)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/RequestManagerFactory.php#L137)
 
 
 <br />
@@ -100,4 +100,4 @@ Create a RequestManager with custom retry configuration.
 
 #### Returns
 
-[`RequestManager`](RequestManager) — A RequestManager configured with the specified retry limit
+[`RequestManager`](API-Network-RequestManager) — A RequestManager configured with the specified retry limit

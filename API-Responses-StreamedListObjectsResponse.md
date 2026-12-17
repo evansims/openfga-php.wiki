@@ -27,22 +27,22 @@ Response containing streaming objects that a user has a specific relationship wi
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-StreamedListObjectsResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/StreamedListObjectsResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`StreamedListObjectsResponseInterface`](StreamedListObjectsResponseInterface)
+- [`StreamedListObjectsResponseInterface`](API-Responses-StreamedListObjectsResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [StreamedListObjectsResponseInterface](Responses-StreamedListObjectsResponseInterface) (interface)
-- [StreamedListObjectsRequest](Requests-StreamedListObjectsRequest) (request)
+- [StreamedListObjectsResponseInterface](API-Responses-StreamedListObjectsResponseInterface) (interface)
+- [StreamedListObjectsRequest](API-Requests-StreamedListObjectsRequest) (request)
 
 
 <p><br /></p>
@@ -64,7 +64,7 @@ public function fromResponse(
 
 Create a streaming response from an HTTP response. Processes the streaming HTTP response and returns a Generator that yields individual object identifiers as they are received from the server. A response with any status other than 200 throws a NetworkException from this method itself, before a Generator exists. The body is read only as you iterate the Generator, so a failure while reading it is thrown from the iteration, after the objects already read have been yielded: a NetworkException when the server sends an error frame part-way through the stream, when the stream stops sending without ending (at once when it reports a timeout, otherwise after 100 empty reads in a row), when it sends 100 complete lines in a row without a result (`NetworkError::Unexpected`), or when the body throws while it is read, and a SerializationException when a line is not JSON or is longer than 1 MiB. A stream that fails is never mistaken for a complete list.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-StreamedListObjectsResponseInterface.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/StreamedListObjectsResponseInterface.php#L54)
 
 
 <br />
@@ -82,7 +82,7 @@ Create a streaming response from an HTTP response. Processes the streaming HTTP 
 
 #### Returns
 
-`Generator`&lt;`int`, [`StreamedListObjectsResponseInterface`](StreamedListObjectsResponseInterface)&gt; — Generator yielding response objects
+`Generator`&lt;`int`, [`StreamedListObjectsResponseInterface`](API-Responses-StreamedListObjectsResponseInterface)&gt; — Generator yielding response objects
 
 
 <br />
@@ -96,7 +96,7 @@ public function getObject(): string
 
 Get a single object identifier from a streamed response chunk.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-StreamedListObjectsResponse.php#L104)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/StreamedListObjectsResponse.php#L104)
 
 
 <br />

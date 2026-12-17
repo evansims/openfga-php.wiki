@@ -88,7 +88,7 @@ $acmeStoreId = $tenantManager->getStoreForTenant(tenantId: 'acme-corp');
 echo "Store for ACME Corp: {$acmeStoreId}\n";
 ```
 
-The `store()` [helper](../Features-Helpers#creating-stores) creates a store and returns its ID, and throws when it can't create one. The manager's cache lasts only as long as the PHP process, so keep each tenant's store ID with the tenant's own record once you have it.
+The `store()` [helper](Helpers#creating-stores) creates a store and returns its ID, and throws when it can't create one. The manager's cache lasts only as long as the PHP process, so keep each tenant's store ID with the tenant's own record once you have it.
 
 
 <p><br /></p>

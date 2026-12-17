@@ -200,7 +200,7 @@ A stream the server refuses outright, such as one for a store that doesn't exist
 
 ## Related topics
 
-- [Installation](../Getting Started-Installation#configuring-the-client) lists the other `Client` options.
+- [Installation](Installation#configuring-the-client) lists the other `Client` options.
 - [Concurrency](Concurrency) covers chunked writes and their retries in depth.
 - [Exceptions](Exceptions) explains the kind of each failure and what it carries.
 - [Observability](Observability) shows each attempt of a retried request as its own span, and counts retries in `openfga.retries.total`.

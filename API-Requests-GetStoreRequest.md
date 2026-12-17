@@ -27,23 +27,23 @@ Request for retrieving store information by its ID. This request fetches the det
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-GetStoreRequest.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests/GetStoreRequest.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`GetStoreRequestInterface`](GetStoreRequestInterface)
-- [`RequestInterface`](RequestInterface)
+- [`GetStoreRequestInterface`](API-Requests-GetStoreRequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [GetStoreResponse](Responses-GetStoreResponse) (response)
-- [GetStoreRequestInterface](Requests-GetStoreRequestInterface) (interface)
+- [GetStoreResponse](API-Responses-GetStoreResponse) (response)
+- [GetStoreRequestInterface](API-Requests-GetStoreRequestInterface) (interface)
 
 
 <p><br /></p>
@@ -59,7 +59,7 @@ public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactor
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-GetStoreRequest.php#L51)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/GetStoreRequest.php#L51)
 
 
 <br />
@@ -75,7 +75,7 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Returns
 
-[`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
 
 
 <br />
@@ -89,7 +89,7 @@ public function getStore(): string
 
 Get the ID of the store to retrieve. Returns the unique identifier of the store whose information should be fetched. This will return metadata about the store including its name, creation timestamp, and other administrative details.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-GetStoreRequest.php#L64)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/GetStoreRequest.php#L64)
 
 
 <br />

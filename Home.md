@@ -17,11 +17,11 @@
 
 Build your authorization integration
 
-- [Introduction](Getting Started-Introduction)<br />
+- [Introduction](Introduction)<br />
   Start here to get your first authorization check working.
-- [Installation](Getting Started-Installation)<br />
+- [Installation](Installation)<br />
   Install the SDK with an HTTP client, and configure the client for your environment.
-- [Authentication](Getting Started-Authentication)<br />
+- [Authentication](Authentication)<br />
   Connect with a pre-shared key or client credentials, and keep your credentials out of logs.
 
 
@@ -31,15 +31,15 @@ Build your authorization integration
 
 Learn the core concepts and patterns
 
-- [Stores](Essentials-Stores)<br />
+- [Stores](Stores)<br />
   Manage authorization stores for multi-tenant applications and environment separation.
-- [Authorization Models](Essentials-Models)<br />
+- [Authorization Models](Models)<br />
   Learn how to define your permission rules using OpenFGA's intuitive DSL.
-- [Relationship Tuples](Essentials-Tuples)<br />
+- [Relationship Tuples](Tuples)<br />
   Understand how to grant and revoke specific permissions between users and resources.
-- [Permission Queries](Essentials-Queries)<br />
+- [Permission Queries](Queries)<br />
   Check one permission or many at once, list the objects a user can access, find the users with access, and expand relationships.
-- [Assertions](Essentials-Assertions)<br />
+- [Assertions](Assertions)<br />
   Define test cases to verify your authorization model.
 
 
@@ -49,19 +49,19 @@ Learn the core concepts and patterns
 
 Explore advanced features and patterns
 
-- [Helper Functions](Features-Helpers)<br />
+- [Helper Functions](Helpers)<br />
   Simplify your code with convenient helper functions for common authorization operations.
-- [AuthZEN](Features-AuthZEN)<br />
+- [AuthZEN](AuthZEN)<br />
   Answer AuthZEN evaluation and search requests from gateways and services with OpenFGA's experimental AuthZEN endpoints.
-- [Concurrency](Features-Concurrency)<br />
+- [Concurrency](Concurrency)<br />
   Write thousands of tuples quickly by splitting them into chunks, sending chunks concurrently, and handling chunks that fail.
-- [Exceptions](Features-Exceptions)<br />
+- [Exceptions](Exceptions)<br />
   Handling errors and exceptions in your authorization system.
-- [Integration](Features-Integration)<br />
+- [Integration](Integration)<br />
   Integrating OpenFGA with your existing systems and frameworks.
-- [Observability](Features-Observability)<br />
+- [Observability](Observability)<br />
   Trace and measure every call you make and every request the SDK sends with OpenTelemetry, or listen to its events in plain PHP.
-- [Results](Features-Results)<br />
+- [Results](Results)<br />
   Building robust applications with proper response handling using the SDK's Result pattern.
-- [Retries and limits](Features-Retries)<br />
+- [Retries and limits](Retries)<br />
   Know which failures the client retries, bound how long it waits, and limit how much it reads.

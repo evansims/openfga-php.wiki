@@ -28,14 +28,14 @@ Represents the condition a relationship tuple is written with. A conditional rel
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationshipConditionInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/RelationshipConditionInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -43,7 +43,7 @@ Represents the condition a relationship tuple is written with. A conditional rel
 
 ## Related Classes
 
-- [RelationshipCondition](Models-RelationshipCondition) (implementation)
+- [RelationshipCondition](API-Models-RelationshipCondition) (implementation)
 
 
 <p><br /></p>
@@ -59,14 +59,14 @@ public function getContext(): array<array-key, mixed>|null
 
 Get the context stored with the relationship. These values are evaluated together with the context given at check time, so a tuple can carry the values that belong to the grant itself, such as `[&#039;allowed&#039; =&gt; [&#039;us&#039;, &#039;ca&#039;]]`. A context read from the server may have integer keys when the stored JSON object has only numeric keys.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationshipConditionInterface.php#L31)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/RelationshipConditionInterface.php#L31)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`array-key`, `mixed`&gt;` &#124; `null` — The stored context, or null if none was given
+`array`&lt;`array-key`, `mixed`&gt; &#124; `null` — The stored context, or null if none was given
 
 
 <br />
@@ -80,7 +80,7 @@ public function getName(): string
 
 Get the name of the condition the relationship is written with. The name refers to a condition defined in the authorization model, such as `in_region`.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationshipConditionInterface.php#L40)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/RelationshipConditionInterface.php#L40)
 
 
 <br />
@@ -101,11 +101,11 @@ public function jsonSerialize(): array<string, mixed>
 
 Serialize the condition for JSON encoding. The condition is written as its name and, when one is set, its context, which is always written as a JSON object, `{}` included.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationshipConditionInterface.php#L51)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/RelationshipConditionInterface.php#L51)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — The serialized condition, for example `[&#039;name&#039; =&gt; &#039;in_region&#039;]`
+`array`&lt;`string`, `mixed`&gt; — The serialized condition, for example `[&#039;name&#039; =&gt; &#039;in_region&#039;]`

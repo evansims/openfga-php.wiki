@@ -29,7 +29,7 @@ Serialization error types for the OpenFGA SDK. Defines specific serialization an
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-SerializationError.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/SerializationError.php)
 
 
 <p><br /></p>
@@ -86,26 +86,26 @@ public function exception(
 
 Create a new SerializationException for this error type. Factory method that creates a SerializationException instance with the current error type and provided context information. This provides a convenient way to generate typed exceptions with proper error categorization and rich debugging context for OpenFGA serialization failures. The exception will automatically capture the correct file and line location where this method was called (typically where `throw` occurs), ensuring debuggers show the actual throw location rather than this factory method.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-SerializationError.php#L66)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/SerializationError.php#L66)
 
 
 <br />
 
 #### Parameters
 
-| Name        | Type                                                                | Description                                                                     |
-| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `$request`  | [`RequestInterface`](Requests-RequestInterface) &#124; `null`    | The PSR-7 HTTP request being processed when serialization failed, if applicable |
-| `$response` | [`ResponseInterface`](Responses-ResponseInterface) &#124; `null` | The PSR-7 HTTP response containing invalid data, if applicable                  |
-| `$context`  | `array&lt;`string`, `mixed`&gt;`                                    |                                                                                 |
-| `$prev`     | `Throwable` &#124; `null`                                           | The previous throwable used for exception chaining, if any                      |
+| Name        | Type                                                                   | Description                                                                     |
+| ----------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `$request`  | [`RequestInterface`](API-Requests-RequestInterface) &#124; `null`    | The PSR-7 HTTP request being processed when serialization failed, if applicable |
+| `$response` | [`ResponseInterface`](API-Responses-ResponseInterface) &#124; `null` | The PSR-7 HTTP response containing invalid data, if applicable                  |
+| `$context`  | `array`&lt;`string`, `mixed`&gt;                                       |                                                                                 |
+| `$prev`     | `Throwable` &#124; `null`                                              | The previous throwable used for exception chaining, if any                      |
 
 
 <br />
 
 #### Returns
 
-[`SerializationException`](SerializationException) — The newly created SerializationException instance with comprehensive error context
+[`SerializationException`](API-Exceptions-SerializationException) — The newly created SerializationException instance with comprehensive error context
 
 
 <br />
@@ -119,7 +119,7 @@ public function isCollectionError(): bool
 
 Check if this serialization error is related to collection operations. Useful for identifying errors that occur during collection manipulation and providing appropriate error handling strategies.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-SerializationError.php#L86)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/SerializationError.php#L86)
 
 
 <br />
@@ -140,7 +140,7 @@ public function isTypeValidationError(): bool
 
 Check if this serialization error indicates a data type validation failure. Useful for distinguishing between validation errors and structural errors during serialization processes.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-SerializationError.php#L106)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/SerializationError.php#L106)
 
 
 <br />

@@ -27,14 +27,14 @@ Represents a union operation between multiple nodes in a userset tree. A node un
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnionInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeUnionInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -42,7 +42,7 @@ Represents a union operation between multiple nodes in a userset tree. A node un
 
 ## Related Classes
 
-- [NodeUnion](Models-NodeUnion) (implementation)
+- [NodeUnion](API-Models-NodeUnion) (implementation)
 
 
 <p><br /></p>
@@ -58,14 +58,14 @@ public function getNodes(): array<int, NodeInterface>
 
 Get the collection of nodes that participate in this union. Returns all the nodes that are combined in this union operation. The union result includes users from any of these nodes.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnionInterface.php#L26)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeUnionInterface.php#L26)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`int`, [`NodeInterface`](NodeInterface)&gt;` — The array of nodes in the union
+`array`&lt;`int`, [`NodeInterface`](API-Models-NodeInterface)&gt; — The array of nodes in the union
 
 
 <br />
@@ -79,7 +79,7 @@ public function jsonSerialize(): array
 
 Serialize the node union to its JSON representation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnionInterface.php#L34)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeUnionInterface.php#L34)
 
 
 <br />

@@ -29,14 +29,14 @@ Represents a change event for a relationship tuple in OpenFGA. Tuple changes cap
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChangeInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleChangeInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -44,7 +44,7 @@ Represents a change event for a relationship tuple in OpenFGA. Tuple changes cap
 
 ## Related Classes
 
-- [TupleChange](Models-TupleChange) (implementation)
+- [TupleChange](API-Models-TupleChange) (implementation)
 
 
 <p><br /></p>
@@ -60,14 +60,14 @@ public function getOperation(): TupleOperation
 
 Get the type of operation performed on the tuple. Operations indicate whether the tuple was written (created) or deleted from the authorization store. This information is crucial for understanding the nature of the change.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChangeInterface.php#L39)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleChangeInterface.php#L39)
 
 
 <br />
 
 #### Returns
 
-[`TupleOperation`](Models/Enums-TupleOperation) — The operation type (write or delete)
+[`TupleOperation`](API-Models-Enums-TupleOperation) — The operation type (write or delete)
 
 
 <br />
@@ -81,7 +81,7 @@ public function getTimestamp(): DateTimeImmutable
 
 Get the timestamp when this tuple change occurred. Timestamps help track the chronological order of changes and provide audit trail capabilities. They are essential for understanding the sequence of relationship modifications.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChangeInterface.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleChangeInterface.php#L50)
 
 
 <br />
@@ -102,14 +102,14 @@ public function getTupleKey(): TupleKeyInterface
 
 Get the tuple key that was affected by this change. The tuple key identifies which specific relationship was created or deleted, containing the user, relation, object, and optional condition information.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChangeInterface.php#L61)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleChangeInterface.php#L61)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeyInterface`](TupleKeyInterface) — The tuple key that was modified
+[`TupleKeyInterface`](API-Models-TupleKeyInterface) — The tuple key that was modified
 
 
 <br />
@@ -121,11 +121,11 @@ public function jsonSerialize(): array<string, mixed>
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleChangeInterface.php#L67)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleChangeInterface.php#L67)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;`
+`array`&lt;`string`, `mixed`&gt;

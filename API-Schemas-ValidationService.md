@@ -29,21 +29,21 @@ Service for validating data against schemas. This service encapsulates validatio
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas/ValidationService.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ValidationServiceInterface`](ValidationServiceInterface)
+- [`ValidationServiceInterface`](API-Schemas-ValidationServiceInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ValidationServiceInterface](Schemas-ValidationServiceInterface) (interface)
+- [ValidationServiceInterface](API-Schemas-ValidationServiceInterface) (interface)
 
 
 <p><br /></p>
@@ -59,7 +59,7 @@ public function hasSchema(string $className): bool
 
 Check if a schema is registered for a class.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L40)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/ValidationService.php#L40)
 
 
 <br />
@@ -89,7 +89,7 @@ public function registerSchema(OpenFGA\Schemas\SchemaInterface $schema): OpenFGA
 
 Register a schema for validation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L49)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/ValidationService.php#L49)
 
 
 <br />
@@ -98,14 +98,14 @@ Register a schema for validation.
 
 | Name      | Type                                    | Description            |
 | --------- | --------------------------------------- | ---------------------- |
-| `$schema` | [`SchemaInterface`](SchemaInterface) | The schema to register |
+| `$schema` | [`SchemaInterface`](API-Schemas-SchemaInterface) | The schema to register |
 
 
 <br />
 
 #### Returns
 
-[`ValidationService`](ValidationService) — For method chaining
+[`ValidationService`](API-Schemas-ValidationService) — For method chaining
 
 
 <br />
@@ -119,7 +119,7 @@ public function validate(mixed $data, string $className): array<string, mixed>
 
 Validate data against a schema. Validates the provided data against the schema for the specified class. This method only validates structure and types, it does not construct objects.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L65)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/ValidationService.php#L65)
 
 
 <br />
@@ -136,7 +136,7 @@ Validate data against a schema. Validates the provided data against the schema f
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — The validated data (may be normalized/cleaned)
+`array`&lt;`string`, `mixed`&gt; — The validated data (may be normalized/cleaned)
 
 
 <br />
@@ -150,7 +150,7 @@ public function validateProperty(mixed $value, OpenFGA\Schemas\SchemaPropertyInt
 
 Validate a property value against its schema definition.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-ValidationService.php#L121)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/ValidationService.php#L121)
 
 
 <br />
@@ -160,7 +160,7 @@ Validate a property value against its schema definition.
 | Name        | Type                                                    | Description                           |
 | ----------- | ------------------------------------------------------- | ------------------------------------- |
 | `$value`    | `mixed`                                                 | The value to validate                 |
-| `$property` | [`SchemaPropertyInterface`](SchemaPropertyInterface) | The property schema                   |
+| `$property` | [`SchemaPropertyInterface`](API-Schemas-SchemaPropertyInterface) | The property schema                   |
 | `$path`     | `string`                                                | The property path for error reporting |
 
 

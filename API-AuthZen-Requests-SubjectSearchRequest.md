@@ -34,23 +34,23 @@ Request for an AuthZEN subject search: which subjects of a type may perform this
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-SubjectSearchRequest.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/SubjectSearchRequest.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`SubjectSearchRequestInterface`](SubjectSearchRequestInterface)
-- [`RequestInterface`](RequestInterface)
+- [`SubjectSearchRequestInterface`](API-AuthZen-Requests-SubjectSearchRequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SubjectSearchResponse](Responses-SubjectSearchResponse) (response)
-- [SubjectSearchRequestInterface](Requests-SubjectSearchRequestInterface) (interface)
+- [SubjectSearchResponse](API-AuthZen-Responses-SubjectSearchResponse) (response)
+- [SubjectSearchRequestInterface](API-AuthZen-Requests-SubjectSearchRequestInterface) (interface)
 
 
 <p><br /></p>
@@ -66,14 +66,14 @@ public function getAction(): OpenFGA\AuthZen\Models\ActionInterface
 
 Get the action the subjects may perform.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-SubjectSearchRequest.php#L84)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/SubjectSearchRequest.php#L84)
 
 
 <br />
 
 #### Returns
 
-[`ActionInterface`](Models-ActionInterface) — The action, whose name is a relation in your model, for example `viewer`
+[`ActionInterface`](API-AuthZen-Models-ActionInterface) — The action, whose name is a relation in your model, for example `viewer`
 
 
 <br />
@@ -87,7 +87,7 @@ public function getContext(): ?object
 
 Get the values for conditions in your model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-SubjectSearchRequest.php#L95)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/SubjectSearchRequest.php#L95)
 
 
 <br />
@@ -108,7 +108,7 @@ public function getModel(): ?string
 
 Get the authorization model the request is pinned to. The model ID is sent as the `Openfga-Authorization-Model-Id` header.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-SubjectSearchRequest.php#L106)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/SubjectSearchRequest.php#L106)
 
 
 <br />
@@ -129,7 +129,7 @@ public function getPageLimit(): ?int
 
 Get the most results the page may hold.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-SubjectSearchRequest.php#L117)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/SubjectSearchRequest.php#L117)
 
 
 <br />
@@ -150,7 +150,7 @@ public function getPageToken(): ?string
 
 Get the token of the page to fetch. Pass the next token of the previous page to fetch the page after it.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-SubjectSearchRequest.php#L128)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/SubjectSearchRequest.php#L128)
 
 
 <br />
@@ -171,7 +171,7 @@ public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactor
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-SubjectSearchRequest.php#L141)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/SubjectSearchRequest.php#L141)
 
 
 <br />
@@ -187,7 +187,7 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Returns
 
-[`RequestContext`](RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
 
 
 <br />
@@ -201,14 +201,14 @@ public function getResource(): OpenFGA\AuthZen\Models\ResourceInterface
 
 Get the resource the subjects may act on.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-SubjectSearchRequest.php#L167)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/SubjectSearchRequest.php#L167)
 
 
 <br />
 
 #### Returns
 
-[`ResourceInterface`](Models-ResourceInterface) — The resource, for example `document` `roadmap`
+[`ResourceInterface`](API-AuthZen-Models-ResourceInterface) — The resource, for example `document` `roadmap`
 
 
 <br />
@@ -222,7 +222,7 @@ public function getStore(): string
 
 Get the store to query.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-SubjectSearchRequest.php#L178)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/SubjectSearchRequest.php#L178)
 
 
 <br />
@@ -243,11 +243,11 @@ public function getSubject(): OpenFGA\AuthZen\Models\SubjectFilterInterface
 
 Get the type of subject to find.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-SubjectSearchRequest.php#L189)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/SubjectSearchRequest.php#L189)
 
 
 <br />
 
 #### Returns
 
-[`SubjectFilterInterface`](Models-SubjectFilterInterface) — The subject filter, for example the type `user`
+[`SubjectFilterInterface`](API-AuthZen-Models-SubjectFilterInterface) — The subject filter, for example the type `user`

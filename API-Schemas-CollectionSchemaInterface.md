@@ -31,22 +31,22 @@ Interface for collection schema definitions in the OpenFGA system. This interfac
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchemaInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas/CollectionSchemaInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`SchemaInterface`](SchemaInterface)
+- [`SchemaInterface`](API-Schemas-SchemaInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SchemaInterface](Schemas-SchemaInterface) (item)
-- [CollectionSchema](Schemas-CollectionSchema) (implementation)
+- [SchemaInterface](API-Schemas-SchemaInterface) (item)
+- [CollectionSchema](API-Schemas-CollectionSchema) (implementation)
 
 
 <p><br /></p>
@@ -62,7 +62,7 @@ public function getClassName(): string
 
 Get the fully qualified class name this schema defines. This method returns the class name that this schema describes, which is used during validation and object instantiation to ensure the correct model class is created.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaInterface.php#L38)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaInterface.php#L38)
 
 
 <br />
@@ -83,7 +83,7 @@ public function getItemType(): string
 
 Get the type of each item in the collection.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchemaInterface.php#L38)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/CollectionSchemaInterface.php#L38)
 
 
 <br />
@@ -104,14 +104,14 @@ public function getProperties(): array<string, SchemaProperty>
 
 Get all properties defined in this schema. This method returns a comprehensive collection of all properties that make up this schema, including their validation rules, types, and default values. Each property defines how a specific field should be validated and processed.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaInterface.php#L49)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaInterface.php#L49)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, [`SchemaProperty`](SchemaProperty)&gt;` — An associative array of property names to their schema property definitions
+`array`&lt;`string`, [`SchemaProperty`](API-Schemas-SchemaProperty)&gt; — An associative array of property names to their schema property definitions
 
 
 <br />
@@ -125,7 +125,7 @@ public function getProperty(string $name): SchemaProperty|null
 
 Get a specific property definition by name. This method retrieves the schema definition for a particular property, allowing you to access its validation rules, type information, and other metadata for individual fields.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaInterface.php#L60)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaInterface.php#L60)
 
 
 <br />
@@ -141,7 +141,7 @@ Get a specific property definition by name. This method retrieves the schema def
 
 #### Returns
 
-[`SchemaProperty`](SchemaProperty) &#124; `null` — The property definition if it exists, or null if the property is not defined in this schema
+[`SchemaProperty`](API-Schemas-SchemaProperty) &#124; `null` — The property definition if it exists, or null if the property is not defined in this schema
 
 
 <br />
@@ -155,7 +155,7 @@ public function getWrapperKey(): string|null
 
 Get the wrapper key for the collection data if any. Some collections expect data wrapped in a specific key (for example, Usersets uses &#039;child&#039;).
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchemaInterface.php#L47)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/CollectionSchemaInterface.php#L47)
 
 
 <br />
@@ -176,7 +176,7 @@ public function requiresItems(): bool
 
 Whether the collection requires at least one item.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-CollectionSchemaInterface.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/CollectionSchemaInterface.php#L54)
 
 
 <br />

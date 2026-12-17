@@ -28,14 +28,14 @@ Represents a filter for limiting users by their relationships to specific object
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UserTypeFilterInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/UserTypeFilterInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -43,7 +43,7 @@ Represents a filter for limiting users by their relationships to specific object
 
 ## Related Classes
 
-- [UserTypeFilter](Models-UserTypeFilter) (implementation)
+- [UserTypeFilter](API-Models-UserTypeFilter) (implementation)
 
 
 <p><br /></p>
@@ -59,7 +59,7 @@ public function getRelation(): ?string
 
 Get the optional relation filter for limiting user types. When specified, this filter limits the results to users that have the specified relation to objects of the target type. This allows for more specific filtering beyond just the object type.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserTypeFilterInterface.php#L39)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserTypeFilterInterface.php#L39)
 
 
 <br />
@@ -80,7 +80,7 @@ public function getType(): string
 
 Get the object type to filter by. This specifies the type of objects that users should be related to when filtering results. Only users connected to objects of this type will be included in the filtered results.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserTypeFilterInterface.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserTypeFilterInterface.php#L50)
 
 
 <br />
@@ -99,7 +99,7 @@ public function jsonSerialize(): array<'relation'|'type', string>
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UserTypeFilterInterface.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserTypeFilterInterface.php#L56)
 
 
 <br />

@@ -30,24 +30,24 @@ The action an AuthZEN request asks about, named after a relation in your authori
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Action.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Action.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ActionInterface`](ActionInterface)
+- [`ActionInterface`](API-AuthZen-Models-ActionInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ActionInterface](Models-ActionInterface) (interface)
-- [Actions](Models/Collections-Actions) (collection)
+- [ActionInterface](API-AuthZen-Models-ActionInterface) (interface)
+- [Actions](API-AuthZen-Models-Collections-Actions) (collection)
 
 
 <p><br /></p>
@@ -72,7 +72,7 @@ public function getName(): string
 
 Get the name of the action.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Action.php#L64)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Action.php#L64)
 
 
 <br />
@@ -93,7 +93,7 @@ public function getProperties(): ?array
 
 Get the attributes sent with the action. Properties carry extra facts about the action, such as `[&#039;method&#039; =&gt; &#039;GET&#039;]`. They are always sent as a JSON object, `{}` included.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Action.php#L75)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Action.php#L75)
 
 
 <br />
@@ -114,7 +114,7 @@ public function jsonSerialize(): array
 
 Serialize the action for JSON encoding. The action is written as its name and, when they are set, its properties, which are always written as a JSON object.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Action.php#L86)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Action.php#L86)
 
 
 <br />
@@ -137,7 +137,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

@@ -28,21 +28,21 @@ Centralized registry for managing schema definitions across the OpenFGA system. 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaRegistry.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaRegistry.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`SchemaRegistryInterface`](SchemaRegistryInterface)
+- [`SchemaRegistryInterface`](API-Schemas-SchemaRegistryInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SchemaRegistryInterface](Schemas-SchemaRegistryInterface) (interface)
+- [SchemaRegistryInterface](API-Schemas-SchemaRegistryInterface) (interface)
 
 
 <p><br /></p>
@@ -60,7 +60,7 @@ public function create(string $className): SchemaBuilder
 
 Create a new schema builder for the specified class.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaRegistryInterface.php#L29)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaRegistryInterface.php#L29)
 
 
 <br />
@@ -76,7 +76,7 @@ Create a new schema builder for the specified class.
 
 #### Returns
 
-[`SchemaBuilder`](SchemaBuilder) — A new schema builder instance
+[`SchemaBuilder`](API-Schemas-SchemaBuilder) — A new schema builder instance
 
 
 <br />
@@ -92,7 +92,7 @@ public function get(string $className): ?OpenFGA\Schemas\Schema
 
 Retrieve a registered schema by class name.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaRegistryInterface.php#L37)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaRegistryInterface.php#L37)
 
 
 <br />
@@ -108,7 +108,7 @@ Retrieve a registered schema by class name.
 
 #### Returns
 
-[`Schema`](Schema) &#124; `null`
+[`Schema`](API-Schemas-Schema) &#124; `null`
 
 
 <br />
@@ -124,7 +124,7 @@ public function register(Schema $schema): void
 
 Register a schema in the registry.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaRegistryInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaRegistryInterface.php#L44)
 
 
 <br />
@@ -133,7 +133,7 @@ Register a schema in the registry.
 
 | Name      | Type                  | Description                     |
 | --------- | --------------------- | ------------------------------- |
-| `$schema` | [`Schema`](Schema) | The schema instance to register |
+| `$schema` | [`Schema`](API-Schemas-Schema) | The schema instance to register |
 
 
 <br />

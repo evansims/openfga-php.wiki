@@ -28,23 +28,23 @@ The answers to a batch of AuthZEN access evaluations, decoded from the server&#0
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-EvaluationsResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationsResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`EvaluationsResponseInterface`](EvaluationsResponseInterface)
-- [`ResponseInterface`](ResponseInterface)
+- [`EvaluationsResponseInterface`](API-AuthZen-Responses-EvaluationsResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [EvaluationsResponseInterface](Responses-EvaluationsResponseInterface) (interface)
-- [EvaluationsRequest](Requests-EvaluationsRequest) (request)
+- [EvaluationsResponseInterface](API-AuthZen-Responses-EvaluationsResponseInterface) (interface)
+- [EvaluationsRequest](API-AuthZen-Requests-EvaluationsRequest) (request)
 
 
 <p><br /></p>
@@ -66,7 +66,7 @@ public function fromResponse(
 
 Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
 
 
 <br />
@@ -98,14 +98,14 @@ public function getEvaluations(): OpenFGA\AuthZen\Models\Collections\EvaluationR
 
 Get the answer to each evaluation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-EvaluationsResponse.php#L104)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationsResponse.php#L104)
 
 
 <br />
 
 #### Returns
 
-[`EvaluationResultsInterface`](Models/Collections-EvaluationResultsInterface)
+[`EvaluationResultsInterface`](API-AuthZen-Models-Collections-EvaluationResultsInterface)
 
 ```php
 The results, in the order the server returned them, which is the order of
@@ -127,7 +127,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this response.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-EvaluationsResponseInterface.php#L31)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationsResponseInterface.php#L31)
 
 
 <br />

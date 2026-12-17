@@ -31,23 +31,23 @@ The error OpenFGA reports for one check of a batch check. A check inside `batchC
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-CheckError.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/CheckError.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`CheckErrorInterface`](CheckErrorInterface)
+- [`CheckErrorInterface`](API-Models-CheckErrorInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [CheckErrorInterface](Models-CheckErrorInterface) (interface)
+- [CheckErrorInterface](API-Models-CheckErrorInterface) (interface)
 
 
 <p><br /></p>
@@ -83,7 +83,7 @@ if (null !== $code) {
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-CheckError.php#L86)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/CheckError.php#L86)
 
 
 <br />
@@ -113,7 +113,7 @@ if (null !== $result->getError()?->getInternalError()) {
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-CheckError.php#L95)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/CheckError.php#L95)
 
 
 <br />
@@ -149,7 +149,7 @@ $logger->warning("Check {$correlationId} failed: {$message}");
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-CheckError.php#L104)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/CheckError.php#L104)
 
 
 <br />
@@ -174,7 +174,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-CheckError.php#L115)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/CheckError.php#L115)
 
 
 <br />
@@ -197,7 +197,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

@@ -30,7 +30,7 @@ Operations that can be performed on relationship tuples in OpenFGA. This enum de
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TupleOperation.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums/TupleOperation.php)
 
 
 <p><br /></p>
@@ -74,7 +74,7 @@ public function getDescription(): string
 
 Get a user-friendly description of what this operation does. Provides a clear explanation of the operation&#039;s effect on authorization data, useful for logging, auditing, and user interfaces.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TupleOperation.php#L83)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums/TupleOperation.php#L83)
 
 
 <br />
@@ -95,7 +95,7 @@ public function grantsPermissions(): bool
 
 Check if this operation adds permissions to the authorization store. Useful for understanding whether an operation will grant new access or capabilities to users within the system.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TupleOperation.php#L99)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums/TupleOperation.php#L99)
 
 
 <br />
@@ -116,7 +116,7 @@ public function isIdempotent(): false
 
 Check if this operation can be repeated without changing the outcome. Neither operation can be repeated blindly. OpenFGA rejects a write of a tuple that already exists and a delete of a tuple that does not, so repeating an operation that already succeeded fails. Read the tuple first when you are unsure whether an earlier attempt reached the server.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TupleOperation.php#L117)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums/TupleOperation.php#L117)
 
 
 <br />
@@ -137,7 +137,7 @@ public function revokesPermissions(): bool
 
 Check if this operation removes permissions from the authorization store. Useful for understanding whether an operation will revoke existing access or capabilities from users within the system.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums-TupleOperation.php#L130)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Enums/TupleOperation.php#L130)
 
 
 <br />

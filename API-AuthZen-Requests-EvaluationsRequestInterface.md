@@ -34,22 +34,22 @@ Asks several AuthZEN access questions in one request. This is AuthZEN&#039;s Acc
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequestInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequestInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`RequestInterface`](RequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [EvaluationsResponseInterface](Responses-EvaluationsResponseInterface) (response)
-- [EvaluationsRequest](Requests-EvaluationsRequest) (implementation)
+- [EvaluationsResponseInterface](API-AuthZen-Responses-EvaluationsResponseInterface) (response)
+- [EvaluationsRequest](API-AuthZen-Requests-EvaluationsRequest) (implementation)
 
 
 <p><br /></p>
@@ -65,7 +65,7 @@ public function getAction(): ActionInterface|null
 
 Get the action every evaluation uses unless it sets its own.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequestInterface.php#L34)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequestInterface.php#L34)
 
 
 <br />
@@ -86,7 +86,7 @@ public function getContext(): object|null
 
 Get the values for conditions in your model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequestInterface.php#L43)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequestInterface.php#L43)
 
 
 <br />
@@ -107,7 +107,7 @@ public function getEvaluations(): EvaluationItemsInterface
 
 Get the evaluations to run. Each evaluation sets only what differs from the request, and the results come back in the same order.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequestInterface.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequestInterface.php#L54)
 
 
 <br />
@@ -128,7 +128,7 @@ public function getModel(): string|null
 
 Get the authorization model the request is pinned to. The model ID is sent as the `Openfga-Authorization-Model-Id` header.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequestInterface.php#L65)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequestInterface.php#L65)
 
 
 <br />
@@ -149,7 +149,7 @@ public function getRequest(StreamFactoryInterface $streamFactory): RequestContex
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/RequestInterface.php#L57)
 
 
 <br />
@@ -179,7 +179,7 @@ public function getResource(): ResourceInterface|null
 
 Get the resource every evaluation uses unless it sets its own.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequestInterface.php#L74)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequestInterface.php#L74)
 
 
 <br />
@@ -200,7 +200,7 @@ public function getSemantic(): EvaluationsSemantic|null
 
 Get how the server proceeds after each decision.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequestInterface.php#L83)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequestInterface.php#L83)
 
 
 <br />
@@ -221,7 +221,7 @@ public function getStore(): string
 
 Get the store to query.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequestInterface.php#L92)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequestInterface.php#L92)
 
 
 <br />
@@ -242,7 +242,7 @@ public function getSubject(): SubjectInterface|null
 
 Get the subject every evaluation uses unless it sets its own.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationsRequestInterface.php#L101)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationsRequestInterface.php#L101)
 
 
 <br />

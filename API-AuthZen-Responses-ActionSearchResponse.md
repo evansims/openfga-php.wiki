@@ -29,23 +29,23 @@ The actions an AuthZEN action search found, decoded from the server&#039;s respo
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ActionSearchResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ActionSearchResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ActionSearchResponseInterface`](ActionSearchResponseInterface)
-- [`ResponseInterface`](ResponseInterface)
+- [`ActionSearchResponseInterface`](API-AuthZen-Responses-ActionSearchResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ActionSearchResponseInterface](Responses-ActionSearchResponseInterface) (interface)
-- [ActionSearchRequest](Requests-ActionSearchRequest) (request)
+- [ActionSearchResponseInterface](API-AuthZen-Responses-ActionSearchResponseInterface) (interface)
+- [ActionSearchRequest](API-AuthZen-Requests-ActionSearchRequest) (request)
 
 
 <p><br /></p>
@@ -67,7 +67,7 @@ public function fromResponse(
 
 Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
 
 
 <br />
@@ -99,14 +99,14 @@ public function getPage(): ?OpenFGA\AuthZen\Models\PageInterface
 
 Get the paging details of this page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ActionSearchResponse.php#L103)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ActionSearchResponse.php#L103)
 
 
 <br />
 
 #### Returns
 
-[`PageInterface`](Models-PageInterface) &#124; `null`
+[`PageInterface`](API-AuthZen-Models-PageInterface) &#124; `null`
 
 ```php
 The page, whose next token is empty on the last page, or null when the server does
@@ -126,14 +126,14 @@ public function getResults(): OpenFGA\AuthZen\Models\Collections\ActionsInterfac
 
 Get the actions in this page. The searched subject may perform each action on the searched resource.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ActionSearchResponse.php#L114)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ActionSearchResponse.php#L114)
 
 
 <br />
 
 #### Returns
 
-[`ActionsInterface`](Models/Collections-ActionsInterface) — The actions, empty when nothing matched
+[`ActionsInterface`](API-AuthZen-Models-Collections-ActionsInterface) — The actions, empty when nothing matched
 
 
 <br />
@@ -149,7 +149,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this response.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ActionSearchResponseInterface.php#L32)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ActionSearchResponseInterface.php#L32)
 
 
 <br />

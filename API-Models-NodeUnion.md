@@ -29,23 +29,23 @@ Represents a union of multiple nodes in an authorization model tree. When OpenFG
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnion.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeUnion.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`NodeUnionInterface`](NodeUnionInterface)
+- [`NodeUnionInterface`](API-Models-NodeUnionInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [NodeUnionInterface](Models-NodeUnionInterface) (interface)
+- [NodeUnionInterface](API-Models-NodeUnionInterface) (interface)
 
 
 <p><br /></p>
@@ -70,14 +70,14 @@ public function getNodes(): array<int, NodeInterface>
 
 Get the collection of nodes that participate in this union. Returns all the nodes that are combined in this union operation. The union result includes users from any of these nodes.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnion.php#L55)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeUnion.php#L55)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`int`, [`NodeInterface`](NodeInterface)&gt;` — The array of nodes in the union
+`array`&lt;`int`, [`NodeInterface`](API-Models-NodeInterface)&gt; — The array of nodes in the union
 
 
 <br />
@@ -91,7 +91,7 @@ public function jsonSerialize(): array
 
 Serialize the node union to its JSON representation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-NodeUnion.php#L64)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/NodeUnion.php#L64)
 
 
 <br />
@@ -114,7 +114,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

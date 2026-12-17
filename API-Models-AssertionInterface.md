@@ -30,14 +30,14 @@ Represents an assertion used to test authorization model correctness. Assertions
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/AssertionInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -45,7 +45,7 @@ Represents an assertion used to test authorization model correctness. Assertions
 
 ## Related Classes
 
-- [Assertion](Models-Assertion) (implementation)
+- [Assertion](API-Models-Assertion) (implementation)
 
 
 <p><br /></p>
@@ -61,14 +61,14 @@ public function getContext(): array<array-key, mixed>|null
 
 Get the context data for evaluating ABAC conditions. Context provides additional information that can be used when evaluating attribute-based access control (ABAC) conditions. This might include user attributes, resource properties, or environmental factors like time of day.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php#L33)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/AssertionInterface.php#L33)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`array-key`, `mixed`&gt;` &#124; `null` — The context data for condition evaluation, or null if not needed
+`array`&lt;`array-key`, `mixed`&gt; &#124; `null` — The context data for condition evaluation, or null if not needed
 
 
 <br />
@@ -82,14 +82,14 @@ public function getContextualTuples(): ?OpenFGA\Models\Collections\TupleKeysInte
 
 Get the contextual tuples for this assertion. Contextual tuples provide additional relationship data that should be considered when evaluating the assertion. These are temporary relationships that exist only for the duration of the authorization check, useful for testing &quot;what-if&quot; scenarios.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php#L45)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/AssertionInterface.php#L45)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`
+[`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`
 
 
 <br />
@@ -103,7 +103,7 @@ public function getExpectation(): bool
 
 Get the expected result for this assertion. The expectation defines whether the authorization check should return true (access granted) or false (access denied). This is what the assertion will be tested against.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/AssertionInterface.php#L56)
 
 
 <br />
@@ -124,14 +124,14 @@ public function getTupleKey(): AssertionTupleKeyInterface
 
 Get the tuple key that defines what to test. The tuple key specifies the exact authorization question to ask: &quot;Does user X have relation Y on object Z?&quot; This is the core of what the assertion is testing.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php#L67)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/AssertionInterface.php#L67)
 
 
 <br />
 
 #### Returns
 
-[`AssertionTupleKeyInterface`](AssertionTupleKeyInterface) — The tuple key defining the authorization question
+[`AssertionTupleKeyInterface`](API-Models-AssertionTupleKeyInterface) — The tuple key defining the authorization question
 
 
 <br />
@@ -143,7 +143,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-AssertionInterface.php#L78)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/AssertionInterface.php#L78)
 
 
 <br />

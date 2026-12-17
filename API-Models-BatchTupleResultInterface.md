@@ -38,14 +38,14 @@ Interface for batch tuple operation results. Defines the contract for tracking a
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -53,7 +53,7 @@ Interface for batch tuple operation results. Defines the contract for tracking a
 
 ## Related Classes
 
-- [BatchTupleResult](Models-BatchTupleResult) (implementation)
+- [BatchTupleResult](API-Models-BatchTupleResult) (implementation)
 
 
 <p><br /></p>
@@ -69,14 +69,14 @@ public function getErrors(): array<Throwable>
 
 Get all errors from failed chunks.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L32)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L32)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`Throwable`&gt;` — Errors from failed API calls
+`array`&lt;`Throwable`&gt; — Errors from failed API calls
 
 
 <br />
@@ -90,7 +90,7 @@ public function getFailedChunks(): int
 
 Get the number of chunks that failed.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L39)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L39)
 
 
 <br />
@@ -111,7 +111,7 @@ public function getFirstError(): Throwable|null
 
 Get the first error that occurred.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L46)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L46)
 
 
 <br />
@@ -132,14 +132,14 @@ public function getResponses(): array<mixed>
 
 Get all successful responses from completed chunks.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L53)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L53)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`mixed`&gt;` — Responses from successful API calls
+`array`&lt;`mixed`&gt; — Responses from successful API calls
 
 
 <br />
@@ -153,7 +153,7 @@ public function getSuccessRate(): float
 
 Calculate the success rate as a percentage.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L67)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L67)
 
 
 <br />
@@ -174,7 +174,7 @@ public function getSuccessfulChunks(): int
 
 Get the number of chunks that completed successfully.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L60)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L60)
 
 
 <br />
@@ -195,7 +195,7 @@ public function getTotalChunks(): int
 
 Get the total number of chunks that were processed.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L74)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L74)
 
 
 <br />
@@ -216,7 +216,7 @@ public function getTotalOperations(): int
 
 Get the total number of tuple operations that were requested.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L81)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L81)
 
 
 <br />
@@ -237,7 +237,7 @@ public function isCompleteFailure(): bool
 
 Check if all chunks failed.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L88)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L88)
 
 
 <br />
@@ -258,7 +258,7 @@ public function isCompleteSuccess(): bool
 
 Check if all chunks completed successfully.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L95)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L95)
 
 
 <br />
@@ -279,7 +279,7 @@ public function isPartialSuccess(): bool
 
 Check if some chunks succeeded and some failed.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L102)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L102)
 
 
 <br />
@@ -310,7 +310,7 @@ public function throwOnFailure(): void
 
 Throw an exception if any chunks failed. If there were failures, throws the first error that occurred. This is useful for treating partial failures as complete failures when strict error handling is required.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleResultInterface.php#L113)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleResultInterface.php#L113)
 
 
 <br />

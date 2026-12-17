@@ -26,22 +26,22 @@ Interface for authorization model creation response objects. This interface defi
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-CreateAuthorizationModelResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/CreateAuthorizationModelResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [CreateAuthorizationModelResponse](Responses-CreateAuthorizationModelResponse) (implementation)
-- [CreateAuthorizationModelRequestInterface](Requests-CreateAuthorizationModelRequestInterface) (request)
+- [CreateAuthorizationModelResponse](API-Responses-CreateAuthorizationModelResponse) (implementation)
+- [CreateAuthorizationModelRequestInterface](API-Requests-CreateAuthorizationModelRequestInterface) (request)
 
 
 <p><br /></p>
@@ -57,7 +57,7 @@ public function getModel(): string
 
 Get the unique identifier of the created authorization model. Returns the system-generated unique identifier for the newly created authorization model. This ID is used in subsequent API operations to reference this specific model version for authorization checks and other operations.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CreateAuthorizationModelResponseInterface.php#L43)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/CreateAuthorizationModelResponseInterface.php#L43)
 
 
 <br />

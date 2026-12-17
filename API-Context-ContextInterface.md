@@ -22,11 +22,11 @@ Manages ambient context for OpenFGA operations. This interface provides a way to
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Context-ContextInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Context/ContextInterface.php)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [Context](Context-Context) (implementation)
+- [Context](API-Context-Context) (implementation)

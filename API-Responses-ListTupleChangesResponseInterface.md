@@ -27,22 +27,22 @@ Interface for tuple changes listing response objects. This interface defines the
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListTupleChangesResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListTupleChangesResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ListTupleChangesResponse](Responses-ListTupleChangesResponse) (implementation)
-- [ListTupleChangesRequestInterface](Requests-ListTupleChangesRequestInterface) (request)
+- [ListTupleChangesResponse](API-Responses-ListTupleChangesResponse) (implementation)
+- [ListTupleChangesRequestInterface](API-Requests-ListTupleChangesRequestInterface) (request)
 
 
 <p><br /></p>
@@ -58,14 +58,14 @@ public function getChanges(): TupleChangesInterface
 
 Get the collection of tuple changes. Returns a type-safe collection containing the tuple change objects from the current page of results. Each change represents a modification (insert or delete) to the relationship data, including timestamps and operation details.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListTupleChangesResponseInterface.php#L45)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListTupleChangesResponseInterface.php#L45)
 
 
 <br />
 
 #### Returns
 
-[`TupleChangesInterface`](Models/Collections-TupleChangesInterface) — The collection of tuple changes
+[`TupleChangesInterface`](API-Models-Collections-TupleChangesInterface) — The collection of tuple changes
 
 
 <br />
@@ -79,7 +79,7 @@ public function getContinuationToken(): string|null
 
 Get the continuation token for pagination. Returns a token that can be used to retrieve the next page of results when the total number of tuple changes exceeds the page size limit. If null, there are no more results to fetch.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ListTupleChangesResponseInterface.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListTupleChangesResponseInterface.php#L56)
 
 
 <br />

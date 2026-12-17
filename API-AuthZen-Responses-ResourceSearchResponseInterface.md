@@ -27,22 +27,22 @@ The resources an AuthZEN resource search found, a page at a time. Read `getResul
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ResourceSearchResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ResourceSearchResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ResourceSearchResponse](Responses-ResourceSearchResponse) (implementation)
-- [ResourceSearchRequestInterface](Requests-ResourceSearchRequestInterface) (request)
+- [ResourceSearchResponse](API-AuthZen-Responses-ResourceSearchResponse) (implementation)
+- [ResourceSearchRequestInterface](API-AuthZen-Requests-ResourceSearchRequestInterface) (request)
 
 
 <p><br /></p>
@@ -58,7 +58,7 @@ public function getPage(): PageInterface|null
 
 Get the paging details of this page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ResourceSearchResponseInterface.php#L42)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ResourceSearchResponseInterface.php#L42)
 
 
 <br />
@@ -85,7 +85,7 @@ public function getResults(): ResourcesInterface
 
 Get the resources in this page. The searched subject may perform the searched action on each resource.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ResourceSearchResponseInterface.php#L53)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ResourceSearchResponseInterface.php#L53)
 
 
 <br />

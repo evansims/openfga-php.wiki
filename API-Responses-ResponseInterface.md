@@ -22,12 +22,11 @@ Base interface for all OpenFGA API response objects. This interface establishes 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [Response](Responses-Response) (implementation)
-- [RequestInterface](Requests-RequestInterface) (request)
+- [RequestInterface](API-Requests-RequestInterface) (request)

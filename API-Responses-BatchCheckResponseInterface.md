@@ -27,22 +27,22 @@ Response containing the results of a batch authorization check. This response co
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-BatchCheckResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/BatchCheckResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [BatchCheckResponse](Responses-BatchCheckResponse) (implementation)
-- [BatchCheckRequestInterface](Requests-BatchCheckRequestInterface) (request)
+- [BatchCheckResponse](API-Responses-BatchCheckResponse) (implementation)
+- [BatchCheckRequestInterface](API-Requests-BatchCheckRequestInterface) (request)
 
 
 <p><br /></p>
@@ -58,14 +58,14 @@ public function getResult(): array<string, BatchCheckSingleResultInterface>
 
 Get the results map from correlation IDs to check results. Each key in the map is a correlation ID from the original request, and each value is the result of that specific check.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-BatchCheckResponseInterface.php#L29)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/BatchCheckResponseInterface.php#L29)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, [`BatchCheckSingleResultInterface`](Models-BatchCheckSingleResultInterface)&gt;` — Map of correlation ID to check result
+`array`&lt;`string`, [`BatchCheckSingleResultInterface`](API-Models-BatchCheckSingleResultInterface)&gt; — Map of correlation ID to check result
 
 
 <br />
@@ -79,7 +79,7 @@ public function getResultForCorrelationId(string $correlationId): ?OpenFGA\Model
 
 Get the result for a specific correlation ID. Returns the check result for the given correlation ID, or null if no result exists for that ID.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-BatchCheckResponseInterface.php#L40)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/BatchCheckResponseInterface.php#L40)
 
 
 <br />
@@ -95,4 +95,4 @@ Get the result for a specific correlation ID. Returns the check result for the g
 
 #### Returns
 
-[`BatchCheckSingleResultInterface`](Models-BatchCheckSingleResultInterface) &#124; `null`
+[`BatchCheckSingleResultInterface`](API-Models-BatchCheckSingleResultInterface) &#124; `null`

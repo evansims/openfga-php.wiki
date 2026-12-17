@@ -39,14 +39,14 @@
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-TypeDefinitionRelationsInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/TypeDefinitionRelationsInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`KeyedCollectionInterface`](KeyedCollectionInterface)
+- [`KeyedCollectionInterface`](API-Models-Collections-KeyedCollectionInterface)
 - `Traversable`
 - `JsonSerializable`
 - `Iterator`
@@ -58,7 +58,7 @@
 
 ## Related Classes
 
-- [TypeDefinitionRelations](Collections-TypeDefinitionRelations) (implementation)
+- [TypeDefinitionRelations](API-Models-Collections-TypeDefinitionRelations) (implementation)
 
 
 <p><br /></p>
@@ -74,7 +74,7 @@ public function add(string $key, T $item): static
 
 Add an item to the collection with the specified key. This method associates an item with a string key, allowing for named access to collection elements similar to an associative array.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L52)
 
 
 <br />
@@ -103,14 +103,14 @@ public function count(): int<0, max>
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L58)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L58)
 
 
 <br />
 
 #### Returns
 
-`int&lt;`0`, `max`&gt;`
+`int`&lt;`0`, `max`&gt;
 
 
 <br />
@@ -122,7 +122,7 @@ public function current(): T
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L67)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L67)
 
 
 <br />
@@ -143,7 +143,7 @@ public function get(string $key): T|null
 
 Get an item by its string key. This method retrieves the item associated with the specified key. Returns null if no item is found with the given key.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L78)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L78)
 
 
 <br />
@@ -173,7 +173,7 @@ public function has(string $key): bool
 
 Check if a key exists in the collection. This method determines whether the collection contains an item associated with the specified key.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L89)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L89)
 
 
 <br />
@@ -203,7 +203,7 @@ public function isEmpty(): bool
 
 Check if the collection contains no items. This method provides a convenient way to test whether the collection is empty without needing to check the count.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L99)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L99)
 
 
 <br />
@@ -224,14 +224,14 @@ public function jsonSerialize(): array<string, mixed>
 
 Serialize the collection to an array.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-TypeDefinitionRelationsInterface.php#L20)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/TypeDefinitionRelationsInterface.php#L20)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;`
+`array`&lt;`string`, `mixed`&gt;
 
 
 <br />
@@ -245,7 +245,7 @@ public function key(): string
 
 Get the current iterator key. This method returns the current string key in the collection iteration. For keyed collections, this is always a string identifier.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L118)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L118)
 
 
 <br />
@@ -266,7 +266,7 @@ public function next(): void
 
 Move the iterator to the next position. This method advances the internal iterator pointer to the next key-value pair in the collection.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L127)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L127)
 
 
 <br />
@@ -287,7 +287,7 @@ public function offsetExists(mixed $offset): bool
 
 Check if an offset exists in the collection. This method determines whether the collection contains an item with the specified key.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L139)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L139)
 
 
 <br />
@@ -317,7 +317,7 @@ public function offsetGet(mixed $offset): T|null
 
 Get an item by its offset key.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L149)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L149)
 
 
 <br />
@@ -345,7 +345,7 @@ public function offsetSet(string|null $offset, T $value): void
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L158)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L158)
 
 
 <br />
@@ -374,7 +374,7 @@ public function offsetUnset(mixed $offset): void
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L164)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L164)
 
 
 <br />
@@ -404,7 +404,7 @@ public function rewind(): void
 
 Reset the iterator to the beginning of the collection. This method moves the internal iterator pointer back to the first key-value pair in the collection.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L173)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L173)
 
 
 <br />
@@ -425,14 +425,14 @@ public function toArray(): array<string, T>
 
 Convert the collection to a standard PHP associative array. This method creates a native PHP associative array containing all items in the collection, preserving their string keys and values.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L183)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L183)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `T`&gt;` — An associative array containing all collection items
+`array`&lt;`string`, `T`&gt; — An associative array containing all collection items
 
 
 <br />
@@ -446,7 +446,7 @@ public function valid(): bool
 
 Check if the current iterator position is valid. This method determines whether the current iterator position points to a valid key-value pair in the collection.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections-KeyedCollectionInterface.php#L194)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Collections/KeyedCollectionInterface.php#L194)
 
 
 <br />

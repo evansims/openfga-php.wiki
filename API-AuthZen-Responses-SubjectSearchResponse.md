@@ -29,23 +29,23 @@ The subjects an AuthZEN subject search found, decoded from the server&#039;s res
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-SubjectSearchResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/SubjectSearchResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`SubjectSearchResponseInterface`](SubjectSearchResponseInterface)
-- [`ResponseInterface`](ResponseInterface)
+- [`SubjectSearchResponseInterface`](API-AuthZen-Responses-SubjectSearchResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SubjectSearchResponseInterface](Responses-SubjectSearchResponseInterface) (interface)
-- [SubjectSearchRequest](Requests-SubjectSearchRequest) (request)
+- [SubjectSearchResponseInterface](API-AuthZen-Responses-SubjectSearchResponseInterface) (interface)
+- [SubjectSearchRequest](API-AuthZen-Requests-SubjectSearchRequest) (request)
 
 
 <p><br /></p>
@@ -67,7 +67,7 @@ public function fromResponse(
 
 Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
 
 
 <br />
@@ -99,14 +99,14 @@ public function getPage(): ?OpenFGA\AuthZen\Models\PageInterface
 
 Get the paging details of this page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-SubjectSearchResponse.php#L103)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/SubjectSearchResponse.php#L103)
 
 
 <br />
 
 #### Returns
 
-[`PageInterface`](Models-PageInterface) &#124; `null`
+[`PageInterface`](API-AuthZen-Models-PageInterface) &#124; `null`
 
 ```php
 The page, whose next token is empty on the last page, or null when the server does
@@ -126,14 +126,14 @@ public function getResults(): OpenFGA\AuthZen\Models\Collections\SubjectsInterfa
 
 Get the subjects in this page. Each subject may perform the searched action on the searched resource.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-SubjectSearchResponse.php#L114)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/SubjectSearchResponse.php#L114)
 
 
 <br />
 
 #### Returns
 
-[`SubjectsInterface`](Models/Collections-SubjectsInterface) — The subjects, empty when nothing matched
+[`SubjectsInterface`](API-AuthZen-Models-Collections-SubjectsInterface) — The subjects, empty when nothing matched
 
 
 <br />
@@ -149,7 +149,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this response.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-SubjectSearchResponseInterface.php#L32)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/SubjectSearchResponseInterface.php#L32)
 
 
 <br />

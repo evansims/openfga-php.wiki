@@ -32,23 +32,23 @@ Tests whether your authorization model behaves correctly for specific scenarios.
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/Assertion.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`AssertionInterface`](AssertionInterface)
+- [`AssertionInterface`](API-Models-AssertionInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [AssertionInterface](Models-AssertionInterface) (interface)
+- [AssertionInterface](API-Models-AssertionInterface) (interface)
 
 
 <p><br /></p>
@@ -73,7 +73,7 @@ public function getContext(): ?array
 
 Get the context data for evaluating ABAC conditions. Context provides additional information that can be used when evaluating attribute-based access control (ABAC) conditions. This might include user attributes, resource properties, or environmental factors like time of day.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php#L194)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Assertion.php#L194)
 
 
 <br />
@@ -94,14 +94,14 @@ public function getContextualTuples(): ?OpenFGA\Models\Collections\TupleKeysInte
 
 Get the contextual tuples for this assertion. Contextual tuples provide additional relationship data that should be considered when evaluating the assertion. These are temporary relationships that exist only for the duration of the authorization check, useful for testing &quot;what-if&quot; scenarios.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php#L203)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Assertion.php#L203)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`
+[`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`
 
 
 <br />
@@ -115,7 +115,7 @@ public function getExpectation(): bool
 
 Get the expected result for this assertion. The expectation defines whether the authorization check should return true (access granted) or false (access denied). This is what the assertion will be tested against.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php#L212)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Assertion.php#L212)
 
 
 <br />
@@ -136,14 +136,14 @@ public function getTupleKey(): OpenFGA\Models\AssertionTupleKeyInterface
 
 Get the tuple key that defines what to test. The tuple key specifies the exact authorization question to ask: &quot;Does user X have relation Y on object Z?&quot; This is the core of what the assertion is testing.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php#L221)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Assertion.php#L221)
 
 
 <br />
 
 #### Returns
 
-[`AssertionTupleKeyInterface`](AssertionTupleKeyInterface) — The tuple key defining the authorization question
+[`AssertionTupleKeyInterface`](API-Models-AssertionTupleKeyInterface) — The tuple key defining the authorization question
 
 
 <br />
@@ -155,7 +155,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-Assertion.php#L230)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Assertion.php#L230)
 
 
 <br />
@@ -178,7 +178,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

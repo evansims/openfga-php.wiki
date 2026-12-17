@@ -27,22 +27,22 @@ Interface for deleting an OpenFGA store. This interface defines the contract for
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-DeleteStoreRequestInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests/DeleteStoreRequestInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`RequestInterface`](RequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [DeleteStoreResponseInterface](Responses-DeleteStoreResponseInterface) (response)
-- [DeleteStoreRequest](Requests-DeleteStoreRequest) (implementation)
+- [DeleteStoreResponseInterface](API-Responses-DeleteStoreResponseInterface) (response)
+- [DeleteStoreRequest](API-Requests-DeleteStoreRequest) (implementation)
 
 
 <p><br /></p>
@@ -58,7 +58,7 @@ public function getRequest(StreamFactoryInterface $streamFactory): RequestContex
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/RequestInterface.php#L57)
 
 
 <br />
@@ -88,7 +88,7 @@ public function getStore(): string
 
 Get the ID of the store to delete. Returns the unique identifier of the store that will be permanently removed from OpenFGA. This operation will delete all data associated with the store, including relationship tuples, authorization models, and configuration settings. Important:** This is a destructive operation that cannot be reversed. Ensure you have the correct store ID and proper authorization before proceeding with the deletion.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-DeleteStoreRequestInterface.php#L45)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/DeleteStoreRequestInterface.php#L45)
 
 
 <br />

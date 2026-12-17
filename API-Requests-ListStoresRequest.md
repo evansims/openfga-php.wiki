@@ -29,23 +29,23 @@ Request for listing all available stores with pagination support. This request r
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListStoresRequest.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests/ListStoresRequest.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ListStoresRequestInterface`](ListStoresRequestInterface)
-- [`RequestInterface`](RequestInterface)
+- [`ListStoresRequestInterface`](API-Requests-ListStoresRequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ListStoresResponse](Responses-ListStoresResponse) (response)
-- [ListStoresRequestInterface](Requests-ListStoresRequestInterface) (interface)
+- [ListStoresResponse](API-Responses-ListStoresResponse) (response)
+- [ListStoresRequestInterface](API-Requests-ListStoresRequestInterface) (interface)
 
 
 <p><br /></p>
@@ -61,7 +61,7 @@ public function getContinuationToken(): ?string
 
 Get the continuation token for paginated results. Returns the pagination token from a previous list stores operation to continue retrieving results from where the last request left off. This enables efficient pagination through large numbers of stores without missing or duplicating entries.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListStoresRequest.php#L53)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/ListStoresRequest.php#L53)
 
 
 <br />
@@ -82,7 +82,7 @@ public function getName(): ?string
 
 Get the store name to filter by. When set, the server returns only the stores with exactly this name, which saves paging through every store to find one. An empty string is sent as an empty filter rather than dropped.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListStoresRequest.php#L62)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/ListStoresRequest.php#L62)
 
 
 <br />
@@ -103,7 +103,7 @@ public function getPageSize(): ?int
 
 Get the maximum number of stores to return per page. Specifies the page size for paginated results. This controls how many stores are returned in a single response. Smaller page sizes reduce memory usage and latency, while larger page sizes reduce the number of API calls needed to retrieve all stores.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListStoresRequest.php#L71)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/ListStoresRequest.php#L71)
 
 
 <br />
@@ -124,7 +124,7 @@ public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactor
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ListStoresRequest.php#L80)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/ListStoresRequest.php#L80)
 
 
 <br />
@@ -140,4 +140,4 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Returns
 
-[`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution

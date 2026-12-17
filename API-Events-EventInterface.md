@@ -29,7 +29,7 @@ Base interface for all domain events. Events represent something significant tha
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Events/EventInterface.php)
 
 
 <p><br /></p>
@@ -45,7 +45,7 @@ public function getEventId(): string
 
 Get the unique identifier for this event.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L22)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/EventInterface.php#L22)
 
 
 <br />
@@ -66,7 +66,7 @@ public function getEventType(): string
 
 Get the name/type of this event.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L29)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/EventInterface.php#L29)
 
 
 <br />
@@ -87,7 +87,7 @@ public function getOccurredAt(): DateTimeImmutable
 
 Get when this event occurred.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L36)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/EventInterface.php#L36)
 
 
 <br />
@@ -108,14 +108,14 @@ public function getPayload(): array<string, mixed>
 
 Get the event payload data.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L43)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/EventInterface.php#L43)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — The event data
+`array`&lt;`string`, `mixed`&gt; — The event data
 
 
 <br />
@@ -129,7 +129,7 @@ public function isPropagationStopped(): bool
 
 Check if event propagation should be stopped.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/EventInterface.php#L50)
 
 
 <br />
@@ -150,7 +150,7 @@ public function stopPropagation(): void
 
 Stop event propagation to remaining listeners.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events-EventInterface.php#L55)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/EventInterface.php#L55)
 
 
 <br />

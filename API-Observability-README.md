@@ -1,5 +1,5 @@
 
-[API Documentation](..-README) > Observability
+[API Documentation](API-README) > Observability
 
 Telemetry providers and monitoring integrations for operational visibility.
 
@@ -12,8 +12,8 @@ Telemetry providers and monitoring integrations for operational visibility.
 
 | Name | Description |
 |------|-------------|
-| [`TelemetryEventListenerInterface`](.-TelemetryEventListenerInterface) | Interface for event listeners that forward domain events to telemetry providers. This interface d... |
-| [`TelemetryInterface`](.-TelemetryInterface) | Interface for OpenTelemetry integration in the OpenFGA SDK. This interface provides methods for i... |
+| [`TelemetryEventListenerInterface`](API-Observability-TelemetryEventListenerInterface) | Interface for event listeners that forward domain events to telemetry providers. This interface d... |
+| [`TelemetryInterface`](API-Observability-TelemetryInterface) | Interface for OpenTelemetry integration in the OpenFGA SDK. This interface provides methods for i... |
 
 
 <p><br /></p>
@@ -22,7 +22,10 @@ Telemetry providers and monitoring integrations for operational visibility.
 
 | Name | Description |
 |------|-------------|
-| [`OpenTelemetryProvider`](.-OpenTelemetryProvider) | OpenTelemetry implementation for OpenFGA SDK observability. This class provides comprehensive tel... |
-| [`TelemetryEventListener`](.-TelemetryEventListener) | Event listener that forwards domain events to the telemetry provider. This decouples business log... |
-| [`TelemetryFactory`](.-TelemetryFactory) | Factory for creating telemetry providers with OpenTelemetry integration. This factory provides co... |
+| [`OpenTelemetryProvider`](API-Observability-OpenTelemetryProvider) | OpenTelemetry implementation for OpenFGA SDK observability. This class provides comprehensive tel... |
+| [`TelemetryEventListener`](API-Observability-TelemetryEventListener) | Event listener that forwards domain events to the telemetry provider. This decouples business log... |
+| [`TelemetryFactory`](API-Observability-TelemetryFactory) | Factory for creating telemetry providers with OpenTelemetry integration. This factory provides co... |
 
+---
+
+[← Back to API Documentation](API-README)

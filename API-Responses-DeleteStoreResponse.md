@@ -26,23 +26,23 @@ Response confirming successful deletion of a store. This response is returned wh
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-DeleteStoreResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/DeleteStoreResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`DeleteStoreResponseInterface`](DeleteStoreResponseInterface)
-- [`ResponseInterface`](ResponseInterface)
+- [`DeleteStoreResponseInterface`](API-Responses-DeleteStoreResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [DeleteStoreResponseInterface](Responses-DeleteStoreResponseInterface) (interface)
-- [DeleteStoreRequest](Requests-DeleteStoreRequest) (request)
+- [DeleteStoreResponseInterface](API-Responses-DeleteStoreResponseInterface) (interface)
+- [DeleteStoreRequest](API-Requests-DeleteStoreRequest) (request)
 
 
 <p><br /></p>
@@ -64,7 +64,7 @@ public function fromResponse(
 
 Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
 
 
 <br />

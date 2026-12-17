@@ -29,7 +29,7 @@ Authentication error types for the OpenFGA SDK. Defines specific authentication 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-AuthenticationError.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/AuthenticationError.php)
 
 
 <p><br /></p>
@@ -80,26 +80,26 @@ public function exception(
 
 Create a new AuthenticationException for this error type. Factory method that creates an AuthenticationException instance with the current error type and provided context information. This provides a convenient way to generate typed exceptions with proper error categorization and rich debugging context for OpenFGA authentication failures. The exception will automatically capture the correct file and line location where this method was called (typically where `throw` occurs), ensuring debuggers show the actual throw location rather than this factory method.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-AuthenticationError.php#L79)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/AuthenticationError.php#L79)
 
 
 <br />
 
 #### Parameters
 
-| Name        | Type                                                                | Description                                                                     |
-| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `$request`  | [`RequestInterface`](Requests-RequestInterface) &#124; `null`    | The PSR-7 HTTP request that triggered the authentication failure, if applicable |
-| `$response` | [`ResponseInterface`](Responses-ResponseInterface) &#124; `null` | The PSR-7 HTTP response containing authentication error details, if applicable  |
-| `$context`  | `array&lt;`string`, `mixed`&gt;`                                    |                                                                                 |
-| `$prev`     | `Throwable` &#124; `null`                                           | The previous throwable used for exception chaining, if any                      |
+| Name        | Type                                                                   | Description                                                                     |
+| ----------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `$request`  | [`RequestInterface`](API-Requests-RequestInterface) &#124; `null`    | The PSR-7 HTTP request that triggered the authentication failure, if applicable |
+| `$response` | [`ResponseInterface`](API-Responses-ResponseInterface) &#124; `null` | The PSR-7 HTTP response containing authentication error details, if applicable  |
+| `$context`  | `array`&lt;`string`, `mixed`&gt;                                       |                                                                                 |
+| `$prev`     | `Throwable` &#124; `null`                                              | The previous throwable used for exception chaining, if any                      |
 
 
 <br />
 
 #### Returns
 
-[`AuthenticationException`](AuthenticationException) — The newly created AuthenticationException instance with comprehensive error context
+[`AuthenticationException`](API-Exceptions-AuthenticationException) — The newly created AuthenticationException instance with comprehensive error context
 
 
 <br />
@@ -113,7 +113,7 @@ public function getUserMessage(string|null $locale = NULL): string
 
 Get a user-friendly error message for this authentication error. Provides appropriate messaging for different authentication failures that can be displayed to end users or used in error logs. Messages are localized using the translation system.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-AuthenticationError.php#L101)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/AuthenticationError.php#L101)
 
 
 <br />
@@ -143,7 +143,7 @@ public function isTokenRefreshable(): bool
 
 Check if this authentication error indicates the token should be refreshed. Useful for implementing automatic token refresh logic in OAuth flows.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-AuthenticationError.php#L123)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/AuthenticationError.php#L123)
 
 
 <br />

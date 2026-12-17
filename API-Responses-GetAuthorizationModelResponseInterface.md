@@ -26,22 +26,22 @@ Interface for authorization model retrieval response objects. This interface def
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetAuthorizationModelResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/GetAuthorizationModelResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [GetAuthorizationModelResponse](Responses-GetAuthorizationModelResponse) (implementation)
-- [GetAuthorizationModelRequestInterface](Requests-GetAuthorizationModelRequestInterface) (request)
+- [GetAuthorizationModelResponse](API-Responses-GetAuthorizationModelResponse) (implementation)
+- [GetAuthorizationModelRequestInterface](API-Requests-GetAuthorizationModelRequestInterface) (request)
 
 
 <p><br /></p>
@@ -57,11 +57,11 @@ public function getModel(): AuthorizationModelInterface|null
 
 Get the retrieved authorization model. Returns the complete authorization model including its type definitions, schema version, and any conditions. The model defines the relationship types and permission logic that govern authorization decisions within the store.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-GetAuthorizationModelResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/GetAuthorizationModelResponseInterface.php#L44)
 
 
 <br />
 
 #### Returns
 
-[`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` — The authorization model, or null if not found
+[`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` — The authorization model, or null if not found

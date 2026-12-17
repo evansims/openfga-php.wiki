@@ -28,14 +28,14 @@ Represents an object-relation pair in OpenFGA authorization models. Object-relat
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelationInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/ObjectRelationInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -43,7 +43,7 @@ Represents an object-relation pair in OpenFGA authorization models. Object-relat
 
 ## Related Classes
 
-- [ObjectRelation](Models-ObjectRelation) (implementation)
+- [ObjectRelation](API-Models-ObjectRelation) (implementation)
 
 
 <p><br /></p>
@@ -59,7 +59,7 @@ public function getObject(): ?string
 
 Get the object identifier in an object-relation pair. The object represents the resource or entity being referenced, typically formatted as &quot;type:id&quot; where type describes the kind of resource.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelationInterface.php#L40)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ObjectRelationInterface.php#L40)
 
 
 <br />
@@ -80,7 +80,7 @@ public function getRelation(): string
 
 Get the relation name that defines the type of relationship to the object. The relation describes what kind of permission or relationship exists. Common examples include &quot;owner,&quot; &quot;viewer,&quot; &quot;editor,&quot; &quot;member.&quot;
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelationInterface.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ObjectRelationInterface.php#L50)
 
 
 <br />
@@ -99,7 +99,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ObjectRelationInterface.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ObjectRelationInterface.php#L56)
 
 
 <br />

@@ -34,23 +34,23 @@ Request for streaming objects that a user has a specific relationship with. This
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequest.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests/StreamedListObjectsRequest.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`StreamedListObjectsRequestInterface`](StreamedListObjectsRequestInterface)
-- [`RequestInterface`](RequestInterface)
+- [`StreamedListObjectsRequestInterface`](API-Requests-StreamedListObjectsRequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [StreamedListObjectsResponse](Responses-StreamedListObjectsResponse) (response)
-- [StreamedListObjectsRequestInterface](Requests-StreamedListObjectsRequestInterface) (interface)
+- [StreamedListObjectsResponse](API-Responses-StreamedListObjectsResponse) (response)
+- [StreamedListObjectsRequestInterface](API-Requests-StreamedListObjectsRequestInterface) (interface)
 
 
 <p><br /></p>
@@ -66,14 +66,14 @@ public function getConsistency(): ?OpenFGA\Models\Enums\Consistency
 
 Get the consistency requirement for this request.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequest.php#L89)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/StreamedListObjectsRequest.php#L89)
 
 
 <br />
 
 #### Returns
 
-[`Consistency`](Models/Enums-Consistency) &#124; `null` — The consistency requirement, or null if not specified
+[`Consistency`](API-Models-Enums-Consistency) &#124; `null` — The consistency requirement, or null if not specified
 
 
 <br />
@@ -87,7 +87,7 @@ public function getContext(): ?object
 
 Get the context object for this request.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequest.php#L98)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/StreamedListObjectsRequest.php#L98)
 
 
 <br />
@@ -108,14 +108,14 @@ public function getContextualTuples(): ?OpenFGA\Models\Collections\TupleKeysInte
 
 Get the contextual tuples for this request.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequest.php#L107)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/StreamedListObjectsRequest.php#L107)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — The contextual tuples collection, or null if not specified
+[`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null` — The contextual tuples collection, or null if not specified
 
 
 <br />
@@ -129,7 +129,7 @@ public function getModel(): ?string
 
 Get the authorization model ID for this request.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequest.php#L116)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/StreamedListObjectsRequest.php#L116)
 
 
 <br />
@@ -150,7 +150,7 @@ public function getRelation(): string
 
 Get the relation name for this request.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequest.php#L125)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/StreamedListObjectsRequest.php#L125)
 
 
 <br />
@@ -171,7 +171,7 @@ public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactor
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequest.php#L136)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/StreamedListObjectsRequest.php#L136)
 
 
 <br />
@@ -187,7 +187,7 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Returns
 
-[`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
 
 
 <br />
@@ -201,7 +201,7 @@ public function getStore(): string
 
 Get the store ID for this request.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequest.php#L164)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/StreamedListObjectsRequest.php#L164)
 
 
 <br />
@@ -222,7 +222,7 @@ public function getType(): string
 
 Get the object type for this request.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequest.php#L173)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/StreamedListObjectsRequest.php#L173)
 
 
 <br />
@@ -243,7 +243,7 @@ public function getUser(): string
 
 Get the user identifier for this request.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-StreamedListObjectsRequest.php#L182)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/StreamedListObjectsRequest.php#L182)
 
 
 <br />

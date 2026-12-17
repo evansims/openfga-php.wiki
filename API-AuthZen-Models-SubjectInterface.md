@@ -29,14 +29,14 @@ Represents the subject of an AuthZEN request: the user, service or other princip
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-SubjectInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/SubjectInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -44,7 +44,7 @@ Represents the subject of an AuthZEN request: the user, service or other princip
 
 ## Related Classes
 
-- [Subject](Models-Subject) (implementation)
+- [Subject](API-AuthZen-Models-Subject) (implementation)
 
 
 <p><br /></p>
@@ -60,7 +60,7 @@ public function getId(): string
 
 Get the identifier of the subject within its type.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-SubjectInterface.php#L31)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/SubjectInterface.php#L31)
 
 
 <br />
@@ -81,14 +81,14 @@ public function getProperties(): array<string, mixed>|null
 
 Get the attributes sent with the subject. Properties carry extra facts about the subject, such as `[&#039;department&#039; =&gt; &#039;sales&#039;]`. They are always sent as a JSON object, `{}` included.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-SubjectInterface.php#L43)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/SubjectInterface.php#L43)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` &#124; `null` — The properties, or null when none were given
+`array`&lt;`string`, `mixed`&gt; &#124; `null` — The properties, or null when none were given
 
 
 <br />
@@ -102,7 +102,7 @@ public function getType(): string
 
 Get the type of the subject. The type is one of the types in your authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-SubjectInterface.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/SubjectInterface.php#L54)
 
 
 <br />
@@ -123,11 +123,11 @@ public function jsonSerialize(): array<string, mixed>
 
 Serialize the subject for JSON encoding. The subject is written as its type and id and, when they are set, its properties, which are always written as a JSON object.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-SubjectInterface.php#L67)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/SubjectInterface.php#L67)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — The serialized subject, for example `[&#039;type&#039; =&gt; &#039;user&#039;, &#039;id&#039; =&gt; &#039;anne&#039;]`
+`array`&lt;`string`, `mixed`&gt; — The serialized subject, for example `[&#039;type&#039; =&gt; &#039;user&#039;, &#039;id&#039; =&gt; &#039;anne&#039;]`

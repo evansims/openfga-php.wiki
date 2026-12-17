@@ -27,22 +27,22 @@ Reads a store&#039;s AuthZEN configuration: the Policy Decision Point and the en
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ConfigurationRequestInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ConfigurationRequestInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`RequestInterface`](RequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ConfigurationResponseInterface](Responses-ConfigurationResponseInterface) (response)
-- [ConfigurationRequest](Requests-ConfigurationRequest) (implementation)
+- [ConfigurationResponseInterface](API-AuthZen-Responses-ConfigurationResponseInterface) (response)
+- [ConfigurationRequest](API-AuthZen-Requests-ConfigurationRequest) (implementation)
 
 
 <p><br /></p>
@@ -58,7 +58,7 @@ public function getRequest(StreamFactoryInterface $streamFactory): RequestContex
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/RequestInterface.php#L57)
 
 
 <br />
@@ -88,7 +88,7 @@ public function getStore(): string
 
 Get the store whose configuration to read.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ConfigurationRequestInterface.php#L29)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ConfigurationRequestInterface.php#L29)
 
 
 <br />

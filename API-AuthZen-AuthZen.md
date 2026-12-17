@@ -31,21 +31,21 @@ The client&#039;s AuthZEN calls, sent through the client&#039;s own HTTP service
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen-AuthZen.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/AuthZen.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`AuthZenInterface`](AuthZenInterface)
+- [`AuthZenInterface`](API-AuthZen-AuthZenInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [AuthZenInterface](AuthZen-AuthZenInterface) (interface)
+- [AuthZenInterface](API-AuthZen-AuthZenInterface) (interface)
 
 
 <p><br /></p>
@@ -72,23 +72,23 @@ echo $configuration->getAccessEvaluationEndpoint();
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen-AuthZen.php#L65)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/AuthZen.php#L65)
 
 
 <br />
 
 #### Parameters
 
-| Name     | Type                                                         | Description                                              |
-| -------- | ------------------------------------------------------------ | -------------------------------------------------------- |
-| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store, or its ID (for example &#039;01JABCDEF&#039;) |
+| Name     | Type                                                            | Description                                              |
+| -------- | --------------------------------------------------------------- | -------------------------------------------------------- |
+| `$store` | [`StoreInterface`](API-Models-StoreInterface) &#124; `string` | The store, or its ID (for example &#039;01JABCDEF&#039;) |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with a ConfigurationResponseInterface, or Failure with the
@@ -127,28 +127,28 @@ $allowed = $client->authZen()->evaluate(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen-AuthZen.php#L84)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/AuthZen.php#L84)
 
 
 <br />
 
 #### Parameters
 
-| Name        | Type                                                                                                               | Description                                                                  |
-| ----------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `$store`    | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store, or its ID (for example &#039;01JABCDEF&#039;)                     |
-| `$subject`  | [`SubjectInterface`](AuthZen/Models-SubjectInterface)                                                           | Who is asking, for example `new Subject(&#039;user&#039;, &#039;anne&#039;)` |
-| `$action`   | [`ActionInterface`](AuthZen/Models-ActionInterface)                                                             | What they want to do, for example `new Action(&#039;viewer&#039;)`           |
-| `$resource` | [`ResourceInterface`](AuthZen/Models-ResourceInterface)                                                         | What they want to do it to, for example                                      |
-| `$context`  | `object` &#124; `null`                                                                                             | Values for conditions, for example                                           |
-| `$model`    | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model, or its ID, or null for the                          |
+| Name        | Type                                                                                                                  | Description                                                                  |
+| ----------- | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `$store`    | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store, or its ID (for example &#039;01JABCDEF&#039;)                     |
+| `$subject`  | [`SubjectInterface`](API-AuthZen-Models-SubjectInterface)                                                           | Who is asking, for example `new Subject(&#039;user&#039;, &#039;anne&#039;)` |
+| `$action`   | [`ActionInterface`](API-AuthZen-Models-ActionInterface)                                                             | What they want to do, for example `new Action(&#039;viewer&#039;)`           |
+| `$resource` | [`ResourceInterface`](API-AuthZen-Models-ResourceInterface)                                                         | What they want to do it to, for example                                      |
+| `$context`  | `object` &#124; `null`                                                                                                | Values for conditions, for example                                           |
+| `$model`    | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model, or its ID, or null for the                          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with an EvaluationResponseInterface, or Failure with the error
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with an EvaluationResponseInterface, or Failure with the error
 
 
 <br />
@@ -186,30 +186,30 @@ $decisions = $client->authZen()->evaluations(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen-AuthZen.php#L116)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/AuthZen.php#L116)
 
 
 <br />
 
 #### Parameters
 
-| Name           | Type                                                                                                               | Description                                              |
-| -------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| `$store`       | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store, or its ID (for example &#039;01JABCDEF&#039;) |
-| `$evaluations` | [`EvaluationItemsInterface`](AuthZen/Models/Collections-EvaluationItemsInterface)                               | The evaluations, each setting only what differs from     |
-| `$subject`     | [`SubjectInterface`](AuthZen/Models-SubjectInterface) &#124; `null`                                             | The subject every evaluation uses unless it sets its     |
-| `$action`      | [`ActionInterface`](AuthZen/Models-ActionInterface) &#124; `null`                                               | The action every evaluation uses unless it sets its      |
-| `$resource`    | [`ResourceInterface`](AuthZen/Models-ResourceInterface) &#124; `null`                                           | The resource every evaluation uses unless it sets its    |
-| `$context`     | `object` &#124; `null`                                                                                             | Values for conditions every evaluation uses unless it    |
-| `$semantic`    | [`EvaluationsSemantic`](AuthZen/Models/Enums-EvaluationsSemantic) &#124; `null`                                 | How the server proceeds after each decision, or null     |
-| `$model`       | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model, or its ID, or null for the      |
+| Name           | Type                                                                                                                  | Description                                              |
+| -------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `$store`       | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store, or its ID (for example &#039;01JABCDEF&#039;) |
+| `$evaluations` | [`EvaluationItemsInterface`](API-AuthZen-Models-Collections-EvaluationItemsInterface)                               | The evaluations, each setting only what differs from     |
+| `$subject`     | [`SubjectInterface`](API-AuthZen-Models-SubjectInterface) &#124; `null`                                             | The subject every evaluation uses unless it sets its     |
+| `$action`      | [`ActionInterface`](API-AuthZen-Models-ActionInterface) &#124; `null`                                               | The action every evaluation uses unless it sets its      |
+| `$resource`    | [`ResourceInterface`](API-AuthZen-Models-ResourceInterface) &#124; `null`                                           | The resource every evaluation uses unless it sets its    |
+| `$context`     | `object` &#124; `null`                                                                                                | Values for conditions every evaluation uses unless it    |
+| `$semantic`    | [`EvaluationsSemantic`](API-AuthZen-Models-Enums-EvaluationsSemantic) &#124; `null`                                 | How the server proceeds after each decision, or null     |
+| `$model`       | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model, or its ID, or null for the      |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with an EvaluationsResponseInterface, or Failure with the
@@ -248,29 +248,29 @@ $actions = $client->authZen()->searchActions(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen-AuthZen.php#L152)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/AuthZen.php#L152)
 
 
 <br />
 
 #### Parameters
 
-| Name         | Type                                                                                                               | Description                                                                  |
-| ------------ | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `$store`     | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store, or its ID (for example &#039;01JABCDEF&#039;)                     |
-| `$subject`   | [`SubjectInterface`](AuthZen/Models-SubjectInterface)                                                           | Who is asking, for example `new Subject(&#039;user&#039;, &#039;anne&#039;)` |
-| `$resource`  | [`ResourceInterface`](AuthZen/Models-ResourceInterface)                                                         | The resource, for example                                                    |
-| `$context`   | `object` &#124; `null`                                                                                             | Values for conditions, for example                                           |
-| `$pageToken` | `string` &#124; `null`                                                                                             | The next token of the previous page, or null for the                         |
-| `$pageLimit` | `int` &#124; `null`                                                                                                | The most results the page may hold, from 1 to 1000, or                       |
-| `$model`     | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model, or its ID, or null for the                          |
+| Name         | Type                                                                                                                  | Description                                                                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `$store`     | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store, or its ID (for example &#039;01JABCDEF&#039;)                     |
+| `$subject`   | [`SubjectInterface`](API-AuthZen-Models-SubjectInterface)                                                           | Who is asking, for example `new Subject(&#039;user&#039;, &#039;anne&#039;)` |
+| `$resource`  | [`ResourceInterface`](API-AuthZen-Models-ResourceInterface)                                                         | The resource, for example                                                    |
+| `$context`   | `object` &#124; `null`                                                                                                | Values for conditions, for example                                           |
+| `$pageToken` | `string` &#124; `null`                                                                                                | The next token of the previous page, or null for the                         |
+| `$pageLimit` | `int` &#124; `null`                                                                                                   | The most results the page may hold, from 1 to 1000, or                       |
+| `$model`     | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model, or its ID, or null for the                          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with an ActionSearchResponseInterface, or Failure with the
@@ -312,30 +312,30 @@ $page = $client->authZen()->searchResources(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen-AuthZen.php#L186)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/AuthZen.php#L186)
 
 
 <br />
 
 #### Parameters
 
-| Name         | Type                                                                                                               | Description                                                                  |
-| ------------ | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `$store`     | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store, or its ID (for example &#039;01JABCDEF&#039;)                     |
-| `$subject`   | [`SubjectInterface`](AuthZen/Models-SubjectInterface)                                                           | Who is asking, for example `new Subject(&#039;user&#039;, &#039;anne&#039;)` |
-| `$action`    | [`ActionInterface`](AuthZen/Models-ActionInterface)                                                             | The action, for example `new Action(&#039;viewer&#039;)`                     |
-| `$resource`  | [`ResourceFilterInterface`](AuthZen/Models-ResourceFilterInterface)                                             | The type of resource to find, for example                                    |
-| `$context`   | `object` &#124; `null`                                                                                             | Values for conditions, for example                                           |
-| `$pageToken` | `string` &#124; `null`                                                                                             | The next token of the previous page, or null for the                         |
-| `$pageLimit` | `int` &#124; `null`                                                                                                | The most results the page may hold, from 1 to 1000, or                       |
-| `$model`     | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model, or its ID, or null for the                          |
+| Name         | Type                                                                                                                  | Description                                                                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `$store`     | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store, or its ID (for example &#039;01JABCDEF&#039;)                     |
+| `$subject`   | [`SubjectInterface`](API-AuthZen-Models-SubjectInterface)                                                           | Who is asking, for example `new Subject(&#039;user&#039;, &#039;anne&#039;)` |
+| `$action`    | [`ActionInterface`](API-AuthZen-Models-ActionInterface)                                                             | The action, for example `new Action(&#039;viewer&#039;)`                     |
+| `$resource`  | [`ResourceFilterInterface`](API-AuthZen-Models-ResourceFilterInterface)                                             | The type of resource to find, for example                                    |
+| `$context`   | `object` &#124; `null`                                                                                                | Values for conditions, for example                                           |
+| `$pageToken` | `string` &#124; `null`                                                                                                | The next token of the previous page, or null for the                         |
+| `$pageLimit` | `int` &#124; `null`                                                                                                   | The most results the page may hold, from 1 to 1000, or                       |
+| `$model`     | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model, or its ID, or null for the                          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with a ResourceSearchResponseInterface, or Failure with the
@@ -376,30 +376,30 @@ $viewers = $client->authZen()->searchSubjects(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen-AuthZen.php#L222)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/AuthZen.php#L222)
 
 
 <br />
 
 #### Parameters
 
-| Name         | Type                                                                                                               | Description                                              |
-| ------------ | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| `$store`     | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                                       | The store, or its ID (for example &#039;01JABCDEF&#039;) |
-| `$resource`  | [`ResourceInterface`](AuthZen/Models-ResourceInterface)                                                         | The resource, for example                                |
-| `$action`    | [`ActionInterface`](AuthZen/Models-ActionInterface)                                                             | The action, for example `new Action(&#039;viewer&#039;)` |
-| `$subject`   | [`SubjectFilterInterface`](AuthZen/Models-SubjectFilterInterface)                                               | The type of subject to find, for example                 |
-| `$context`   | `object` &#124; `null`                                                                                             | Values for conditions, for example                       |
-| `$pageToken` | `string` &#124; `null`                                                                                             | The next token of the previous page, or null for the     |
-| `$pageLimit` | `int` &#124; `null`                                                                                                | The most results the page may hold, from 1 to 1000, or   |
-| `$model`     | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model, or its ID, or null for the      |
+| Name         | Type                                                                                                                  | Description                                              |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `$store`     | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store, or its ID (for example &#039;01JABCDEF&#039;) |
+| `$resource`  | [`ResourceInterface`](API-AuthZen-Models-ResourceInterface)                                                         | The resource, for example                                |
+| `$action`    | [`ActionInterface`](API-AuthZen-Models-ActionInterface)                                                             | The action, for example `new Action(&#039;viewer&#039;)` |
+| `$subject`   | [`SubjectFilterInterface`](API-AuthZen-Models-SubjectFilterInterface)                                               | The type of subject to find, for example                 |
+| `$context`   | `object` &#124; `null`                                                                                                | Values for conditions, for example                       |
+| `$pageToken` | `string` &#124; `null`                                                                                                | The next token of the previous page, or null for the     |
+| `$pageLimit` | `int` &#124; `null`                                                                                                   | The most results the page may hold, from 1 to 1000, or   |
+| `$model`     | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model, or its ID, or null for the      |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with a SubjectSearchResponseInterface, or Failure with the

@@ -29,23 +29,23 @@ Represents source file information for debugging and development tools. SourceIn
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-SourceInfo.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/SourceInfo.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`SourceInfoInterface`](SourceInfoInterface)
+- [`SourceInfoInterface`](API-Models-SourceInfoInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SourceInfoInterface](Models-SourceInfoInterface) (interface)
+- [SourceInfoInterface](API-Models-SourceInfoInterface) (interface)
 
 
 <p><br /></p>
@@ -70,7 +70,7 @@ public function getFile(): string
 
 Get the source file path where the model element was defined. This provides debugging and tooling information about the original source file location for the model element. This is particularly useful for development tools, error reporting, and tracing model definitions back to their source.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-SourceInfo.php#L65)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/SourceInfo.php#L65)
 
 
 <br />
@@ -89,7 +89,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-SourceInfo.php#L74)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/SourceInfo.php#L74)
 
 
 <br />
@@ -112,7 +112,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

@@ -132,7 +132,7 @@ foreach ($permissions as $key => $allowed) {
 }
 ```
 
-> The `checks` helper wraps the Client `batchCheck` method and returns an array of correlation ID to boolean. It throws when the whole request fails. A single check the server couldn't evaluate, such as one naming a relation the model doesn't define, comes back as `false`. Items with the same correlation ID and the same check are sent once, and one correlation ID given to two different checks throws before anything is sent, as [Helpers](../Features-Helpers#batch-authorization-checks) explains.
+> The `checks` helper wraps the Client `batchCheck` method and returns an array of correlation ID to boolean. It throws when the whole request fails. A single check the server couldn't evaluate, such as one naming a relation the model doesn't define, comes back as `false`. Items with the same correlation ID and the same check are sent once, and one correlation ID given to two different checks throws before anything is sent, as [Helpers](Helpers#batch-authorization-checks) explains.
 
 <details>
 <summary>Use the Client <code>batchCheck</code> method to see each check's error…</summary>
@@ -377,7 +377,7 @@ if ($result->failed()) {
 Every query runs against one authorization model. The helpers pick it in this order:
 
 1. The `model` you pass.
-2. The model set by the [`context()`](../Features-Helpers#context-helper) helper around the call.
+2. The model set by the [`context()`](Helpers#context-helper) helper around the call.
 3. The store's latest model, chosen by the server.
 
 On the Client's `check`, `batchCheck`, `listObjects`, `streamedListObjects` and `listUsers` methods, `model` has no default: pass a model ID, or pass `model: null` for the store's latest model. On `expand`, it defaults to `null`. An empty model ID isn't the same as `null`: it fails with a `ClientException` of kind `ClientError::Validation`, and `allowed()` returns `false`.

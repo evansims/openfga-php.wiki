@@ -34,7 +34,7 @@ Let's jump right into building a document sharing system. Here's what we want:
 - Editors can edit and view
 - Viewers can only view
 
-We'll define this model using OpenFGA's [DSL](https://openfga.dev/docs-configuration-language) format:
+We'll define this model using OpenFGA's [DSL](https://openfga.dev/docs/configuration-language) format:
 
 ```yaml
 model
@@ -56,7 +56,7 @@ The `or` keyword creates inheritance - owners automatically become editors, and 
 
 ## Creating your model
 
-Use the SDK's `dsl` [helper](../Features-Helpers#creating-authorization-models-from-dsl) to turn the DSL into a model, then the `model` [helper](../Features-Helpers#creating-models-in-a-store) to create it on the OpenFGA server. Both throw when they fail:
+Use the SDK's `dsl` [helper](Helpers#creating-authorization-models-from-dsl) to turn the DSL into a model, then the `model` [helper](Helpers#creating-models-in-a-store) to create it on the OpenFGA server. Both throw when they fail:
 
 ```php
 $dslContent = <<<'DSL'
@@ -247,7 +247,7 @@ The `dsl` helper reads condition blocks as the OpenFGA CLI writes them. Here's w
 
 ### The block
 
-A block is the word `condition`, a name, its parameters in parentheses, and a [CEL](https://openfga.dev/docs/modeling-conditions) expression in braces. Spread it over as many lines as you like:
+A block is the word `condition`, a name, its parameters in parentheses, and a [CEL](https://openfga.dev/docs/modeling/conditions) expression in braces. Spread it over as many lines as you like:
 
 ```yaml
 condition in_region(
@@ -336,7 +336,7 @@ The text can differ from what you first wrote. Conditions and their parameters c
 
 ### Check permissions
 
-The `allowed` [helper](../Features-Helpers#checking-permissions) provides a convenient shorthand for checking permissions, and returns a boolean. It returns `false` when the user has no access, and also when the check itself fails, for example because the store ID is wrong or the server is down:
+The `allowed` [helper](Helpers#checking-permissions) provides a convenient shorthand for checking permissions, and returns a boolean. It returns `false` when the user has no access, and also when the check itself fails, for example because the store ID is wrong or the server is down:
 
 ```php
 $canEdit = allowed(
@@ -378,7 +378,7 @@ if ($result->failed()) {
 
 ### List user's objects
 
-The `objects` [helper](../Features-Helpers#finding-accessible-objects) provides a convenient shorthand for listing a user's objects, and returns an array of object identifiers. It throws when the request fails, so an empty array always means the user has access to nothing:
+The `objects` [helper](Helpers#finding-accessible-objects) provides a convenient shorthand for listing a user's objects, and returns an array of object identifiers. It throws when the request fails, so an empty array always means the user has access to nothing:
 
 ```php
 $documents = objects(
@@ -511,7 +511,7 @@ type document
 
 ### List all models
 
-The `models` [helper](../Features-Helpers#listing-authorization-models) fetches every page for you and returns all the authorization models in a store, newest first. It throws when a request fails:
+The `models` [helper](Helpers#listing-authorization-models) fetches every page for you and returns all the authorization models in a store, newest first. It throws when a request fails:
 
 ```php
 use function OpenFGA\models;

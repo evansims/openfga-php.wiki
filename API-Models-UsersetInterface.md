@@ -32,14 +32,14 @@ Defines the contract for userset specifications in authorization models. A users
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -47,7 +47,7 @@ Defines the contract for userset specifications in authorization models. A users
 
 ## Related Classes
 
-- [Userset](Models-Userset) (implementation)
+- [Userset](API-Models-Userset) (implementation)
 
 
 <p><br /></p>
@@ -63,14 +63,14 @@ public function getComputedUserset(): ObjectRelationInterface|null
 
 Get the computed userset specification for this userset. A computed userset defines relationships that are derived from other relationships, allowing for indirect authorization patterns. When present, this specifies an object-relation pair that should be computed to determine the actual users.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L32)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetInterface.php#L32)
 
 
 <br />
 
 #### Returns
 
-[`ObjectRelationInterface`](ObjectRelationInterface) &#124; `null` — The computed userset specification, or null if not used
+[`ObjectRelationInterface`](API-Models-ObjectRelationInterface) &#124; `null` — The computed userset specification, or null if not used
 
 
 <br />
@@ -84,14 +84,14 @@ public function getDifference(): DifferenceV1Interface|null
 
 Get the difference operation specification for this userset. A difference operation represents a set subtraction where users are granted access based on one userset but explicitly excluded if they&#039;re in another. This enables sophisticated access control patterns like &quot;all managers except those on leave.&quot;
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L43)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetInterface.php#L43)
 
 
 <br />
 
 #### Returns
 
-[`DifferenceV1Interface`](DifferenceV1Interface) &#124; `null` — The difference operation specification, or null if not used
+[`DifferenceV1Interface`](API-Models-DifferenceV1Interface) &#124; `null` — The difference operation specification, or null if not used
 
 
 <br />
@@ -105,7 +105,7 @@ public function getDirect(): object|null
 
 Get the direct userset value for this userset. A direct userset represents an immediate, explicit relationship without complex computation. This is typically used for simple membership patterns where users are directly assigned to a role or permission.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetInterface.php#L54)
 
 
 <br />
@@ -126,14 +126,14 @@ public function getIntersection(): UsersetsInterface|null
 
 Get the intersection operation specification for this userset. An intersection operation represents users who must satisfy ALL of the specified usersets. This creates a logical AND operation where users are granted access only if they&#039;re in every userset within the intersection.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L65)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetInterface.php#L65)
 
 
 <br />
 
 #### Returns
 
-[`UsersetsInterface`](Models/Collections-UsersetsInterface) &#124; `null` — The collection of usersets to intersect, or null if not used
+[`UsersetsInterface`](API-Models-Collections-UsersetsInterface) &#124; `null` — The collection of usersets to intersect, or null if not used
 
 
 <br />
@@ -147,14 +147,14 @@ public function getTupleToUserset(): TupleToUsersetV1Interface|null
 
 Get the tuple-to-userset operation specification for this userset. A tuple-to-userset operation computes users by examining existing relationships and following them to other usersets. This enables complex authorization patterns where permissions are inherited through relationship chains.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L76)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetInterface.php#L76)
 
 
 <br />
 
 #### Returns
 
-[`TupleToUsersetV1Interface`](TupleToUsersetV1Interface) &#124; `null` — The tuple-to-userset operation specification, or null if not used
+[`TupleToUsersetV1Interface`](API-Models-TupleToUsersetV1Interface) &#124; `null` — The tuple-to-userset operation specification, or null if not used
 
 
 <br />
@@ -168,14 +168,14 @@ public function getUnion(): UsersetsInterface|null
 
 Get the union operation specification for this userset. A union operation represents users who satisfy ANY of the specified usersets. This creates a logical OR operation where users are granted access if they&#039;re in at least one userset within the union.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L87)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetInterface.php#L87)
 
 
 <br />
 
 #### Returns
 
-[`UsersetsInterface`](Models/Collections-UsersetsInterface) &#124; `null` — The collection of usersets to unite, or null if not used
+[`UsersetsInterface`](API-Models-Collections-UsersetsInterface) &#124; `null` — The collection of usersets to unite, or null if not used
 
 
 <br />
@@ -187,7 +187,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetInterface.php#L100)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetInterface.php#L100)
 
 
 <br />

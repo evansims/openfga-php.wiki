@@ -25,9 +25,9 @@
 ### Core
 
 - **[SDK Client](API-Client)**
-- **[Helper Functions](API-Helpers)**
+- **[Helper Functions](Helpers)**
 - **[Results Pattern](API-Results-README)**
-- **[DSL Transformer](API-Language-DslTransformer)**
+- **[DSL Transformer](API-Transformer)**
 
 ### i18n
 - **[Languages](API-Language)**
@@ -75,7 +75,7 @@
 - **[Fiber Concurrent Executor](API-Network-FiberConcurrentExecutor)**
 - **[Simple Concurrent Executor](API-Network-SimpleConcurrentExecutor)**
 - **[Retry Handler](API-Network-RetryHandler)**
-- **[Exponential Backoff Retry Strategy](API-Network-ExponetialBackoffRetryStrategy)**
+- **[Exponential Backoff Retry Strategy](API-Network-ExponentialBackoffRetryStrategy)**
 - **[More Networking …](API-Network-README)**
 
 ### Observability
@@ -87,9 +87,9 @@
 - **[Responses →](API-Responses-README)**
 
 ### Schema & Validation
-- **[Schema](API-Schema-Schema)**
-- **[Schema Validator](API-Schema-SchemaValidator)**
-- **[More Schema …](API-Schema)**
+- **[Schema](API-Schemas-Schema)**
+- **[Schema Validator](API-Schemas-SchemaValidator)**
+- **[More Schema …](API-Schemas-README)**
 
 ---
 

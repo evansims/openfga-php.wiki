@@ -23,19 +23,19 @@ Interface for store deletion response objects. This interface defines the contra
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-DeleteStoreResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/DeleteStoreResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [DeleteStoreResponse](Responses-DeleteStoreResponse) (implementation)
-- [DeleteStoreRequestInterface](Requests-DeleteStoreRequestInterface) (request)
+- [DeleteStoreResponse](API-Responses-DeleteStoreResponse) (implementation)
+- [DeleteStoreRequestInterface](API-Requests-DeleteStoreRequestInterface) (request)

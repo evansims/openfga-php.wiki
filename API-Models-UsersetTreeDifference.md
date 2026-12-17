@@ -30,23 +30,23 @@ Represents a difference operation node in authorization evaluation trees. Userse
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifference.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeDifference.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`UsersetTreeDifferenceInterface`](UsersetTreeDifferenceInterface)
+- [`UsersetTreeDifferenceInterface`](API-Models-UsersetTreeDifferenceInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [UsersetTreeDifferenceInterface](Models-UsersetTreeDifferenceInterface) (interface)
+- [UsersetTreeDifferenceInterface](API-Models-UsersetTreeDifferenceInterface) (interface)
 
 
 <p><br /></p>
@@ -71,14 +71,14 @@ public function getBase(): OpenFGA\Models\NodeInterface
 
 Get the base node from which the subtract node will be removed. This represents the initial node in the userset tree from which users will be subtracted to compute the final difference result.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifference.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeDifference.php#L56)
 
 
 <br />
 
 #### Returns
 
-[`NodeInterface`](NodeInterface) — The base node for the difference operation
+[`NodeInterface`](API-Models-NodeInterface) — The base node for the difference operation
 
 
 <br />
@@ -92,14 +92,14 @@ public function getSubtract(): OpenFGA\Models\NodeInterface
 
 Get the node representing users to subtract from the base. This represents the node in the userset tree whose users should be removed from the base node to compute the final difference result.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifference.php#L65)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeDifference.php#L65)
 
 
 <br />
 
 #### Returns
 
-[`NodeInterface`](NodeInterface) — The node to subtract from the base
+[`NodeInterface`](API-Models-NodeInterface) — The node to subtract from the base
 
 
 <br />
@@ -111,7 +111,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-UsersetTreeDifference.php#L74)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UsersetTreeDifference.php#L74)
 
 
 <br />
@@ -134,7 +134,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

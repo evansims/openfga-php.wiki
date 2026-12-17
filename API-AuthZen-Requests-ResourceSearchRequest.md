@@ -34,23 +34,23 @@ Request for an AuthZEN resource search: which resources of a type may this subje
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ResourceSearchRequest.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequest.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResourceSearchRequestInterface`](ResourceSearchRequestInterface)
-- [`RequestInterface`](RequestInterface)
+- [`ResourceSearchRequestInterface`](API-AuthZen-Requests-ResourceSearchRequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ResourceSearchResponse](Responses-ResourceSearchResponse) (response)
-- [ResourceSearchRequestInterface](Requests-ResourceSearchRequestInterface) (interface)
+- [ResourceSearchResponse](API-AuthZen-Responses-ResourceSearchResponse) (response)
+- [ResourceSearchRequestInterface](API-AuthZen-Requests-ResourceSearchRequestInterface) (interface)
 
 
 <p><br /></p>
@@ -66,14 +66,14 @@ public function getAction(): OpenFGA\AuthZen\Models\ActionInterface
 
 Get the action the subject may perform.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ResourceSearchRequest.php#L85)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequest.php#L85)
 
 
 <br />
 
 #### Returns
 
-[`ActionInterface`](Models-ActionInterface) — The action, whose name is a relation in your model, for example `viewer`
+[`ActionInterface`](API-AuthZen-Models-ActionInterface) — The action, whose name is a relation in your model, for example `viewer`
 
 
 <br />
@@ -87,7 +87,7 @@ public function getContext(): ?object
 
 Get the values for conditions in your model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ResourceSearchRequest.php#L96)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequest.php#L96)
 
 
 <br />
@@ -108,7 +108,7 @@ public function getModel(): ?string
 
 Get the authorization model the request is pinned to. The model ID is sent as the `Openfga-Authorization-Model-Id` header.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ResourceSearchRequest.php#L107)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequest.php#L107)
 
 
 <br />
@@ -129,7 +129,7 @@ public function getPageLimit(): ?int
 
 Get the most results the page may hold.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ResourceSearchRequest.php#L118)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequest.php#L118)
 
 
 <br />
@@ -150,7 +150,7 @@ public function getPageToken(): ?string
 
 Get the token of the page to fetch. Pass the next token of the previous page to fetch the page after it.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ResourceSearchRequest.php#L129)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequest.php#L129)
 
 
 <br />
@@ -171,7 +171,7 @@ public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactor
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ResourceSearchRequest.php#L142)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequest.php#L142)
 
 
 <br />
@@ -187,7 +187,7 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Returns
 
-[`RequestContext`](RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
 
 
 <br />
@@ -201,14 +201,14 @@ public function getResource(): OpenFGA\AuthZen\Models\ResourceFilterInterface
 
 Get the type of resource to find.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ResourceSearchRequest.php#L168)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequest.php#L168)
 
 
 <br />
 
 #### Returns
 
-[`ResourceFilterInterface`](Models-ResourceFilterInterface) — The resource filter, for example the type `document`
+[`ResourceFilterInterface`](API-AuthZen-Models-ResourceFilterInterface) — The resource filter, for example the type `document`
 
 
 <br />
@@ -222,7 +222,7 @@ public function getStore(): string
 
 Get the store to query.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ResourceSearchRequest.php#L179)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequest.php#L179)
 
 
 <br />
@@ -243,11 +243,11 @@ public function getSubject(): OpenFGA\AuthZen\Models\SubjectInterface
 
 Get the subject asking for access.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ResourceSearchRequest.php#L190)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequest.php#L190)
 
 
 <br />
 
 #### Returns
 
-[`SubjectInterface`](Models-SubjectInterface) — The subject, for example `user` `anne`
+[`SubjectInterface`](API-AuthZen-Models-SubjectInterface) — The subject, for example `user` `anne`

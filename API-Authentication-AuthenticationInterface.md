@@ -27,7 +27,7 @@ Interface for OpenFGA authentication strategies. This interface defines the cont
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AuthenticationInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Authentication/AuthenticationInterface.php)
 
 
 <p><br /></p>
@@ -43,7 +43,7 @@ public function getAuthenticationRequest(StreamFactoryInterface $streamFactory):
 
 Get an authentication request context if this strategy requires token acquisition. Returns a RequestContext for making an authentication request (such as OAuth token request) if the strategy needs to obtain tokens dynamically. Returns null for strategies that don&#039;t require authentication requests (like pre-shared tokens). Pass `resendable: true` to the RequestContext when the token request is safe to repeat; without it, a token request that hits a transport error is sent once and never reaches the retry strategy.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AuthenticationInterface.php#L34)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication/AuthenticationInterface.php#L34)
 
 
 <br />
@@ -73,7 +73,7 @@ public function getAuthorizationHeader(): string|null
 
 Get the authorization header value for API requests. Returns the authorization header value to be included in HTTP requests to the OpenFGA API. The format and content depend on the specific authentication strategy implementation. For strategies that need to perform authentication requests (like OAuth), this method may trigger an authentication flow using getAuthenticationRequest().
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AuthenticationInterface.php#L48)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication/AuthenticationInterface.php#L48)
 
 
 <br />
@@ -94,16 +94,16 @@ public function handleAuthenticationResponse(ResponseInterface $response): void
 
 Handle the authentication response and update internal state. This method is called by the Client after successfully sending an authentication request to update stored tokens or other authentication state. Implementations that don&#039;t require response handling can provide an empty implementation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AuthenticationInterface.php#L59)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication/AuthenticationInterface.php#L59)
 
 
 <br />
 
 #### Parameters
 
-| Name        | Type                                                  | Description                 |
-| ----------- | ----------------------------------------------------- | --------------------------- |
-| `$response` | [`ResponseInterface`](Responses-ResponseInterface) | The authentication response |
+| Name        | Type                                                     | Description                 |
+| ----------- | -------------------------------------------------------- | --------------------------- |
+| `$response` | [`ResponseInterface`](API-Responses-ResponseInterface) | The authentication response |
 
 
 <br />
@@ -124,7 +124,7 @@ public function requiresAuthentication(): bool
 
 Check if authentication is required for this strategy.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AuthenticationInterface.php#L66)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication/AuthenticationInterface.php#L66)
 
 
 <br />

@@ -33,24 +33,24 @@ Represents a single item in a batch check request. Each batch check item contain
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItem.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`BatchCheckItemInterface`](BatchCheckItemInterface)
+- [`BatchCheckItemInterface`](API-Models-BatchCheckItemInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [BatchCheckItemInterface](Models-BatchCheckItemInterface) (interface)
-- [BatchCheckItems](Models/Collections-BatchCheckItems) (collection)
+- [BatchCheckItemInterface](API-Models-BatchCheckItemInterface) (interface)
+- [BatchCheckItems](API-Models-Collections-BatchCheckItems) (collection)
 
 
 <p><br /></p>
@@ -75,7 +75,7 @@ public function getContext(): ?object
 
 Get the context object for this check. This provides additional context data that can be used by conditions in the authorization model during evaluation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L192)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItem.php#L192)
 
 
 <br />
@@ -96,14 +96,14 @@ public function getContextualTuples(): ?OpenFGA\Models\Collections\TupleKeysInte
 
 Get the contextual tuples for this check. These are additional tuples that are evaluated only for this specific check and are not persisted in the store.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L201)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItem.php#L201)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`
+[`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`
 
 
 <br />
@@ -117,7 +117,7 @@ public function getCorrelationId(): string
 
 Get the correlation ID for this batch check item. This unique identifier maps the result back to this specific check. Must be alphanumeric characters or hyphens, maximum 36 characters.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L210)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItem.php#L210)
 
 
 <br />
@@ -138,14 +138,14 @@ public function getTupleKey(): OpenFGA\Models\TupleKeyInterface
 
 Get the tuple key to be checked. This defines the user, relation, and object for the authorization check. The tuple is sent by its user, relation and object; a condition on it is not sent, because the API does not take one. Pass the values a condition needs as the context.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L219)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItem.php#L219)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeyInterface`](TupleKeyInterface) — The tuple key for this check
+[`TupleKeyInterface`](API-Models-TupleKeyInterface) — The tuple key for this check
 
 
 <br />
@@ -157,14 +157,14 @@ public function jsonSerialize(): array<string, mixed>
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L234)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItem.php#L234)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;`
+`array`&lt;`string`, `mixed`&gt;
 
 
 <br />
@@ -180,7 +180,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />
@@ -201,11 +201,11 @@ public function toArray(): array<string, mixed>
 
 Write the item as an array that `fromArray()` reads back as the same item. This is the in-process round trip, such as for caching an item or queueing a check: `tuple_key` holds the checked tuple with its condition, `contextual_tuples` a list of tuple arrays with their conditions, and `context` the context object as it is. It is not what the API takes; `jsonSerialize()` writes that shape.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckItem.php#L257)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckItem.php#L257)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — The item, such as `[&#039;tuple_key&#039; =&gt; [...], &#039;correlation_id&#039; =&gt; &#039;check-1&#039;]`
+`array`&lt;`string`, `mixed`&gt; — The item, such as `[&#039;tuple_key&#039; =&gt; [...], &#039;correlation_id&#039; =&gt; &#039;check-1&#039;]`

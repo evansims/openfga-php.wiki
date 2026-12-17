@@ -26,7 +26,7 @@ Repository contract for authorization model operations. This interface defines t
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Repositories-ModelRepositoryInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Repositories/ModelRepositoryInterface.php)
 
 
 <p><br /></p>
@@ -46,25 +46,25 @@ public function create(
 
 Create a new authorization model in the store. Creates an immutable authorization model that defines your application&#039;s permission structure. The model includes type definitions for objects and the relationships between them, and optionally conditions for dynamic permissions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-ModelRepositoryInterface.php#L40)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories/ModelRepositoryInterface.php#L40)
 
 
 <br />
 
 #### Parameters
 
-| Name               | Type                                                                             | Description                                        |
-| ------------------ | -------------------------------------------------------------------------------- | -------------------------------------------------- |
-| `$typeDefinitions` | [`TypeDefinitionsInterface`](Models/Collections-TypeDefinitionsInterface)     | Object types and their relationship definitions    |
-| `$schemaVersion`   | [`SchemaVersion`](Models/Enums-SchemaVersion)                                 | The schema version for the model (defaults to 1.1) |
-| `$conditions`      | [`ConditionsInterface`](Models/Collections-ConditionsInterface) &#124; `null` | Optional conditions for dynamic permissions        |
+| Name               | Type                                                                                | Description                                        |
+| ------------------ | ----------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `$typeDefinitions` | [`TypeDefinitionsInterface`](API-Models-Collections-TypeDefinitionsInterface)     | Object types and their relationship definitions    |
+| `$schemaVersion`   | [`SchemaVersion`](API-Models-Enums-SchemaVersion)                                 | The schema version for the model (defaults to 1.1) |
+| `$conditions`      | [`ConditionsInterface`](API-Models-Collections-ConditionsInterface) &#124; `null` | Optional conditions for dynamic permissions        |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the created AuthorizationModelInterface, or Failure with error details
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with the created AuthorizationModelInterface, or Failure with error details
 
 
 <br />
@@ -78,7 +78,7 @@ public function get(string $modelId): FailureInterface|SuccessInterface
 
 Get a specific authorization model by ID. Retrieves the complete authorization model including all type definitions, relationships, and conditions. Models are immutable, so the returned model will never change once created.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-ModelRepositoryInterface.php#L59)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories/ModelRepositoryInterface.php#L59)
 
 
 <br />
@@ -94,7 +94,7 @@ Get a specific authorization model by ID. Retrieves the complete authorization m
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with the GetAuthorizationModelResponseInterface, or Failure
@@ -117,7 +117,7 @@ public function list(
 
 List authorization models in the store. Returns a paginated list of authorization models, ordered by creation time (newest first). Use pagination parameters to retrieve large lists efficiently.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories-ModelRepositoryInterface.php#L74)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories/ModelRepositoryInterface.php#L74)
 
 
 <br />
@@ -134,7 +134,7 @@ List authorization models in the store. Returns a paginated list of authorizatio
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with a ListAuthorizationModelsResponseInterface, or Failure

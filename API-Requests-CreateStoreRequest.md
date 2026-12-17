@@ -27,23 +27,23 @@ Request for creating a new OpenFGA store. Stores provide data isolation for diff
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateStoreRequest.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests/CreateStoreRequest.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`CreateStoreRequestInterface`](CreateStoreRequestInterface)
-- [`RequestInterface`](RequestInterface)
+- [`CreateStoreRequestInterface`](API-Requests-CreateStoreRequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [CreateStoreResponse](Responses-CreateStoreResponse) (response)
-- [CreateStoreRequestInterface](Requests-CreateStoreRequestInterface) (interface)
+- [CreateStoreResponse](API-Responses-CreateStoreResponse) (response)
+- [CreateStoreRequestInterface](API-Requests-CreateStoreRequestInterface) (interface)
 
 
 <p><br /></p>
@@ -59,7 +59,7 @@ public function getName(): string
 
 Get the name for the new store. Returns the human-readable name that will be assigned to the new store. This name is used for identification and administrative purposes and should be descriptive enough to distinguish the store from others in your organization. The store name: - Must be a non-empty string - Should be descriptive and meaningful for administrative purposes - Is used for display in management interfaces and logging - Does not need to be globally unique (the store ID serves that purpose)
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateStoreRequest.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/CreateStoreRequest.php#L52)
 
 
 <br />
@@ -80,7 +80,7 @@ public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactor
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-CreateStoreRequest.php#L63)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/CreateStoreRequest.php#L63)
 
 
 <br />
@@ -96,4 +96,4 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Returns
 
-[`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution

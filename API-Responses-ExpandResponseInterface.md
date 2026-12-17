@@ -26,22 +26,22 @@ Interface for relationship expansion response objects. This interface defines th
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-ExpandResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/ExpandResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ExpandResponse](Responses-ExpandResponse) (implementation)
-- [ExpandRequestInterface](Requests-ExpandRequestInterface) (request)
+- [ExpandResponse](API-Responses-ExpandResponse) (implementation)
+- [ExpandRequestInterface](API-Requests-ExpandRequestInterface) (request)
 
 
 <p><br /></p>
@@ -57,11 +57,11 @@ public function getTree(): UsersetTreeInterface|null
 
 Get the expansion tree for the queried relationship. Returns a hierarchical tree structure that represents all users and usersets that have the specified relationship with the target object. The tree shows both direct relationships and computed relationships through other relations.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ExpandResponseInterface.php#L45)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ExpandResponseInterface.php#L45)
 
 
 <br />
 
 #### Returns
 
-[`UsersetTreeInterface`](Models-UsersetTreeInterface) &#124; `null` — The relationship expansion tree, or null if no relationships found
+[`UsersetTreeInterface`](API-Models-UsersetTreeInterface) &#124; `null` — The relationship expansion tree, or null if no relationships found

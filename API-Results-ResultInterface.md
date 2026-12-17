@@ -6,7 +6,6 @@ Represents the result of an operation that can either succeed or fail. The Resul
 
 - [Namespace](#namespace)
 - [Source](#source)
-- [Related Classes](#related-classes)
 - [Methods](#methods)
 
 - [`err()`](#err)
@@ -34,14 +33,7 @@ Represents the result of an operation that can either succeed or fail. The Resul
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php)
-
-
-<p><br /></p>
-
-## Related Classes
-
-- [Result](Results-Result) (implementation)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php)
 
 
 <p><br /></p>
@@ -57,7 +49,7 @@ public function err(): Throwable
 
 Retrieves the error from a failed result. This method should only be called on Failure results. Use failed() to check the result type before calling this method to avoid exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php#L71)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php#L71)
 
 
 <br />
@@ -78,7 +70,7 @@ public function failed(): bool
 
 Determines if this result represents a failure.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php#L78)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php#L78)
 
 
 <br />
@@ -99,7 +91,7 @@ public function failure(callable $fn): ResultInterface
 
 Executes a callback when the result is a failure and continues the chain. The callback receives the error as its parameter and is only executed for Failure results. This method always returns the original result unchanged.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php#L89)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php#L89)
 
 
 <br />
@@ -115,7 +107,7 @@ Executes a callback when the result is a failure and continues the chain. The ca
 
 #### Returns
 
-[`ResultInterface`](ResultInterface) — The original result for method chaining
+[`ResultInterface`](API-Results-ResultInterface) — The original result for method chaining
 
 
 <br />
@@ -129,7 +121,7 @@ public function recover(callable $fn): ResultInterface
 
 Recovers from a failure by transforming it into a success or different failure. The callback is only executed for Failure results and can return either a new Result or a plain value (which becomes a Success). Success results pass through unchanged.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php#L100)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php#L100)
 
 
 <br />
@@ -145,7 +137,7 @@ Recovers from a failure by transforming it into a success or different failure. 
 
 #### Returns
 
-[`ResultInterface`](ResultInterface) — The recovered result or original success
+[`ResultInterface`](API-Results-ResultInterface) — The recovered result or original success
 
 
 <br />
@@ -159,7 +151,7 @@ public function rethrow(Throwable|null $throwable = NULL): ResultInterface
 
 Throws the contained error or continues the chain. For Failure results, this throws either the provided throwable or the contained error. For Success results, this method has no effect and returns the result unchanged.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php#L114)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php#L114)
 
 
 <br />
@@ -175,7 +167,7 @@ Throws the contained error or continues the chain. For Failure results, this thr
 
 #### Returns
 
-[`ResultInterface`](ResultInterface) — The original result for method chaining
+[`ResultInterface`](API-Results-ResultInterface) — The original result for method chaining
 
 
 <br />
@@ -189,7 +181,7 @@ public function succeeded(): bool
 
 Determines if this result represents a success.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php#L121)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php#L121)
 
 
 <br />
@@ -210,7 +202,7 @@ public function success(callable $fn): ResultInterface
 
 Executes a callback when the result is a success and continues the chain. The callback receives the success value (specific response interface) as its parameter and is only executed for Success results. This method always returns the original result unchanged.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php#L132)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php#L132)
 
 
 <br />
@@ -226,7 +218,7 @@ Executes a callback when the result is a success and continues the chain. The ca
 
 #### Returns
 
-[`ResultInterface`](ResultInterface) — The original result for method chaining
+[`ResultInterface`](API-Results-ResultInterface) — The original result for method chaining
 
 
 <br />
@@ -240,7 +232,7 @@ public function then(callable $fn): ResultInterface
 
 Transforms a successful result using a callback and continues the chain. The callback is only executed for Success results and receives the specific response interface as its parameter. It can return either a new Result or a plain value (which becomes a Success). Failure results pass through unchanged.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php#L144)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php#L144)
 
 
 <br />
@@ -256,7 +248,7 @@ Transforms a successful result using a callback and continues the chain. The cal
 
 #### Returns
 
-[`ResultInterface`](ResultInterface) — The transformed result or original failure
+[`ResultInterface`](API-Results-ResultInterface) — The transformed result or original failure
 
 
 <br />
@@ -270,7 +262,7 @@ public function unwrap(?callable $fn = NULL): mixed
 
 Extracts the value from the result or applies a transformation. Without a callback, this returns the success value (specific response interface) or throws the failure error. With a callback, the function is called with either the response interface or failure error, and its return value is returned instead of throwing.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php#L159)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php#L159)
 
 
 <br />
@@ -300,7 +292,7 @@ public function val(): mixed
 
 Retrieves the value from a successful result. This method should only be called on Success results. Use succeeded() to check the result type before calling this method to avoid exceptions. Returns the specific response interface documented in the calling method&#039;s @return annotation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Results-ResultInterface.php#L172)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/ResultInterface.php#L172)
 
 
 <br />

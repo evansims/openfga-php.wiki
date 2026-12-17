@@ -28,23 +28,23 @@ Request for reading test assertions associated with an authorization model. This
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests-ReadAssertionsRequest.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Requests/ReadAssertionsRequest.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ReadAssertionsRequestInterface`](ReadAssertionsRequestInterface)
-- [`RequestInterface`](RequestInterface)
+- [`ReadAssertionsRequestInterface`](API-Requests-ReadAssertionsRequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ReadAssertionsResponse](Responses-ReadAssertionsResponse) (response)
-- [ReadAssertionsRequestInterface](Requests-ReadAssertionsRequestInterface) (interface)
+- [ReadAssertionsResponse](API-Responses-ReadAssertionsResponse) (response)
+- [ReadAssertionsRequestInterface](API-Requests-ReadAssertionsRequestInterface) (interface)
 
 
 <p><br /></p>
@@ -60,7 +60,7 @@ public function getModel(): string
 
 Get the authorization model ID to read assertions from. Specifies which version of the authorization model should have its assertions retrieved. Assertions are tied to specific model versions, ensuring that tests remain relevant to the particular authorization schema they were designed to validate.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ReadAssertionsRequest.php#L59)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/ReadAssertionsRequest.php#L59)
 
 
 <br />
@@ -81,7 +81,7 @@ public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactor
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ReadAssertionsRequest.php#L68)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/ReadAssertionsRequest.php#L68)
 
 
 <br />
@@ -97,7 +97,7 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Returns
 
-[`RequestContext`](Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
 
 
 <br />
@@ -111,7 +111,7 @@ public function getStore(): string
 
 Get the store ID containing the assertions to read. Identifies which OpenFGA store contains the authorization model and its associated test assertions. Assertions are stored alongside the models they test, providing a complete testing framework within each store&#039;s context.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-ReadAssertionsRequest.php#L81)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/ReadAssertionsRequest.php#L81)
 
 
 <br />

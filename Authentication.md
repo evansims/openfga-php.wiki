@@ -7,7 +7,7 @@ Your OpenFGA server decides who may read and change your authorization data, so 
 
 ### Client credentials (OIDC)
 
-This is the recommended authentication method when using the SDK with [Auth0 FGA](https://auth0.com-fine-grained-authorization), and it also works with a self-hosted OpenFGA server started with `--authn-method=oidc`. With this configuration, the SDK handles OAuth token management automatically.
+This is the recommended authentication method when using the SDK with [Auth0 FGA](https://auth0.com/fine-grained-authorization), and it also works with a self-hosted OpenFGA server started with `--authn-method=oidc`. With this configuration, the SDK handles OAuth token management automatically.
 
 ```php
 <?php
@@ -161,7 +161,7 @@ If authentication isn't working locally:
 
 ### Environment variable loading
 
-To load environment variables from a `.env` file, use a package like [vlucas/phpdotenv](https://github.com/vlucas-phpdotenv):
+To load environment variables from a `.env` file, use a package like [vlucas/phpdotenv](https://github.com/vlucas/phpdotenv):
 
 ```php
 if (file_exists(__DIR__ . '/.env')) {

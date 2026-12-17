@@ -26,23 +26,23 @@ Response confirming successful writing of test assertions. This response indicat
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteAssertionsResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/WriteAssertionsResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`WriteAssertionsResponseInterface`](WriteAssertionsResponseInterface)
-- [`ResponseInterface`](ResponseInterface)
+- [`WriteAssertionsResponseInterface`](API-Responses-WriteAssertionsResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [WriteAssertionsResponseInterface](Responses-WriteAssertionsResponseInterface) (interface)
-- [WriteAssertionsRequest](Requests-WriteAssertionsRequest) (request)
+- [WriteAssertionsResponseInterface](API-Responses-WriteAssertionsResponseInterface) (interface)
+- [WriteAssertionsRequest](API-Requests-WriteAssertionsRequest) (request)
 
 
 <p><br /></p>
@@ -64,7 +64,7 @@ public function fromResponse(
 
 Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
 
 
 <br />

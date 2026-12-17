@@ -30,23 +30,23 @@ The condition a relationship tuple is written with: a condition&#039;s name and 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationshipCondition.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/RelationshipCondition.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`RelationshipConditionInterface`](RelationshipConditionInterface)
+- [`RelationshipConditionInterface`](API-Models-RelationshipConditionInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [RelationshipConditionInterface](Models-RelationshipConditionInterface) (interface)
+- [RelationshipConditionInterface](API-Models-RelationshipConditionInterface) (interface)
 
 
 <p><br /></p>
@@ -71,7 +71,7 @@ public function getContext(): ?array
 
 Get the context stored with the relationship. These values are evaluated together with the context given at check time, so a tuple can carry the values that belong to the grant itself, such as `[&#039;allowed&#039; =&gt; [&#039;us&#039;, &#039;ca&#039;]]`. A context read from the server may have integer keys when the stored JSON object has only numeric keys.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationshipCondition.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/RelationshipCondition.php#L57)
 
 
 <br />
@@ -92,7 +92,7 @@ public function getName(): string
 
 Get the name of the condition the relationship is written with. The name refers to a condition defined in the authorization model, such as `in_region`.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationshipCondition.php#L66)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/RelationshipCondition.php#L66)
 
 
 <br />
@@ -113,7 +113,7 @@ public function jsonSerialize(): array
 
 Serialize the condition for JSON encoding. The condition is written as its name and, when one is set, its context, which is always written as a JSON object, `{}` included.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-RelationshipCondition.php#L75)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/RelationshipCondition.php#L75)
 
 
 <br />
@@ -136,7 +136,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

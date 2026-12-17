@@ -22,11 +22,11 @@ Registry for managing schema definitions in the OpenFGA system. This interface p
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaRegistryInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaRegistryInterface.php)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SchemaRegistry](Schemas-SchemaRegistry) (implementation)
+- [SchemaRegistry](API-Schemas-SchemaRegistry) (implementation)

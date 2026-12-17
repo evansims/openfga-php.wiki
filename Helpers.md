@@ -95,7 +95,7 @@ $tuple = tuple(
 );
 ```
 
-To make the relationship conditional, pass a `RelationshipCondition` that names a condition from your [model](../Essentials-Models#conditions-in-the-dsl), such as `in_office_hours(current_hour: int, start_hour: int, end_hour: int)`. Its `context` holds the values stored with the tuple. You supply the rest when you check:
+To make the relationship conditional, pass a `RelationshipCondition` that names a condition from your [model](Models#conditions-in-the-dsl), such as `in_office_hours(current_hour: int, start_hour: int, end_hour: int)`. Its `context` holds the values stored with the tuple. You supply the rest when you check:
 
 ```php
 use OpenFGA\Models\RelationshipCondition;
@@ -261,7 +261,7 @@ write(
 );
 ```
 
-`write()` throws when the server rejects the write. Writing a tuple that already exists is rejected, unless you pass `onDuplicateWrites: OnDuplicateWrites::IGNORE` as [Tuples](../Essentials-Tuples#writing-the-same-tuple-twice) explains. The exception's `getMessage()` is the generic status line. The server's explanation, such as `cannot write a tuple which already exists`, is in `context()['error']`, as [Exceptions](Exceptions#what-an-exception-carries) shows. With `transactional: false`, `write()` throws when any chunk fails, even if other chunks were written.
+`write()` throws when the server rejects the write. Writing a tuple that already exists is rejected, unless you pass `onDuplicateWrites: OnDuplicateWrites::IGNORE` as [Tuples](Tuples#writing-the-same-tuple-twice) explains. The exception's `getMessage()` is the generic status line. The server's explanation, such as `cannot write a tuple which already exists`, is in `context()['error']`, as [Exceptions](Exceptions#what-an-exception-carries) shows. With `transactional: false`, `write()` throws when any chunk fails, even if other chunks were written.
 
 
 <br />

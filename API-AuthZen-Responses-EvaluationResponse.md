@@ -29,23 +29,23 @@ The answer to an AuthZEN access evaluation, decoded from the server&#039;s respo
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-EvaluationResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`EvaluationResponseInterface`](EvaluationResponseInterface)
-- [`ResponseInterface`](ResponseInterface)
+- [`EvaluationResponseInterface`](API-AuthZen-Responses-EvaluationResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [EvaluationResponseInterface](Responses-EvaluationResponseInterface) (interface)
-- [EvaluationRequest](Requests-EvaluationRequest) (request)
+- [EvaluationResponseInterface](API-AuthZen-Responses-EvaluationResponseInterface) (interface)
+- [EvaluationRequest](API-AuthZen-Requests-EvaluationRequest) (request)
 
 
 <p><br /></p>
@@ -67,7 +67,7 @@ public function fromResponse(
 
 Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
 
 
 <br />
@@ -99,7 +99,7 @@ public function getContext(): ?array
 
 Get the details the server returned with the decision.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-EvaluationResponse.php#L93)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationResponse.php#L93)
 
 
 <br />
@@ -126,7 +126,7 @@ public function getDecision(): bool
 
 Get whether the subject may perform the action on the resource. A response without a decision reads as a denial.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-EvaluationResponse.php#L104)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationResponse.php#L104)
 
 
 <br />
@@ -149,7 +149,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this response.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-EvaluationResponseInterface.php#L30)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationResponseInterface.php#L30)
 
 
 <br />

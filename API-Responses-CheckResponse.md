@@ -29,23 +29,23 @@ Response containing the result of an authorization check. This response indicate
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/CheckResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`CheckResponseInterface`](CheckResponseInterface)
-- [`ResponseInterface`](ResponseInterface)
+- [`CheckResponseInterface`](API-Responses-CheckResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [CheckResponseInterface](Responses-CheckResponseInterface) (interface)
-- [CheckRequest](Requests-CheckRequest) (request)
+- [CheckResponseInterface](API-Responses-CheckResponseInterface) (interface)
+- [CheckRequest](API-Requests-CheckRequest) (request)
 
 
 <p><br /></p>
@@ -67,7 +67,7 @@ public function fromResponse(
 
 Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
 
 
 <br />
@@ -99,7 +99,7 @@ public function getAllowed(): ?bool
 
 Get whether the permission check was allowed. This is the primary result of the permission check operation, indicating whether the specified user has the requested permission on the given object according to the authorization model and current relationship data.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponse.php#L88)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/CheckResponse.php#L88)
 
 
 <br />
@@ -120,7 +120,7 @@ public function getResolution(): ?string
 
 Get the resolution details for the permission decision. This provides additional information about how the permission decision was reached, which can be useful for understanding complex authorization logic or debugging permission issues.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponse.php#L97)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/CheckResponse.php#L97)
 
 
 <br />
@@ -143,7 +143,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this response. This method returns the schema that defines the structure and validation rules for check response data, ensuring consistent parsing and validation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-CheckResponseInterface.php#L32)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/CheckResponseInterface.php#L32)
 
 
 <br />

@@ -29,14 +29,14 @@ Represents the resource side of an AuthZEN resource search: the type of resource
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-ResourceFilterInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/ResourceFilterInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -44,7 +44,7 @@ Represents the resource side of an AuthZEN resource search: the type of resource
 
 ## Related Classes
 
-- [ResourceFilter](Models-ResourceFilter) (implementation)
+- [ResourceFilter](API-AuthZen-Models-ResourceFilter) (implementation)
 
 
 <p><br /></p>
@@ -60,7 +60,7 @@ public function getId(): string|null
 
 Get the resource identifier sent with the filter. The AuthZEN search ignores it; the filter matches every resource of its type.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-ResourceFilterInterface.php#L32)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/ResourceFilterInterface.php#L32)
 
 
 <br />
@@ -81,14 +81,14 @@ public function getProperties(): array<string, mixed>|null
 
 Get the attributes sent with the filter. Properties carry extra facts about the filter, such as `[&#039;owner&#039; =&gt; &#039;anne&#039;]`. They are always sent as a JSON object, `{}` included.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-ResourceFilterInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/ResourceFilterInterface.php#L44)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` &#124; `null` — The properties, or null when none were given
+`array`&lt;`string`, `mixed`&gt; &#124; `null` — The properties, or null when none were given
 
 
 <br />
@@ -102,7 +102,7 @@ public function getType(): string
 
 Get the type of resource the search returns.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-ResourceFilterInterface.php#L53)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/ResourceFilterInterface.php#L53)
 
 
 <br />
@@ -123,11 +123,11 @@ public function jsonSerialize(): array<string, mixed>
 
 Serialize the filter for JSON encoding. The filter is written as its type and, when they are set, its id and properties; properties are always written as a JSON object.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-ResourceFilterInterface.php#L66)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/ResourceFilterInterface.php#L66)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — The serialized filter, for example `[&#039;type&#039; =&gt; &#039;document&#039;]`
+`array`&lt;`string`, `mixed`&gt; — The serialized filter, for example `[&#039;type&#039; =&gt; &#039;document&#039;]`

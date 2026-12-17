@@ -33,22 +33,22 @@ Finds the actions a subject may perform on a resource, the AuthZEN way. This is 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ActionSearchRequestInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequestInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`RequestInterface`](RequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ActionSearchResponseInterface](Responses-ActionSearchResponseInterface) (response)
-- [ActionSearchRequest](Requests-ActionSearchRequest) (implementation)
+- [ActionSearchResponseInterface](API-AuthZen-Responses-ActionSearchResponseInterface) (response)
+- [ActionSearchRequest](API-AuthZen-Requests-ActionSearchRequest) (implementation)
 
 
 <p><br /></p>
@@ -64,7 +64,7 @@ public function getContext(): object|null
 
 Get the values for conditions in your model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ActionSearchRequestInterface.php#L30)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequestInterface.php#L30)
 
 
 <br />
@@ -85,7 +85,7 @@ public function getModel(): string|null
 
 Get the authorization model the request is pinned to. The model ID is sent as the `Openfga-Authorization-Model-Id` header.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ActionSearchRequestInterface.php#L41)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequestInterface.php#L41)
 
 
 <br />
@@ -106,7 +106,7 @@ public function getPageLimit(): int|null
 
 Get the most results the page may hold.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ActionSearchRequestInterface.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequestInterface.php#L50)
 
 
 <br />
@@ -127,7 +127,7 @@ public function getPageToken(): string|null
 
 Get the token of the page to fetch. Pass the next token of the previous page to fetch the page after it.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ActionSearchRequestInterface.php#L61)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequestInterface.php#L61)
 
 
 <br />
@@ -148,7 +148,7 @@ public function getRequest(StreamFactoryInterface $streamFactory): RequestContex
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/RequestInterface.php#L57)
 
 
 <br />
@@ -178,7 +178,7 @@ public function getResource(): ResourceInterface
 
 Get the resource to act on.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ActionSearchRequestInterface.php#L70)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequestInterface.php#L70)
 
 
 <br />
@@ -199,7 +199,7 @@ public function getStore(): string
 
 Get the store to query.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ActionSearchRequestInterface.php#L79)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequestInterface.php#L79)
 
 
 <br />
@@ -220,7 +220,7 @@ public function getSubject(): SubjectInterface
 
 Get the subject asking for access.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-ActionSearchRequestInterface.php#L88)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequestInterface.php#L88)
 
 
 <br />

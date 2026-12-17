@@ -28,14 +28,14 @@ Represents the action of an AuthZEN request: what a subject wants to do with a r
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-ActionInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/ActionInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -43,7 +43,7 @@ Represents the action of an AuthZEN request: what a subject wants to do with a r
 
 ## Related Classes
 
-- [Action](Models-Action) (implementation)
+- [Action](API-AuthZen-Models-Action) (implementation)
 
 
 <p><br /></p>
@@ -59,7 +59,7 @@ public function getName(): string
 
 Get the name of the action.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-ActionInterface.php#L31)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/ActionInterface.php#L31)
 
 
 <br />
@@ -80,14 +80,14 @@ public function getProperties(): array<string, mixed>|null
 
 Get the attributes sent with the action. Properties carry extra facts about the action, such as `[&#039;method&#039; =&gt; &#039;GET&#039;]`. They are always sent as a JSON object, `{}` included.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-ActionInterface.php#L43)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/ActionInterface.php#L43)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` &#124; `null` — The properties, or null when none were given
+`array`&lt;`string`, `mixed`&gt; &#124; `null` — The properties, or null when none were given
 
 
 <br />
@@ -101,11 +101,11 @@ public function jsonSerialize(): array<string, mixed>
 
 Serialize the action for JSON encoding. The action is written as its name and, when they are set, its properties, which are always written as a JSON object.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-ActionInterface.php#L56)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/ActionInterface.php#L56)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;` — The serialized action, for example `[&#039;name&#039; =&gt; &#039;can_read&#039;]`
+`array`&lt;`string`, `mixed`&gt; — The serialized action, for example `[&#039;name&#039; =&gt; &#039;can_read&#039;]`

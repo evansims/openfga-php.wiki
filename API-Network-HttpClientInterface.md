@@ -24,7 +24,7 @@ HTTP client interface for sending HTTP requests. This interface abstracts the HT
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-HttpClientInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Network/HttpClientInterface.php)
 
 
 <p><br /></p>
@@ -40,20 +40,20 @@ public function send(RequestInterface $request): ResponseInterface
 
 Send an HTTP request and return the response.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-HttpClientInterface.php#L28)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/HttpClientInterface.php#L28)
 
 
 <br />
 
 #### Parameters
 
-| Name       | Type                                               | Description              |
-| ---------- | -------------------------------------------------- | ------------------------ |
-| `$request` | [`RequestInterface`](Requests-RequestInterface) | The HTTP request to send |
+| Name       | Type                                                  | Description              |
+| ---------- | ----------------------------------------------------- | ------------------------ |
+| `$request` | [`RequestInterface`](API-Requests-RequestInterface) | The HTTP request to send |
 
 
 <br />
 
 #### Returns
 
-[`ResponseInterface`](Responses-ResponseInterface) — The HTTP response
+[`ResponseInterface`](API-Responses-ResponseInterface) — The HTTP response

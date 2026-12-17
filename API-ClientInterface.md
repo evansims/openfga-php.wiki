@@ -50,14 +50,14 @@ OpenFGA Client Interface for relationship-based access control operations. This 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [Client](Client) (implementation)
+- [Client](API-Client) (implementation)
 
 
 <p><br /></p>
@@ -85,7 +85,7 @@ $allowed = $client->authZen()->evaluate(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L57)
 
 
 <br />
@@ -145,7 +145,7 @@ if ($result->success()) {
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L116)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L116)
 
 
 <br />
@@ -154,17 +154,17 @@ if ($result->success()) {
 
 | Name           | Type                                                                                                 | Description                                                   |
 | -------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `$store`       | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                         | The store to check against                                    |
-| `$model`       | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use, or null for the               |
-| `$checks`      | [`BatchCheckItemsInterface`](Models/Collections-BatchCheckItemsInterface)                         | The batch check items; each item&#039;s tuple is sent without |
-| `$consistency` | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                           | Override the default consistency level for every check in     |
+| `$store`       | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store to check against                                    |
+| `$model`       | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use, or null for the               |
+| `$checks`      | [`BatchCheckItemsInterface`](API-Models-Collections-BatchCheckItemsInterface)                         | The batch check items; each item&#039;s tuple is sent without |
+| `$consistency` | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                           | Override the default consistency level for every check in     |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — The batch check results
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — The batch check results
 
 
 <br />
@@ -220,7 +220,7 @@ $result = $client->check(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L168)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L168)
 
 
 <br />
@@ -229,20 +229,20 @@ $result = $client->check(
 
 | Name                | Type                                                                                                 | Description                                     |
 | ------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                         | The store to check against                      |
-| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use, or null for the |
-| `$tuple`            | [`TupleKeyInterface`](Models-TupleKeyInterface)                                                   | The relationship to check; a condition on it is |
+| `$store`            | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store to check against                      |
+| `$model`            | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use, or null for the |
+| `$tuple`            | [`TupleKeyInterface`](API-Models-TupleKeyInterface)                                                   | The relationship to check; a condition on it is |
 | `$trace`            | `bool` &#124; `null`                                                                                 | Whether to include a trace in the response      |
 | `$context`          | `object` &#124; `null`                                                                               | Additional context for the check                |
-| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                       | Additional tuples for contextual evaluation     |
-| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                           | Override the default consistency level          |
+| `$contextualTuples` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                       | Additional tuples for contextual evaluation     |
+| `$consistency`      | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                           | Override the default consistency level          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains CheckResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains CheckResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -291,7 +291,7 @@ if ($result->success()) {
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L220)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L220)
 
 
 <br />
@@ -300,17 +300,17 @@ if ($result->success()) {
 
 | Name               | Type                                                                             | Description                              |
 | ------------------ | -------------------------------------------------------------------------------- | ---------------------------------------- |
-| `$store`           | [`StoreInterface`](Models-StoreInterface) &#124; `string`                     | The store to create the model in         |
-| `$typeDefinitions` | [`TypeDefinitionsInterface`](Models/Collections-TypeDefinitionsInterface)     | The type definitions for the model       |
-| `$conditions`      | [`ConditionsInterface`](Models/Collections-ConditionsInterface) &#124; `null` | The conditions for the model             |
-| `$schemaVersion`   | [`SchemaVersion`](Models/Enums-SchemaVersion)                                 | The schema version to use (default: 1.1) |
+| `$store`           | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                     | The store to create the model in         |
+| `$typeDefinitions` | [`TypeDefinitionsInterface`](API-Models-Collections-TypeDefinitionsInterface)     | The type definitions for the model       |
+| `$conditions`      | [`ConditionsInterface`](API-Models-Collections-ConditionsInterface) &#124; `null` | The conditions for the model             |
+| `$schemaVersion`   | [`SchemaVersion`](API-Models-Enums-SchemaVersion)                                 | The schema version to use (default: 1.1) |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains CreateAuthorizationModelResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains CreateAuthorizationModelResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -324,7 +324,7 @@ public function createStore(string $name): FailureInterface|SuccessInterface
 
 Creates a new store with the given name. Stores provide data isolation for different applications or environments. Each store maintains its own authorization models, relationship tuples, and provides complete separation from other stores.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L239)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L239)
 
 
 <br />
@@ -340,7 +340,7 @@ Creates a new store with the given name. Stores provide data isolation for diffe
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains CreateStoreResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains CreateStoreResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -354,7 +354,7 @@ public function deleteStore(StoreInterface|string $store): FailureInterface|Succ
 
 Deletes a store.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L249)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L249)
 
 
 <br />
@@ -363,14 +363,14 @@ Deletes a store.
 
 | Name     | Type                                                         | Description         |
 | -------- | ------------------------------------------------------------ | ------------------- |
-| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to delete |
+| `$store` | [`StoreInterface`](API-Models-StoreInterface) &#124; `string` | The store to delete |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains DeleteStoreResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains DeleteStoreResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -413,7 +413,7 @@ if ($result->success()) {
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L295)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L295)
 
 
 <br />
@@ -429,7 +429,7 @@ if ($result->success()) {
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains AuthorizationModelInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains AuthorizationModelInterface, Failure contains Throwable
 
 
 <br />
@@ -466,7 +466,7 @@ if (0 !== $report['failed']) {
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L344)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L344)
 
 
 <br />
@@ -475,16 +475,16 @@ if (0 !== $report['failed']) {
 
 | Name          | Type                                                                                   | Description                                    |
 | ------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| `$store`      | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store to check against, or its ID          |
-| `$model`      | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model to test, or its ID (for example      |
-| `$assertions` | [`AssertionsInterface`](Models/Collections-AssertionsInterface) &#124; `null`       | The assertions to run, or null to run the ones |
+| `$store`      | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                           | The store to check against, or its ID          |
+| `$model`      | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` | The model to test, or its ID (for example      |
+| `$assertions` | [`AssertionsInterface`](API-Models-Collections-AssertionsInterface) &#124; `null`       | The assertions to run, or null to run the ones |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with the counts and each assertion&#039;s result, or Failure
@@ -510,7 +510,7 @@ public function expand(
 
 Expands a relationship tuple to show all users that have the relationship.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L361)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L361)
 
 
 <br />
@@ -519,18 +519,18 @@ Expands a relationship tuple to show all users that have the relationship.
 
 | Name                | Type                                                                                                 | Description                                 |
 | ------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                         | The store containing the tuple              |
-| `$tuple`            | [`TupleKeyInterface`](Models-TupleKeyInterface)                                                   | The tuple to expand; only its relation and  |
-| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use              |
-| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                       | Additional tuples for contextual evaluation |
-| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                           | Override the default consistency level      |
+| `$store`            | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store containing the tuple              |
+| `$tuple`            | [`TupleKeyInterface`](API-Models-TupleKeyInterface)                                                   | The tuple to expand; only its relation and  |
+| `$model`            | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use              |
+| `$contextualTuples` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                       | Additional tuples for contextual evaluation |
+| `$consistency`      | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                           | Override the default consistency level      |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ExpandResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains ExpandResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -557,7 +557,7 @@ echo "{$statistics['total_assertions']} assertions cover {$metrics['coverage_per
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L402)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L402)
 
 
 <br />
@@ -566,15 +566,15 @@ echo "{$statistics['total_assertions']} assertions cover {$metrics['coverage_per
 
 | Name     | Type                                                                                   | Description                                           |
 | -------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store the model belongs to, or its ID             |
-| `$model` | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model whose assertions to analyze, or its ID (for |
+| `$store` | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                           | The store the model belongs to, or its ID             |
+| `$model` | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` | The model whose assertions to analyze, or its ID (for |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with the coverage statistics, or Failure with error
@@ -597,7 +597,7 @@ public function getAuthorizationModel(
 
 Retrieves an authorization model by ID.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L414)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L414)
 
 
 <br />
@@ -606,15 +606,15 @@ Retrieves an authorization model by ID.
 
 | Name     | Type                                                                                   | Description                    |
 | -------- | -------------------------------------------------------------------------------------- | ------------------------------ |
-| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store containing the model |
-| `$model` | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model to retrieve          |
+| `$store` | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                           | The store containing the model |
+| `$model` | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` | The model to retrieve          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains GetAuthorizationModelResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains GetAuthorizationModelResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -628,7 +628,7 @@ public function getLastRequest(): ?Psr\Http\Message\RequestInterface
 
 Retrieves the HTTP request the most recent call on the client sent. After a call that sent several requests, such as a non-transactional writeTuples() in chunks, this is the last of them. After a call that sent nothing, such as one with rejected arguments, one whose authentication failed, or dsl(), this is null; it never describes an earlier call. The returned request shows `[redacted]` in place of credential headers, so it is for inspection and not for sending again. A token request to an identity provider is never recorded here. With an HTTP service of your own, passed to the constructor as `httpService`, this and getLastResponse() rely on that service returning the same request instance from its getLastRequest() until it sends another request. Before the client&#039;s first call, both return what that service already holds.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L436)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L436)
 
 
 <br />
@@ -649,7 +649,7 @@ public function getLastResponse(): ?Psr\Http\Message\ResponseInterface
 
 Retrieves the HTTP response to the last request the most recent call on the client sent. This is the response to the request that getLastRequest() returns, so after a call that sent several requests it answers the last of them. A response with an error status, or with a body over the size limit, is still recorded. When that request got no response, for example because the connection failed, this is null. After a call that sent nothing, such as one with rejected arguments, one whose authentication failed, or dsl(), both getLastRequest() and getLastResponse() are null; they never describe an earlier call. A token request to an identity provider, and its response, are never recorded here. With an HTTP service of your own, see getLastRequest() for what this relies on.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L453)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L453)
 
 
 <br />
@@ -670,7 +670,7 @@ public function getStore(StoreInterface|string $store): FailureInterface|Success
 
 Retrieves store details by ID.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L461)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L461)
 
 
 <br />
@@ -679,14 +679,14 @@ Retrieves store details by ID.
 
 | Name     | Type                                                         | Description           |
 | -------- | ------------------------------------------------------------ | --------------------- |
-| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to retrieve |
+| `$store` | [`StoreInterface`](API-Models-StoreInterface) &#124; `string` | The store to retrieve |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains GetStoreResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains GetStoreResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -718,7 +718,7 @@ if (! $statistics['complete']) {
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L497)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L497)
 
 
 <br />
@@ -727,7 +727,7 @@ if (! $statistics['complete']) {
 
 | Name        | Type                                                         | Description                                                 |
 | ----------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
-| `$store`    | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to count, or its ID (for example                  |
+| `$store`    | [`StoreInterface`](API-Models-StoreInterface) &#124; `string` | The store to count, or its ID (for example                  |
 | `$maxItems` | `int` &#124; `null`                                          | The most tuples to read (for example 1000), or null for all |
 
 
@@ -735,7 +735,7 @@ if (! $statistics['complete']) {
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success with the statistics array, or Failure with error details
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with the statistics array, or Failure with error details
 
 
 <br />
@@ -753,7 +753,7 @@ public function listAuthorizationModels(
 
 Lists authorization models in a store with pagination.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L513)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L513)
 
 
 <br />
@@ -762,7 +762,7 @@ Lists authorization models in a store with pagination.
 
 | Name                 | Type                                                         | Description                                           |
 | -------------------- | ------------------------------------------------------------ | ----------------------------------------------------- |
-| `$store`             | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to list models from                         |
+| `$store`             | [`StoreInterface`](API-Models-StoreInterface) &#124; `string` | The store to list models from                         |
 | `$continuationToken` | `string` &#124; `null`                                       | Token for pagination                                  |
 | `$pageSize`          | `int` &#124; `null`                                          | Maximum number of models to return (must be positive) |
 
@@ -771,7 +771,7 @@ Lists authorization models in a store with pagination.
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListAuthorizationModelsResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains ListAuthorizationModelsResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -835,7 +835,7 @@ $result = $client->listObjects(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L564)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L564)
 
 
 <br />
@@ -844,21 +844,21 @@ $result = $client->listObjects(
 
 | Name                | Type                                                                                                 | Description                                     |
 | ------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                         | The store to query                              |
-| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use, or null for the |
+| `$store`            | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store to query                              |
+| `$model`            | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use, or null for the |
 | `$type`             | `string`                                                                                             | The type of objects to list                     |
 | `$relation`         | `string`                                                                                             | The relationship to check                       |
 | `$user`             | `string`                                                                                             | The user to check relationships for             |
 | `$context`          | `object` &#124; `null`                                                                               | Additional context for evaluation               |
-| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                       | Additional tuples for contextual evaluation     |
-| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                           | Override the default consistency level          |
+| `$contextualTuples` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                       | Additional tuples for contextual evaluation     |
+| `$consistency`      | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                           | Override the default consistency level          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListObjectsResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains ListObjectsResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -876,7 +876,7 @@ public function listStores(
 
 Lists all stores with pagination. Pass a name to find the stores with exactly that name instead of paging through every store.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L588)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L588)
 
 
 <br />
@@ -894,7 +894,7 @@ Lists all stores with pagination. Pass a name to find the stores with exactly th
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListStoresResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains ListStoresResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -914,7 +914,7 @@ public function listTupleChanges(
 
 Lists changes to relationship tuples in a store.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L607)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L607)
 
 
 <br />
@@ -923,7 +923,7 @@ Lists changes to relationship tuples in a store.
 
 | Name                 | Type                                                         | Description                                            |
 | -------------------- | ------------------------------------------------------------ | ------------------------------------------------------ |
-| `$store`             | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to list changes for                          |
+| `$store`             | [`StoreInterface`](API-Models-StoreInterface) &#124; `string` | The store to list changes for                          |
 | `$continuationToken` | `string` &#124; `null`                                       | Token for pagination                                   |
 | `$pageSize`          | `int` &#124; `null`                                          | Maximum number of changes to return                    |
 | `$type`              | `string` &#124; `null`                                       | Filter changes by type                                 |
@@ -934,7 +934,7 @@ Lists changes to relationship tuples in a store.
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListTupleChangesResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains ListTupleChangesResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -1001,7 +1001,7 @@ $result = $client->listUsers(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L663)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L663)
 
 
 <br />
@@ -1010,21 +1010,21 @@ $result = $client->listUsers(
 
 | Name                | Type                                                                                                 | Description                                     |
 | ------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                         | The store to query                              |
-| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use, or null for the |
+| `$store`            | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store to query                              |
+| `$model`            | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use, or null for the |
 | `$object`           | `string`                                                                                             | The object to check relationships for           |
 | `$relation`         | `string`                                                                                             | The relationship to check                       |
-| `$userFilters`      | [`UserTypeFiltersInterface`](Models/Collections-UserTypeFiltersInterface)                         | Filters for user types to include               |
+| `$userFilters`      | [`UserTypeFiltersInterface`](API-Models-Collections-UserTypeFiltersInterface)                         | Filters for user types to include               |
 | `$context`          | `object` &#124; `null`                                                                               | Additional context for evaluation               |
-| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                       | Additional tuples for contextual evaluation     |
-| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                           | Override the default consistency level          |
+| `$contextualTuples` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                       | Additional tuples for contextual evaluation     |
+| `$consistency`      | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                           | Override the default consistency level          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ListUsersResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains ListUsersResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -1041,7 +1041,7 @@ public function readAssertions(
 
 Retrieves assertions for an authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L681)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L681)
 
 
 <br />
@@ -1050,15 +1050,15 @@ Retrieves assertions for an authorization model.
 
 | Name     | Type                                                                                   | Description                     |
 | -------- | -------------------------------------------------------------------------------------- | ------------------------------- |
-| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store containing the model  |
-| `$model` | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model to get assertions for |
+| `$store` | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                           | The store containing the model  |
+| `$model` | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` | The model to get assertions for |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ReadAssertionsResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains ReadAssertionsResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -1078,7 +1078,7 @@ public function readTuples(
 
 Reads relationship tuples from a store with optional filtering and pagination.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L700)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L700)
 
 
 <br />
@@ -1087,18 +1087,18 @@ Reads relationship tuples from a store with optional filtering and pagination.
 
 | Name                 | Type                                                             | Description                                                 |
 | -------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------- |
-| `$store`             | [`StoreInterface`](Models-StoreInterface) &#124; `string`     | The store to read from                                      |
-| `$tuple`             | [`TupleKeyInterface`](Models-TupleKeyInterface) &#124; `null` | Filter tuples by this key (return all if null); a condition |
+| `$store`             | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`     | The store to read from                                      |
+| `$tuple`             | [`TupleKeyInterface`](API-Models-TupleKeyInterface) &#124; `null` | Filter tuples by this key (return all if null); a condition |
 | `$continuationToken` | `string` &#124; `null`                                           | Token for pagination                                        |
 | `$pageSize`          | `int` &#124; `null`                                              | Maximum number of tuples to return                          |
-| `$consistency`       | [`Consistency`](Models/Enums-Consistency) &#124; `null`       | Override the default consistency level                      |
+| `$consistency`       | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`       | Override the default consistency level                      |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains ReadTuplesResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains ReadTuplesResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -1121,7 +1121,7 @@ public function streamedListObjects(
 
 Streams objects that a user has a specific relationship with. Returns all objects of a given type that the specified user has a relationship with, using a streaming response for memory-efficient processing of large result sets. This is ideal for handling thousands of objects without loading them all into memory. An error status from the server, such as 401 or 500, returns a Failure before anything is iterated. While you iterate, the generator delivers each object as it arrives and then throws a NetworkException when the stream carries an error, fails while it is read, or stops sending without ending: at once when the stream reports a read timeout, otherwise after 100 empty reads in a row. Objects delivered before the exception stay valid. A line longer than 1 MiB throws a SerializationException.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L733)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L733)
 
 
 <br />
@@ -1130,21 +1130,21 @@ Streams objects that a user has a specific relationship with. Returns all object
 
 | Name                | Type                                                                                                 | Description                                     |
 | ------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `$store`            | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                         | The store to query                              |
-| `$model`            | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use, or null for the |
+| `$store`            | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store to query                              |
+| `$model`            | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use, or null for the |
 | `$type`             | `string`                                                                                             | The object type to find                         |
 | `$relation`         | `string`                                                                                             | The relationship to check                       |
 | `$user`             | `string`                                                                                             | The user to check relationships for             |
 | `$context`          | `object` &#124; `null`                                                                               | Additional context for evaluation               |
-| `$contextualTuples` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                       | Additional tuples for contextual evaluation     |
-| `$consistency`      | [`Consistency`](Models/Enums-Consistency) &#124; `null`                                           | Override the default consistency level          |
+| `$contextualTuples` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                       | Additional tuples for contextual evaluation     |
+| `$consistency`      | [`Consistency`](API-Models-Enums-Consistency) &#124; `null`                                           | Override the default consistency level          |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains Generator&lt;StreamedListObjectsResponseInterface&gt;, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains Generator&lt;StreamedListObjectsResponseInterface&gt;, Failure contains Throwable
 
 
 <br />
@@ -1171,7 +1171,7 @@ if (! $isReader) {
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L773)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L773)
 
 
 <br />
@@ -1180,15 +1180,15 @@ if (! $isReader) {
 
 | Name     | Type                                                         | Description                                               |
 | -------- | ------------------------------------------------------------ | --------------------------------------------------------- |
-| `$store` | [`StoreInterface`](Models-StoreInterface) &#124; `string` | The store to look in, or its ID (for example              |
-| `$tuple` | [`TupleKeyInterface`](Models-TupleKeyInterface)           | The tuple (for example user:anne reader document:roadmap) |
+| `$store` | [`StoreInterface`](API-Models-StoreInterface) &#124; `string` | The store to look in, or its ID (for example              |
+| `$tuple` | [`TupleKeyInterface`](API-Models-TupleKeyInterface)           | The tuple (for example user:anne reader document:roadmap) |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface)
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
 
 ```php
 Success with true when the tuple is stored and false when it is not,
@@ -1212,7 +1212,7 @@ public function writeAssertions(
 
 Creates or updates assertions for an authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L786)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L786)
 
 
 <br />
@@ -1221,16 +1221,16 @@ Creates or updates assertions for an authorization model.
 
 | Name          | Type                                                                                   | Description                        |
 | ------------- | -------------------------------------------------------------------------------------- | ---------------------------------- |
-| `$store`      | [`StoreInterface`](Models-StoreInterface) &#124; `string`                           | The store containing the model     |
-| `$model`      | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` | The model to update assertions for |
-| `$assertions` | [`AssertionsInterface`](Models/Collections-AssertionsInterface)                     | The assertions to upsert           |
+| `$store`      | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                           | The store containing the model     |
+| `$model`      | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` | The model to update assertions for |
+| `$assertions` | [`AssertionsInterface`](API-Models-Collections-AssertionsInterface)                     | The assertions to upsert           |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains WriteAssertionsResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains WriteAssertionsResponseInterface, Failure contains Throwable
 
 
 <br />
@@ -1344,7 +1344,7 @@ $client->writeTuples(
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src-ClientInterface.php#L911)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/ClientInterface.php#L911)
 
 
 <br />
@@ -1353,22 +1353,22 @@ $client->writeTuples(
 
 | Name                   | Type                                                                                                 | Description                                                     |
 | ---------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| `$store`               | [`StoreInterface`](Models-StoreInterface) &#124; `string`                                         | The store to modify                                             |
-| `$model`               | [`AuthorizationModelInterface`](Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use; null for                        |
-| `$writes`              | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                       | Tuples to write (create or update)                              |
-| `$deletes`             | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null`                       | Tuples to delete, identified by user, relation                  |
+| `$store`               | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store to modify                                             |
+| `$model`               | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model to use; null for                        |
+| `$writes`              | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                       | Tuples to write (create or update)                              |
+| `$deletes`             | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null`                       | Tuples to delete, identified by user, relation                  |
 | `$transactional`       | `bool`                                                                                               | Whether to use transactional mode (default: true)               |
 | `$maxParallelRequests` | `int`                                                                                                | Chunks sent at once when the HTTP client can send               |
 | `$maxTuplesPerChunk`   | `int`                                                                                                | Maximum tuples per chunk (non-transactional only, default: 100) |
 | `$maxRetries`          | `int`                                                                                                | Chunk retries, 0 to 10 (default: 0)                             |
 | `$retryDelaySeconds`   | `float`                                                                                              | Retry wait in seconds, up to 30 (default: 1.0)                  |
 | `$stopOnFirstError`    | `bool`                                                                                               | Stop on first error (non-transactional only, default: false)    |
-| `$onDuplicateWrites`   | [`OnDuplicateWrites`](Models/Enums-OnDuplicateWrites) &#124; `null`                               | How the server treats a write of a tuple                        |
-| `$onMissingDeletes`    | [`OnMissingDeletes`](Models/Enums-OnMissingDeletes) &#124; `null`                                 | How the server treats a delete of a tuple that                  |
+| `$onDuplicateWrites`   | [`OnDuplicateWrites`](API-Models-Enums-OnDuplicateWrites) &#124; `null`                               | How the server treats a write of a tuple                        |
+| `$onMissingDeletes`    | [`OnMissingDeletes`](API-Models-Enums-OnMissingDeletes) &#124; `null`                                 | How the server treats a delete of a tuple that                  |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](Results-FailureInterface) &#124; [`SuccessInterface`](Results-SuccessInterface) — Success contains WriteTuplesResponseInterface, Failure contains Throwable
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success contains WriteTuplesResponseInterface, Failure contains Throwable

@@ -28,14 +28,14 @@ Represents the result of a single check within a batch check response. Each resu
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResultInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckSingleResultInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -43,7 +43,7 @@ Represents the result of a single check within a batch check response. Each resu
 
 ## Related Classes
 
-- [BatchCheckSingleResult](Models-BatchCheckSingleResult) (implementation)
+- [BatchCheckSingleResult](API-Models-BatchCheckSingleResult) (implementation)
 
 
 <p><br /></p>
@@ -59,7 +59,7 @@ public function getAllowed(): ?bool
 
 Get whether this check was allowed. Returns true if the user has the specified relationship with the object, false if they don&#039;t, or null if the check encountered an error.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResultInterface.php#L26)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckSingleResultInterface.php#L26)
 
 
 <br />
@@ -80,14 +80,14 @@ public function getError(): ?OpenFGA\Models\CheckErrorInterface
 
 Get any error that occurred during this check. Returns the server&#039;s error if the check failed to complete successfully, or null if the check completed without errors. Read the text with `getMessage()`, such as &quot;invalid relation: relation &#039;document#approver&#039; not found&quot;, and the code with `getInputError()` or `getInternalError()`, such as &quot;validation_error&quot;.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchCheckSingleResultInterface.php#L38)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckSingleResultInterface.php#L38)
 
 
 <br />
 
 #### Returns
 
-[`CheckErrorInterface`](CheckErrorInterface) &#124; `null`
+[`CheckErrorInterface`](API-Models-CheckErrorInterface) &#124; `null`
 
 
 <br />

@@ -32,22 +32,22 @@ Asks whether one subject may perform one action on one resource, the AuthZEN way
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationRequestInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationRequestInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`RequestInterface`](RequestInterface)
+- [`RequestInterface`](API-Requests-RequestInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [EvaluationResponseInterface](Responses-EvaluationResponseInterface) (response)
-- [EvaluationRequest](Requests-EvaluationRequest) (implementation)
+- [EvaluationResponseInterface](API-AuthZen-Responses-EvaluationResponseInterface) (response)
+- [EvaluationRequest](API-AuthZen-Requests-EvaluationRequest) (implementation)
 
 
 <p><br /></p>
@@ -63,7 +63,7 @@ public function getAction(): ActionInterface
 
 Get the action the subject wants to perform.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationRequestInterface.php#L32)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationRequestInterface.php#L32)
 
 
 <br />
@@ -84,7 +84,7 @@ public function getContext(): object|null
 
 Get the values for conditions in your model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationRequestInterface.php#L41)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationRequestInterface.php#L41)
 
 
 <br />
@@ -105,7 +105,7 @@ public function getModel(): string|null
 
 Get the authorization model the evaluation is pinned to. The model ID is sent as the `Openfga-Authorization-Model-Id` header.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationRequestInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationRequestInterface.php#L52)
 
 
 <br />
@@ -126,7 +126,7 @@ public function getRequest(StreamFactoryInterface $streamFactory): RequestContex
 
 Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests-RequestInterface.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/RequestInterface.php#L57)
 
 
 <br />
@@ -156,7 +156,7 @@ public function getResource(): ResourceInterface
 
 Get the resource the subject wants to act on.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationRequestInterface.php#L61)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationRequestInterface.php#L61)
 
 
 <br />
@@ -177,7 +177,7 @@ public function getStore(): string
 
 Get the store to evaluate in.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationRequestInterface.php#L70)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationRequestInterface.php#L70)
 
 
 <br />
@@ -198,7 +198,7 @@ public function getSubject(): SubjectInterface
 
 Get the subject asking for access.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests-EvaluationRequestInterface.php#L79)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/EvaluationRequestInterface.php#L79)
 
 
 <br />

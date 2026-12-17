@@ -29,7 +29,7 @@ Represents an access token for OpenFGA API authentication. Access tokens are cre
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Authentication/AccessTokenInterface.php)
 
 
 <p><br /></p>
@@ -43,7 +43,7 @@ Represents an access token for OpenFGA API authentication. Access tokens are cre
 
 ## Related Classes
 
-- [AccessToken](Authentication-AccessToken) (implementation)
+- [AccessToken](API-Authentication-AccessToken) (implementation)
 
 
 <p><br /></p>
@@ -59,7 +59,7 @@ public function getExpires(): int
 
 Get the Unix timestamp when this access token expires. The expiration timestamp indicates when the token is no longer valid for API requests. Applications should check this value before making requests and refresh the token when necessary to avoid authentication failures.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php#L79)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication/AccessTokenInterface.php#L79)
 
 
 <br />
@@ -80,7 +80,7 @@ public function getScope(): string|null
 
 Get the scope that defines the permissions granted by this access token. The scope represents the extent of access granted to the token bearer. Different scopes may provide access to different OpenFGA operations or resources. A null scope typically indicates full access or that scope restrictions are not applicable for this token.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php#L91)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication/AccessTokenInterface.php#L91)
 
 
 <br />
@@ -101,7 +101,7 @@ public function getToken(): string
 
 Get the raw access token value. This method returns the actual token string that was issued by the authentication server. This is the same value returned by __toString() but provided as an explicit getter method for clarity.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php#L102)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication/AccessTokenInterface.php#L102)
 
 
 <br />
@@ -122,7 +122,7 @@ public function isExpired(): bool
 
 Check whether this access token has expired and needs to be refreshed. This method compares the token&#039;s expiration time against the current time to determine if the token is still valid. Expired tokens cannot be used for API requests as they result in authentication failures.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication-AccessTokenInterface.php#L113)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Authentication/AccessTokenInterface.php#L113)
 
 
 <br />

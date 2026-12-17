@@ -29,21 +29,21 @@ Event listener that forwards domain events to the telemetry provider. This decou
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryEventListener.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Observability/TelemetryEventListener.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`TelemetryEventListenerInterface`](TelemetryEventListenerInterface)
+- [`TelemetryEventListenerInterface`](API-Observability-TelemetryEventListenerInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [TelemetryEventListenerInterface](Observability-TelemetryEventListenerInterface) (interface)
+- [TelemetryEventListenerInterface](API-Observability-TelemetryEventListenerInterface) (interface)
 
 
 <p><br /></p>
@@ -59,16 +59,16 @@ public function onHttpRequestSent(OpenFGA\Events\HttpRequestSentEvent $event): v
 
 Handle HTTP request sent events. Records telemetry data when an HTTP request is sent, including request method, URL, body size, and OpenFGA-specific context like operation, store ID, and model ID.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryEventListener.php#L33)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/TelemetryEventListener.php#L33)
 
 
 <br />
 
 #### Parameters
 
-| Name     | Type                                                     | Description                 |
-| -------- | -------------------------------------------------------- | --------------------------- |
-| `$event` | [`HttpRequestSentEvent`](Events-HttpRequestSentEvent) | The HTTP request sent event |
+| Name     | Type                                                        | Description                 |
+| -------- | ----------------------------------------------------------- | --------------------------- |
+| `$event` | [`HttpRequestSentEvent`](API-Events-HttpRequestSentEvent) | The HTTP request sent event |
 
 
 <br />
@@ -89,16 +89,16 @@ public function onHttpResponseReceived(OpenFGA\Events\HttpResponseReceivedEvent 
 
 Handle HTTP response received events. Records telemetry data when an HTTP response is received, including response status, body size, and any exception information if the request failed.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryEventListener.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/TelemetryEventListener.php#L50)
 
 
 <br />
 
 #### Parameters
 
-| Name     | Type                                                               | Description                      |
-| -------- | ------------------------------------------------------------------ | -------------------------------- |
-| `$event` | [`HttpResponseReceivedEvent`](Events-HttpResponseReceivedEvent) | The HTTP response received event |
+| Name     | Type                                                                  | Description                      |
+| -------- | --------------------------------------------------------------------- | -------------------------------- |
+| `$event` | [`HttpResponseReceivedEvent`](API-Events-HttpResponseReceivedEvent) | The HTTP response received event |
 
 
 <br />
@@ -119,7 +119,7 @@ public function onOperationCompleted(OperationCompletedEvent $event): void
 
 Record nothing for the end of an operation. The `openfga.{operation}` span that TelemetryInterface::startOperation() starts, and TelemetryInterface::endOperation() ends, covers the operation, so the SDK&#039;s listener records no span of its own for this event.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryEventListener.php#L82)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/TelemetryEventListener.php#L82)
 
 
 <br />
@@ -149,7 +149,7 @@ public function onOperationStarted(OperationStartedEvent $event): void
 
 Record nothing for the start of an operation. The `openfga.{operation}` span that TelemetryInterface::startOperation() starts covers the operation, so the SDK&#039;s listener records no span of its own for this event.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability-TelemetryEventListener.php#L95)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/TelemetryEventListener.php#L95)
 
 
 <br />

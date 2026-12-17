@@ -27,7 +27,7 @@ $modelId = getenv('FGA_MODEL_ID') ?: throw new RuntimeException('Set FGA_MODEL_I
 
 ## Why results
 
-A call to OpenFGA can fail in many ways: the store doesn't exist, the relation isn't in your model, or the server is down. The Client doesn't throw for any of them. It returns a [`Failure`](Results-Failure), or a [`Success`](Results-Success) when the call works. Both implement `ResultInterface`, so you handle them with the same methods:
+A call to OpenFGA can fail in many ways: the store doesn't exist, the relation isn't in your model, or the server is down. The Client doesn't throw for any of them. It returns a [`Failure`](API-Results-Failure), or a [`Success`](API-Results-Success) when the call works. Both implement `ResultInterface`, so you handle them with the same methods:
 
 ```php
 use OpenFGA\Responses\GetStoreResponseInterface;

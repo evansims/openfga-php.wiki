@@ -25,14 +25,14 @@ Service for filtering and deduplicating tuple operations. Use it before sending 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleFilterServiceInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Services/TupleFilterServiceInterface.php)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [TupleFilterService](Services-TupleFilterService) (implementation)
+- [TupleFilterService](API-Services-TupleFilterService) (implementation)
 
 
 <p><br /></p>
@@ -48,17 +48,17 @@ public function filterDuplicates(TupleKeysInterface|null $writes, TupleKeysInter
 
 Filter duplicate tuples from writes and deletes collections. Two writes with the same user, relation, object and condition become one, the first kept, while two writes of one tuple with different conditions, or one with a condition and one without, are refused: write the tuple once. Two deletes with the same user, relation and object become one, the first kept, whatever their conditions. A write is removed when a delete has the same user, relation, object and condition, so the final state is deletion, even when that delete is a duplicate that is not sent. A write whose tuple is deleted only with other conditions, or without a condition, is refused: delete the tuple in one request and write it in the next. Empty results are returned as null.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services-TupleFilterServiceInterface.php#L50)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/TupleFilterServiceInterface.php#L50)
 
 
 <br />
 
 #### Parameters
 
-| Name       | Type                                                                           | Description                   |
-| ---------- | ------------------------------------------------------------------------------ | ----------------------------- |
-| `$writes`  | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` | The writes, such as user:anne |
-| `$deletes` | [`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` | The deletes, such as user:bob |
+| Name       | Type                                                                              | Description                   |
+| ---------- | --------------------------------------------------------------------------------- | ----------------------------- |
+| `$writes`  | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null` | The writes, such as user:anne |
+| `$deletes` | [`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null` | The deletes, such as user:bob |
 
 
 <br />

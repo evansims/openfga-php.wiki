@@ -35,23 +35,23 @@ A store&#039;s AuthZEN configuration, decoded from the server&#039;s response.
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponse.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponse.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ConfigurationResponseInterface`](ConfigurationResponseInterface)
-- [`ResponseInterface`](ResponseInterface)
+- [`ConfigurationResponseInterface`](API-AuthZen-Responses-ConfigurationResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [ConfigurationResponseInterface](Responses-ConfigurationResponseInterface) (interface)
-- [ConfigurationRequest](Requests-ConfigurationRequest) (request)
+- [ConfigurationResponseInterface](API-AuthZen-Responses-ConfigurationResponseInterface) (interface)
+- [ConfigurationRequest](API-AuthZen-Requests-ConfigurationRequest) (request)
 
 
 <p><br /></p>
@@ -73,7 +73,7 @@ public function fromResponse(
 
 Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
 
 
 <br />
@@ -105,7 +105,7 @@ public function getAccessEvaluationEndpoint(): string
 
 Get the URL of the access evaluation endpoint.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponse.php#L117)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponse.php#L117)
 
 
 <br />
@@ -132,7 +132,7 @@ public function getAccessEvaluationsEndpoint(): ?string
 
 Get the URL of the batch evaluations endpoint.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponse.php#L128)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponse.php#L128)
 
 
 <br />
@@ -153,7 +153,7 @@ public function getCapabilities(): array
 
 Get the capabilities the server supports.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponse.php#L139)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponse.php#L139)
 
 
 <br />
@@ -174,7 +174,7 @@ public function getPolicyDecisionPoint(): string
 
 Get the identifier of the Policy Decision Point.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponse.php#L150)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponse.php#L150)
 
 
 <br />
@@ -201,7 +201,7 @@ public function getSearchActionEndpoint(): ?string
 
 Get the URL of the action search endpoint.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponse.php#L161)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponse.php#L161)
 
 
 <br />
@@ -222,7 +222,7 @@ public function getSearchResourceEndpoint(): ?string
 
 Get the URL of the resource search endpoint.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponse.php#L172)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponse.php#L172)
 
 
 <br />
@@ -243,7 +243,7 @@ public function getSearchSubjectEndpoint(): ?string
 
 Get the URL of the subject search endpoint.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponse.php#L183)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponse.php#L183)
 
 
 <br />
@@ -264,7 +264,7 @@ public function getSignedMetadata(): ?string
 
 Get the signed metadata the server published.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponse.php#L194)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponse.php#L194)
 
 
 <br />
@@ -287,7 +287,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this response.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-ConfigurationResponseInterface.php#L31)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php#L31)
 
 
 <br />

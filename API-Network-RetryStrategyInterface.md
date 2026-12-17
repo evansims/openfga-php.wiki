@@ -26,7 +26,7 @@ Interface for implementing retry strategies. This interface defines the contract
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryStrategyInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Network/RetryStrategyInterface.php)
 
 
 <p><br /></p>
@@ -42,7 +42,7 @@ public function execute(callable $operation, array<string, mixed> $config = []):
 
 Execute an operation with retry logic. Executes the given operation and retries it according to the strategy&#039;s implementation if it fails. The strategy determines when to retry, how long to wait between retries, and when to give up. The SDK calls this only for a request that is safe to repeat, and passes two config keys: `request`, the PSR-7 request with its credentials redacted, and `max_retries`, the number of retries left of the request&#039;s `httpMaxRetries` budget, which response retries share. A strategy must call the operation at most `max_retries` + 1 times, so a request is never sent more often than `httpMaxRetries` allows.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryStrategyInterface.php#L45)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/RetryStrategyInterface.php#L45)
 
 
 <br />
@@ -52,7 +52,7 @@ Execute an operation with retry logic. Executes the given operation and retries 
 | Name         | Type                             | Description |
 | ------------ | -------------------------------- | ----------- |
 | `$operation` | `callable`                       |             |
-| `$config`    | `array&lt;`string`, `mixed`&gt;` |             |
+| `$config`    | `array`&lt;`string`, `mixed`&gt; |             |
 
 
 <br />
@@ -73,7 +73,7 @@ public function getRetryDelay(int $attempt, array<string, mixed> $config = []): 
 
 Get the delay before the next retry attempt.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryStrategyInterface.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/RetryStrategyInterface.php#L54)
 
 
 <br />
@@ -83,7 +83,7 @@ Get the delay before the next retry attempt.
 | Name       | Type                             | Description                          |
 | ---------- | -------------------------------- | ------------------------------------ |
 | `$attempt` | `int`                            | The current attempt number (1-based) |
-| `$config`  | `array&lt;`string`, `mixed`&gt;` |                                      |
+| `$config`  | `array`&lt;`string`, `mixed`&gt; |                                      |
 
 
 <br />
@@ -104,7 +104,7 @@ public function isRetryable(Throwable $exception): bool
 
 Determine if an exception is retryable.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Network-RetryStrategyInterface.php#L62)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Network/RetryStrategyInterface.php#L62)
 
 
 <br />

@@ -26,22 +26,22 @@ The answers to a batch of AuthZEN access evaluations. The results are in the ord
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-EvaluationsResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationsResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [EvaluationsResponse](Responses-EvaluationsResponse) (implementation)
-- [EvaluationsRequestInterface](Requests-EvaluationsRequestInterface) (request)
+- [EvaluationsResponse](API-AuthZen-Responses-EvaluationsResponse) (implementation)
+- [EvaluationsRequestInterface](API-AuthZen-Requests-EvaluationsRequestInterface) (request)
 
 
 <p><br /></p>
@@ -57,7 +57,7 @@ public function getEvaluations(): EvaluationResultsInterface
 
 Get the answer to each evaluation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses-EvaluationsResponseInterface.php#L41)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationsResponseInterface.php#L41)
 
 
 <br />

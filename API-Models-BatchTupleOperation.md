@@ -34,23 +34,23 @@ Represents a batch tuple operation containing both writes and deletes. This mode
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperation.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`BatchTupleOperationInterface`](BatchTupleOperationInterface)
+- [`BatchTupleOperationInterface`](API-Models-BatchTupleOperationInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [BatchTupleOperationInterface](Models-BatchTupleOperationInterface) (interface)
+- [BatchTupleOperationInterface](API-Models-BatchTupleOperationInterface) (interface)
 
 
 <p><br /></p>
@@ -76,7 +76,7 @@ public function chunk(int $chunkSize = 100): array
 
 Split this operation into smaller chunks that respect API limits. If the operation doesn&#039;t require chunking, returns an array containing only this operation. Otherwise, splits the writes and deletes across multiple operations to stay within the specified chunk size.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperation.php#L71)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L71)
 
 
 <br />
@@ -106,14 +106,14 @@ public function getDeletes(): ?OpenFGA\Models\Collections\TupleKeysInterface
 
 Get the tuples to delete in this operation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperation.php#L132)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L132)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — Collection of tuples to delete, or null if none
+[`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null` — Collection of tuples to delete, or null if none
 
 
 <br />
@@ -127,7 +127,7 @@ public function getTotalOperations(): int
 
 Get the total number of operations (writes + deletes).
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperation.php#L141)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L141)
 
 
 <br />
@@ -148,14 +148,14 @@ public function getWrites(): ?OpenFGA\Models\Collections\TupleKeysInterface
 
 Get the tuples to write in this operation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperation.php#L153)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L153)
 
 
 <br />
 
 #### Returns
 
-[`TupleKeysInterface`](Models/Collections-TupleKeysInterface) &#124; `null` — Collection of tuples to write, or null if none
+[`TupleKeysInterface`](API-Models-Collections-TupleKeysInterface) &#124; `null` — Collection of tuples to write, or null if none
 
 
 <br />
@@ -169,7 +169,7 @@ public function isEmpty(): bool
 
 Check if this operation is empty (no writes or deletes).
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperation.php#L162)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L162)
 
 
 <br />
@@ -188,14 +188,14 @@ public function jsonSerialize(): array<string, mixed>
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperation.php#L176)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L176)
 
 
 <br />
 
 #### Returns
 
-`array&lt;`string`, `mixed`&gt;`
+`array`&lt;`string`, `mixed`&gt;
 
 
 <br />
@@ -209,7 +209,7 @@ public function requiresChunking(int $chunkSize = 100): bool
 
 Check if this operation requires chunking due to size limits.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperation.php#L188)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L188)
 
 
 <br />
@@ -241,7 +241,7 @@ public function schema(): SchemaInterface
 
 Get the JSON schema for this model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-BatchTupleOperationInterface.php#L25)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperationInterface.php#L25)
 
 
 <br />

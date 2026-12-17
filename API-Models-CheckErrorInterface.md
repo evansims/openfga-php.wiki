@@ -29,14 +29,14 @@ Represents the error OpenFGA reports for one check of a batch check. When a sing
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-CheckErrorInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/CheckErrorInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -44,7 +44,7 @@ Represents the error OpenFGA reports for one check of a batch check. When a sing
 
 ## Related Classes
 
-- [CheckError](Models-CheckError) (implementation)
+- [CheckError](API-Models-CheckError) (implementation)
 
 
 <p><br /></p>
@@ -71,7 +71,7 @@ if (null !== $code) {
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-CheckErrorInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/CheckErrorInterface.php#L52)
 
 
 <br />
@@ -101,7 +101,7 @@ if (null !== $result->getError()?->getInternalError()) {
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-CheckErrorInterface.php#L71)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/CheckErrorInterface.php#L71)
 
 
 <br />
@@ -137,7 +137,7 @@ $logger->warning("Check {$correlationId} failed: {$message}");
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-CheckErrorInterface.php#L89)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/CheckErrorInterface.php#L89)
 
 
 <br />
@@ -162,7 +162,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-CheckErrorInterface.php#L95)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/CheckErrorInterface.php#L95)
 
 
 <br />

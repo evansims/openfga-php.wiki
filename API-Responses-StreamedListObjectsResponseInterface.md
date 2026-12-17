@@ -25,15 +25,15 @@ Response interface for streaming objects that a user has a specific relationship
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-StreamedListObjectsResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/StreamedListObjectsResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [StreamedListObjectsResponse](Responses-StreamedListObjectsResponse) (implementation)
-- [StreamedListObjectsRequestInterface](Requests-StreamedListObjectsRequestInterface) (request)
+- [StreamedListObjectsResponse](API-Responses-StreamedListObjectsResponse) (implementation)
+- [StreamedListObjectsRequestInterface](API-Requests-StreamedListObjectsRequestInterface) (request)
 
 
 <p><br /></p>
@@ -49,7 +49,7 @@ public function getObject(): string
 
 Get a single object identifier from a streamed response chunk.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses-StreamedListObjectsResponseInterface.php#L65)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/StreamedListObjectsResponseInterface.php#L65)
 
 
 <br />

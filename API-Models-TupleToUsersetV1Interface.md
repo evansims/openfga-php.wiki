@@ -28,14 +28,14 @@ Defines a tuple-to-userset operation in authorization models. TupleToUsersetV1 r
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleToUsersetV1Interface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleToUsersetV1Interface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 - `JsonSerializable`
 
 
@@ -43,7 +43,7 @@ Defines a tuple-to-userset operation in authorization models. TupleToUsersetV1 r
 
 ## Related Classes
 
-- [TupleToUsersetV1](Models-TupleToUsersetV1) (implementation)
+- [TupleToUsersetV1](API-Models-TupleToUsersetV1) (implementation)
 
 
 <p><br /></p>
@@ -59,14 +59,14 @@ public function getComputedUserset(): ObjectRelationInterface
 
 Get the userset that will be computed based on the tupleset. This represents the object-relation pair that defines which userset should be computed for each tuple found in the tupleset. The computed userset determines the final set of users resulting from the tuple-to-userset operation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleToUsersetV1Interface.php#L32)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleToUsersetV1Interface.php#L32)
 
 
 <br />
 
 #### Returns
 
-[`ObjectRelationInterface`](ObjectRelationInterface) — The object-relation pair defining the computed userset
+[`ObjectRelationInterface`](API-Models-ObjectRelationInterface) — The object-relation pair defining the computed userset
 
 
 <br />
@@ -80,14 +80,14 @@ public function getTupleset(): ObjectRelationInterface
 
 Get the tupleset (object-relation pair) that defines which tuples to use for computation. This represents the object-relation pair that identifies which tuples should be examined to compute the final userset. For each matching tuple, the computed userset will be evaluated to determine the resulting users.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleToUsersetV1Interface.php#L43)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleToUsersetV1Interface.php#L43)
 
 
 <br />
 
 #### Returns
 
-[`ObjectRelationInterface`](ObjectRelationInterface) — The object-relation pair defining the tupleset
+[`ObjectRelationInterface`](API-Models-ObjectRelationInterface) — The object-relation pair defining the tupleset
 
 
 <br />
@@ -99,7 +99,7 @@ public function jsonSerialize(): array
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-TupleToUsersetV1Interface.php#L49)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/TupleToUsersetV1Interface.php#L49)
 
 
 <br />

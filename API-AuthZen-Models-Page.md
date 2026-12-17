@@ -32,23 +32,23 @@ The paging details an AuthZEN search returns with its results. An empty next tok
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Page.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Page.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`PageInterface`](PageInterface)
+- [`PageInterface`](API-AuthZen-Models-PageInterface)
 - `JsonSerializable`
-- [`ModelInterface`](ModelInterface)
+- [`ModelInterface`](API-Models-ModelInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [PageInterface](Models-PageInterface) (interface)
+- [PageInterface](API-AuthZen-Models-PageInterface) (interface)
 
 
 <p><br /></p>
@@ -73,7 +73,7 @@ public function getCount(): int
 
 Get the number of results in this page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Page.php#L65)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Page.php#L65)
 
 
 <br />
@@ -94,7 +94,7 @@ public function getNextToken(): string
 
 Get the token that fetches the next page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Page.php#L76)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Page.php#L76)
 
 
 <br />
@@ -115,7 +115,7 @@ public function getTotal(): int
 
 Get the total number of results across every page.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Page.php#L87)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Page.php#L87)
 
 
 <br />
@@ -136,7 +136,7 @@ public function hasMore(): bool
 
 Check whether another page follows this one.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Page.php#L98)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Page.php#L98)
 
 
 <br />
@@ -157,7 +157,7 @@ public function jsonSerialize(): array
 
 Serialize the page for JSON encoding.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models-Page.php#L109)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Page.php#L109)
 
 
 <br />
@@ -180,7 +180,7 @@ public function schema(): SchemaInterface
 
 Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models-ModelInterface.php#L52)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
 
 
 <br />

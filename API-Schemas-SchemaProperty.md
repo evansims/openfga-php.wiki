@@ -34,21 +34,21 @@ Represents a single property definition within a schema. This class defines the 
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`SchemaPropertyInterface`](SchemaPropertyInterface)
+- [`SchemaPropertyInterface`](API-Schemas-SchemaPropertyInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [SchemaPropertyInterface](Schemas-SchemaPropertyInterface) (interface)
+- [SchemaPropertyInterface](API-Schemas-SchemaPropertyInterface) (interface)
 
 
 <p><br /></p>
@@ -64,7 +64,7 @@ public function getClassName(): ?string
 
 Get the fully qualified class name for object types.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L60)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L60)
 
 
 <br />
@@ -85,7 +85,7 @@ public function getDefault(): mixed
 
 Get the default value to use when property is missing.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L69)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L69)
 
 
 <br />
@@ -106,7 +106,7 @@ public function getEnum(): ?array
 
 Get the array of allowed values for enumeration validation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L78)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L78)
 
 
 <br />
@@ -127,7 +127,7 @@ public function getFormat(): ?string
 
 Get the additional format constraint for this property. `date` on a `string` property requires a date such as `2024-01-31`, and `datetime` a date and time such as `2024-01-31T10:00:00Z`. `map` on an `object` property also accepts an array whose keys are all integers, because a decoded JSON object with numeric keys, such as `{&quot;1&quot;: &quot;a&quot;}`, cannot be told from a list.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L87)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L87)
 
 
 <br />
@@ -148,7 +148,7 @@ public function getItems(): ?array
 
 Get the type specification for array items.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L96)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L96)
 
 
 <br />
@@ -169,7 +169,7 @@ public function getName(): string
 
 Get the property name as it appears in the data.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L105)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L105)
 
 
 <br />
@@ -190,7 +190,7 @@ public function getParameterName(): ?string
 
 Get the alternative parameter name for constructor mapping.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L114)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L114)
 
 
 <br />
@@ -211,7 +211,7 @@ public function getType(): string
 
 Get the data type for this property.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L123)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L123)
 
 
 <br />
@@ -232,7 +232,7 @@ public function isRequired(): bool
 
 Check if this property is required for validation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas-SchemaProperty.php#L132)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L132)
 
 
 <br />

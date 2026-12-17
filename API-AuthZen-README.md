@@ -1,5 +1,5 @@
 
-[API Documentation](..-README) > AuthZen
+[API Documentation](API-README) > AuthZen
 
 **Total Components:** 2
 
@@ -10,9 +10,9 @@
 
 | Directory | Description |
 |-----------|-------------|
-| [`Models`](./Models-README) |  |
-| [`Requests`](./Requests-README) |  |
-| [`Responses`](./Responses-README) |  |
+| [`Models`](API-AuthZen-Models-README) |  |
+| [`Requests`](API-AuthZen-Requests-README) |  |
+| [`Responses`](API-AuthZen-Responses-README) |  |
 
 
 <p><br /></p>
@@ -21,7 +21,7 @@
 
 | Name | Description |
 |------|-------------|
-| [`AuthZenInterface`](.-AuthZenInterface) | Ask OpenFGA authorization questions in the OpenID AuthZEN shape. AuthZEN is a standard API for Po... |
+| [`AuthZenInterface`](API-AuthZen-AuthZenInterface) | Ask OpenFGA authorization questions in the OpenID AuthZEN shape. AuthZEN is a standard API for Po... |
 
 
 <p><br /></p>
@@ -30,5 +30,8 @@
 
 | Name | Description |
 |------|-------------|
-| [`AuthZen`](.-AuthZen) | The client's AuthZEN calls, sent through the client's own HTTP service and schema validator. Get ... |
+| [`AuthZen`](API-AuthZen-AuthZen) | The client's AuthZEN calls, sent through the client's own HTTP service and schema validator. Get ... |
 
+---
+
+[← Back to API Documentation](API-README)

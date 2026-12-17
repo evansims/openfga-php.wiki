@@ -24,7 +24,7 @@ How an AuthZEN batch evaluation proceeds after each decision. By default every e
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Enums-EvaluationsSemantic.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/Enums/EvaluationsSemantic.php)
 
 
 <p><br /></p>

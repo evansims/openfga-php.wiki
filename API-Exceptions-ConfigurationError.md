@@ -29,7 +29,7 @@ Configuration error types for the OpenFGA SDK. Defines specific configuration-re
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ConfigurationError.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ConfigurationError.php)
 
 
 <p><br /></p>
@@ -88,26 +88,26 @@ public function exception(
 
 Create a new ConfigurationException for this error type. Factory method that creates a ConfigurationException instance with the current error type and provided context information. This provides a convenient way to generate typed exceptions with proper error categorization and rich debugging context for OpenFGA configuration failures. The exception will automatically capture the correct file and line location where this method was called (typically where `throw` occurs), ensuring debuggers show the actual throw location rather than this factory method.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ConfigurationError.php#L68)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ConfigurationError.php#L68)
 
 
 <br />
 
 #### Parameters
 
-| Name        | Type                                                                | Description                                                                             |
-| ----------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `$request`  | [`RequestInterface`](Requests-RequestInterface) &#124; `null`    | The PSR-7 HTTP request being processed when configuration error occurred, if applicable |
-| `$response` | [`ResponseInterface`](Responses-ResponseInterface) &#124; `null` | The PSR-7 HTTP response received, if applicable                                         |
-| `$context`  | `array&lt;`string`, `mixed`&gt;`                                    |                                                                                         |
-| `$prev`     | `Throwable` &#124; `null`                                           | The previous throwable used for exception chaining, if any                              |
+| Name        | Type                                                                   | Description                                                                             |
+| ----------- | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `$request`  | [`RequestInterface`](API-Requests-RequestInterface) &#124; `null`    | The PSR-7 HTTP request being processed when configuration error occurred, if applicable |
+| `$response` | [`ResponseInterface`](API-Responses-ResponseInterface) &#124; `null` | The PSR-7 HTTP response received, if applicable                                         |
+| `$context`  | `array`&lt;`string`, `mixed`&gt;                                       |                                                                                         |
+| `$prev`     | `Throwable` &#124; `null`                                              | The previous throwable used for exception chaining, if any                              |
 
 
 <br />
 
 #### Returns
 
-[`ConfigurationException`](ConfigurationException) — The newly created ConfigurationException instance with comprehensive error context
+[`ConfigurationException`](API-Exceptions-ConfigurationException) — The newly created ConfigurationException instance with comprehensive error context
 
 
 <br />
@@ -121,7 +121,7 @@ public function getRequiredPsrInterface(): string
 
 Get the recommended PSR interface for this configuration error. Provides the specific PSR interface name that should be implemented to resolve this configuration error, useful for error messages and documentation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ConfigurationError.php#L88)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ConfigurationError.php#L88)
 
 
 <br />
@@ -142,7 +142,7 @@ public function isHttpComponentMissing(): bool
 
 Check if this configuration error is related to missing PSR HTTP components. Useful for providing specific error handling and setup guidance when PSR HTTP dependencies are not properly configured.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions-ConfigurationError.php#L109)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ConfigurationError.php#L109)
 
 
 <br />

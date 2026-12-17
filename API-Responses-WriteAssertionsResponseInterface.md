@@ -23,19 +23,19 @@ Interface for assertions writing response objects. This interface defines the co
 
 ## Source
 
-[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses-WriteAssertionsResponseInterface.php)
+[View source code](https://github.com/evansims/openfga-php/blob/main/src/Responses/WriteAssertionsResponseInterface.php)
 
 
 <p><br /></p>
 
 ## Implements
 
-- [`ResponseInterface`](ResponseInterface)
+- [`ResponseInterface`](API-Responses-ResponseInterface)
 
 
 <p><br /></p>
 
 ## Related Classes
 
-- [WriteAssertionsResponse](Responses-WriteAssertionsResponse) (implementation)
-- [WriteAssertionsRequestInterface](Requests-WriteAssertionsRequestInterface) (request)
+- [WriteAssertionsResponse](API-Responses-WriteAssertionsResponse) (implementation)
+- [WriteAssertionsRequestInterface](API-Requests-WriteAssertionsRequestInterface) (request)
