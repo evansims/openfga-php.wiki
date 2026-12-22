@@ -3,7 +3,7 @@
 
 HTTP client abstractions, retry strategies, and low-level networking components.
 
-**Total Components:** 19
+**Total Components:** 16
 
 
 <p><br /></p>
@@ -27,15 +27,12 @@ HTTP client abstractions, retry strategies, and low-level networking components.
 
 | Name | Description |
 |------|-------------|
-| [`BatchRequestProcessor`](API-Network-BatchRequestProcessor) | Handles batch processing of write tuple requests. This class encapsulates the logic for processin... |
 | [`CircuitBreaker`](API-Network-CircuitBreaker) | Circuit breaker implementation for preventing cascade failures in distributed systems. This class... |
 | [`ExponentialBackoffRetryStrategy`](API-Network-ExponentialBackoffRetryStrategy) | Exponential backoff retry strategy implementation. This strategy implements exponential backoff w... |
 | [`FiberConcurrentExecutor`](API-Network-FiberConcurrentExecutor) | Fiber-based concurrent executor implementation. This implementation uses PHP 8.1+ Fibers to execu... |
-| [`ParallelTaskExecutor`](API-Network-ParallelTaskExecutor) | Executes tasks in parallel using the RequestManager infrastructure. This class provides a clean a... |
 | [`PsrHttpClient`](API-Network-PsrHttpClient) | PSR-18 compliant HTTP client implementation. This implementation wraps any PSR-18 compatible HTTP... |
 | [`RequestContext`](API-Network-RequestContext) | Implementation of request context for OpenFGA API operations. This class provides a concrete impl... |
 | [`RequestManager`](API-Network-RequestManager) | Concrete implementation of HTTP request management for OpenFGA API communication. This class prov... |
-| [`RequestManagerFactory`](API-Network-RequestManagerFactory) | Factory for creating RequestManager instances. This factory encapsulates the creation of RequestM... |
 | [`RetryHandler`](API-Network-RetryHandler) | Concrete implementation of the retry handler using standard sleep delays. This final class provid... |
 | [`SimpleConcurrentExecutor`](API-Network-SimpleConcurrentExecutor) | Simple concurrent executor implementation. This implementation provides a fallback for environmen... |
 

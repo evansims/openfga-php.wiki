@@ -11,9 +11,9 @@ This documentation provides a complete reference for all classes, interfaces, an
 
 ### Quick Navigation
 
-* **[Getting Started](https://github.com/evansims/openfga-php/blob/v1.7.3/README.md)** - Installation and basic usage
+* **[Getting Started](https://github.com/evansims/openfga-php/blob/v1.8.0/README.md)** - Installation and basic usage
 * **[Core Concepts](Home)** - Understanding OpenFGA and the SDK
-* **[Examples](https://github.com/evansims/openfga-php/blob/v1.7.3/examples/README.md)** - Code examples and tutorials
+* **[Examples](https://github.com/evansims/openfga-php/blob/v1.8.0/examples/README.md)** - Code examples and tutorials
 
 
 <p><br /></p>
@@ -202,6 +202,8 @@ This documentation provides a complete reference for all classes, interfaces, an
 | [`RelationReferenceInterface`](API-Models-RelationReferenceInterface)                                  | `Models`                     | Defines the contract for relation references with optional conditions. A relation reference specifies a particular re...           |
 | [`RelationReferencesInterface`](API-Models-Collections-RelationReferencesInterface)                    | `Models\Collections`         |                                                                                                                                    |
 | [`RelationshipConditionInterface`](API-Models-RelationshipConditionInterface)                          | `Models`                     | Represents the condition a relationship tuple is written with. A conditional relationship holds only while a conditio...           |
+| [`RenewableAuthenticationInterface`](API-Authentication-RenewableAuthenticationInterface)              | `Authentication`             | Authentication strategy whose token can be replaced when the API refuses it. An issuer can revoke a token long before...           |
+| [`RenewingAuthenticationServiceInterface`](API-Services-RenewingAuthenticationServiceInterface)        | `Services`                   | Authentication service that can replace a token the API refused. A token can be revoked before it expires, and a long...           |
 | [`RequestContextInterface`](API-Network-RequestContextInterface)                                       | `Network`                    | Represents the context for an HTTP request to the OpenFGA API. This interface encapsulates all the essential componen...           |
 | [`RequestInterface`](API-Requests-RequestInterface)                                                    | `Requests`                   | Base interface for all OpenFGA API request objects. This interface defines the core contract that all OpenFGA API req...           |
 | [`RequestManagerInterface`](API-Network-RequestManagerInterface)                                       | `Network`                    | Manages HTTP requests and responses for OpenFGA API communication. This interface defines the core HTTP communication...           |
@@ -298,7 +300,6 @@ This documentation provides a complete reference for all classes, interfaces, an
 | [`BatchCheckRequest`](API-Requests-BatchCheckRequest)                                 | `Requests`                   | Request for performing multiple authorization checks in a single batch. This request allows checking multiple user-ob...                |
 | [`BatchCheckResponse`](API-Responses-BatchCheckResponse)                              | `Responses`                  | Response containing the results of a batch authorization check. This response contains a map of correlation IDs to ch...                |
 | [`BatchCheckSingleResult`](API-Models-BatchCheckSingleResult)                         | `Models`                     | Represents the result of a single check within a batch check response. Each result contains whether the check was all...                |
-| [`BatchRequestProcessor`](API-Network-BatchRequestProcessor)                          | `Network`                    | Handles batch processing of write tuple requests. This class encapsulates the logic for processing write tuple reques...                |
 | [`BatchTupleOperation`](API-Models-BatchTupleOperation)                               | `Models`                     | Represents a batch tuple operation containing both writes and deletes. This model organizes tuple operations for batc...                |
 | [`BatchTupleResult`](API-Models-BatchTupleResult)                                     | `Models`                     | Represents the result of a batch tuple operation. This model tracks the results of processing a batch of tuple operat...                |
 | [`CheckError`](API-Models-CheckError)                                                 | `Models`                     | The error OpenFGA reports for one check of a batch check. A check inside `batchCheck()` that the server cannot answer...                |
@@ -377,7 +378,6 @@ This documentation provides a complete reference for all classes, interfaces, an
 | [`OperationCompletedEvent`](API-Events-OperationCompletedEvent)                       | `Events`                     | Event fired when a high-level operation completes. This event tracks the completion of business operations with succe...                |
 | [`OperationStartedEvent`](API-Events-OperationStartedEvent)                           | `Events`                     | Event fired when a high-level operation starts. This event tracks business operations like check, expand, writeTuples...                |
 | [`Page`](API-AuthZen-Models-Page)                                                     | `AuthZen\Models`             | The paging details an AuthZEN search returns with its results. An empty next token means there are no more results. T...                |
-| [`ParallelTaskExecutor`](API-Network-ParallelTaskExecutor)                            | `Network`                    | Executes tasks in parallel using the RequestManager infrastructure. This class provides a clean abstraction for paral...                |
 | [`PsrHttpClient`](API-Network-PsrHttpClient)                                          | `Network`                    | PSR-18 compliant HTTP client implementation. This implementation wraps any PSR-18 compatible HTTP client, providing a...                |
 | [`ReadAssertionsRequest`](API-Requests-ReadAssertionsRequest)                         | `Requests`                   | Request for reading test assertions associated with an authorization model. This request retrieves the test assertion...                |
 | [`ReadAssertionsResponse`](API-Responses-ReadAssertionsResponse)                      | `Responses`                  | Response containing test assertions associated with an authorization model. This response provides access to test ass...                |
@@ -390,7 +390,6 @@ This documentation provides a complete reference for all classes, interfaces, an
 | [`RelationshipCondition`](API-Models-RelationshipCondition)                           | `Models`                     | The condition a relationship tuple is written with: a condition&#039;s name and the context stored with it. Pass one to `t...           |
 | [`RequestContext`](API-Network-RequestContext)                                        | `Network`                    | Implementation of request context for OpenFGA API operations. This class provides a concrete implementation of the Re...                |
 | [`RequestManager`](API-Network-RequestManager)                                        | `Network`                    | Concrete implementation of HTTP request management for OpenFGA API communication. This class provides the core HTTP c...                |
-| [`RequestManagerFactory`](API-Network-RequestManagerFactory)                          | `Network`                    | Factory for creating RequestManager instances. This factory encapsulates the creation of RequestManager instances wit...                |
 | [`Resource`](API-AuthZen-Models-Resource)                                             | `AuthZen\Models`             | The object an AuthZEN request asks about, such as a document, folder or repository. Create one with the type and id o...                |
 | [`ResourceFilter`](API-AuthZen-Models-ResourceFilter)                                 | `AuthZen\Models`             | The type of resource an AuthZEN resource search returns. Use one to ask, for example, which documents a user may read...                |
 | [`ResourceSearchRequest`](API-AuthZen-Requests-ResourceSearchRequest)                 | `AuthZen\Requests`           | Request for an AuthZEN resource search: which resources of a type may this subject perform this action on? The reques...                |

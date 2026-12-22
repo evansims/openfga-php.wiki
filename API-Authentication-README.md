@@ -3,7 +3,7 @@
 
 Authentication providers and token management for OpenFGA API access.
 
-**Total Components:** 5
+**Total Components:** 6
 
 
 <p><br /></p>
@@ -14,6 +14,7 @@ Authentication providers and token management for OpenFGA API access.
 |------|-------------|
 | [`AccessTokenInterface`](API-Authentication-AccessTokenInterface) | Represents an access token for OpenFGA API authentication. Access tokens are credentials used to ... |
 | [`AuthenticationInterface`](API-Authentication-AuthenticationInterface) | Interface for OpenFGA authentication strategies. This interface defines the contract for differen... |
+| [`RenewableAuthenticationInterface`](API-Authentication-RenewableAuthenticationInterface) | Authentication strategy whose token can be replaced when the API refuses it. An issuer can revoke... |
 
 
 <p><br /></p>

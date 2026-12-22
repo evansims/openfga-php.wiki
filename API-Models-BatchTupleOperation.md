@@ -106,7 +106,7 @@ public function getDeletes(): ?OpenFGA\Models\Collections\TupleKeysInterface
 
 Get the tuples to delete in this operation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L132)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L107)
 
 
 <br />
@@ -127,7 +127,7 @@ public function getTotalOperations(): int
 
 Get the total number of operations (writes + deletes).
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L141)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L116)
 
 
 <br />
@@ -148,7 +148,7 @@ public function getWrites(): ?OpenFGA\Models\Collections\TupleKeysInterface
 
 Get the tuples to write in this operation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L153)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L128)
 
 
 <br />
@@ -169,7 +169,7 @@ public function isEmpty(): bool
 
 Check if this operation is empty (no writes or deletes).
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L162)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L137)
 
 
 <br />
@@ -188,7 +188,7 @@ public function jsonSerialize(): array<string, mixed>
 
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L176)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L151)
 
 
 <br />
@@ -209,7 +209,7 @@ public function requiresChunking(int $chunkSize = 100): bool
 
 Check if this operation requires chunking due to size limits.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L188)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchTupleOperation.php#L163)
 
 
 <br />

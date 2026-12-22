@@ -12,7 +12,7 @@ The SDK sends a request again only when a second send can't store anything twice
 | A transport failure: the connection failed or dropped, so no answer arrived | Retried | Never retried |
 | A `429 Too Many Requests` answer | Retried | Retried |
 | A `408`, `422`, `502`, `503`, or `504` answer | Retried | Never retried |
-| A `401` to a request that carries a client credentials token | Sent once more with a new token | Sent once more with a new token |
+| A `401` to a request with a token the SDK can renew, such as a client credentials token | Sent once more with a new token | Sent once more with a new token |
 | Any other error status, such as `400` or `500` | Never retried | Never retried |
 
 A request is safe to repeat when sending it twice has the same effect as sending it once:
@@ -31,7 +31,7 @@ When the retries run out, you get the last failure: a `Failure` from a client me
 
 A request sent again after a refused answer carries the access token that's current when it's sent, so a long wait can't send an expired client credentials token.
 
-A `401` means the server refused the token before acting on the request, so even a write is safe to send again. The SDK discards the client credentials token, fetches a new one, and resends the request without waiting. It does that at most once per call, outside the retry budget below, so `httpMaxRetries: 0` doesn't turn it off. A second `401` is the call's failure. With a pre-shared key or a strategy of your own, a `401` is never retried. [Refused tokens](Authentication#refused-tokens) lists the exceptions.
+A `401` means the server refused the token before acting on the request, so even a write is safe to send again. The SDK discards the client credentials token, fetches a new one, and resends the request without waiting. It does that at most once for each request, outside the retry budget below, so `httpMaxRetries: 0` doesn't turn it off. A second `401` is the request's failure. The same goes for [a strategy of your own](Authentication#an-authentication-strategy-of-your-own) that can renew its token. With a pre-shared key, or a strategy that can't, a `401` is never retried, and neither is one to a chunk sent at the same time as others. [Refused tokens](Authentication#refused-tokens) has the details.
 
 
 <p><br /></p>
@@ -62,14 +62,14 @@ $client = new Client(
 
 Transport retries and retries after a refused answer share this one budget, so a request is sent at most `httpMaxRetries` + 1 times in all, four by default. The resend after a `401` comes on top. A custom `retryStrategy` gets the retries left as `max_retries` in its `execute()` config.
 
-Since each wait can last 30 seconds, a request to a server that keeps answering `429` can wait up to `httpMaxRetries` × 30 seconds, 90 seconds by default, before it fails. That's fine for a background job. In a web request, it isn't.
+Since each wait can last 30 seconds, a request to a server that keeps answering `429` can wait up to `httpMaxRetries` × 30 seconds before it fails, but never more than `httpMaxRetryAfterWait` in all, which is 90 seconds by default. That's fine for a background job. In a web request, it isn't.
 
 
 <p><br /></p>
 
 ## Failing fast in a web request
 
-A visitor won't wait 90 seconds for a page. To keep the retries but bound the waiting, set `httpMaxRetryAfterWait` to the most seconds one request may spend waiting before it resends refused answers. When the next wait would take the request's total past that, the SDK stops and returns the refused answer's failure without waiting:
+A visitor won't wait 90 seconds for a page. To keep the retries but shorten the waiting, lower `httpMaxRetryAfterWait`, the most seconds one request may spend waiting before it resends refused answers. When the next wait would take the request's total past that, the SDK stops and returns the refused answer's failure without waiting:
 
 ```php
 use OpenFGA\Client;
@@ -105,12 +105,14 @@ if (true !== $result->unwrap()->getAllowed()) {
 
 A few things to know about the limit:
 
-- It counts the waits of one HTTP request, not of a whole SDK call. A call that also fetches an access token gives the token request its own limit.
+- It covers one API request together with the client credentials token requests made for it, so a busy server and a busy issuer can't add up to more. When a token request would pass it, the call fails with an `AuthenticationException` (`TokenRequestFailed`).
+- It doesn't cover a whole SDK call. A call that sends several API requests, such as a helper that reads every page of a listing, gives each one its own limit.
 - Waits that add up to exactly the limit are still made. With `Retry-After: 1` and a limit of 2 seconds, the request is sent three times and then fails.
 - A wait longer than the limit ends retrying at once. A `Retry-After` of 120 seconds fails the request after one send.
 - Transport retries aren't counted and aren't stopped. A dropped connection is still retried up to `httpMaxRetries` times.
 - `0` turns off retries after refused answers, and keeps transport retries. A negative value counts as `0`.
-- The default, `null`, sets no limit beyond `httpMaxRetries` and the 30-second cap on each wait.
+- The default is `90.0`, the most that three retries can wait. If you raise `httpMaxRetries` above 3 and want to wait out long `Retry-After` answers every time, raise this limit too.
+- `null` sets no limit beyond `httpMaxRetries` and the 30-second cap on each wait. The API request and each token request can then wait that long on their own.
 
 Your background workers can keep the defaults, so they wait out a busy server instead of failing.
 
@@ -121,7 +123,7 @@ Your background workers can keep the defaults, so they wait out a busy server in
 
 A non-transactional `writeTuples()`, and the `writes()` helper, splits the write into chunks of `maxTuplesPerChunk` tuples, 100 at most. A chunk is a write, so the client's retries above don't apply to it: `httpMaxRetries` and `httpMaxRetryAfterWait` have no effect on chunks. Instead, the write retries each chunk itself:
 
-- A chunk is sent again only after a `409`, a `429`, or a `5xx` answer. Any other answer fails the chunk at once, except the first `401` to a client credentials token when chunks go out one at a time, and a transport failure is never retried, because the server may have applied the chunk.
+- A chunk is sent again only after a `409`, a `429`, or a `5xx` answer. Any other answer fails the chunk at once, except a `401` to a token the SDK can renew when chunks go out one at a time, which gets the chunk sent once more with a new token, and a transport failure is never retried, because the server may have applied the chunk.
 - `maxRetries` sets how many times one chunk may be sent again. It defaults to `0`, so a refused chunk fails unless you raise it, and it's limited to 10.
 - `retryDelaySeconds` sets the first wait, `1.0` by default, and each later wait doubles, up to 30 seconds. A negative value counts as `0`.
 - When the answer carries a readable `Retry-After`, the chunk waits as long as it asks instead, up to 30 seconds.
@@ -137,9 +139,17 @@ A transactional `writeTuples()` sends a single request and ignores `maxRetries` 
 
 To bound what a runaway response can cost you, the SDK reads at most `httpMaxResponseBytes` of a response body, 16 MiB (`16_777_216` bytes) by default. A response whose body, or whose `Content-Length`, is larger fails the call with a `NetworkException` of kind `NetworkError::Unexpected`, and a declared length that's too large fails it before the body is read. The limit also applies to error responses. A value below 1 counts as 1.
 
-The limit counts the bytes of the body, and decoding them takes far more memory. JSON made of many small objects decodes to about 50 times its size: on PHP 8.6, a 16 MiB body took about 850 MB. So the default limit doesn't keep such a response within a `memory_limit` of 128 MB, or even 512 MB, and PHP stops with a fatal error you can't catch.
+Some operations never have a large answer: a check is a few dozen bytes. So the SDK reads at most 1 MiB (`1_048_576` bytes) of the response to these, or `httpMaxResponseBytes` when that's lower:
 
-To choose a limit, take your `memory_limit`, subtract what your application already uses at its peak, and divide the rest by 75. That covers the worst case we measured for a whole call, about 60 times the body, with some room to spare. With a `memory_limit` of 128 MB and an application that uses 40 MB, that's a little over 1 MB, so set `httpMaxResponseBytes: 1_000_000`. The 4 MiB limit in the example below needs about 315 MB to spare. If a limit that low refuses responses you need, ask for smaller pages or raise `memory_limit`.
+- `check()` and a single AuthZEN evaluation
+- `writeTuples()`, for each request it sends, and `writeAssertions()`
+- `createStore()`, `getStore()`, `deleteStore()`, and `createAuthorizationModel()`
+
+You can't raise that limit, and a valid answer never comes near it. A larger one usually means that something other than OpenFGA answered, so check the client's `url`. Every other operation, including `batchCheck()` and AuthZEN batch evaluations, uses `httpMaxResponseBytes` alone.
+
+The limit counts the bytes of the body, and decoding them takes far more memory. JSON made of many small objects decodes to about 50 times its size: on PHP 8.6, a 16 MiB body took about 850 MB. So the default limit doesn't keep such a response to a listing or a read within a `memory_limit` of 128 MB, or even 512 MB, and PHP stops with a fatal error you can't catch. The operations held to 1 MiB need about 75 MB to spare at worst, whatever `httpMaxResponseBytes` is.
+
+To choose `httpMaxResponseBytes`, take your `memory_limit`, subtract what your application already uses at its peak, and divide the rest by 75. That covers the worst case we measured for a whole call, about 60 times the body, with some room to spare. With a `memory_limit` of 128 MB and an application that uses 40 MB, that's a little over 1 MB, so set `httpMaxResponseBytes: 1_000_000`. If your application only checks permissions and writes tuples, the 1 MiB limit already covers it as long as it has those 75 MB, and you can leave the setting alone. The 4 MiB limit in the example below needs about 315 MB to spare. If a limit that low refuses responses you need, ask for smaller pages or raise `memory_limit`.
 
 A few other limits are fixed:
 
