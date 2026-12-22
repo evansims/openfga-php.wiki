@@ -11,9 +11,9 @@ This documentation provides a complete reference for all classes, interfaces, an
 
 ### Quick Navigation
 
-* **[Getting Started](https://github.com/evansims/openfga-php/blob/v1.7.1/README.md)** - Installation and basic usage
+* **[Getting Started](https://github.com/evansims/openfga-php/blob/v1.7.3/README.md)** - Installation and basic usage
 * **[Core Concepts](Home)** - Understanding OpenFGA and the SDK
-* **[Examples](https://github.com/evansims/openfga-php/blob/v1.7.1/examples/README.md)** - Code examples and tutorials
+* **[Examples](https://github.com/evansims/openfga-php/blob/v1.7.3/examples/README.md)** - Code examples and tutorials
 
 
 <p><br /></p>
