@@ -1,5 +1,7 @@
 
-A store&#039;s AuthZEN configuration: the Policy Decision Point and the endpoints it serves. OpenFGA returns absolute URLs for the store you asked about, ready to hand to an AuthZEN client or gateway. The policy decision point and the access evaluation endpoint are always present; the other endpoints are present when the server advertises them.
+A store's AuthZEN configuration: the Policy Decision Point and the endpoints it serves.
+
+OpenFGA returns absolute URLs for the store you asked about, ready to hand to an AuthZEN client or gateway. The policy decision point and the access evaluation endpoint are always present; the other endpoints are present when the server advertises them.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +11,8 @@ A store&#039;s AuthZEN configuration: the Policy Decision Point and the endpoint
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`getAccessEvaluationEndpoint()`](#getaccessevaluationendpoint)
+  - [`fromResponse()`](#fromresponse)
+  - [`getAccessEvaluationEndpoint()`](#getaccessevaluationendpoint)
   - [`getAccessEvaluationsEndpoint()`](#getaccessevaluationsendpoint)
   - [`getCapabilities()`](#getcapabilities)
   - [`getPolicyDecisionPoint()`](#getpolicydecisionpoint)
@@ -18,6 +20,7 @@ A store&#039;s AuthZEN configuration: the Policy Decision Point and the endpoint
   - [`getSearchResourceEndpoint()`](#getsearchresourceendpoint)
   - [`getSearchSubjectEndpoint()`](#getsearchsubjectendpoint)
   - [`getSignedMetadata()`](#getsignedmetadata)
+  - [`schema()`](#schema)
 
 </details>
 
@@ -55,11 +58,54 @@ A store&#039;s AuthZEN configuration: the Policy Decision Point and the endpoint
 
 ## Methods
 
+### fromResponse
+
+```php
+public static function fromResponse(
+    Psr\Http\Message\ResponseInterface $response,
+    Psr\Http\Message\RequestInterface $request,
+    SchemaValidatorInterface $validator,
+): static
+```
+
+Create a response instance from an HTTP response.
+
+This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
+
+
+<br />
+
+#### Parameters
+
+| Name         | Type                                                                    | Description                                               |
+| ------------ | ----------------------------------------------------------------------- | --------------------------------------------------------- |
+| `$response`  | `Psr\Http\Message\ResponseInterface`                                    | The raw HTTP response from the OpenFGA API                |
+| `$request`   | `Psr\Http\Message\RequestInterface`                                     | The original HTTP request that generated this response    |
+| `$validator` | [`SchemaValidatorInterface`](API-Schemas-SchemaValidatorInterface) | Schema validator for parsing and validating response data |
+
+
+<br />
+
+#### Returns
+
+`static` — The parsed and validated response instance containing the API response data
+
+
+<br />
+
+#### Throws
+
+- [`ClientThrowable`](API-Exceptions-ClientThrowable) — When network-related errors, client-side errors, or response parsing failures occur
+
+
+<br />
+
 ### getAccessEvaluationEndpoint
 
 ```php
 public function getAccessEvaluationEndpoint(): string
-
 ```
 
 Get the URL of the access evaluation endpoint.
@@ -71,13 +117,7 @@ Get the URL of the access evaluation endpoint.
 
 #### Returns
 
-`string`
-
-```php
-The URL, for example
-`https://fga.example.com/stores/01ARZ3NDEKTSV4RRFFQ69G5FAV/access/v1/evaluation`
-
-```
+`string` — The URL, for example `https://fga.example.com/stores/01ARZ3NDEKTSV4RRFFQ69G5FAV/access/v1/evaluation`
 
 
 <br />
@@ -86,7 +126,6 @@ The URL, for example
 
 ```php
 public function getAccessEvaluationsEndpoint(): string|null
-
 ```
 
 Get the URL of the batch evaluations endpoint.
@@ -107,7 +146,6 @@ Get the URL of the batch evaluations endpoint.
 
 ```php
 public function getCapabilities(): list<string>
-
 ```
 
 Get the capabilities the server supports.
@@ -128,7 +166,6 @@ Get the capabilities the server supports.
 
 ```php
 public function getPolicyDecisionPoint(): string
-
 ```
 
 Get the identifier of the Policy Decision Point.
@@ -140,13 +177,7 @@ Get the identifier of the Policy Decision Point.
 
 #### Returns
 
-`string`
-
-```php
-The PDP identifier, an HTTPS URL such as
-`https://fga.example.com/stores/01ARZ3NDEKTSV4RRFFQ69G5FAV`
-
-```
+`string` — The PDP identifier, an HTTPS URL such as `https://fga.example.com/stores/01ARZ3NDEKTSV4RRFFQ69G5FAV`
 
 
 <br />
@@ -155,7 +186,6 @@ The PDP identifier, an HTTPS URL such as
 
 ```php
 public function getSearchActionEndpoint(): string|null
-
 ```
 
 Get the URL of the action search endpoint.
@@ -176,7 +206,6 @@ Get the URL of the action search endpoint.
 
 ```php
 public function getSearchResourceEndpoint(): string|null
-
 ```
 
 Get the URL of the resource search endpoint.
@@ -197,7 +226,6 @@ Get the URL of the resource search endpoint.
 
 ```php
 public function getSearchSubjectEndpoint(): string|null
-
 ```
 
 Get the URL of the subject search endpoint.
@@ -218,7 +246,6 @@ Get the URL of the subject search endpoint.
 
 ```php
 public function getSignedMetadata(): string|null
-
 ```
 
 Get the signed metadata the server published.
@@ -231,3 +258,23 @@ Get the signed metadata the server published.
 #### Returns
 
 `string` &#124; `null` — The signed metadata JWT, or null when the server publishes none
+
+
+<br />
+
+### schema
+
+```php
+public static function schema(): SchemaInterface
+```
+
+Get the schema definition for this response.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/ConfigurationResponseInterface.php#L31)
+
+
+<br />
+
+#### Returns
+
+[`SchemaInterface`](API-Schemas-SchemaInterface) — The schema that validates the response body

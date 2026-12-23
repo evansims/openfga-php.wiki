@@ -1,5 +1,7 @@
 
-Response for tuple writing operations supporting both transactional and non-transactional modes. This response handles results from both transactional writes (all-or-nothing) and non-transactional writes (independent operations with detailed tracking).
+Response for tuple writing operations supporting both transactional and non-transactional modes.
+
+This response handles results from both transactional writes (all-or-nothing) and non-transactional writes (independent operations with detailed tracking).
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +11,8 @@ Response for tuple writing operations supporting both transactional and non-tran
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`fromResponse()`](#fromresponse)
+  - [Constructor](#constructor)
+  - [`fromResponse()`](#fromresponse)
   - [`getErrors()`](#geterrors)
   - [`getFailedChunks()`](#getfailedchunks)
   - [`getFirstError()`](#getfirsterror)
@@ -61,40 +63,84 @@ Response for tuple writing operations supporting both transactional and non-tran
 
 ## Methods
 
-### fromResponse
-
-*<small>Implements Responses\WriteTuplesResponseInterface</small>*
+### Constructor
 
 ```php
-public function fromResponse(
-    HttpResponseInterface $response,
-    HttpRequestInterface $request,
-    SchemaValidatorInterface $validator,
-): static
-
+public function __construct(
+    bool $transactional = true,
+    int $totalOperations = 0,
+    int $totalChunks = 1,
+    int $successfulChunks = 1,
+    int $failedChunks = 0,
+    array<Throwable> $errors = [],
+)
 ```
 
-Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
+Create a new WriteTuplesResponse.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/WriteTuplesResponse.php#L40)
 
 
 <br />
 
 #### Parameters
 
-| Name         | Type                       | Description                                               |
-| ------------ | -------------------------- | --------------------------------------------------------- |
-| `$response`  | `HttpResponseInterface`    | The raw HTTP response from the OpenFGA API                |
-| `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
-| `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
+| Name                | Type                       | Description                             |
+| ------------------- | -------------------------- | --------------------------------------- |
+| `$transactional`    | `bool`                     | Whether the operation was transactional |
+| `$totalOperations`  | `int`                      | Total number of operations              |
+| `$totalChunks`      | `int`                      | Total number of chunks processed        |
+| `$successfulChunks` | `int`                      | Number of successful chunks             |
+| `$failedChunks`     | `int`                      | Number of failed chunks                 |
+| `$errors`           | `array`&lt;`Throwable`&gt; | Errors from failed operations           |
+
+
+<br />
+
+### fromResponse
+
+```php
+public static function fromResponse(
+    Psr\Http\Message\ResponseInterface $response,
+    Psr\Http\Message\RequestInterface $request,
+    OpenFGA\Schemas\SchemaValidatorInterface $validator,
+): OpenFGA\Responses\WriteTuplesResponseInterface
+```
+
+Create a response instance from an HTTP response.
+
+This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/WriteTuplesResponse.php#L62)
+
+
+<br />
+
+#### Parameters
+
+| Name         | Type                                                                 | Description                                               |
+| ------------ | -------------------------------------------------------------------- | --------------------------------------------------------- |
+| `$response`  | `Psr\Http\Message\ResponseInterface`                                 | The raw HTTP response from the OpenFGA API                |
+| `$request`   | `Psr\Http\Message\RequestInterface`                                  | The original HTTP request that generated this response    |
+| `$validator` | [`SchemaValidatorInterface`](API-Schemas-SchemaValidatorInterface) | Schema validator for parsing and validating response data |
 
 
 <br />
 
 #### Returns
 
-`static` — The parsed and validated response instance containing the API response data
+[`WriteTuplesResponseInterface`](API-Responses-WriteTuplesResponseInterface) — The parsed and validated response instance containing the API response data
+
+
+<br />
+
+#### Throws
+
+- `InvalidArgumentException` — If message translation parameters are invalid
+- [`NetworkException`](API-Exceptions-NetworkException) — If the API returns an error response
+- `ReflectionException` — If exception location capture fails
+- [`SerializationException`](API-Exceptions-SerializationException) — If JSON parsing or schema validation fails
+- [`ClientThrowable`](API-Exceptions-ClientThrowable) — When network-related errors, client-side errors, or response parsing failures occur
 
 
 <br />
@@ -103,7 +149,6 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 ```php
 public function getErrors(): array
-
 ```
 
 Get all errors that occurred during processing.
@@ -115,7 +160,7 @@ Get all errors that occurred during processing.
 
 #### Returns
 
-`array` — Array of exceptions from failed operations
+`array`&lt;`Throwable`&gt; — Array of exceptions from failed operations
 
 
 <br />
@@ -124,7 +169,6 @@ Get all errors that occurred during processing.
 
 ```php
 public function getFailedChunks(): int
-
 ```
 
 Get the number of failed chunks.
@@ -145,7 +189,6 @@ Get the number of failed chunks.
 
 ```php
 public function getFirstError(): ?Throwable
-
 ```
 
 Get the first error that occurred.
@@ -166,7 +209,6 @@ Get the first error that occurred.
 
 ```php
 public function getSuccessRate(): float
-
 ```
 
 Calculate the success rate of the operation.
@@ -187,7 +229,6 @@ Calculate the success rate of the operation.
 
 ```php
 public function getSuccessfulChunks(): int
-
 ```
 
 Get the number of successfully processed chunks.
@@ -208,7 +249,6 @@ Get the number of successfully processed chunks.
 
 ```php
 public function getTotalChunks(): int
-
 ```
 
 Get the total number of chunks processed (non-transactional mode).
@@ -229,7 +269,6 @@ Get the total number of chunks processed (non-transactional mode).
 
 ```php
 public function getTotalOperations(): int
-
 ```
 
 Get the total number of tuple operations processed.
@@ -250,7 +289,6 @@ Get the total number of tuple operations processed.
 
 ```php
 public function isCompleteFailure(): bool
-
 ```
 
 Check if all operations failed.
@@ -271,7 +309,6 @@ Check if all operations failed.
 
 ```php
 public function isCompleteSuccess(): bool
-
 ```
 
 Check if all operations completed successfully.
@@ -292,7 +329,6 @@ Check if all operations completed successfully.
 
 ```php
 public function isPartialSuccess(): bool
-
 ```
 
 Check if some operations succeeded and some failed.
@@ -313,7 +349,6 @@ Check if some operations succeeded and some failed.
 
 ```php
 public function isTransactional(): bool
-
 ```
 
 Check if the operation was executed in transactional mode.
@@ -334,7 +369,6 @@ Check if the operation was executed in transactional mode.
 
 ```php
 public function throwOnFailure(): void
-
 ```
 
 Throw an exception if any operations failed.
@@ -347,3 +381,10 @@ Throw an exception if any operations failed.
 #### Returns
 
 `void`
+
+
+<br />
+
+#### Throws
+
+- `Throwable` — The first error that occurred

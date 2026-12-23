@@ -1,5 +1,9 @@
 
-OpenTelemetry implementation for OpenFGA SDK observability. This class provides comprehensive telemetry capabilities for the OpenFGA SDK using OpenTelemetry APIs. It creates structured traces for all operations, records performance metrics, and tracks reliability indicators such as retry attempts. The implementation follows OpenTelemetry semantic conventions for HTTP clients and RPC operations, ensuring compatibility with standard observability tools and platforms. All telemetry is optional and gracefully degrades when OpenTelemetry is not configured.
+OpenTelemetry implementation for OpenFGA SDK observability.
+
+This class provides comprehensive telemetry capabilities for the OpenFGA SDK using OpenTelemetry APIs. It creates structured traces for all operations, records performance metrics, and tracks reliability indicators such as retry attempts.
+
+The implementation follows OpenTelemetry semantic conventions for HTTP clients and RPC operations, ensuring compatibility with standard observability tools and platforms. All telemetry is optional and gracefully degrades when OpenTelemetry is not configured.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -8,8 +12,8 @@ OpenTelemetry implementation for OpenFGA SDK observability. This class provides 
 - [Source](#source)
 - [Implements](#implements)
 - [Methods](#methods)
-
-- [`endHttpRequest()`](#endhttprequest)
+  - [Constructor](#constructor)
+  - [`endHttpRequest()`](#endhttprequest)
   - [`endOperation()`](#endoperation)
   - [`recordAuthenticationEvent()`](#recordauthenticationevent)
   - [`recordCircuitBreakerState()`](#recordcircuitbreakerstate)
@@ -47,18 +51,42 @@ OpenTelemetry implementation for OpenFGA SDK observability. This class provides 
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(object $tracer, object $meter)
+```
+
+Create a new OpenTelemetry provider for OpenFGA SDK observability.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/OpenTelemetryProvider.php#L99)
+
+
+<br />
+
+#### Parameters
+
+| Name      | Type     | Description                                   |
+| --------- | -------- | --------------------------------------------- |
+| `$tracer` | `object` | The OpenTelemetry tracer for creating spans   |
+| `$meter`  | `object` | The OpenTelemetry meter for recording metrics |
+
+
+<br />
+
 ### endHttpRequest
 
 ```php
 public function endHttpRequest(
     ?object $span,
-    ?Psr\Http\Message\ResponseInterface $response = NULL,
-    ?Throwable $exception = NULL,
+    ?Psr\Http\Message\ResponseInterface $response = null,
+    ?Throwable $exception = null,
 ): void
-
 ```
 
-End tracing for an HTTP request. Completes the HTTP request span, recording the response status and any errors that occurred. The span should include standard HTTP response attributes such as status code and response size.
+End tracing for an HTTP request.
+
+Completes the HTTP request span, recording the response status and any errors that occurred. The span should include standard HTTP response attributes such as status code and response size.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/OpenTelemetryProvider.php#L188)
 
@@ -89,13 +117,14 @@ End tracing for an HTTP request. Completes the HTTP request span, recording the 
 public function endOperation(
     ?object $span,
     bool $success,
-    ?Throwable $exception = NULL,
+    ?Throwable $exception = null,
     array $attributes = [],
 ): void
-
 ```
 
-End tracing for an OpenFGA API operation. Completes the trace span started with startOperation(), recording the operation outcome and any relevant metrics. If an exception occurred during the operation, it should be recorded in the span.
+End tracing for an OpenFGA API operation.
+
+Completes the trace span started with startOperation(), recording the operation outcome and any relevant metrics. If an exception occurred during the operation, it should be recorded in the span.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/OpenTelemetryProvider.php#L262)
 
@@ -104,12 +133,12 @@ End tracing for an OpenFGA API operation. Completes the trace span started with 
 
 #### Parameters
 
-| Name          | Type                      | Description                                           |
-| ------------- | ------------------------- | ----------------------------------------------------- |
-| `$span`       | `object` &#124; `null`    | The span identifier returned by startOperation()      |
-| `$success`    | `bool`                    | Whether the operation completed successfully          |
-| `$exception`  | `Throwable` &#124; `null` | Optional exception that occurred during the operation |
-| `$attributes` | `array`                   |                                                       |
+| Name          | Type                             | Description                                           |
+| ------------- | -------------------------------- | ----------------------------------------------------- |
+| `$span`       | `object` &#124; `null`           | The span identifier returned by startOperation()      |
+| `$success`    | `bool`                           | Whether the operation completed successfully          |
+| `$exception`  | `Throwable` &#124; `null`        | Optional exception that occurred during the operation |
+| `$attributes` | `array`&lt;`string`, `mixed`&gt; | Additional attributes to record                       |
 
 
 <br />
@@ -130,10 +159,11 @@ public function recordAuthenticationEvent(
     float $duration,
     array $attributes = [],
 ): void
-
 ```
 
-Record authentication events. Records metrics and traces related to authentication flows, including token acquisition, refresh operations, and authentication failures. This helps monitor authentication performance and troubleshoot auth issues.
+Record authentication events.
+
+Records metrics and traces related to authentication flows, including token acquisition, refresh operations, and authentication failures. This helps monitor authentication performance and troubleshoot auth issues.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/OpenTelemetryProvider.php#L283)
 
@@ -142,12 +172,12 @@ Record authentication events. Records metrics and traces related to authenticati
 
 #### Parameters
 
-| Name          | Type     | Description                                                                                                    |
-| ------------- | -------- | -------------------------------------------------------------------------------------------------------------- |
-| `$event`      | `string` | The authentication event type (&#039;token_request&#039;, &#039;token_refresh&#039;, &#039;auth_failure&#039;) |
-| `$success`    | `bool`   | Whether the authentication event was successful                                                                |
-| `$duration`   | `float`  | The duration of the authentication operation in seconds                                                        |
-| `$attributes` | `array`  |                                                                                                                |
+| Name          | Type                             | Description                                                                      |
+| ------------- | -------------------------------- | -------------------------------------------------------------------------------- |
+| `$event`      | `string`                         | The authentication event type ('token_request', 'token_refresh', 'auth_failure') |
+| `$success`    | `bool`                           | Whether the authentication event was successful                                  |
+| `$duration`   | `float`                          | The duration of the authentication operation in seconds                          |
+| `$attributes` | `array`&lt;`string`, `mixed`&gt; | Additional event attributes                                                      |
 
 
 <br />
@@ -168,10 +198,13 @@ public function recordCircuitBreakerState(
     int $failures,
     float $failureRate,
 ): void
-
 ```
 
-Record circuit breaker state changes. Records metrics about circuit breaker state transitions and failure rates. This helps monitor the health of individual API endpoints and the SDK&#039;s resilience mechanisms. The client has no circuit breaker and never calls this, so `openfga.circuit_breaker.state_changes.total` is emitted only when your own code calls it.
+Record circuit breaker state changes.
+
+Records metrics about circuit breaker state transitions and failure rates. This helps monitor the health of individual API endpoints and the SDK's resilience mechanisms.
+
+The client has no circuit breaker and never calls this, so `openfga.circuit_breaker.state_changes.total` is emitted only when your own code calls it.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/OpenTelemetryProvider.php#L325)
 
@@ -180,12 +213,12 @@ Record circuit breaker state changes. Records metrics about circuit breaker stat
 
 #### Parameters
 
-| Name           | Type     | Description                                                                                 |
-| -------------- | -------- | ------------------------------------------------------------------------------------------- |
-| `$endpoint`    | `string` | The API endpoint this circuit breaker protects                                              |
-| `$state`       | `string` | The new circuit breaker state (&#039;open&#039;, &#039;closed&#039;, &#039;half_open&#039;) |
-| `$failures`    | `int`    | The current failure count                                                                   |
-| `$failureRate` | `float`  | The current failure rate (0.0 to 1.0)                                                       |
+| Name           | Type     | Description                                                   |
+| -------------- | -------- | ------------------------------------------------------------- |
+| `$endpoint`    | `string` | The API endpoint this circuit breaker protects                |
+| `$state`       | `string` | The new circuit breaker state ('open', 'closed', 'half_open') |
+| `$failures`    | `int`    | The current failure count                                     |
+| `$failureRate` | `float`  | The current failure rate (0.0 to 1.0)                         |
 
 
 <br />
@@ -204,13 +237,14 @@ public function recordOperationMetrics(
     string $operation,
     float $duration,
     OpenFGA\Models\StoreInterface|string $store,
-    ?OpenFGA\Models\AuthorizationModelInterface|string|null $model = NULL,
+    OpenFGA\Models\AuthorizationModelInterface|string|null $model = null,
     array $attributes = [],
 ): void
-
 ```
 
-Record performance metrics for OpenFGA operations. Records timing and throughput metrics for OpenFGA API operations, allowing monitoring of operation latency and identifying performance bottlenecks or degradations.
+Record performance metrics for OpenFGA operations.
+
+Records timing and throughput metrics for OpenFGA API operations, allowing monitoring of operation latency and identifying performance bottlenecks or degradations.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/OpenTelemetryProvider.php#L366)
 
@@ -219,13 +253,13 @@ Record performance metrics for OpenFGA operations. Records timing and throughput
 
 #### Parameters
 
-| Name          | Type                                                                                                                  | Description                       |
-| ------------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| `$operation`  | `string`                                                                                                              | The OpenFGA operation name        |
-| `$duration`   | `float`                                                                                                               | The operation duration in seconds |
-| `$store`      | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store being operated on       |
-| `$model`      | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model used      |
-| `$attributes` | `array`                                                                                                               |                                   |
+| Name          | Type                                                                                                    | Description                       |
+| ------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| `$operation`  | `string`                                                                                                | The OpenFGA operation name        |
+| `$duration`   | `float`                                                                                                 | The operation duration in seconds |
+| `$store`      | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store being operated on       |
+| `$model`      | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model used      |
+| `$attributes` | `array`&lt;`string`, `mixed`&gt;                                                                        | Additional metric attributes      |
 
 
 <br />
@@ -245,12 +279,13 @@ public function recordRetryAttempt(
     int $attempt,
     int $delayMs,
     string $outcome,
-    ?Throwable $exception = NULL,
+    ?Throwable $exception = null,
 ): void
-
 ```
 
-Record retry attempt metrics. Records metrics about retry attempts, including the retry count, delay, and eventual outcome. This helps track the reliability and performance of API requests under various network conditions.
+Record retry attempt metrics.
+
+Records metrics about retry attempts, including the retry count, delay, and eventual outcome. This helps track the reliability and performance of API requests under various network conditions.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/OpenTelemetryProvider.php#L397)
 
@@ -259,13 +294,13 @@ Record retry attempt metrics. Records metrics about retry attempts, including th
 
 #### Parameters
 
-| Name         | Type                      | Description                                                                               |
-| ------------ | ------------------------- | ----------------------------------------------------------------------------------------- |
-| `$endpoint`  | `string`                  | The API endpoint being retried                                                            |
-| `$attempt`   | `int`                     | The current attempt number (1-based)                                                      |
-| `$delayMs`   | `int`                     | The delay before this attempt in milliseconds                                             |
-| `$outcome`   | `string`                  | The outcome of this attempt (&#039;success&#039;, &#039;failure&#039;, &#039;retry&#039;) |
-| `$exception` | `Throwable` &#124; `null` | Optional exception from this attempt                                                      |
+| Name         | Type                      | Description                                                 |
+| ------------ | ------------------------- | ----------------------------------------------------------- |
+| `$endpoint`  | `string`                  | The API endpoint being retried                              |
+| `$attempt`   | `int`                     | The current attempt number (1-based)                        |
+| `$delayMs`   | `int`                     | The delay before this attempt in milliseconds               |
+| `$outcome`   | `string`                  | The outcome of this attempt ('success', 'failure', 'retry') |
+| `$exception` | `Throwable` &#124; `null` | Optional exception from this attempt                        |
 
 
 <br />
@@ -281,10 +316,11 @@ Record retry attempt metrics. Records metrics about retry attempts, including th
 
 ```php
 public function recordSpan(string $name, array $attributes = []): void
-
 ```
 
-Record a telemetry span with attributes. Records a complete telemetry span for events that don&#039;t require start/end semantics. This is useful for event-driven telemetry where the event represents a point in time rather than a duration.
+Record a telemetry span with attributes.
+
+Records a complete telemetry span for events that don't require start/end semantics. This is useful for event-driven telemetry where the event represents a point in time rather than a duration.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/OpenTelemetryProvider.php#L445)
 
@@ -293,10 +329,10 @@ Record a telemetry span with attributes. Records a complete telemetry span for e
 
 #### Parameters
 
-| Name          | Type     | Description   |
-| ------------- | -------- | ------------- |
-| `$name`       | `string` | The span name |
-| `$attributes` | `array`  |               |
+| Name          | Type                             | Description     |
+| ------------- | -------------------------------- | --------------- |
+| `$name`       | `string`                         | The span name   |
+| `$attributes` | `array`&lt;`string`, `mixed`&gt; | Span attributes |
 
 
 <br />
@@ -312,10 +348,11 @@ Record a telemetry span with attributes. Records a complete telemetry span for e
 
 ```php
 public function startHttpRequest(Psr\Http\Message\RequestInterface $request): object
-
 ```
 
-Start tracing an HTTP request. Creates a new trace span for an outgoing HTTP request to the OpenFGA API. The span should follow OpenTelemetry semantic conventions for HTTP client operations, including standard HTTP attributes.
+Start tracing an HTTP request.
+
+Creates a new trace span for an outgoing HTTP request to the OpenFGA API. The span should follow OpenTelemetry semantic conventions for HTTP client operations, including standard HTTP attributes.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/OpenTelemetryProvider.php#L469)
 
@@ -338,19 +375,27 @@ Start tracing an HTTP request. Creates a new trace span for an outgoing HTTP req
 
 <br />
 
+#### Throws
+
+- `InvalidArgumentException` — If the PSR-7 implementation rejects an emptied URI part
+
+
+<br />
+
 ### startOperation
 
 ```php
 public function startOperation(
     string $operation,
     OpenFGA\Models\StoreInterface|string $store,
-    ?OpenFGA\Models\AuthorizationModelInterface|string|null $model = NULL,
+    OpenFGA\Models\AuthorizationModelInterface|string|null $model = null,
     array $attributes = [],
 ): object
-
 ```
 
-Start tracing an OpenFGA API operation. Creates a new trace span for a high-level OpenFGA operation such as check, expand, or write operations. The span should include relevant attributes such as store ID, authorization model ID, and operation-specific metadata.
+Start tracing an OpenFGA API operation.
+
+Creates a new trace span for a high-level OpenFGA operation such as check, expand, or write operations. The span should include relevant attributes such as store ID, authorization model ID, and operation-specific metadata.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/OpenTelemetryProvider.php#L507)
 
@@ -359,12 +404,12 @@ Start tracing an OpenFGA API operation. Creates a new trace span for a high-leve
 
 #### Parameters
 
-| Name          | Type                                                                                                                  | Description                                                                                              |
-| ------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `$operation`  | `string`                                                                                                              | The OpenFGA operation name (for example &#039;check&#039;, &#039;expand&#039;, &#039;write_tuples&#039;) |
-| `$store`      | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                                       | The store being operated on                                                                              |
-| `$model`      | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `null` &#124; `string` &#124; `null` | The authorization model being used                                                                       |
-| `$attributes` | `array`                                                                                                               |                                                                                                          |
+| Name          | Type                                                                                                    | Description                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `$operation`  | `string`                                                                                                | The OpenFGA operation name (for example 'check', 'expand', 'write_tuples') |
+| `$store`      | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store being operated on                                                |
+| `$model`      | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | The authorization model being used                                         |
+| `$attributes` | `array`&lt;`string`, `mixed`&gt;                                                                        | Additional span attributes                                                 |
 
 
 <br />

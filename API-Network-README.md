@@ -12,13 +12,13 @@ HTTP client abstractions, retry strategies, and low-level networking components.
 
 | Name | Description |
 |------|-------------|
-| [`CircuitBreakerInterface`](API-Network-CircuitBreakerInterface) | Circuit breaker interface for preventing cascade failures in distributed systems. This interface ... |
-| [`ConcurrentExecutorInterface`](API-Network-ConcurrentExecutorInterface) | Interface for concurrent task execution. This interface defines the contract for executing multip... |
-| [`HttpClientInterface`](API-Network-HttpClientInterface) | HTTP client interface for sending HTTP requests. This interface abstracts the HTTP client impleme... |
-| [`RequestContextInterface`](API-Network-RequestContextInterface) | Represents the context for an HTTP request to the OpenFGA API. This interface encapsulates all th... |
-| [`RequestManagerInterface`](API-Network-RequestManagerInterface) | Manages HTTP requests and responses for OpenFGA API communication. This interface defines the cor... |
-| [`RetryHandlerInterface`](API-Network-RetryHandlerInterface) | Retry handler interface for advanced HTTP request retry strategies. This interface defines the co... |
-| [`RetryStrategyInterface`](API-Network-RetryStrategyInterface) | Interface for implementing retry strategies. This interface defines the contract for different re... |
+| [`CircuitBreakerInterface`](API-Network-CircuitBreakerInterface) | Circuit breaker interface for preventing cascade failures in distributed systems. |
+| [`ConcurrentExecutorInterface`](API-Network-ConcurrentExecutorInterface) | Interface for concurrent task execution. |
+| [`HttpClientInterface`](API-Network-HttpClientInterface) | HTTP client interface for sending HTTP requests. |
+| [`RequestContextInterface`](API-Network-RequestContextInterface) | Represents the context for an HTTP request to the OpenFGA API. |
+| [`RequestManagerInterface`](API-Network-RequestManagerInterface) | Manages HTTP requests and responses for OpenFGA API communication. |
+| [`RetryHandlerInterface`](API-Network-RetryHandlerInterface) | Retry handler interface for advanced HTTP request retry strategies. |
+| [`RetryStrategyInterface`](API-Network-RetryStrategyInterface) | Interface for implementing retry strategies. |
 
 
 <p><br /></p>
@@ -27,14 +27,14 @@ HTTP client abstractions, retry strategies, and low-level networking components.
 
 | Name | Description |
 |------|-------------|
-| [`CircuitBreaker`](API-Network-CircuitBreaker) | Circuit breaker implementation for preventing cascade failures in distributed systems. This class... |
-| [`ExponentialBackoffRetryStrategy`](API-Network-ExponentialBackoffRetryStrategy) | Exponential backoff retry strategy implementation. This strategy implements exponential backoff w... |
-| [`FiberConcurrentExecutor`](API-Network-FiberConcurrentExecutor) | Fiber-based concurrent executor implementation. This implementation uses PHP 8.1+ Fibers to execu... |
-| [`PsrHttpClient`](API-Network-PsrHttpClient) | PSR-18 compliant HTTP client implementation. This implementation wraps any PSR-18 compatible HTTP... |
-| [`RequestContext`](API-Network-RequestContext) | Implementation of request context for OpenFGA API operations. This class provides a concrete impl... |
-| [`RequestManager`](API-Network-RequestManager) | Concrete implementation of HTTP request management for OpenFGA API communication. This class prov... |
-| [`RetryHandler`](API-Network-RetryHandler) | Concrete implementation of the retry handler using standard sleep delays. This final class provid... |
-| [`SimpleConcurrentExecutor`](API-Network-SimpleConcurrentExecutor) | Simple concurrent executor implementation. This implementation provides a fallback for environmen... |
+| [`CircuitBreaker`](API-Network-CircuitBreaker) | Circuit breaker implementation for preventing cascade failures in distributed systems. |
+| [`ExponentialBackoffRetryStrategy`](API-Network-ExponentialBackoffRetryStrategy) | Exponential backoff retry strategy implementation. |
+| [`FiberConcurrentExecutor`](API-Network-FiberConcurrentExecutor) | Fiber-based concurrent executor implementation. |
+| [`PsrHttpClient`](API-Network-PsrHttpClient) | PSR-18 compliant HTTP client implementation. |
+| [`RequestContext`](API-Network-RequestContext) | Implementation of request context for OpenFGA API operations. |
+| [`RequestManager`](API-Network-RequestManager) | Concrete implementation of HTTP request management for OpenFGA API communication. |
+| [`RetryHandler`](API-Network-RetryHandler) | Concrete implementation of the retry handler using standard sleep delays. |
+| [`SimpleConcurrentExecutor`](API-Network-SimpleConcurrentExecutor) | Simple concurrent executor implementation. |
 
 
 <p><br /></p>
@@ -43,7 +43,7 @@ HTTP client abstractions, retry strategies, and low-level networking components.
 
 | Name | Description |
 |------|-------------|
-| [`RequestMethod`](API-Network-RequestMethod) | HTTP request methods supported by the OpenFGA API. This enum defines the specific HTTP methods us... |
+| [`RequestMethod`](API-Network-RequestMethod) | HTTP request methods supported by the OpenFGA API. |
 
 ---
 

@@ -1,5 +1,39 @@
 
-Service interface for managing telemetry and observability in OpenFGA operations. This service provides a higher-level abstraction over the telemetry infrastructure, handling the creation, management, and coordination of telemetry spans, metrics, and events. It simplifies telemetry usage by providing business-focused methods that handle common patterns like operation timing and error tracking. ## Core Functionality The service manages the lifecycle of telemetry data for: - HTTP requests and responses with automatic span management - Business operations with timing and success/failure tracking - Error and exception handling with contextual information - Performance metrics and operational insights ## Usage Example ```php $telemetryService = new TelemetryService($telemetryProvider); Track a complete operation $context = $telemetryService-&gt;startOperation(&#039;check&#039;, $store, $model); try { $result = $businessLogic(); $telemetryService-&gt;recordSuccess($context, $result); return $result; } catch (Throwable $error) { $telemetryService-&gt;recordFailure($context, $error); throw $error; } ```
+Service interface for managing telemetry and observability in OpenFGA operations.
+
+This service provides a higher-level abstraction over the telemetry infrastructure, handling the creation, management, and coordination of telemetry spans, metrics, and events. It simplifies telemetry usage by providing business-focused methods that handle common patterns like operation timing and error tracking.
+
+
+<p><br /></p>
+
+## Core Functionality
+
+The service manages the lifecycle of telemetry data for:
+
+- HTTP requests and responses with automatic span management
+- Business operations with timing and success/failure tracking
+- Error and exception handling with contextual information
+- Performance metrics and operational insights
+
+
+<p><br /></p>
+
+## Usage Example
+
+```php
+$telemetryService = new TelemetryService($telemetryProvider);
+
+// Track a complete operation
+$context = $telemetryService->startOperation('check', $store, $model);
+try {
+    $result = $businessLogic();
+    $telemetryService->recordSuccess($context, $result);
+    return $result;
+} catch (Throwable $error) {
+    $telemetryService->recordFailure($context, $error);
+    throw $error;
+}
+```
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -8,8 +42,7 @@ Service interface for managing telemetry and observability in OpenFGA operations
 - [Source](#source)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`recordAuthenticationEvent()`](#recordauthenticationevent)
+  - [`recordAuthenticationEvent()`](#recordauthenticationevent)
   - [`recordFailure()`](#recordfailure)
   - [`recordHttpRequest()`](#recordhttprequest)
   - [`recordOperationMetrics()`](#recordoperationmetrics)
@@ -53,10 +86,11 @@ public function recordAuthenticationEvent(
     float $duration,
     array<string, mixed> $attributes = [],
 ): void
-
 ```
 
-Record an authentication event with duration and outcome. Tracks authentication-related operations including token acquisition, renewal, and validation. Provides insights into authentication performance and failure patterns.
+Record an authentication event with duration and outcome.
+
+Tracks authentication-related operations including token acquisition, renewal, and validation. Provides insights into authentication performance and failure patterns.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services/TelemetryServiceInterface.php#L60)
 
@@ -70,7 +104,7 @@ Record an authentication event with duration and outcome. Tracks authentication-
 | `$event`      | `string`                         | The authentication event type    |
 | `$success`    | `bool`                           | Whether the event was successful |
 | `$duration`   | `float`                          | Event duration in seconds        |
-| `$attributes` | `array`&lt;`string`, `mixed`&gt; |                                  |
+| `$attributes` | `array`&lt;`string`, `mixed`&gt; | Additional event context         |
 
 
 <br />
@@ -85,11 +119,12 @@ Record an authentication event with duration and outcome. Tracks authentication-
 ### recordFailure
 
 ```php
-public function recordFailure(TelemetryContext $context, Throwable $exception, mixed $result = NULL): void
-
+public function recordFailure(TelemetryContext $context, Throwable $exception, mixed $result = null): void
 ```
 
-Record a failed operation with error details. Completes an operation context with failure information, including exception details and any additional error context. This provides structured error tracking for debugging and monitoring.
+Record a failed operation with error details.
+
+Completes an operation context with failure information, including exception details and any additional error context. This provides structured error tracking for debugging and monitoring.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services/TelemetryServiceInterface.php#L78)
 
@@ -119,14 +154,15 @@ Record a failed operation with error details. Completes an operation context wit
 ```php
 public function recordHttpRequest(
     RequestInterface $request,
-    ResponseInterface|null $response = NULL,
-    Throwable|null $exception = NULL,
-    float|null $duration = NULL,
+    ResponseInterface|null $response = null,
+    Throwable|null $exception = null,
+    float|null $duration = null,
 ): void
-
 ```
 
-Record an HTTP request/response pair with automatic span management. Handles the complete lifecycle of HTTP request telemetry, including span creation, timing, and completion with response or error details. Ideal for tracking individual API calls.
+Record an HTTP request/response pair with automatic span management.
+
+Opens a span for a request that has already finished and closes it at once with its response or error. The span does not show how long the request took. To time a request, call startHttpRequest() on the telemetry provider before you send it.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services/TelemetryServiceInterface.php#L96)
 
@@ -135,12 +171,12 @@ Record an HTTP request/response pair with automatic span management. Handles the
 
 #### Parameters
 
-| Name         | Type                                                                   | Description                       |
-| ------------ | ---------------------------------------------------------------------- | --------------------------------- |
-| `$request`   | [`RequestInterface`](API-Requests-RequestInterface)                  | The HTTP request being tracked    |
-| `$response`  | [`ResponseInterface`](API-Responses-ResponseInterface) &#124; `null` | The HTTP response received        |
-| `$exception` | `Throwable` &#124; `null`                                              | Optional exception that occurred  |
-| `$duration`  | `float` &#124; `null`                                                  | Optional manual duration override |
+| Name         | Type                                               | Description                      |
+| ------------ | -------------------------------------------------- | -------------------------------- |
+| `$request`   | `Psr\Http\Message\RequestInterface`                | The HTTP request being tracked   |
+| `$response`  | `Psr\Http\Message\ResponseInterface` &#124; `null` | The HTTP response received       |
+| `$exception` | `Throwable` &#124; `null`                          | Optional exception that occurred |
+| `$duration`  | `float` &#124; `null`                              | Not recorded                     |
 
 
 <br />
@@ -159,13 +195,14 @@ public function recordOperationMetrics(
     string $operation,
     float $duration,
     StoreInterface|string $store,
-    AuthorizationModelInterface|string|null $model = NULL,
+    AuthorizationModelInterface|string|null $model = null,
     array<string, mixed> $attributes = [],
 ): void
-
 ```
 
-Record operational metrics for performance monitoring. Tracks operation-level metrics including timing, throughput, and contextual information about stores and models. Used for performance analysis and capacity planning.
+Record operational metrics for performance monitoring.
+
+Tracks operation-level metrics including timing, throughput, and contextual information about stores and models. Used for performance analysis and capacity planning.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services/TelemetryServiceInterface.php#L116)
 
@@ -180,7 +217,7 @@ Record operational metrics for performance monitoring. Tracks operation-level me
 | `$duration`   | `float`                                                                                                 | Operation duration in seconds |
 | `$store`      | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store context             |
 | `$model`      | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | Optional model context        |
-| `$attributes` | `array`&lt;`string`, `mixed`&gt;                                                                        |                               |
+| `$attributes` | `array`&lt;`string`, `mixed`&gt;                                                                        | Additional metrics context    |
 
 
 <br />
@@ -195,11 +232,12 @@ Record operational metrics for performance monitoring. Tracks operation-level me
 ### recordSuccess
 
 ```php
-public function recordSuccess(TelemetryContext $context, mixed $result = NULL): void
-
+public function recordSuccess(TelemetryContext $context, mixed $result = null): void
 ```
 
-Record a successful operation with results. Completes an operation context with success information and any relevant result data. This tracks successful operation patterns and performance characteristics.
+Record a successful operation with results.
+
+Completes an operation context with success information and any relevant result data. This tracks successful operation patterns and performance characteristics.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services/TelemetryServiceInterface.php#L134)
 
@@ -229,13 +267,14 @@ Record a successful operation with results. Completes an operation context with 
 public function startOperation(
     string $operation,
     StoreInterface|string $store,
-    AuthorizationModelInterface|string|null $model = NULL,
+    AuthorizationModelInterface|string|null $model = null,
     array<string, mixed> $attributes = [],
 ): TelemetryContext
-
 ```
 
-Start tracking a business operation. Creates a new telemetry context for tracking a complete business operation including timing, success/failure status, and contextual information. Returns a context object that should be passed to recordSuccess/recordFailure.
+Start tracking a business operation.
+
+Creates a new telemetry context for tracking a complete business operation including timing, success/failure status, and contextual information. Returns a context object that should be passed to recordSuccess/recordFailure.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services/TelemetryServiceInterface.php#L152)
 
@@ -244,12 +283,12 @@ Start tracking a business operation. Creates a new telemetry context for trackin
 
 #### Parameters
 
-| Name          | Type                                                                                                    | Description            |
-| ------------- | ------------------------------------------------------------------------------------------------------- | ---------------------- |
-| `$operation`  | `string`                                                                                                | The operation name     |
-| `$store`      | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store context      |
-| `$model`      | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | Optional model context |
-| `$attributes` | `array`&lt;`string`, `mixed`&gt;                                                                        |                        |
+| Name          | Type                                                                                                    | Description                  |
+| ------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `$operation`  | `string`                                                                                                | The operation name           |
+| `$store`      | [`StoreInterface`](API-Models-StoreInterface) &#124; `string`                                         | The store context            |
+| `$model`      | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | Optional model context       |
+| `$attributes` | `array`&lt;`string`, `mixed`&gt;                                                                        | Additional operation context |
 
 
 <br />

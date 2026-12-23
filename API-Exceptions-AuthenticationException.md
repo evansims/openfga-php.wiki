@@ -1,5 +1,7 @@
 
-Authentication-related exception for the OpenFGA SDK. Thrown when authentication failures occur, such as expired or invalid tokens. Provides detailed context about the authentication failure including the specific error type and any associated HTTP request/response information.
+Authentication-related exception for the OpenFGA SDK.
+
+Thrown when authentication failures occur, such as expired or invalid tokens. Provides detailed context about the authentication failure including the specific error type and any associated HTTP request/response information.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -8,8 +10,8 @@ Authentication-related exception for the OpenFGA SDK. Thrown when authentication
 - [Source](#source)
 - [Implements](#implements)
 - [Methods](#methods)
-
-- [`context()`](#context)
+  - [Constructor](#constructor)
+  - [`context()`](#context)
   - [`getCode()`](#getcode)
   - [`getFile()`](#getfile)
   - [`getLine()`](#getline)
@@ -52,14 +54,56 @@ Authentication-related exception for the OpenFGA SDK. Thrown when authentication
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(
+    AuthenticationError $kind,
+    RequestInterface|null $request = null,
+    ResponseInterface|null $response = null,
+    array<string, mixed> $context = [],
+    Throwable|null $previous = null,
+)
+```
+
+Create a new AuthenticationException instance.
+
+Constructs an AuthenticationException with the specified error type and context. The exception message is automatically generated from the error type unless a custom message is provided in the context.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/AuthenticationException.php#L39)
+
+
+<br />
+
+#### Parameters
+
+| Name        | Type                                               | Description                                                  |
+| ----------- | -------------------------------------------------- | ------------------------------------------------------------ |
+| `$kind`     | [`AuthenticationError`](API-Exceptions-AuthenticationError)    | the type of authentication error that occurred               |
+| `$request`  | `Psr\Http\Message\RequestInterface` &#124; `null`  | the HTTP request that triggered the exception, if applicable |
+| `$response` | `Psr\Http\Message\ResponseInterface` &#124; `null` | the HTTP response received, if applicable                    |
+| `$context`  | `array`&lt;`string`, `mixed`&gt;                   | additional context for the exception                         |
+| `$previous` | `Throwable` &#124; `null`                          | the previous throwable used for exception chaining, if any   |
+
+
+<br />
+
+#### Throws
+
+- `InvalidArgumentException` — If message translation parameters are invalid
+
+
+<br />
+
 ### context
 
 ```php
 public function context(): array<string, mixed>
-
 ```
 
-Get additional context information about the exception. Provides access to contextual data that was available when the exception occurred, such as parameter values, configuration details, API response data, or other relevant debugging information. This context is essential for understanding the circumstances that led to the error and can be used for logging, debugging, and error reporting.
+Get additional context information about the exception.
+
+Provides access to contextual data that was available when the exception occurred, such as parameter values, configuration details, API response data, or other relevant debugging information. This context is essential for understanding the circumstances that led to the error and can be used for logging, debugging, and error reporting.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ExceptionTrait.php#L32)
 
@@ -77,7 +121,6 @@ Get additional context information about the exception. Provides access to conte
 
 ```php
 public function getCode()
-
 ```
 
 
@@ -87,7 +130,6 @@ public function getCode()
 
 ```php
 public function getFile(): string
-
 ```
 
 
@@ -104,7 +146,6 @@ public function getFile(): string
 
 ```php
 public function getLine(): int
-
 ```
 
 
@@ -121,7 +162,6 @@ public function getLine(): int
 
 ```php
 public function getMessage(): string
-
 ```
 
 
@@ -138,7 +178,6 @@ public function getMessage(): string
 
 ```php
 public function getPrevious(): ?Throwable
-
 ```
 
 
@@ -155,7 +194,6 @@ public function getPrevious(): ?Throwable
 
 ```php
 public function getTrace(): array
-
 ```
 
 
@@ -172,7 +210,6 @@ public function getTrace(): array
 
 ```php
 public function getTraceAsString(): string
-
 ```
 
 
@@ -189,10 +226,11 @@ public function getTraceAsString(): string
 
 ```php
 public function kind(): OpenFGA\Exceptions\ClientError|OpenFGA\Exceptions\AuthenticationError|OpenFGA\Exceptions\ConfigurationError|OpenFGA\Exceptions\NetworkError|OpenFGA\Exceptions\SerializationError
-
 ```
 
-Get the specific error category for this exception. Returns the error classification that indicates the general category of the problem (authentication, configuration, network, etc.), allowing for categorized error handling and reporting. This categorization helps applications implement appropriate retry logic, user messaging, and error recovery strategies based on the type of failure.
+Get the specific error category for this exception.
+
+Returns the error classification that indicates the general category of the problem (authentication, configuration, network, etc.), allowing for categorized error handling and reporting. This categorization helps applications implement appropriate retry logic, user messaging, and error recovery strategies based on the type of failure.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ExceptionTrait.php#L40)
 
@@ -201,7 +239,7 @@ Get the specific error category for this exception. Returns the error classifica
 
 #### Returns
 
-[`ClientError`](API-Exceptions-ClientError) &#124; [`AuthenticationError`](API-Exceptions-AuthenticationError) &#124; [`ConfigurationError`](API-Exceptions-ConfigurationError) &#124; [`NetworkError`](API-Exceptions-NetworkError) &#124; [`SerializationError`](API-Exceptions-SerializationError) — The error category enum indicating the type of failure
+[`AuthenticationError`](API-Exceptions-AuthenticationError) &#124; [`ClientError`](API-Exceptions-ClientError) &#124; [`ConfigurationError`](API-Exceptions-ConfigurationError) &#124; [`NetworkError`](API-Exceptions-NetworkError) &#124; [`SerializationError`](API-Exceptions-SerializationError) — The error category enum indicating the type of failure
 
 
 <br />
@@ -210,10 +248,11 @@ Get the specific error category for this exception. Returns the error classifica
 
 ```php
 public function previous(): ?Throwable
-
 ```
 
-Get the previous exception that caused this one. Provides access to the exception chain for cases where this exception was triggered by another underlying exception. This maintains the full context of error propagation and is essential for root cause analysis when exceptions are wrapped or transformed during processing.
+Get the previous exception that caused this one.
+
+Provides access to the exception chain for cases where this exception was triggered by another underlying exception. This maintains the full context of error propagation and is essential for root cause analysis when exceptions are wrapped or transformed during processing.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ExceptionTrait.php#L48)
 
@@ -231,10 +270,11 @@ Get the previous exception that caused this one. Provides access to the exceptio
 
 ```php
 public function request(): ?Psr\Http\Message\RequestInterface
-
 ```
 
-Get the HTTP request associated with this exception. Returns the PSR-7 HTTP request that was being processed when this exception occurred. This is particularly useful for debugging API call failures, allowing developers to inspect the request URL, headers, body, and method that led to the error condition.
+Get the HTTP request associated with this exception.
+
+Returns the PSR-7 HTTP request that was being processed when this exception occurred. This is particularly useful for debugging API call failures, allowing developers to inspect the request URL, headers, body, and method that led to the error condition.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ExceptionTrait.php#L56)
 
@@ -252,10 +292,11 @@ Get the HTTP request associated with this exception. Returns the PSR-7 HTTP requ
 
 ```php
 public function response(): ?Psr\Http\Message\ResponseInterface
-
 ```
 
-Get the HTTP response associated with this exception. Returns the PSR-7 HTTP response that was received when this exception occurred, providing access to status codes, headers, and response body for debugging. This is especially valuable for understanding API-level failures and can contain detailed error messages from the OpenFGA service.
+Get the HTTP response associated with this exception.
+
+Returns the PSR-7 HTTP response that was received when this exception occurred, providing access to status codes, headers, and response body for debugging. This is especially valuable for understanding API-level failures and can contain detailed error messages from the OpenFGA service.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ExceptionTrait.php#L64)
 

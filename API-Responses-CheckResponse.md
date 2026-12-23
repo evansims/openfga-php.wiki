@@ -1,5 +1,7 @@
 
-Response containing the result of an authorization check. This response indicates whether a user has a specific relationship with an object, along with optional resolution details explaining how the decision was reached. Use this to make authorization decisions in your application.
+Response containing the result of an authorization check.
+
+This response indicates whether a user has a specific relationship with an object, along with optional resolution details explaining how the decision was reached. Use this to make authorization decisions in your application.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +11,8 @@ Response containing the result of an authorization check. This response indicate
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`fromResponse()`](#fromresponse)
+  - [Constructor](#constructor)
+  - [`fromResponse()`](#fromresponse)
   - [`getAllowed()`](#getallowed)
   - [`getResolution()`](#getresolution)
   - [`schema()`](#schema)
@@ -52,40 +54,73 @@ Response containing the result of an authorization check. This response indicate
 
 ## Methods
 
-### fromResponse
-
-*<small>Implements Responses\CheckResponseInterface</small>*
+### Constructor
 
 ```php
-public function fromResponse(
-    HttpResponseInterface $response,
-    HttpRequestInterface $request,
-    SchemaValidatorInterface $validator,
-): static
-
+public function __construct(?bool $allowed = null, ?string $resolution = null)
 ```
 
-Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
+Create a new check response instance.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/CheckResponse.php#L35)
 
 
 <br />
 
 #### Parameters
 
-| Name         | Type                       | Description                                               |
-| ------------ | -------------------------- | --------------------------------------------------------- |
-| `$response`  | `HttpResponseInterface`    | The raw HTTP response from the OpenFGA API                |
-| `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
-| `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
+| Name          | Type                   | Description                                     |
+| ------------- | ---------------------- | ----------------------------------------------- |
+| `$allowed`    | `bool` &#124; `null`   | Whether the check request was allowed or not    |
+| `$resolution` | `string` &#124; `null` | The resolution explanation for the check result |
+
+
+<br />
+
+### fromResponse
+
+```php
+public static function fromResponse(
+    Psr\Http\Message\ResponseInterface $response,
+    Psr\Http\Message\RequestInterface $request,
+    OpenFGA\Schemas\SchemaValidatorInterface $validator,
+): OpenFGA\Responses\CheckResponseInterface
+```
+
+Create a response instance from an HTTP response.
+
+This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/CheckResponse.php#L50)
+
+
+<br />
+
+#### Parameters
+
+| Name         | Type                                                                 | Description                                               |
+| ------------ | -------------------------------------------------------------------- | --------------------------------------------------------- |
+| `$response`  | `Psr\Http\Message\ResponseInterface`                                 | The raw HTTP response from the OpenFGA API                |
+| `$request`   | `Psr\Http\Message\RequestInterface`                                  | The original HTTP request that generated this response    |
+| `$validator` | [`SchemaValidatorInterface`](API-Schemas-SchemaValidatorInterface) | Schema validator for parsing and validating response data |
 
 
 <br />
 
 #### Returns
 
-`static` — The parsed and validated response instance containing the API response data
+[`CheckResponseInterface`](API-Responses-CheckResponseInterface) — The parsed and validated response instance containing the API response data
+
+
+<br />
+
+#### Throws
+
+- `InvalidArgumentException` — If message translation parameters are invalid
+- [`NetworkException`](API-Exceptions-NetworkException) — If the API returns an error response
+- `ReflectionException` — If exception location capture fails
+- [`SerializationException`](API-Exceptions-SerializationException) — If JSON parsing or schema validation fails
+- [`ClientThrowable`](API-Exceptions-ClientThrowable) — When network-related errors, client-side errors, or response parsing failures occur
 
 
 <br />
@@ -94,10 +129,11 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 ```php
 public function getAllowed(): ?bool
-
 ```
 
-Get whether the permission check was allowed. This is the primary result of the permission check operation, indicating whether the specified user has the requested permission on the given object according to the authorization model and current relationship data.
+Get whether the permission check was allowed.
+
+This is the primary result of the permission check operation, indicating whether the specified user has the requested permission on the given object according to the authorization model and current relationship data.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/CheckResponse.php#L88)
 
@@ -115,10 +151,11 @@ Get whether the permission check was allowed. This is the primary result of the 
 
 ```php
 public function getResolution(): ?string
-
 ```
 
-Get the resolution details for the permission decision. This provides additional information about how the permission decision was reached, which can be useful for understanding complex authorization logic or debugging permission issues.
+Get the resolution details for the permission decision.
+
+This provides additional information about how the permission decision was reached, which can be useful for understanding complex authorization logic or debugging permission issues.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/CheckResponse.php#L97)
 
@@ -134,20 +171,19 @@ Get the resolution details for the permission decision. This provides additional
 
 ### schema
 
-*<small>Implements Responses\CheckResponseInterface</small>*
-
 ```php
-public function schema(): SchemaInterface
-
+public static function schema(): OpenFGA\Schemas\SchemaInterface
 ```
 
-Get the schema definition for this response. This method returns the schema that defines the structure and validation rules for check response data, ensuring consistent parsing and validation.
+Get the schema definition for this response.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/CheckResponseInterface.php#L32)
+This method returns the schema that defines the structure and validation rules for check response data, ensuring consistent parsing and validation.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/CheckResponse.php#L73)
 
 
 <br />
 
 #### Returns
 
-`SchemaInterface` — The schema definition for check response validation
+[`SchemaInterface`](API-Schemas-SchemaInterface) — The schema definition for check response validation

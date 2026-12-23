@@ -1,5 +1,7 @@
 
-HTTP implementation of assertion repository for OpenFGA API communication. This repository handles assertion operations by communicating with the OpenFGA HTTP API. It transforms business operations into HTTP requests and responses, handling serialization, deserialization, and error management.
+HTTP implementation of assertion repository for OpenFGA API communication.
+
+This repository handles assertion operations by communicating with the OpenFGA HTTP API. It transforms business operations into HTTP requests and responses, handling serialization, deserialization, and error management.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -8,8 +10,8 @@ HTTP implementation of assertion repository for OpenFGA API communication. This 
 - [Source](#source)
 - [Implements](#implements)
 - [Methods](#methods)
-
-- [`read()`](#read)
+  - [Constructor](#constructor)
+  - [`read()`](#read)
   - [`write()`](#write)
 
 </details>
@@ -40,16 +42,41 @@ HTTP implementation of assertion repository for OpenFGA API communication. This 
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(HttpServiceInterface $httpService, SchemaValidatorInterface $validator, string $storeId)
+```
+
+Create a new HTTP assertion repository instance.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories/HttpAssertionRepository.php#L37)
+
+
+<br />
+
+#### Parameters
+
+| Name           | Type                                                                 | Description                              |
+| -------------- | -------------------------------------------------------------------- | ---------------------------------------- |
+| `$httpService` | [`HttpServiceInterface`](API-Services-HttpServiceInterface)        | HTTP service for API communication       |
+| `$validator`   | [`SchemaValidatorInterface`](API-Schemas-SchemaValidatorInterface) | Schema validator for response validation |
+| `$storeId`     | `string`                                                             | Store ID for scoped operations           |
+
+
+<br />
+
 ### read
 
 ```php
 public function read(
     string $authorizationModelId,
 ): OpenFGA\Results\Failure|OpenFGA\Results\Success|OpenFGA\Results\SuccessInterface
-
 ```
 
-Read assertions from an authorization model. Retrieves all test assertions defined for the specified authorization model. Assertions validate that the model behaves correctly for specific scenarios.
+Read assertions from an authorization model.
+
+Retrieves all test assertions defined for the specified authorization model. Assertions validate that the model behaves correctly for specific scenarios.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories/HttpAssertionRepository.php#L48)
 
@@ -67,13 +94,7 @@ Read assertions from an authorization model. Retrieves all test assertions defin
 
 #### Returns
 
-[`Failure`](API-Results-Failure) &#124; [`Success`](API-Results-Success) &#124; [`SuccessInterface`](API-Results-SuccessInterface)
-
-```php
-Success with the ReadAssertionsResponseInterface, or Failure with error
-details
-
-```
+[`Failure`](API-Results-Failure) &#124; [`Success`](API-Results-Success) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with the ReadAssertionsResponseInterface, or Failure with error details
 
 
 <br />
@@ -85,10 +106,11 @@ public function write(
     string $authorizationModelId,
     OpenFGA\Models\Collections\AssertionsInterface $assertions,
 ): OpenFGA\Results\Failure|OpenFGA\Results\Success|OpenFGA\Results\SuccessInterface
-
 ```
 
-Write assertions to an authorization model. Updates the test assertions for the specified authorization model. This replaces any existing assertions with the provided collection.
+Write assertions to an authorization model.
+
+Updates the test assertions for the specified authorization model. This replaces any existing assertions with the provided collection.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Repositories/HttpAssertionRepository.php#L80)
 

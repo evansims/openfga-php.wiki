@@ -1,5 +1,7 @@
 
-Service interface for high-level store operations. This interface provides a business-focused abstraction over store management, offering convenience methods and enhanced validation beyond basic CRUD operations. It simplifies common store workflows while maintaining the Result pattern for consistent error handling across the SDK.
+Service interface for high-level store operations.
+
+This interface provides a business-focused abstraction over store management, offering convenience methods and enhanced validation beyond basic CRUD operations. It simplifies common store workflows while maintaining the Result pattern for consistent error handling across the SDK.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -8,8 +10,7 @@ Service interface for high-level store operations. This interface provides a bus
 - [Source](#source)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`createStore()`](#createstore)
+  - [`createStore()`](#createstore)
   - [`deleteStore()`](#deletestore)
   - [`findStore()`](#findstore)
   - [`findStoresByName()`](#findstoresbyname)
@@ -49,10 +50,11 @@ Service interface for high-level store operations. This interface provides a bus
 
 ```php
 public function createStore(string $name): FailureInterface|SuccessInterface
-
 ```
 
-Creates a new store with validation. This method creates a new OpenFGA store after validating the provided name. It ensures the name meets requirements before attempting creation, providing clearer error messages than the raw API when validation fails.
+Creates a new store with validation.
+
+This method creates a new OpenFGA store after validating the provided name. Whitespace around the name is removed. A name that is then empty, or longer than 256 characters, returns a Failure and sends nothing.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L33)
 
@@ -61,9 +63,9 @@ Creates a new store with validation. This method creates a new OpenFGA store aft
 
 #### Parameters
 
-| Name    | Type     | Description                                    |
-| ------- | -------- | ---------------------------------------------- |
-| `$name` | `string` | The name for the new store (must not be empty) |
+| Name    | Type     | Description                                      |
+| ------- | -------- | ------------------------------------------------ |
+| `$name` | `string` | The name for the new store, up to 256 characters |
 
 
 <br />
@@ -79,10 +81,11 @@ Creates a new store with validation. This method creates a new OpenFGA store aft
 
 ```php
 public function deleteStore(string $storeId, bool $confirmExists = true): FailureInterface|SuccessInterface
-
 ```
 
-Deletes a store with optional confirmation. This method deletes a store after optionally verifying it exists first. When confirmation is enabled, it provides clearer error messages if the store doesn&#039;t exist, preventing confusion about failed delete operations.
+Deletes a store with optional confirmation.
+
+This method deletes a store after optionally verifying it exists first. When confirmation is enabled, it provides clearer error messages if the store doesn't exist, preventing confusion about failed delete operations.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L48)
 
@@ -110,12 +113,13 @@ Deletes a store with optional confirmation. This method deletes a store after op
 
 ```php
 public function findStore(string $storeId): FailureInterface|SuccessInterface
-
 ```
 
-Finds a store by ID with enhanced error handling. This method retrieves a store by its ID, providing more descriptive error messages when the store is not found or when other errors occur. It helps distinguish between &quot;not found&quot; and other types of failures.
+Finds a store by ID with enhanced error handling.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L62)
+This method retrieves a store by its ID. When the server says that the store does not exist, the error's message names the store ID. Any other failure is returned as it is.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L61)
 
 
 <br />
@@ -131,7 +135,7 @@ Finds a store by ID with enhanced error handling. This method retrieves a store 
 
 #### Returns
 
-[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success containing the Store, or Failure with detailed error context
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with the GetStoreResponse, or Failure with error details
 
 
 <br />
@@ -139,23 +143,26 @@ Finds a store by ID with enhanced error handling. This method retrieves a store 
 ### findStoresByName
 
 ```php
-public function findStoresByName(string $pattern, int|null $maxItems = NULL): FailureInterface|SuccessInterface
-
+public function findStoresByName(string $pattern, int|null $maxItems = null): FailureInterface|SuccessInterface
 ```
 
-Finds stores by name pattern. This method searches for stores whose names match a given pattern, supporting basic wildcard matching. It&#039;s useful for finding stores in multi-tenant scenarios or when working with naming conventions.
+Finds stores by name pattern.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L75)
+This method searches for stores whose whole name matches a shell-style pattern, ignoring case. In the pattern, `*` matches any text, `?` one character, and `[ab]` one of the characters listed. It's useful for finding stores in multi-tenant scenarios or when working with naming conventions.
+
+It reads every store and compares the names itself, so `$maxItems` limits what is returned, not what is read. To find a store by its exact name, pass the name to listStores() instead.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L78)
 
 
 <br />
 
 #### Parameters
 
-| Name        | Type                | Description                                        |
-| ----------- | ------------------- | -------------------------------------------------- |
-| `$pattern`  | `string`            | The name pattern to match (supports * as wildcard) |
-| `$maxItems` | `int` &#124; `null` | Maximum number of matching stores to return        |
+| Name        | Type                | Description                                      |
+| ----------- | ------------------- | ------------------------------------------------ |
+| `$pattern`  | `string`            | The name pattern to match (for example 'acme-*') |
+| `$maxItems` | `int` &#124; `null` | Maximum number of matching stores to return      |
 
 
 <br />
@@ -171,12 +178,15 @@ Finds stores by name pattern. This method searches for stores whose names match 
 
 ```php
 public function getOrCreateStore(string $name): FailureInterface|SuccessInterface
-
 ```
 
-Gets an existing store or creates a new one with the given name. This convenience method first attempts to find a store by name among existing stores. If no store with the given name exists, it creates a new one. This is useful for idempotent store setup in development or testing scenarios. Note: This method lists all stores to find matches by name, which may be inefficient with large numbers of stores.
+Gets an existing store or creates a new one with the given name.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L90)
+This convenience method first attempts to find a store by name among existing stores. If no store with the given name exists, it creates a new one. This is useful for idempotent store setup in development or testing scenarios.
+
+The name must match exactly, after whitespace around the one you pass is removed. This method lists all stores to find it, which may be inefficient with large numbers of stores. Two calls at the same time can each create a store, because OpenFGA allows equal names.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L94)
 
 
 <br />
@@ -200,22 +210,27 @@ Gets an existing store or creates a new one with the given name. This convenienc
 ### listAllStores
 
 ```php
-public function listAllStores(int|null $maxItems = NULL): FailureInterface|SuccessInterface
-
+public function listAllStores(int|null $maxItems = null): FailureInterface|SuccessInterface
 ```
 
-Lists all stores with simplified pagination. This method retrieves all accessible stores, automatically handling pagination to return a complete collection. It abstracts away the complexity of dealing with continuation tokens for most use cases. When the server returns a continuation token it already returned in the same listing, or 100 pages in a row that carry a token but no stores, the listing cannot finish, so this returns a Failure holding a NetworkException (NetworkError::Unexpected) instead of requesting the same pages again.
+Lists all stores with simplified pagination.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L108)
+This method retrieves all accessible stores, automatically handling pagination to return a complete collection. It abstracts away the complexity of dealing with continuation tokens for most use cases.
+
+Pass `$maxItems` to stop after that many stores. Each page then asks only for what is still needed, at most 100 stores, and the collection never holds more than `$maxItems`, even when the server sends more.
+
+When the server returns a continuation token it already returned in the same listing, or 100 pages in a row that carry a token but no stores, the listing cannot finish, so this returns a Failure holding a NetworkException (NetworkError::Unexpected) instead of requesting the same pages again.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L116)
 
 
 <br />
 
 #### Parameters
 
-| Name        | Type                | Description                                         |
-| ----------- | ------------------- | --------------------------------------------------- |
-| `$maxItems` | `int` &#124; `null` | Maximum number of stores to retrieve (null for all) |
+| Name        | Type                | Description                                                                                                                 |
+| ----------- | ------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `$maxItems` | `int` &#124; `null` | The most stores to return (for example 100), or null for all; a value below 1 returns an empty collection and sends nothing |
 
 
 <br />
@@ -231,31 +246,34 @@ Lists all stores with simplified pagination. This method retrieves all accessibl
 
 ```php
 public function listStores(
-    string|null $continuationToken = NULL,
-    int|null $pageSize = NULL,
-    string|null $name = NULL,
+    string|null $continuationToken = null,
+    int|null $pageSize = null,
+    string|null $name = null,
 ): FailureInterface|SuccessInterface
-
 ```
 
-Lists stores with pagination support. This method retrieves stores with explicit pagination control, allowing you to specify continuation tokens for iterating through large result sets.
+Lists one page of stores.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L123)
+To get the next page, call it again with the continuation token of the response, until that token is null or empty. listAllStores() follows the pages for you.
+
+A page size below 1 asks for 1, one above 100 asks for 100, and null leaves it to the server.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Services/StoreServiceInterface.php#L133)
 
 
 <br />
 
 #### Parameters
 
-| Name                 | Type                   | Description                                   |
-| -------------------- | ---------------------- | --------------------------------------------- |
-| `$continuationToken` | `string` &#124; `null` | Token from previous response to get next page |
-| `$pageSize`          | `int` &#124; `null`    | Maximum number of stores to return per page   |
-| `$name`              | `string` &#124; `null` | Return only the stores with exactly this name |
+| Name                 | Type                   | Description                                      |
+| -------------------- | ---------------------- | ------------------------------------------------ |
+| `$continuationToken` | `string` &#124; `null` | Token from previous response to get next page    |
+| `$pageSize`          | `int` &#124; `null`    | Maximum number of stores per page, from 1 to 100 |
+| `$name`              | `string` &#124; `null` | Return only the stores with exactly this name    |
 
 
 <br />
 
 #### Returns
 
-[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success containing Stores collection, or Failure with error details
+[`FailureInterface`](API-Results-FailureInterface) &#124; [`SuccessInterface`](API-Results-SuccessInterface) — Success with the ListStoresResponse, or Failure with error details

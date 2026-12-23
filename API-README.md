@@ -1,4 +1,6 @@
 
+The client, the DSL transformer, and the language and message enums, with links to every namespace.
+
 **Total Components:** 6
 
 
@@ -8,12 +10,11 @@
 
 | Directory | Description |
 |-----------|-------------|
-| [`AuthZen`](API-AuthZen-README) |  |
+| [`AuthZen`](API-AuthZen-README) | The client's AuthZEN calls, which ask authorization questions in the OpenID AuthZEN shape. |
 | [`Authentication`](API-Authentication-README) | Authentication providers and token management for OpenFGA API access. |
-| [`Context`](API-Context-README) |  |
+| [`Context`](API-Context-README) | Ambient context that lets helper functions leave out the client, store, and model. |
 | [`Events`](API-Events-README) | Event system for cross-cutting concerns like logging and metrics collection. |
 | [`Exceptions`](API-Exceptions-README) | Exception hierarchy for type-safe error handling throughout the SDK. |
-| [`Integration`](API-Integration-README) | Framework integration helpers and service providers. |
 | [`Models`](API-Models-README) | Domain models representing OpenFGA entities like stores, tuples, and authorization models. |
 | [`Network`](API-Network-README) | HTTP client abstractions, retry strategies, and low-level networking components. |
 | [`Observability`](API-Observability-README) | Telemetry providers and monitoring integrations for operational visibility. |
@@ -32,8 +33,8 @@
 
 | Name | Description |
 |------|-------------|
-| [`ClientInterface`](API-ClientInterface) | OpenFGA Client Interface for relationship-based access control operations. This interface defines... |
-| [`TransformerInterface`](API-TransformerInterface) | OpenFGA DSL Transformer Interface for authorization model conversions. This interface defines met... |
+| [`ClientInterface`](API-ClientInterface) | OpenFGA Client Interface for relationship-based access control operations. |
+| [`TransformerInterface`](API-TransformerInterface) | OpenFGA DSL Transformer Interface for authorization model conversions. |
 
 
 <p><br /></p>
@@ -42,8 +43,8 @@
 
 | Name | Description |
 |------|-------------|
-| [`Client`](API-Client) | OpenFGA Client implementation for relationship-based access control operations. This client provi... |
-| [`Transformer`](API-Transformer) | OpenFGA DSL Transformer implementation for authorization model conversions. This class provides c... |
+| [`Client`](API-Client) | OpenFGA Client implementation for relationship-based access control operations. |
+| [`Transformer`](API-Transformer) | OpenFGA DSL Transformer implementation for authorization model conversions. |
 
 
 <p><br /></p>
@@ -52,6 +53,6 @@
 
 | Name | Description |
 |------|-------------|
-| [`Language`](API-Language) | Supported languages for OpenFGA SDK internationalization. This enum represents all available lang... |
-| [`Messages`](API-Messages) | Centralized message keys for all exception messages in the OpenFGA PHP SDK. This enum provides ty... |
+| [`Language`](API-Language) | Supported languages for OpenFGA SDK internationalization. |
+| [`Messages`](API-Messages) | Centralized message keys for all exception messages in the OpenFGA PHP SDK. |
 

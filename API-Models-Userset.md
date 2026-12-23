@@ -1,5 +1,9 @@
 
-Represents a userset specification for computing groups of users. A Userset defines how to compute a collection of users through various means: computed relationships, tuple-to-userset operations, unions, intersections, or differences. This is a fundamental building block for complex authorization patterns where user groups are derived dynamically. Use this when defining how groups of users should be computed in your authorization model rules.
+Represents a userset specification for computing groups of users.
+
+A Userset defines how to compute a collection of users through various means: computed relationships, tuple-to-userset operations, unions, intersections, or differences. This is a fundamental building block for complex authorization patterns where user groups are derived dynamically.
+
+Use this when defining how groups of users should be computed in your authorization model rules.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -10,8 +14,8 @@ Represents a userset specification for computing groups of users. A Userset defi
 - [Related Classes](#related-classes)
 - [Constants](#constants)
 - [Methods](#methods)
-
-- [`getComputedUserset()`](#getcomputeduserset)
+  - [Constructor](#constructor)
+  - [`getComputedUserset()`](#getcomputeduserset)
   - [`getDifference()`](#getdifference)
   - [`getDirect()`](#getdirect)
   - [`getIntersection()`](#getintersection)
@@ -66,16 +70,51 @@ Represents a userset specification for computing groups of users. A Userset defi
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(
+    object|null $direct = null,
+    ObjectRelationInterface|null $computedUserset = null,
+    TupleToUsersetV1Interface|null $tupleToUserset = null,
+    UsersetsInterface|null $union = null,
+    UsersetsInterface|null $intersection = null,
+    DifferenceV1Interface|null $difference = null,
+)
+```
+
+Create a userset. Set the one parameter that says how its users are found.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L40)
+
+
+<br />
+
+#### Parameters
+
+| Name               | Type                                                                            | Description                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `$direct`          | `object` &#124; `null`                                                          | Any object, such as `new stdClass`, for the users a tuple relates directly; it is always sent as an empty object |
+| `$computedUserset` | [`ObjectRelationInterface`](API-Models-ObjectRelationInterface) &#124; `null`           | The users of another relation of the same object                                                                 |
+| `$tupleToUserset`  | [`TupleToUsersetV1Interface`](API-Models-TupleToUsersetV1Interface) &#124; `null`       | The users of a relation of a related object                                                                      |
+| `$union`           | [`UsersetsInterface`](API-Models-Collections-UsersetsInterface) &#124; `null` | The usersets of which a user must be in at least one                                                             |
+| `$intersection`    | [`UsersetsInterface`](API-Models-Collections-UsersetsInterface) &#124; `null` | The usersets of which a user must be in every one                                                                |
+| `$difference`      | [`DifferenceV1Interface`](API-Models-DifferenceV1Interface) &#124; `null`               | The userset a user must be in, and the one they must not                                                         |
+
+
+<br />
+
 ### getComputedUserset
 
 ```php
 public function getComputedUserset(): ?OpenFGA\Models\ObjectRelationInterface
-
 ```
 
-Get the computed userset specification for this userset. A computed userset defines relationships that are derived from other relationships, allowing for indirect authorization patterns. When present, this specifies an object-relation pair that should be computed to determine the actual users.
+Get the computed userset specification for this userset.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L70)
+A computed userset defines relationships that are derived from other relationships, allowing for indirect authorization patterns. When present, this specifies an object-relation pair that should be computed to determine the actual users.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L73)
 
 
 <br />
@@ -91,12 +130,13 @@ Get the computed userset specification for this userset. A computed userset defi
 
 ```php
 public function getDifference(): ?OpenFGA\Models\DifferenceV1Interface
-
 ```
 
-Get the difference operation specification for this userset. A difference operation represents a set subtraction where users are granted access based on one userset but explicitly excluded if they&#039;re in another. This enables sophisticated access control patterns like &quot;all managers except those on leave.&quot;
+Get the difference operation specification for this userset.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L79)
+A difference operation represents a set subtraction where users are granted access based on one userset but explicitly excluded if they're in another. This enables sophisticated access control patterns like "all managers except those on leave."
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L82)
 
 
 <br />
@@ -112,12 +152,13 @@ Get the difference operation specification for this userset. A difference operat
 
 ```php
 public function getDirect(): ?object
-
 ```
 
-Get the direct userset value for this userset. A direct userset represents an immediate, explicit relationship without complex computation. This is typically used for simple membership patterns where users are directly assigned to a role or permission.
+Get the direct userset value for this userset.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L88)
+A direct userset represents an immediate, explicit relationship without complex computation. This is typically used for simple membership patterns where users are directly assigned to a role or permission.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L91)
 
 
 <br />
@@ -133,12 +174,13 @@ Get the direct userset value for this userset. A direct userset represents an im
 
 ```php
 public function getIntersection(): ?OpenFGA\Models\Collections\UsersetsInterface
-
 ```
 
-Get the intersection operation specification for this userset. An intersection operation represents users who must satisfy ALL of the specified usersets. This creates a logical AND operation where users are granted access only if they&#039;re in every userset within the intersection.
+Get the intersection operation specification for this userset.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L97)
+An intersection operation represents users who must satisfy ALL of the specified usersets. This creates a logical AND operation where users are granted access only if they're in every userset within the intersection.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L100)
 
 
 <br />
@@ -154,12 +196,13 @@ Get the intersection operation specification for this userset. An intersection o
 
 ```php
 public function getTupleToUserset(): ?OpenFGA\Models\TupleToUsersetV1Interface
-
 ```
 
-Get the tuple-to-userset operation specification for this userset. A tuple-to-userset operation computes users by examining existing relationships and following them to other usersets. This enables complex authorization patterns where permissions are inherited through relationship chains.
+Get the tuple-to-userset operation specification for this userset.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L106)
+A tuple-to-userset operation computes users by examining existing relationships and following them to other usersets. This enables complex authorization patterns where permissions are inherited through relationship chains.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L109)
 
 
 <br />
@@ -175,12 +218,13 @@ Get the tuple-to-userset operation specification for this userset. A tuple-to-us
 
 ```php
 public function getUnion(): ?OpenFGA\Models\Collections\UsersetsInterface
-
 ```
 
-Get the union operation specification for this userset. A union operation represents users who satisfy ANY of the specified usersets. This creates a logical OR operation where users are granted access if they&#039;re in at least one userset within the union.
+Get the union operation specification for this userset.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L115)
+A union operation represents users who satisfy ANY of the specified usersets. This creates a logical OR operation where users are granted access if they're in at least one userset within the union.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L118)
 
 
 <br />
@@ -196,37 +240,44 @@ Get the union operation specification for this userset. A union operation repres
 
 ```php
 public function jsonSerialize(): array
-
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L124)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L127)
 
 
 <br />
 
 #### Returns
 
-`array`
+`array{computedUserset?: array{object?: string, relation?: string}, tupleToUserset?: array{tupleset: array{object?: string, relation?: string}, computedUserset: array{object?: string, relation?: string}}, union?: array<mixed>, intersection?: array<mixed>, difference?: array{base: array<mixed>, subtract: array<mixed>}, this?: object}`
 
 
 <br />
 
 ### schema
 
-*<small>Implements Models\UsersetInterface</small>*
-
 ```php
-public function schema(): SchemaInterface
-
+public static function schema(): OpenFGA\Schemas\SchemaInterface
 ```
 
-Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
+Get the schema definition for this model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
+This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service.
+
+Each model's schema defines:
+
+- Required and optional properties
+- Data types and format constraints
+- Nested object relationships
+- Validation rules and business logic constraints
+
+The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/Userset.php#L54)
 
 
 <br />
 
 #### Returns
 
-`SchemaInterface` — The schema definition containing validation rules and property specifications for this model
+[`SchemaInterface`](API-Schemas-SchemaInterface) — The schema definition containing validation rules and property specifications for this model

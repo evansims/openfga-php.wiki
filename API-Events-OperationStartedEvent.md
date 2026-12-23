@@ -1,5 +1,7 @@
 
-Event fired when a high-level operation starts. This event tracks business operations like check, expand, writeTuples, etc.
+Event fired when a high-level operation starts.
+
+This event tracks business operations like check, expand, writeTuples, etc.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -8,8 +10,8 @@ Event fired when a high-level operation starts. This event tracks business opera
 - [Source](#source)
 - [Implements](#implements)
 - [Methods](#methods)
-
-- [`getContext()`](#getcontext)
+  - [Constructor](#constructor)
+  - [`getContext()`](#getcontext)
   - [`getEventId()`](#geteventid)
   - [`getEventType()`](#geteventtype)
   - [`getModelId()`](#getmodelid)
@@ -48,14 +50,43 @@ Event fired when a high-level operation starts. This event tracks business opera
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(
+    string $operation,
+    ?string $storeId = null,
+    ?string $modelId = null,
+    array<string, mixed> $context = [],
+)
+```
+
+Create a new operation started event.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/OperationStartedEvent.php#L22)
+
+
+<br />
+
+#### Parameters
+
+| Name         | Type                             | Description                                                |
+| ------------ | -------------------------------- | ---------------------------------------------------------- |
+| `$operation` | `string`                         | The OpenFGA operation name (for example, 'check', 'write') |
+| `$storeId`   | `string` &#124; `null`           | The store ID for the operation, or null if not applicable  |
+| `$modelId`   | `string` &#124; `null`           | The model ID for the operation, or null if not applicable  |
+| `$context`   | `array`&lt;`string`, `mixed`&gt; | Attributes recorded with the operation, by name            |
+
+
+<br />
+
 ### getContext
 
 ```php
 public function getContext(): array<string, mixed>
-
 ```
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/OperationStartedEvent.php#L37)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/OperationStartedEvent.php#L39)
 
 
 <br />
@@ -71,7 +102,6 @@ public function getContext(): array<string, mixed>
 
 ```php
 public function getEventId(): string
-
 ```
 
 Get the unique identifier for this event.
@@ -92,7 +122,6 @@ Get the unique identifier for this event.
 
 ```php
 public function getEventType(): string
-
 ```
 
 Get the name/type of this event.
@@ -113,12 +142,11 @@ Get the name/type of this event.
 
 ```php
 public function getModelId(): string|null
-
 ```
 
 Get the model ID for the operation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/OperationStartedEvent.php#L47)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/OperationStartedEvent.php#L49)
 
 
 <br />
@@ -134,7 +162,6 @@ Get the model ID for the operation.
 
 ```php
 public function getOccurredAt(): DateTimeImmutable
-
 ```
 
 Get when this event occurred.
@@ -155,19 +182,18 @@ Get when this event occurred.
 
 ```php
 public function getOperation(): string
-
 ```
 
 Get the OpenFGA operation name.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/OperationStartedEvent.php#L57)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/OperationStartedEvent.php#L59)
 
 
 <br />
 
 #### Returns
 
-`string` — The operation name (for example, &#039;check&#039;, &#039;write&#039;, &#039;read&#039;)
+`string` — The operation name (for example, 'check', 'write', 'read')
 
 
 <br />
@@ -176,7 +202,6 @@ Get the OpenFGA operation name.
 
 ```php
 public function getPayload(): array
-
 ```
 
 Get the event payload data.
@@ -188,7 +213,7 @@ Get the event payload data.
 
 #### Returns
 
-`array` — The event data
+`array`&lt;`string`, `mixed`&gt; — The event data
 
 
 <br />
@@ -197,12 +222,11 @@ Get the event payload data.
 
 ```php
 public function getStoreId(): string|null
-
 ```
 
 Get the store ID for the operation.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/OperationStartedEvent.php#L67)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/OperationStartedEvent.php#L69)
 
 
 <br />
@@ -218,7 +242,6 @@ Get the store ID for the operation.
 
 ```php
 public function isPropagationStopped(): bool
-
 ```
 
 Check if event propagation should be stopped.
@@ -239,7 +262,6 @@ Check if event propagation should be stopped.
 
 ```php
 public function stopPropagation(): void
-
 ```
 
 Stop event propagation to remaining listeners.

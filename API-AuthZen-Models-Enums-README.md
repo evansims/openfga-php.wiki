@@ -1,6 +1,8 @@
 
 [API Documentation](API-README) > AuthZen > Models > Enums
 
+Enumeration types for AuthZEN requests.
+
 **Total Components:** 1
 
 
@@ -10,7 +12,7 @@
 
 | Name | Description |
 |------|-------------|
-| [`EvaluationsSemantic`](API-AuthZen-Models-Enums-EvaluationsSemantic) | How an AuthZEN batch evaluation proceeds after each decision. By default every evaluation in a ba... |
+| [`EvaluationsSemantic`](API-AuthZen-Models-Enums-EvaluationsSemantic) | How an AuthZEN batch evaluation proceeds after each decision. |
 
 ---
 

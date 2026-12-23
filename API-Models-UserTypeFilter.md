@@ -1,5 +1,9 @@
 
-Represents a filter for limiting users by type and optional relation. UserTypeFilter allows you to constrain authorization queries to specific user types, optionally including only users that have a particular relation. This is useful for filtering results when listing users or performing authorization checks on specific user categories. Use this when you need to limit authorization operations to specific types of users in your system.
+Represents a filter for limiting users by type and optional relation.
+
+UserTypeFilter allows you to constrain authorization queries to specific user types, optionally including only users that have a particular relation. This is useful for filtering results when listing users or performing authorization checks on specific user categories.
+
+Use this when you need to limit authorization operations to specific types of users in your system.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -10,8 +14,8 @@ Represents a filter for limiting users by type and optional relation. UserTypeFi
 - [Related Classes](#related-classes)
 - [Constants](#constants)
 - [Methods](#methods)
-
-- [`getRelation()`](#getrelation)
+  - [Constructor](#constructor)
+  - [`getRelation()`](#getrelation)
   - [`getType()`](#gettype)
   - [`jsonSerialize()`](#jsonserialize)
   - [`schema()`](#schema)
@@ -62,14 +66,36 @@ Represents a filter for limiting users by type and optional relation. UserTypeFi
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(string $type, string|null $relation = null)
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserTypeFilter.php#L31)
+
+
+<br />
+
+#### Parameters
+
+| Name        | Type                   | Description                            |
+| ----------- | ---------------------- | -------------------------------------- |
+| `$type`     | `string`               | The type name for the user type filter |
+| `$relation` | `string` &#124; `null` | Optional relation name for the filter  |
+
+
+<br />
+
 ### getRelation
 
 ```php
 public function getRelation(): ?string
-
 ```
 
-Get the optional relation filter for limiting user types. When specified, this filter limits the results to users that have the specified relation to objects of the target type. This allows for more specific filtering beyond just the object type.
+Get the relation of the usersets to return.
+
+When set, the request returns usersets such as 'group:engineering#member', for the type 'group' and the relation 'member', instead of single users.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserTypeFilter.php#L56)
 
@@ -78,7 +104,7 @@ Get the optional relation filter for limiting user types. When specified, this f
 
 #### Returns
 
-`string` &#124; `null`
+`string` &#124; `null` — The relation (for example 'member'), or null to return users of the type
 
 
 <br />
@@ -87,10 +113,11 @@ Get the optional relation filter for limiting user types. When specified, this f
 
 ```php
 public function getType(): string
-
 ```
 
-Get the object type to filter by. This specifies the type of objects that users should be related to when filtering results. Only users connected to objects of this type will be included in the filtered results.
+Get the type of user to return.
+
+This is the type of the users in the answer, not of the object whose users are listed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserTypeFilter.php#L65)
 
@@ -99,7 +126,7 @@ Get the object type to filter by. This specifies the type of objects that users 
 
 #### Returns
 
-`string` — The object type to filter by
+`string` — The user type (for example 'user' or 'group')
 
 
 <br />
@@ -108,7 +135,6 @@ Get the object type to filter by. This specifies the type of objects that users 
 
 ```php
 public function jsonSerialize(): array
-
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserTypeFilter.php#L74)
@@ -118,27 +144,35 @@ public function jsonSerialize(): array
 
 #### Returns
 
-`array`
+`array`&lt;`'relation'` &#124; `'type'`, `string`&gt;
 
 
 <br />
 
 ### schema
 
-*<small>Implements Models\UserTypeFilterInterface</small>*
-
 ```php
-public function schema(): SchemaInterface
-
+public static function schema(): OpenFGA\Schemas\SchemaInterface
 ```
 
-Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
+Get the schema definition for this model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
+This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service.
+
+Each model's schema defines:
+
+- Required and optional properties
+- Data types and format constraints
+- Nested object relationships
+- Validation rules and business logic constraints
+
+The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/UserTypeFilter.php#L41)
 
 
 <br />
 
 #### Returns
 
-`SchemaInterface` — The schema definition containing validation rules and property specifications for this model
+[`SchemaInterface`](API-Schemas-SchemaInterface) — The schema definition containing validation rules and property specifications for this model

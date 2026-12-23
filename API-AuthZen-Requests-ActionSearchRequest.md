@@ -1,5 +1,7 @@
 
-Request for an AuthZEN action search: which actions may this subject perform on this resource? The request is sent to `POST /stores/{store_id}/access/v1/search/action`. A page token or limit, when given, is sent as `page`; a model ID, when given, as the `Openfga-Authorization-Model-Id` header. The SDK fetches one page per request: pass the next token of a page to fetch the page after it.
+Request for an AuthZEN action search: which actions may this subject perform on this resource?
+
+The request is sent to `POST /stores/{store_id}/access/v1/search/action`. A page token or limit, when given, is sent as `page`; a model ID, when given, as the `Openfga-Authorization-Model-Id` header. The SDK fetches one page per request: pass the next token of a page to fetch the page after it.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +11,8 @@ Request for an AuthZEN action search: which actions may this subject perform on 
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`getContext()`](#getcontext)
+  - [Constructor](#constructor)
+  - [`getContext()`](#getcontext)
   - [`getModel()`](#getmodel)
   - [`getPageLimit()`](#getpagelimit)
   - [`getPageToken()`](#getpagetoken)
@@ -56,11 +58,53 @@ Request for an AuthZEN action search: which actions may this subject perform on 
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(
+    string $store,
+    SubjectInterface $subject,
+    ResourceInterface $resource,
+    object|null $context = null,
+    string|null $pageToken = null,
+    int|null $pageLimit = null,
+    string|null $model = null,
+)
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequest.php#L53)
+
+
+<br />
+
+#### Parameters
+
+| Name         | Type                                                             | Description                                                                                                             |
+| ------------ | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `$store`     | `string`                                                         | The store ID                                                                                                            |
+| `$subject`   | [`SubjectInterface`](API-AuthZen-Models-SubjectInterface)   | The subject asking for access, for example `new Subject('user', 'bob')`                                                 |
+| `$resource`  | [`ResourceInterface`](API-AuthZen-Models-ResourceInterface) | The resource to act on, for example `new Resource('document', 'roadmap')`                                               |
+| `$context`   | `object` &#124; `null`                                           | Values for conditions, for example `(object) ['ip' => '10.0.0.1']`; sent as `json_encode()` writes it, as for `check()` |
+| `$pageToken` | `string` &#124; `null`                                           | The next token of the previous page, or null for the first page                                                         |
+| `$pageLimit` | `int` &#124; `null`                                              | The most results the page may hold, from 1 to 1000, or null for the server's default                                    |
+| `$model`     | `string` &#124; `null`                                           | The authorization model ID, or null for the store's latest model                                                        |
+
+
+<br />
+
+#### Throws
+
+- [`ClientThrowable`](API-Exceptions-ClientThrowable) — If the store ID or the model ID (when given) is empty, the store ID is "." or "..", or the page limit is outside 1 to 1000
+- `InvalidArgumentException` — If message translation parameters are invalid
+- `ReflectionException` — If exception location capture fails
+
+
+<br />
+
 ### getContext
 
 ```php
 public function getContext(): ?object
-
 ```
 
 Get the values for conditions in your model.
@@ -72,7 +116,7 @@ Get the values for conditions in your model.
 
 #### Returns
 
-`object` &#124; `null` — The context, for example `(object) [&#039;ip&#039; =&gt; &#039;10.0.0.1&#039;]`, or null when none is sent
+`object` &#124; `null` — The context, for example `(object) ['ip' => '10.0.0.1']`, or null when none is sent
 
 
 <br />
@@ -81,10 +125,11 @@ Get the values for conditions in your model.
 
 ```php
 public function getModel(): ?string
-
 ```
 
-Get the authorization model the request is pinned to. The model ID is sent as the `Openfga-Authorization-Model-Id` header.
+Get the authorization model the request is pinned to.
+
+The model ID is sent as the `Openfga-Authorization-Model-Id` header.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequest.php#L92)
 
@@ -93,7 +138,7 @@ Get the authorization model the request is pinned to. The model ID is sent as th
 
 #### Returns
 
-`string` &#124; `null` — The authorization model ID, or null for the store&#039;s latest model
+`string` &#124; `null` — The authorization model ID, or null for the store's latest model
 
 
 <br />
@@ -102,7 +147,6 @@ Get the authorization model the request is pinned to. The model ID is sent as th
 
 ```php
 public function getPageLimit(): ?int
-
 ```
 
 Get the most results the page may hold.
@@ -114,7 +158,7 @@ Get the most results the page may hold.
 
 #### Returns
 
-`int` &#124; `null` — The page limit, or null for the server&#039;s default
+`int` &#124; `null` — The page limit, or null for the server's default
 
 
 <br />
@@ -123,10 +167,11 @@ Get the most results the page may hold.
 
 ```php
 public function getPageToken(): ?string
-
 ```
 
-Get the token of the page to fetch. Pass the next token of the previous page to fetch the page after it.
+Get the token of the page to fetch.
+
+Pass the next token of the previous page to fetch the page after it.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequest.php#L114)
 
@@ -144,10 +189,13 @@ Get the token of the page to fetch. Pass the next token of the previous page to 
 
 ```php
 public function getRequest(Psr\Http\Message\StreamFactoryInterface $streamFactory): OpenFGA\Network\RequestContext
-
 ```
 
-Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
+Build a request context for HTTP execution.
+
+Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation.
+
+The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ActionSearchRequest.php#L127)
 
@@ -156,9 +204,9 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Parameters
 
-| Name             | Type                     | Description                                                                 |
-| ---------------- | ------------------------ | --------------------------------------------------------------------------- |
-| `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
+| Name             | Type                                      | Description                                                                 |
+| ---------------- | ----------------------------------------- | --------------------------------------------------------------------------- |
+| `$streamFactory` | `Psr\Http\Message\StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
 
 <br />
@@ -170,11 +218,19 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 <br />
 
+#### Throws
+
+- `JsonException` — If the body cannot be encoded as JSON
+- `InvalidArgumentException` — If request parameters are invalid
+- [`ClientThrowable`](API-Exceptions-ClientThrowable) — If request validation fails or required parameters are missing
+
+
+<br />
+
 ### getResource
 
 ```php
 public function getResource(): OpenFGA\AuthZen\Models\ResourceInterface
-
 ```
 
 Get the resource to act on.
@@ -195,7 +251,6 @@ Get the resource to act on.
 
 ```php
 public function getStore(): string
-
 ```
 
 Get the store to query.
@@ -216,7 +271,6 @@ Get the store to query.
 
 ```php
 public function getSubject(): OpenFGA\AuthZen\Models\SubjectInterface
-
 ```
 
 Get the subject asking for access.

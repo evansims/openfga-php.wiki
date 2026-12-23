@@ -1,5 +1,9 @@
 
-Represents a single property definition within a schema. This class defines the validation rules, type information, and metadata for individual properties of OpenFGA model objects. Each property specifies how a field should be validated, transformed, and mapped during object creation. Properties support various data types including primitives (string, int, bool), complex objects, arrays, and collections, with optional validation constraints such as required status, default values, format restrictions, and enumeration limits.
+Represents a single property definition within a schema.
+
+This class defines the validation rules, type information, and metadata for individual properties of OpenFGA model objects. Each property specifies how a field should be validated, transformed, and mapped during object creation.
+
+Properties support various data types including primitives (string, int, bool), complex objects, arrays, and collections, with optional validation constraints such as required status, default values, format restrictions, and enumeration limits.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +13,8 @@ Represents a single property definition within a schema. This class defines the 
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`getClassName()`](#getclassname)
+  - [Constructor](#constructor)
+  - [`getClassName()`](#getclassname)
   - [`getDefault()`](#getdefault)
   - [`getEnum()`](#getenum)
   - [`getFormat()`](#getformat)
@@ -55,11 +59,50 @@ Represents a single property definition within a schema. This class defines the 
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(
+    string $name,
+    string $type,
+    bool $required = false,
+    mixed $default = null,
+    string|null $format = null,
+    array<string>|null $enum = null,
+    ?array $items = null,
+    ?string $className = null,
+    string|null $parameterName = null,
+)
+```
+
+Create a new schema property definition.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L43)
+
+
+<br />
+
+#### Parameters
+
+| Name             | Type                                                          | Description                                                                                                                                                                                                                                                                  |
+| ---------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `$name`          | `string`                                                      | The property name as it appears in the data                                                                                                                                                                                                                                  |
+| `$type`          | `string`                                                      | The data type (string, integer, boolean, array, object, etc.)                                                                                                                                                                                                                |
+| `$required`      | `bool`                                                        | Whether this property is required for validation                                                                                                                                                                                                                             |
+| `$default`       | `mixed`                                                       | Default value to use when property is missing (for optional properties)                                                                                                                                                                                                      |
+| `$format`        | `string` &#124; `null`                                        | Additional format constraint: 'date' (such as `2024-01-31`) or 'datetime' for a string; 'map' for an object, which then also accepts an array whose keys are all integers, because a decoded JSON object with numeric keys, such as `{"1": "a"}`, cannot be told from a list |
+| `$enum`          | `array`&lt;`string`&gt; &#124; `null`                         | Array of allowed values for enumeration validation                                                                                                                                                                                                                           |
+| `$items`         | `array{type: string, className?: class-string}` &#124; `null` | Type specification for array items (when type is 'array')                                                                                                                                                                                                                    |
+| `$className`     | `class-string` &#124; `null`                                  | Fully qualified class name for object types                                                                                                                                                                                                                                  |
+| `$parameterName` | `string` &#124; `null`                                        | Alternative parameter name for constructor mapping                                                                                                                                                                                                                           |
+
+
+<br />
+
 ### getClassName
 
 ```php
 public function getClassName(): ?string
-
 ```
 
 Get the fully qualified class name for object types.
@@ -71,7 +114,7 @@ Get the fully qualified class name for object types.
 
 #### Returns
 
-`string` &#124; `null`
+`class-string` &#124; `null` — Class name for object types or null if not an object type
 
 
 <br />
@@ -80,7 +123,6 @@ Get the fully qualified class name for object types.
 
 ```php
 public function getDefault(): mixed
-
 ```
 
 Get the default value to use when property is missing.
@@ -101,7 +143,6 @@ Get the default value to use when property is missing.
 
 ```php
 public function getEnum(): ?array
-
 ```
 
 Get the array of allowed values for enumeration validation.
@@ -113,7 +154,7 @@ Get the array of allowed values for enumeration validation.
 
 #### Returns
 
-`array` &#124; `null` — Array of allowed values or null if not an enumeration
+`array`&lt;`string`&gt; &#124; `null` — Array of allowed values or null if not an enumeration
 
 
 <br />
@@ -122,10 +163,11 @@ Get the array of allowed values for enumeration validation.
 
 ```php
 public function getFormat(): ?string
-
 ```
 
-Get the additional format constraint for this property. `date` on a `string` property requires a date such as `2024-01-31`, and `datetime` a date and time such as `2024-01-31T10:00:00Z`. `map` on an `object` property also accepts an array whose keys are all integers, because a decoded JSON object with numeric keys, such as `{&quot;1&quot;: &quot;a&quot;}`, cannot be told from a list.
+Get the additional format constraint for this property.
+
+`date` on a `string` property requires a date such as `2024-01-31`, and `datetime` a date and time such as `2024-01-31T10:00:00Z`. `map` on an `object` property also accepts an array whose keys are all integers, because a decoded JSON object with numeric keys, such as `{"1": "a"}`, cannot be told from a list.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/SchemaProperty.php#L87)
 
@@ -134,7 +176,7 @@ Get the additional format constraint for this property. `date` on a `string` pro
 
 #### Returns
 
-`string` &#124; `null` — The format constraint (&#039;date&#039;, &#039;datetime&#039; or &#039;map&#039;), or null if none
+`string` &#124; `null` — The format constraint ('date', 'datetime' or 'map'), or null if none
 
 
 <br />
@@ -143,7 +185,6 @@ Get the additional format constraint for this property. `date` on a `string` pro
 
 ```php
 public function getItems(): ?array
-
 ```
 
 Get the type specification for array items.
@@ -155,7 +196,7 @@ Get the type specification for array items.
 
 #### Returns
 
-`array` &#124; `null`
+`array{type: string, className?: class-string}` &#124; `null` — Type specification for array items or null
 
 
 <br />
@@ -164,7 +205,6 @@ Get the type specification for array items.
 
 ```php
 public function getName(): string
-
 ```
 
 Get the property name as it appears in the data.
@@ -185,7 +225,6 @@ Get the property name as it appears in the data.
 
 ```php
 public function getParameterName(): ?string
-
 ```
 
 Get the alternative parameter name for constructor mapping.
@@ -206,7 +245,6 @@ Get the alternative parameter name for constructor mapping.
 
 ```php
 public function getType(): string
-
 ```
 
 Get the data type for this property.
@@ -227,7 +265,6 @@ Get the data type for this property.
 
 ```php
 public function isRequired(): bool
-
 ```
 
 Check if this property is required for validation.

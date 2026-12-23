@@ -1,5 +1,17 @@
 
-Base interface for all OpenFGA SDK exceptions. Extends the standard PHP Throwable interface with additional methods to provide detailed context about SDK-specific errors including HTTP request/response information and categorized error types. This interface ensures consistent error handling across all exception types in the OpenFGA SDK, enabling developers to access rich context information for debugging and error reporting. All OpenFGA exceptions implement this interface to provide a unified error handling experience. OpenFGA exceptions are categorized into specific types: - Authentication errors (token expired, invalid credentials) - Configuration errors (missing PSR components, invalid setup) - Network errors (HTTP failures, timeouts, API unavailability) - Serialization errors (JSON parsing, schema validation failures) - Client errors (general validation and usage errors)
+Base interface for all OpenFGA SDK exceptions.
+
+Extends the standard PHP Throwable interface with additional methods to provide detailed context about SDK-specific errors including HTTP request/response information and categorized error types.
+
+This interface ensures consistent error handling across all exception types in the OpenFGA SDK, enabling developers to access rich context information for debugging and error reporting. All OpenFGA exceptions implement this interface to provide a unified error handling experience.
+
+OpenFGA exceptions are categorized into specific types:
+
+- Authentication errors (token expired, invalid credentials)
+- Configuration errors (missing PSR components, invalid setup)
+- Network errors (HTTP failures, timeouts, API unavailability)
+- Serialization errors (JSON parsing, schema validation failures)
+- Client errors (general validation and usage errors)
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -8,8 +20,7 @@ Base interface for all OpenFGA SDK exceptions. Extends the standard PHP Throwabl
 - [Source](#source)
 - [Implements](#implements)
 - [Methods](#methods)
-
-- [`context()`](#context)
+  - [`context()`](#context)
   - [`getCode()`](#getcode)
   - [`getFile()`](#getfile)
   - [`getLine()`](#getline)
@@ -55,10 +66,11 @@ Base interface for all OpenFGA SDK exceptions. Extends the standard PHP Throwabl
 
 ```php
 public function context(): array<string, mixed>
-
 ```
 
-Get additional context information about the exception. Provides access to contextual data that was available when the exception occurred, such as parameter values, configuration details, API response data, or other relevant debugging information. This context is essential for understanding the circumstances that led to the error and can be used for logging, debugging, and error reporting.
+Get additional context information about the exception.
+
+Provides access to contextual data that was available when the exception occurred, such as parameter values, configuration details, API response data, or other relevant debugging information. This context is essential for understanding the circumstances that led to the error and can be used for logging, debugging, and error reporting.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php#L45)
 
@@ -76,7 +88,6 @@ Get additional context information about the exception. Provides access to conte
 
 ```php
 public function getCode()
-
 ```
 
 
@@ -86,7 +97,6 @@ public function getCode()
 
 ```php
 public function getFile(): string
-
 ```
 
 
@@ -103,7 +113,6 @@ public function getFile(): string
 
 ```php
 public function getLine(): int
-
 ```
 
 
@@ -120,7 +129,6 @@ public function getLine(): int
 
 ```php
 public function getMessage(): string
-
 ```
 
 
@@ -136,8 +144,7 @@ public function getMessage(): string
 ### getPrevious
 
 ```php
-public function getPrevious(): ?Throwable
-
+public function getPrevious(): ?self
 ```
 
 
@@ -145,7 +152,7 @@ public function getPrevious(): ?Throwable
 
 #### Returns
 
-`Throwable` &#124; `null`
+`self` &#124; `null`
 
 
 <br />
@@ -154,7 +161,6 @@ public function getPrevious(): ?Throwable
 
 ```php
 public function getTrace(): array
-
 ```
 
 
@@ -171,7 +177,6 @@ public function getTrace(): array
 
 ```php
 public function getTraceAsString(): string
-
 ```
 
 
@@ -188,10 +193,11 @@ public function getTraceAsString(): string
 
 ```php
 public function kind(): AuthenticationError|ClientError|ConfigurationError|NetworkError|SerializationError
-
 ```
 
-Get the specific error category for this exception. Returns the error classification that indicates the general category of the problem (authentication, configuration, network, etc.), allowing for categorized error handling and reporting. This categorization helps applications implement appropriate retry logic, user messaging, and error recovery strategies based on the type of failure.
+Get the specific error category for this exception.
+
+Returns the error classification that indicates the general category of the problem (authentication, configuration, network, etc.), allowing for categorized error handling and reporting. This categorization helps applications implement appropriate retry logic, user messaging, and error recovery strategies based on the type of failure.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php#L58)
 
@@ -209,10 +215,11 @@ Get the specific error category for this exception. Returns the error classifica
 
 ```php
 public function previous(): Throwable|null
-
 ```
 
-Get the previous exception that caused this one. Provides access to the exception chain for cases where this exception was triggered by another underlying exception. This maintains the full context of error propagation and is essential for root cause analysis when exceptions are wrapped or transformed during processing.
+Get the previous exception that caused this one.
+
+Provides access to the exception chain for cases where this exception was triggered by another underlying exception. This maintains the full context of error propagation and is essential for root cause analysis when exceptions are wrapped or transformed during processing.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php#L70)
 
@@ -230,10 +237,11 @@ Get the previous exception that caused this one. Provides access to the exceptio
 
 ```php
 public function request(): RequestInterface|null
-
 ```
 
-Get the HTTP request associated with this exception. Returns the PSR-7 HTTP request that was being processed when this exception occurred. This is particularly useful for debugging API call failures, allowing developers to inspect the request URL, headers, body, and method that led to the error condition.
+Get the HTTP request associated with this exception.
+
+Returns the PSR-7 HTTP request that was being processed when this exception occurred. This is particularly useful for debugging API call failures, allowing developers to inspect the request URL, headers, body, and method that led to the error condition.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php#L82)
 
@@ -242,7 +250,7 @@ Get the HTTP request associated with this exception. Returns the PSR-7 HTTP requ
 
 #### Returns
 
-[`RequestInterface`](API-Requests-RequestInterface) &#124; `null` — The PSR-7 HTTP request that triggered the exception, or null if not applicable
+`Psr\Http\Message\RequestInterface` &#124; `null` — The PSR-7 HTTP request that triggered the exception, or null if not applicable
 
 
 <br />
@@ -251,10 +259,11 @@ Get the HTTP request associated with this exception. Returns the PSR-7 HTTP requ
 
 ```php
 public function response(): ResponseInterface|null
-
 ```
 
-Get the HTTP response associated with this exception. Returns the PSR-7 HTTP response that was received when this exception occurred, providing access to status codes, headers, and response body for debugging. This is especially valuable for understanding API-level failures and can contain detailed error messages from the OpenFGA service.
+Get the HTTP response associated with this exception.
+
+Returns the PSR-7 HTTP response that was received when this exception occurred, providing access to status codes, headers, and response body for debugging. This is especially valuable for understanding API-level failures and can contain detailed error messages from the OpenFGA service.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Exceptions/ClientThrowable.php#L94)
 
@@ -263,4 +272,4 @@ Get the HTTP response associated with this exception. Returns the PSR-7 HTTP res
 
 #### Returns
 
-[`ResponseInterface`](API-Responses-ResponseInterface) &#124; `null` — The PSR-7 HTTP response received from the API, or null if no response was received
+`Psr\Http\Message\ResponseInterface` &#124; `null` — The PSR-7 HTTP response received from the API, or null if no response was received

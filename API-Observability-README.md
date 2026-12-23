@@ -12,8 +12,8 @@ Telemetry providers and monitoring integrations for operational visibility.
 
 | Name | Description |
 |------|-------------|
-| [`TelemetryEventListenerInterface`](API-Observability-TelemetryEventListenerInterface) | Interface for event listeners that forward domain events to telemetry providers. This interface d... |
-| [`TelemetryInterface`](API-Observability-TelemetryInterface) | Interface for OpenTelemetry integration in the OpenFGA SDK. This interface provides methods for i... |
+| [`TelemetryEventListenerInterface`](API-Observability-TelemetryEventListenerInterface) | Interface for event listeners that forward domain events to telemetry providers. |
+| [`TelemetryInterface`](API-Observability-TelemetryInterface) | Interface for OpenTelemetry integration in the OpenFGA SDK. |
 
 
 <p><br /></p>
@@ -22,9 +22,9 @@ Telemetry providers and monitoring integrations for operational visibility.
 
 | Name | Description |
 |------|-------------|
-| [`OpenTelemetryProvider`](API-Observability-OpenTelemetryProvider) | OpenTelemetry implementation for OpenFGA SDK observability. This class provides comprehensive tel... |
-| [`TelemetryEventListener`](API-Observability-TelemetryEventListener) | Event listener that forwards domain events to the telemetry provider. This decouples business log... |
-| [`TelemetryFactory`](API-Observability-TelemetryFactory) | Factory for creating telemetry providers with OpenTelemetry integration. This factory provides co... |
+| [`OpenTelemetryProvider`](API-Observability-OpenTelemetryProvider) | OpenTelemetry implementation for OpenFGA SDK observability. |
+| [`TelemetryEventListener`](API-Observability-TelemetryEventListener) | Event listener that forwards domain events to the telemetry provider. |
+| [`TelemetryFactory`](API-Observability-TelemetryFactory) | Factory for creating telemetry providers with OpenTelemetry integration. |
 
 ---
 

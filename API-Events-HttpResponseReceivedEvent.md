@@ -1,5 +1,7 @@
 
-Event fired when an HTTP response is received from the OpenFGA API. This event contains both the request and response for complete telemetry tracking. The request shows the values of the Authorization, Proxy-Authorization and Cookie headers as &#039;[redacted]&#039;.
+Event fired when an HTTP response is received from the OpenFGA API.
+
+This event contains both the request and response for complete telemetry tracking. The request shows the values of the Authorization, Proxy-Authorization and Cookie headers as '[redacted]'.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -8,8 +10,8 @@ Event fired when an HTTP response is received from the OpenFGA API. This event c
 - [Source](#source)
 - [Implements](#implements)
 - [Methods](#methods)
-
-- [`getEventId()`](#geteventid)
+  - [Constructor](#constructor)
+  - [`getEventId()`](#geteventid)
   - [`getEventType()`](#geteventtype)
   - [`getException()`](#getexception)
   - [`getModelId()`](#getmodelid)
@@ -51,11 +53,51 @@ Event fired when an HTTP response is received from the OpenFGA API. This event c
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(
+    RequestInterface $request,
+    ResponseInterface|null $response = null,
+    Throwable|null $exception = null,
+    string $operation = '',
+    string|null $storeId = null,
+    string|null $modelId = null,
+)
+```
+
+Create a new HTTP response received event.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Events/HttpResponseReceivedEvent.php#L38)
+
+
+<br />
+
+#### Parameters
+
+| Name         | Type                                               | Description                                                     |
+| ------------ | -------------------------------------------------- | --------------------------------------------------------------- |
+| `$request`   | `Psr\Http\Message\RequestInterface`                | The HTTP request that was sent; the event keeps a redacted copy |
+| `$response`  | `Psr\Http\Message\ResponseInterface` &#124; `null` | The HTTP response received (null if exception occurred)         |
+| `$exception` | `Throwable` &#124; `null`                          | The exception if the request failed                             |
+| `$operation` | `string`                                           | The OpenFGA operation name (for example, 'check', 'write')      |
+| `$storeId`   | `string` &#124; `null`                             | The store ID for the operation                                  |
+| `$modelId`   | `string` &#124; `null`                             | The model ID for the operation                                  |
+
+
+<br />
+
+#### Throws
+
+- `InvalidArgumentException` — If the PSR-7 implementation rejects a redacted header
+
+
+<br />
+
 ### getEventId
 
 ```php
 public function getEventId(): string
-
 ```
 
 Get the unique identifier for this event.
@@ -76,7 +118,6 @@ Get the unique identifier for this event.
 
 ```php
 public function getEventType(): string
-
 ```
 
 Get the name/type of this event.
@@ -97,7 +138,6 @@ Get the name/type of this event.
 
 ```php
 public function getException(): Throwable|null
-
 ```
 
 Get the exception if the request failed.
@@ -118,7 +158,6 @@ Get the exception if the request failed.
 
 ```php
 public function getModelId(): string|null
-
 ```
 
 Get the model ID for the operation.
@@ -139,7 +178,6 @@ Get the model ID for the operation.
 
 ```php
 public function getOccurredAt(): DateTimeImmutable
-
 ```
 
 Get when this event occurred.
@@ -160,7 +198,6 @@ Get when this event occurred.
 
 ```php
 public function getOperation(): string
-
 ```
 
 Get the OpenFGA operation name.
@@ -172,7 +209,7 @@ Get the OpenFGA operation name.
 
 #### Returns
 
-`string` — The operation name (for example, &#039;check&#039;, &#039;write&#039;, &#039;read&#039;)
+`string` — The operation name (for example, 'check', 'write', 'read')
 
 
 <br />
@@ -181,7 +218,6 @@ Get the OpenFGA operation name.
 
 ```php
 public function getPayload(): array
-
 ```
 
 Get the event payload data.
@@ -193,7 +229,7 @@ Get the event payload data.
 
 #### Returns
 
-`array` — The event data
+`array`&lt;`string`, `mixed`&gt; — The event data
 
 
 <br />
@@ -202,7 +238,6 @@ Get the event payload data.
 
 ```php
 public function getRequest(): RequestInterface
-
 ```
 
 Get the HTTP request that was sent.
@@ -214,7 +249,7 @@ Get the HTTP request that was sent.
 
 #### Returns
 
-[`RequestInterface`](API-Requests-RequestInterface) — The PSR-7 request, with &#039;[redacted]&#039; in place of credential header values
+`Psr\Http\Message\RequestInterface` — The PSR-7 request, with '[redacted]' in place of credential header values
 
 
 <br />
@@ -223,7 +258,6 @@ Get the HTTP request that was sent.
 
 ```php
 public function getResponse(): ResponseInterface|null
-
 ```
 
 Get the HTTP response received.
@@ -235,7 +269,7 @@ Get the HTTP response received.
 
 #### Returns
 
-[`ResponseInterface`](API-Responses-ResponseInterface) &#124; `null` — The PSR-7 response object or null if an exception occurred
+`Psr\Http\Message\ResponseInterface` &#124; `null` — The PSR-7 response object or null if an exception occurred
 
 
 <br />
@@ -244,7 +278,6 @@ Get the HTTP response received.
 
 ```php
 public function getStoreId(): string|null
-
 ```
 
 Get the store ID for the operation.
@@ -265,7 +298,6 @@ Get the store ID for the operation.
 
 ```php
 public function isPropagationStopped(): bool
-
 ```
 
 Check if event propagation should be stopped.
@@ -286,7 +318,6 @@ Check if event propagation should be stopped.
 
 ```php
 public function isSuccessful(): bool
-
 ```
 
 Check if the HTTP request was successful.
@@ -307,7 +338,6 @@ Check if the HTTP request was successful.
 
 ```php
 public function stopPropagation(): void
-
 ```
 
 Stop event propagation to remaining listeners.

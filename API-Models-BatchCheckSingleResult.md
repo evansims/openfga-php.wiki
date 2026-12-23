@@ -1,5 +1,7 @@
 
-Represents the result of a single check within a batch check response. Each result contains whether the check was allowed and, when the check could not be answered, the server&#039;s error as a CheckError with a message and an input error or internal error code.
+Represents the result of a single check within a batch check response.
+
+Each result contains whether the check was allowed and, when the check could not be answered, the server's error as a CheckError with a message and an input error or internal error code.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -10,8 +12,9 @@ Represents the result of a single check within a batch check response. Each resu
 - [Related Classes](#related-classes)
 - [Constants](#constants)
 - [Methods](#methods)
-
-- [`getAllowed()`](#getallowed)
+  - [Constructor](#constructor)
+  - [`fromArray()`](#fromarray)
+  - [`getAllowed()`](#getallowed)
   - [`getError()`](#geterror)
   - [`jsonSerialize()`](#jsonserialize)
   - [`schema()`](#schema)
@@ -63,14 +66,73 @@ Represents the result of a single check within a batch check response. Each resu
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(?bool $allowed = null, ?OpenFGA\Models\CheckErrorInterface $error = null)
+```
+
+Create a new batch check single result.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckSingleResult.php#L41)
+
+
+<br />
+
+#### Parameters
+
+| Name       | Type                                                          | Description                                                                                                        |
+| ---------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `$allowed` | `bool` &#124; `null`                                          | Whether this check was allowed                                                                                     |
+| `$error`   | [`CheckErrorInterface`](API-Models-CheckErrorInterface) &#124; `null` | The server's error if the check failed, for example new CheckError(message: '...', inputError: 'validation_error') |
+
+
+<br />
+
+### fromArray
+
+```php
+public static function fromArray(array<string, mixed> $data): static
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckSingleResult.php#L55)
+
+
+<br />
+
+#### Parameters
+
+| Name    | Type                             | Description |
+| ------- | -------------------------------- | ----------- |
+| `$data` | `array`&lt;`string`, `mixed`&gt; |             |
+
+
+<br />
+
+#### Returns
+
+`static`
+
+
+<br />
+
+#### Throws
+
+- `InvalidArgumentException` — If the provided data structure is invalid
+- `ReflectionException` — If schema reflection fails
+
+
+<br />
+
 ### getAllowed
 
 ```php
 public function getAllowed(): ?bool
-
 ```
 
-Get whether this check was allowed. Returns true if the user has the specified relationship with the object, false if they don&#039;t, or null if the check encountered an error.
+Get whether this check was allowed.
+
+Returns true if the user has the specified relationship with the object, false if they don't, or null if the check encountered an error.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckSingleResult.php#L100)
 
@@ -79,7 +141,7 @@ Get whether this check was allowed. Returns true if the user has the specified r
 
 #### Returns
 
-`bool` &#124; `null`
+`bool` &#124; `null` — True if allowed, false if not allowed, null if error occurred
 
 
 <br />
@@ -88,10 +150,11 @@ Get whether this check was allowed. Returns true if the user has the specified r
 
 ```php
 public function getError(): ?OpenFGA\Models\CheckErrorInterface
-
 ```
 
-Get any error that occurred during this check. Returns the server&#039;s error if the check failed to complete successfully, or null if the check completed without errors. Read the text with `getMessage()`, such as &quot;invalid relation: relation &#039;document#approver&#039; not found&quot;, and the code with `getInputError()` or `getInternalError()`, such as &quot;validation_error&quot;.
+Get any error that occurred during this check.
+
+Returns the server's error if the check failed to complete successfully, or null if the check completed without errors. Read the text with `getMessage()`, such as "invalid relation: relation 'document#approver' not found", and the code with `getInputError()` or `getInternalError()`, such as "validation_error".
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckSingleResult.php#L109)
 
@@ -100,7 +163,7 @@ Get any error that occurred during this check. Returns the server&#039;s error i
 
 #### Returns
 
-[`CheckErrorInterface`](API-Models-CheckErrorInterface) &#124; `null`
+[`CheckErrorInterface`](API-Models-CheckErrorInterface) &#124; `null` — The server's error, or null if no error
 
 
 <br />
@@ -109,7 +172,6 @@ Get any error that occurred during this check. Returns the server&#039;s error i
 
 ```php
 public function jsonSerialize(): array<string, mixed>
-
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckSingleResult.php#L120)
@@ -126,23 +188,38 @@ public function jsonSerialize(): array<string, mixed>
 
 ### schema
 
-*<small>Implements Models\BatchCheckSingleResultInterface</small>*
-
 ```php
-public function schema(): SchemaInterface
-
+public static function schema(): OpenFGA\Schemas\SchemaInterface
 ```
 
-Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
+Get the schema definition for this model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
+This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service.
+
+Each model's schema defines:
+
+- Required and optional properties
+- Data types and format constraints
+- Nested object relationships
+- Validation rules and business logic constraints
+
+The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckSingleResult.php#L85)
 
 
 <br />
 
 #### Returns
 
-`SchemaInterface` — The schema definition containing validation rules and property specifications for this model
+[`SchemaInterface`](API-Schemas-SchemaInterface) — The schema definition containing validation rules and property specifications for this model
+
+
+<br />
+
+#### Throws
+
+- `ReflectionException` — If schema reflection fails
 
 
 <br />
@@ -151,7 +228,6 @@ Get the schema definition for this model. This method returns the schema that de
 
 ```php
 public function toArray(): array<string, mixed>
-
 ```
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Models/BatchCheckSingleResult.php#L141)

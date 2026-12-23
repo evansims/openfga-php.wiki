@@ -1,5 +1,7 @@
 
-Interface for event listeners that forward domain events to telemetry providers. This interface defines the contract for handling telemetry-related events throughout the OpenFGA client lifecycle, enabling observability without tightly coupling business logic to telemetry concerns.
+Interface for event listeners that forward domain events to telemetry providers.
+
+This interface defines the contract for handling telemetry-related events throughout the OpenFGA client lifecycle, enabling observability without tightly coupling business logic to telemetry concerns.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -8,8 +10,7 @@ Interface for event listeners that forward domain events to telemetry providers.
 - [Source](#source)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`onHttpRequestSent()`](#onhttprequestsent)
+  - [`onHttpRequestSent()`](#onhttprequestsent)
   - [`onHttpResponseReceived()`](#onhttpresponsereceived)
   - [`onOperationCompleted()`](#onoperationcompleted)
   - [`onOperationStarted()`](#onoperationstarted)
@@ -46,10 +47,11 @@ Interface for event listeners that forward domain events to telemetry providers.
 
 ```php
 public function onHttpRequestSent(HttpRequestSentEvent $event): void
-
 ```
 
-Handle HTTP request sent events. Records telemetry data when an HTTP request is sent, including request method, URL, body size, and OpenFGA-specific context like operation, store ID, and model ID.
+Handle HTTP request sent events.
+
+Records telemetry data when an HTTP request is sent, including request method, URL, body size, and OpenFGA-specific context like operation, store ID, and model ID.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/TelemetryEventListenerInterface.php#L27)
 
@@ -58,9 +60,9 @@ Handle HTTP request sent events. Records telemetry data when an HTTP request is 
 
 #### Parameters
 
-| Name     | Type                   | Description                 |
-| -------- | ---------------------- | --------------------------- |
-| `$event` | `HttpRequestSentEvent` | The HTTP request sent event |
+| Name     | Type                                                        | Description                 |
+| -------- | ----------------------------------------------------------- | --------------------------- |
+| `$event` | [`HttpRequestSentEvent`](API-Events-HttpRequestSentEvent) | The HTTP request sent event |
 
 
 <br />
@@ -76,10 +78,11 @@ Handle HTTP request sent events. Records telemetry data when an HTTP request is 
 
 ```php
 public function onHttpResponseReceived(HttpResponseReceivedEvent $event): void
-
 ```
 
-Handle HTTP response received events. Records telemetry data when an HTTP response is received, including response status, body size, and any exception information if the request failed.
+Handle HTTP response received events.
+
+Records telemetry data when an HTTP response is received, including response status, body size, and any exception information if the request failed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/TelemetryEventListenerInterface.php#L38)
 
@@ -88,9 +91,9 @@ Handle HTTP response received events. Records telemetry data when an HTTP respon
 
 #### Parameters
 
-| Name     | Type                        | Description                      |
-| -------- | --------------------------- | -------------------------------- |
-| `$event` | `HttpResponseReceivedEvent` | The HTTP response received event |
+| Name     | Type                                                                  | Description                      |
+| -------- | --------------------------------------------------------------------- | -------------------------------- |
+| `$event` | [`HttpResponseReceivedEvent`](API-Events-HttpResponseReceivedEvent) | The HTTP response received event |
 
 
 <br />
@@ -106,10 +109,11 @@ Handle HTTP response received events. Records telemetry data when an HTTP respon
 
 ```php
 public function onOperationCompleted(OperationCompletedEvent $event): void
-
 ```
 
-Handle operation completed events. The `openfga.{operation}` span that TelemetryInterface::startOperation() starts, and TelemetryInterface::endOperation() ends, covers the operation, so the SDK&#039;s listener records no span for this event. Your own listener may use it, for example to log the operation&#039;s outcome.
+Handle operation completed events.
+
+The `openfga.{operation}` span that TelemetryInterface::startOperation() starts, and TelemetryInterface::endOperation() ends, covers the operation, so the SDK's listener records no span for this event. Your own listener may use it, for example to log the operation's outcome.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/TelemetryEventListenerInterface.php#L50)
 
@@ -118,9 +122,9 @@ Handle operation completed events. The `openfga.{operation}` span that Telemetry
 
 #### Parameters
 
-| Name     | Type                      | Description                   |
-| -------- | ------------------------- | ----------------------------- |
-| `$event` | `OperationCompletedEvent` | The operation completed event |
+| Name     | Type                                                              | Description                   |
+| -------- | ----------------------------------------------------------------- | ----------------------------- |
+| `$event` | [`OperationCompletedEvent`](API-Events-OperationCompletedEvent) | The operation completed event |
 
 
 <br />
@@ -136,10 +140,11 @@ Handle operation completed events. The `openfga.{operation}` span that Telemetry
 
 ```php
 public function onOperationStarted(OperationStartedEvent $event): void
-
 ```
 
-Handle operation started events. The `openfga.{operation}` span that TelemetryInterface::startOperation() starts covers the operation, so the SDK&#039;s listener records no span for this event. Your own listener may use it, for example to log that the operation began.
+Handle operation started events.
+
+The `openfga.{operation}` span that TelemetryInterface::startOperation() starts covers the operation, so the SDK's listener records no span for this event. Your own listener may use it, for example to log that the operation began.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Observability/TelemetryEventListenerInterface.php#L62)
 
@@ -148,9 +153,9 @@ Handle operation started events. The `openfga.{operation}` span that TelemetryIn
 
 #### Parameters
 
-| Name     | Type                    | Description                 |
-| -------- | ----------------------- | --------------------------- |
-| `$event` | `OperationStartedEvent` | The operation started event |
+| Name     | Type                                                          | Description                 |
+| -------- | ------------------------------------------------------------- | --------------------------- |
+| `$event` | [`OperationStartedEvent`](API-Events-OperationStartedEvent) | The operation started event |
 
 
 <br />

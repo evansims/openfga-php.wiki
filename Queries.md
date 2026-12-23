@@ -175,17 +175,21 @@ if ($result->succeeded()) {
     $results = $response->getResult();
 
     foreach ($results as $correlationId => $checkResult) {
+        $id = json_encode(substr((string) $correlationId, 0, 1_000), JSON_INVALID_UTF8_SUBSTITUTE);
         $error = $checkResult->getError();
 
         if (null !== $error) {
-            echo "Check {$correlationId} failed: {$error->getMessage()}\n";
+            $message = json_encode(substr($error->getMessage() ?? '', 0, 1_000), JSON_INVALID_UTF8_SUBSTITUTE);
+            echo "Check {$id} failed: {$message}\n";
         } else {
             $allowed = $checkResult->getAllowed();
-            echo "Check {$correlationId}: " . ($allowed ? 'allowed' : 'denied') . "\n";
+            echo "Check {$id}: " . ($allowed ? 'allowed' : 'denied') . "\n";
         }
     }
 }
 ```
+
+A check's error message is the server's text exactly as sent, so cut and escape it, as here, before you print or log it.
 
 </details>
 

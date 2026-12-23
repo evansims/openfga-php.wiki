@@ -1,5 +1,7 @@
 
-Concrete implementation of a successful result containing a value. This class represents the successful outcome of an operation, storing the resulting value and providing type-safe access through the Result pattern&#039;s fluent interface.
+Concrete implementation of a successful result containing a value.
+
+This class represents the successful outcome of an operation, storing the resulting value and providing type-safe access through the Result pattern's fluent interface.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +11,8 @@ Concrete implementation of a successful result containing a value. This class re
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`err()`](#err)
+  - [Constructor](#constructor)
+  - [`err()`](#err)
   - [`failed()`](#failed)
   - [`failure()`](#failure)
   - [`recover()`](#recover)
@@ -57,14 +59,37 @@ Concrete implementation of a successful result containing a value. This class re
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(mixed $value)
+```
+
+Creates a new successful result containing the provided value.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Results/Success.php#L29)
+
+
+<br />
+
+#### Parameters
+
+| Name     | Type    | Description                                  |
+| -------- | ------- | -------------------------------------------- |
+| `$value` | `mixed` | The successful value to store in this result |
+
+
+<br />
+
 ### err
 
 ```php
 public function err(): never
-
 ```
 
-Retrieves the error from a failed result. This method should only be called on Failure results. Use failed() to check the result type before calling this method to avoid exceptions.
+Retrieves the error from a failed result.
+
+This method should only be called on Failure results. Use failed() to check the result type before calling this method to avoid exceptions.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Results/Success.php#L41)
 
@@ -78,11 +103,19 @@ Retrieves the error from a failed result. This method should only be called on F
 
 <br />
 
+#### Throws
+
+- [`ClientThrowable`](API-Exceptions-ClientThrowable) — Always throws since successes have no error
+- `InvalidArgumentException` — If message translation parameters are invalid
+- `ReflectionException` — If exception location capture fails
+
+
+<br />
+
 ### failed
 
 ```php
 public function failed(): bool
-
 ```
 
 Determines if this result represents a failure.
@@ -94,7 +127,7 @@ Determines if this result represents a failure.
 
 #### Returns
 
-`bool` — True if this is a Failure result, false if it&#039;s a Success
+`bool` — True if this is a Failure result, false if it's a Success
 
 
 <br />
@@ -103,10 +136,11 @@ Determines if this result represents a failure.
 
 ```php
 public function failure(callable $fn): OpenFGA\Results\ResultInterface
-
 ```
 
-Executes a callback when the result is a failure and continues the chain. The callback receives the error as its parameter and is only executed for Failure results. This method always returns the original result unchanged.
+Executes a callback when the result is a failure and continues the chain.
+
+The callback receives the error as its parameter and is only executed for Failure results. This method always returns the original result unchanged.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Results/Success.php#L59)
 
@@ -115,9 +149,9 @@ Executes a callback when the result is a failure and continues the chain. The ca
 
 #### Parameters
 
-| Name  | Type       | Description |
-| ----- | ---------- | ----------- |
-| `$fn` | `callable` |             |
+| Name  | Type                        | Description                                   |
+| ----- | --------------------------- | --------------------------------------------- |
+| `$fn` | `callable(Throwable): void` | Callback to execute with the error on failure |
 
 
 <br />
@@ -133,10 +167,11 @@ Executes a callback when the result is a failure and continues the chain. The ca
 
 ```php
 public function recover(callable $fn): OpenFGA\Results\ResultInterface
-
 ```
 
-Recovers from a failure by transforming it into a success or different failure. The callback is only executed for Failure results and can return either a new Result or a plain value (which becomes a Success). Success results pass through unchanged.
+Recovers from a failure by transforming it into a success or different failure.
+
+The callback is only executed for Failure results and can return either a new Result or a plain value (which becomes a Success). Success results pass through unchanged.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Results/Success.php#L68)
 
@@ -145,9 +180,9 @@ Recovers from a failure by transforming it into a success or different failure. 
 
 #### Parameters
 
-| Name  | Type       | Description |
-| ----- | ---------- | ----------- |
-| `$fn` | `callable` |             |
+| Name  | Type                                            | Description                                 |
+| ----- | ----------------------------------------------- | ------------------------------------------- |
+| `$fn` | `callable(Throwable): (mixed\|ResultInterface)` | Recovery function that transforms the error |
 
 
 <br />
@@ -162,11 +197,12 @@ Recovers from a failure by transforming it into a success or different failure. 
 ### rethrow
 
 ```php
-public function rethrow(?Throwable $throwable = NULL): OpenFGA\Results\ResultInterface
-
+public function rethrow(?Throwable $throwable = null): OpenFGA\Results\ResultInterface
 ```
 
-Throws the contained error or continues the chain. For Failure results, this throws either the provided throwable or the contained error. For Success results, this method has no effect and returns the result unchanged.
+Throws the contained error or continues the chain.
+
+For Failure results, this throws either the provided throwable or the contained error. For Success results, this method has no effect and returns the result unchanged.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Results/Success.php#L77)
 
@@ -189,11 +225,17 @@ Throws the contained error or continues the chain. For Failure results, this thr
 
 <br />
 
+#### Throws
+
+- `Throwable` — The contained error or provided throwable for Failure results
+
+
+<br />
+
 ### succeeded
 
 ```php
 public function succeeded(): bool
-
 ```
 
 Determines if this result represents a success.
@@ -205,7 +247,7 @@ Determines if this result represents a success.
 
 #### Returns
 
-`bool` — True if this is a Success result, false if it&#039;s a Failure
+`bool` — True if this is a Success result, false if it's a Failure
 
 
 <br />
@@ -214,10 +256,11 @@ Determines if this result represents a success.
 
 ```php
 public function success(callable $fn): OpenFGA\Results\ResultInterface
-
 ```
 
-Executes a callback when the result is a success and continues the chain. The callback receives the success value (specific response interface) as its parameter and is only executed for Success results. This method always returns the original result unchanged.
+Executes a callback when the result is a success and continues the chain.
+
+The callback receives the success value (specific response interface) as its parameter and is only executed for Success results. This method always returns the original result unchanged.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Results/Success.php#L95)
 
@@ -226,9 +269,9 @@ Executes a callback when the result is a success and continues the chain. The ca
 
 #### Parameters
 
-| Name  | Type       | Description |
-| ----- | ---------- | ----------- |
-| `$fn` | `callable` |             |
+| Name  | Type                    | Description                                                |
+| ----- | ----------------------- | ---------------------------------------------------------- |
+| `$fn` | `callable(mixed): void` | Callback to execute with the response interface on success |
 
 
 <br />
@@ -244,10 +287,11 @@ Executes a callback when the result is a success and continues the chain. The ca
 
 ```php
 public function then(callable $fn): OpenFGA\Results\ResultInterface
-
 ```
 
-Transforms a successful result using a callback and continues the chain. The callback is only executed for Success results and receives the specific response interface as its parameter. It can return either a new Result or a plain value (which becomes a Success). Failure results pass through unchanged.
+Transforms a successful result using a callback and continues the chain.
+
+The callback is only executed for Success results and receives the specific response interface as its parameter. It can return either a new Result or a plain value (which becomes a Success). Failure results pass through unchanged.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Results/Success.php#L108)
 
@@ -256,9 +300,9 @@ Transforms a successful result using a callback and continues the chain. The cal
 
 #### Parameters
 
-| Name  | Type       | Description |
-| ----- | ---------- | ----------- |
-| `$fn` | `callable` |             |
+| Name  | Type                                        | Description                                        |
+| ----- | ------------------------------------------- | -------------------------------------------------- |
+| `$fn` | `callable(mixed): (mixed\|ResultInterface)` | Transformation function for the response interface |
 
 
 <br />
@@ -270,14 +314,22 @@ Transforms a successful result using a callback and continues the chain. The cal
 
 <br />
 
+#### Throws
+
+- `Throwable` — Any exception thrown by the transformation callback
+
+
+<br />
+
 ### unwrap
 
 ```php
-public function unwrap(?callable $fn = NULL): mixed
-
+public function unwrap(?callable $fn = null): mixed
 ```
 
-Extracts the value from the result or applies a transformation. Without a callback, this returns the success value (specific response interface) or throws the failure error. With a callback, the function is called with either the response interface or failure error, and its return value is returned instead of throwing.
+Extracts the value from the result or applies a transformation.
+
+Without a callback, this returns the success value (specific response interface) or throws the failure error. With a callback, the function is called with either the response interface or failure error, and its return value is returned instead of throwing.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Results/Result.php#L22)
 
@@ -286,9 +338,9 @@ Extracts the value from the result or applies a transformation. Without a callba
 
 #### Parameters
 
-| Name  | Type                     | Description |
-| ----- | ------------------------ | ----------- |
-| `$fn` | `callable` &#124; `null` |             |
+| Name  | Type                                              | Description                                     |
+| ----- | ------------------------------------------------- | ----------------------------------------------- |
+| `$fn` | `callable(mixed\|Throwable): mixed` &#124; `null` | Optional transformation function for the result |
 
 
 <br />
@@ -300,14 +352,22 @@ Extracts the value from the result or applies a transformation. Without a callba
 
 <br />
 
+#### Throws
+
+- `Throwable` — When called on a Failure result without a callback
+
+
+<br />
+
 ### val
 
 ```php
 public function val(): mixed
-
 ```
 
-Retrieves the value from a successful result. This method should only be called on Success results. Use succeeded() to check the result type before calling this method to avoid exceptions. Returns the specific response interface documented in the calling method&#039;s @return annotation.
+Retrieves the value from a successful result.
+
+This method should only be called on Success results. Use succeeded() to check the result type before calling this method to avoid exceptions. Returns the specific response interface documented in the calling method's @return annotation.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Results/Success.php#L124)
 
@@ -317,3 +377,10 @@ Retrieves the value from a successful result. This method should only be called 
 #### Returns
 
 `mixed` — The response interface (for example CheckResponseInterface, StoreInterface)
+
+
+<br />
+
+#### Throws
+
+- [`ClientThrowable`](API-Exceptions-ClientThrowable) — When called on a Failure result

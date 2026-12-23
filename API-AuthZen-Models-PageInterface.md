@@ -1,5 +1,7 @@
 
-Represents where an AuthZEN search page sits in the full result set. A search returns its results a page at a time. Pass `getNextToken()` to the same search to fetch the next page, until `hasMore()` is false.
+Represents where an AuthZEN search page sits in the full result set.
+
+A search returns its results a page at a time. Pass `getNextToken()` to the same search to fetch the next page, until `hasMore()` is false.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,12 +11,12 @@ Represents where an AuthZEN search page sits in the full result set. A search re
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`getCount()`](#getcount)
+  - [`getCount()`](#getcount)
   - [`getNextToken()`](#getnexttoken)
   - [`getTotal()`](#gettotal)
   - [`hasMore()`](#hasmore)
   - [`jsonSerialize()`](#jsonserialize)
+  - [`schema()`](#schema)
 
 </details>
 
@@ -56,7 +58,6 @@ Represents where an AuthZEN search page sits in the full result set. A search re
 
 ```php
 public function getCount(): int
-
 ```
 
 Get the number of results in this page.
@@ -77,7 +78,6 @@ Get the number of results in this page.
 
 ```php
 public function getNextToken(): string
-
 ```
 
 Get the token that fetches the next page.
@@ -98,7 +98,6 @@ Get the token that fetches the next page.
 
 ```php
 public function getTotal(): int
-
 ```
 
 Get the total number of results across every page.
@@ -119,7 +118,6 @@ Get the total number of results across every page.
 
 ```php
 public function hasMore(): bool
-
 ```
 
 Check whether another page follows this one.
@@ -140,7 +138,6 @@ Check whether another page follows this one.
 
 ```php
 public function jsonSerialize(): array
-
 ```
 
 Serialize the page for JSON encoding.
@@ -152,4 +149,35 @@ Serialize the page for JSON encoding.
 
 #### Returns
 
-`array`
+`array{next_token: string, count: int, total: int}` — The serialized page
+
+
+<br />
+
+### schema
+
+```php
+public static function schema(): SchemaInterface
+```
+
+Get the schema definition for this model.
+
+This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service.
+
+Each model's schema defines:
+
+- Required and optional properties
+- Data types and format constraints
+- Nested object relationships
+- Validation rules and business logic constraints
+
+The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
+
+
+<br />
+
+#### Returns
+
+[`SchemaInterface`](API-Schemas-SchemaInterface) — The schema definition containing validation rules and property specifications for this model

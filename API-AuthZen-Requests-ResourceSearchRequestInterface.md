@@ -1,5 +1,7 @@
 
-Finds the resources a subject may perform an action on, the AuthZEN way. This is AuthZEN&#039;s Resource Search API: give a subject, an action and the type of resource to find, such as every `document` `user` `anne` is a `viewer` of. Results come a page at a time.
+Finds the resources a subject may perform an action on, the AuthZEN way.
+
+This is AuthZEN's Resource Search API: give a subject, an action and the type of resource to find, such as every `document` `user` `anne` is a `viewer` of. Results come a page at a time.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +11,7 @@ Finds the resources a subject may perform an action on, the AuthZEN way. This is
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`getAction()`](#getaction)
+  - [`getAction()`](#getaction)
   - [`getContext()`](#getcontext)
   - [`getModel()`](#getmodel)
   - [`getPageLimit()`](#getpagelimit)
@@ -60,7 +61,6 @@ Finds the resources a subject may perform an action on, the AuthZEN way. This is
 
 ```php
 public function getAction(): ActionInterface
-
 ```
 
 Get the action the subject may perform.
@@ -72,7 +72,7 @@ Get the action the subject may perform.
 
 #### Returns
 
-`ActionInterface` — The action, whose name is a relation in your model, for example `viewer`
+[`ActionInterface`](API-AuthZen-Models-ActionInterface) — The action, whose name is a relation in your model, for example `viewer`
 
 
 <br />
@@ -81,7 +81,6 @@ Get the action the subject may perform.
 
 ```php
 public function getContext(): object|null
-
 ```
 
 Get the values for conditions in your model.
@@ -93,7 +92,7 @@ Get the values for conditions in your model.
 
 #### Returns
 
-`object` &#124; `null` — The context, for example `(object) [&#039;ip&#039; =&gt; &#039;10.0.0.1&#039;]`, or null when none is sent
+`object` &#124; `null` — The context, for example `(object) ['ip' => '10.0.0.1']`, or null when none is sent
 
 
 <br />
@@ -102,10 +101,11 @@ Get the values for conditions in your model.
 
 ```php
 public function getModel(): string|null
-
 ```
 
-Get the authorization model the request is pinned to. The model ID is sent as the `Openfga-Authorization-Model-Id` header.
+Get the authorization model the request is pinned to.
+
+The model ID is sent as the `Openfga-Authorization-Model-Id` header.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequestInterface.php#L50)
 
@@ -114,7 +114,7 @@ Get the authorization model the request is pinned to. The model ID is sent as th
 
 #### Returns
 
-`string` &#124; `null` — The authorization model ID, or null for the store&#039;s latest model
+`string` &#124; `null` — The authorization model ID, or null for the store's latest model
 
 
 <br />
@@ -123,7 +123,6 @@ Get the authorization model the request is pinned to. The model ID is sent as th
 
 ```php
 public function getPageLimit(): int|null
-
 ```
 
 Get the most results the page may hold.
@@ -135,7 +134,7 @@ Get the most results the page may hold.
 
 #### Returns
 
-`int` &#124; `null` — The page limit, or null for the server&#039;s default
+`int` &#124; `null` — The page limit, or null for the server's default
 
 
 <br />
@@ -144,10 +143,11 @@ Get the most results the page may hold.
 
 ```php
 public function getPageToken(): string|null
-
 ```
 
-Get the token of the page to fetch. Pass the next token of the previous page to fetch the page after it.
+Get the token of the page to fetch.
+
+Pass the next token of the previous page to fetch the page after it.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Requests/ResourceSearchRequestInterface.php#L70)
 
@@ -165,10 +165,13 @@ Get the token of the page to fetch. Pass the next token of the previous page to 
 
 ```php
 public function getRequest(StreamFactoryInterface $streamFactory): RequestContext
-
 ```
 
-Build a request context for HTTP execution. Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation. The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
+Build a request context for HTTP execution.
+
+Transforms the request object into a standardized HTTP request context that can be executed by the OpenFGA HTTP client. This method handles all aspects of request preparation including parameter serialization, URL construction, header configuration, and body stream creation.
+
+The method validates that all required parameters are present and properly formatted, serializes complex objects to JSON, constructs the appropriate API endpoint URL, and creates the necessary HTTP message body streams.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Requests/RequestInterface.php#L57)
 
@@ -177,16 +180,25 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 #### Parameters
 
-| Name             | Type                     | Description                                                                 |
-| ---------------- | ------------------------ | --------------------------------------------------------------------------- |
-| `$streamFactory` | `StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
+| Name             | Type                                      | Description                                                                 |
+| ---------------- | ----------------------------------------- | --------------------------------------------------------------------------- |
+| `$streamFactory` | `Psr\Http\Message\StreamFactoryInterface` | PSR-7 stream factory for creating request body streams from serialized data |
 
 
 <br />
 
 #### Returns
 
-`RequestContext` — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+[`RequestContext`](API-Network-RequestContext) — The prepared request context containing HTTP method, URL, headers, and body ready for execution
+
+
+<br />
+
+#### Throws
+
+- `InvalidArgumentException` — If request parameters are invalid
+- `JsonException` — If request serialization fails
+- [`ClientThrowable`](API-Exceptions-ClientThrowable) — If request validation fails or required parameters are missing
 
 
 <br />
@@ -195,7 +207,6 @@ Build a request context for HTTP execution. Transforms the request object into a
 
 ```php
 public function getResource(): ResourceFilterInterface
-
 ```
 
 Get the type of resource to find.
@@ -207,7 +218,7 @@ Get the type of resource to find.
 
 #### Returns
 
-`ResourceFilterInterface` — The resource filter, for example the type `document`
+[`ResourceFilterInterface`](API-AuthZen-Models-ResourceFilterInterface) — The resource filter, for example the type `document`
 
 
 <br />
@@ -216,7 +227,6 @@ Get the type of resource to find.
 
 ```php
 public function getStore(): string
-
 ```
 
 Get the store to query.
@@ -237,7 +247,6 @@ Get the store to query.
 
 ```php
 public function getSubject(): SubjectInterface
-
 ```
 
 Get the subject asking for access.
@@ -249,4 +258,4 @@ Get the subject asking for access.
 
 #### Returns
 
-`SubjectInterface` — The subject, for example `user` `anne`
+[`SubjectInterface`](API-AuthZen-Models-SubjectInterface) — The subject, for example `user` `anne`

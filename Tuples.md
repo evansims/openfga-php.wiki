@@ -164,7 +164,7 @@ The chunks are not one transaction. `writes()` returns the response as long as t
 
 ## Reading existing permissions
 
-Use the `read` [helper](Helpers) to check what permissions exist. It follows every page for you and returns the tuples as an array:
+Use the `read` [helper](Helpers) to check what permissions exist. It follows every page for you, or stops at the `maxItems` you pass, and returns the tuples as an array:
 
 ```php
 use function OpenFGA\{read, tuple};
@@ -304,7 +304,7 @@ For the condition syntax and parameter types, see [Conditions in the DSL](Models
 
 ### Auditing changes
 
-Use the `changes` helper to see who was granted or lost access, and when. It reads every page of the store's change log, oldest first:
+Use the `changes` helper to see who was granted or lost access, and when. It reads every page of the store's change log, oldest first, or stops at the `maxItems` you pass:
 
 ```php
 use function OpenFGA\changes;

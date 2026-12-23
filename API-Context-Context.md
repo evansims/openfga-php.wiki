@@ -1,5 +1,11 @@
 
-Ambient Context Manager. Provides Python-style context management for PHP, allowing functions to access shared context without explicit parameter passing. This enables a more ergonomic API where client, store, and model can be set once and used implicitly by helper functions. Contexts support inheritance - child contexts automatically inherit values from their parent context unless explicitly overridden. This allows for flexible nesting where you can override just the pieces you need. Each Fiber keeps its own context, so concurrent Fibers never read or replace each other&#039;s client, store or model. A Fiber that has not entered a context of its own reads the context of the code outside any Fiber. A Fiber started inside another Fiber&#039;s context does not inherit that context. Runtimes whose coroutines are not Fibers share one context, so pass the client, store and model to the helpers explicitly there.
+Ambient Context Manager.
+
+Provides Python-style context management for PHP, allowing functions to access shared context without explicit parameter passing. This enables a more ergonomic API where client, store, and model can be set once and used implicitly by helper functions.
+
+Contexts support inheritance - child contexts automatically inherit values from their parent context unless explicitly overridden. This allows for flexible nesting where you can override just the pieces you need.
+
+Each Fiber keeps its own context, so concurrent Fibers never read or replace each other's client, store or model. A Fiber that has not entered a context of its own reads the context of the code outside any Fiber. A Fiber started inside another Fiber's context does not inherit that context. Runtimes whose coroutines are not Fibers share one context, so pass the client, store and model to the helpers explicitly there.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +15,7 @@ Ambient Context Manager. Provides Python-style context management for PHP, allow
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`current()`](#current)
+  - [`current()`](#current)
   - [`depth()`](#depth)
   - [`getClient()`](#getclient)
   - [`getModel()`](#getmodel)
@@ -56,39 +61,40 @@ Ambient Context Manager. Provides Python-style context management for PHP, allow
 
 ### current
 
-*<small>Implements Context\ContextInterface</small>*
-
 ```php
-public function current(): OpenFGA\Context\ContextInterface
-
+public static function current(): self
 ```
 
 Get the current ambient context.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/ContextInterface.php#L28)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/Context.php#L96)
 
 
 <br />
 
 #### Returns
 
-[`ContextInterface`](API-Context-ContextInterface)
+`self` — The innermost active context
+
+
+<br />
+
+#### Throws
+
+- `RuntimeException` — when no context is active
 
 
 <br />
 
 ### depth
 
-*<small>Implements Context\ContextInterface</small>*
-
 ```php
-public function depth(): int
-
+public static function depth(): int
 ```
 
 Get the current nesting depth of contexts.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/ContextInterface.php#L35)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/Context.php#L105)
 
 
 <br />
@@ -102,16 +108,13 @@ Get the current nesting depth of contexts.
 
 ### getClient
 
-*<small>Implements Context\ContextInterface</small>*
-
 ```php
-public function getClient(): ClientInterface|null
-
+public static function getClient(): ?OpenFGA\ClientInterface
 ```
 
 Get the current client.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/ContextInterface.php#L42)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/Context.php#L114)
 
 
 <br />
@@ -125,16 +128,13 @@ Get the current client.
 
 ### getModel
 
-*<small>Implements Context\ContextInterface</small>*
-
 ```php
-public function getModel(): AuthorizationModelInterface|string|null
-
+public static function getModel(): OpenFGA\Models\AuthorizationModelInterface|string|null
 ```
 
 Get the current authorization model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/ContextInterface.php#L49)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/Context.php#L123)
 
 
 <br />
@@ -148,39 +148,33 @@ Get the current authorization model.
 
 ### getPrevious
 
-*<small>Implements Context\ContextInterface</small>*
-
 ```php
-public function getPrevious(): ?OpenFGA\Context\ContextInterface
-
+public static function getPrevious(): ?self
 ```
 
 Get the previous context in the stack.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/ContextInterface.php#L54)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/Context.php#L132)
 
 
 <br />
 
 #### Returns
 
-[`ContextInterface`](API-Context-ContextInterface) &#124; `null`
+`self` &#124; `null` — The context the current one was entered in, or null when there is none
 
 
 <br />
 
 ### getStore
 
-*<small>Implements Context\ContextInterface</small>*
-
 ```php
-public function getStore(): StoreInterface|string|null
-
+public static function getStore(): OpenFGA\Models\StoreInterface|string|null
 ```
 
 Get the current store.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/ContextInterface.php#L61)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/Context.php#L141)
 
 
 <br />
@@ -194,16 +188,13 @@ Get the current store.
 
 ### hasContext
 
-*<small>Implements Context\ContextInterface</small>*
-
 ```php
-public function hasContext(): bool
-
+public static function hasContext(): bool
 ```
 
 Check if an ambient context is currently active.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/ContextInterface.php#L68)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/Context.php#L150)
 
 
 <br />
@@ -217,33 +208,34 @@ Check if an ambient context is currently active.
 
 ### with
 
-*<small>Implements Context\ContextInterface</small>*
-
 ```php
-public function with(
+public static function with(
     callable $fn,
-    ?OpenFGA\ClientInterface $client = NULL,
-    StoreInterface|string|null $store = NULL,
-    AuthorizationModelInterface|string|null $model = NULL,
-): T
-
+    ?OpenFGA\ClientInterface $client = null,
+    OpenFGA\Models\StoreInterface|string|null $store = null,
+    OpenFGA\Models\AuthorizationModelInterface|string|null $model = null,
+): mixed
 ```
 
-Execute a callable within a new ambient context. An inner context that sets a different store (compared by ID) and no model does not inherit the outer model, so the server uses that store&#039;s latest model. Inside a context that sets a model, passing `null` as a helper&#039;s model does not select the store&#039;s latest model; pass the model ID explicitly.
+Execute a callable within a new ambient context.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/ContextInterface.php#L90)
+An inner context that sets a different store (compared by ID) and no model does not inherit the outer model, so the server uses that store's latest model.
+
+Inside a context that sets a model, passing `null` as a helper's model does not select the store's latest model; pass the model ID explicitly.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Context/Context.php#L159)
 
 
 <br />
 
 #### Parameters
 
-| Name      | Type                                                                                                    | Description                     |
-| --------- | ------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| `$fn`     | `callable`                                                                                              |                                 |
-| `$client` | [`ClientInterface`](API-ClientInterface) &#124; `null`                                                | Optional client for the context |
-| `$store`  | [`StoreInterface`](API-Models-StoreInterface) &#124; `string` &#124; `null`                           | Optional store for the context  |
-| `$model`  | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | Optional model for the context  |
+| Name      | Type                                                                                                    | Description                                |
+| --------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `$fn`     | `callable(): T`                                                                                         | The callable to execute within the context |
+| `$client` | [`ClientInterface`](API-ClientInterface) &#124; `null`                                                | Optional client for the context            |
+| `$store`  | [`StoreInterface`](API-Models-StoreInterface) &#124; `string` &#124; `null`                           | Optional store for the context             |
+| `$model`  | [`AuthorizationModelInterface`](API-Models-AuthorizationModelInterface) &#124; `string` &#124; `null` | Optional model for the context             |
 
 
 <br />
@@ -251,3 +243,10 @@ Execute a callable within a new ambient context. An inner context that sets a di
 #### Returns
 
 `T` — The result of the callable execution
+
+
+<br />
+
+#### Throws
+
+- `Throwable` — Re-throws any exception from the callable

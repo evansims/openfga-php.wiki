@@ -12,7 +12,7 @@ Internationalization support and message translation utilities.
 
 | Name | Description |
 |------|-------------|
-| [`TranslatorInterface`](API-Translation-TranslatorInterface) | Translation service interface for OpenFGA SDK messages. This interface defines the contract for a... |
+| [`TranslatorInterface`](API-Translation-TranslatorInterface) | Translation service interface for OpenFGA SDK messages. |
 
 
 <p><br /></p>
@@ -21,8 +21,8 @@ Internationalization support and message translation utilities.
 
 | Name | Description |
 |------|-------------|
-| [`Translator`](API-Translation-Translator) | Translation service for OpenFGA SDK messages. This implementation provides centralized message tr... |
-| [`YamlParser`](API-Translation-YamlParser) | Simple YAML parser for translation files. This lightweight YAML parser handles the specific struc... |
+| [`Translator`](API-Translation-Translator) | Translation service for OpenFGA SDK messages. |
+| [`YamlParser`](API-Translation-YamlParser) | Simple YAML parser for translation files. |
 
 ---
 

@@ -1,5 +1,7 @@
 
-One evaluation in an AuthZEN batch request, setting only what differs from the request&#039;s defaults. Set any of a subject, action, resource and context, such as `new EvaluationItem(action: new Action(&#039;can_write&#039;))` to ask the same question as the request with another action. The results come back in the order of the items.
+One evaluation in an AuthZEN batch request, setting only what differs from the request's defaults.
+
+Set any of a subject, action, resource and context, such as `new EvaluationItem(action: new Action('can_write'))` to ask the same question as the request with another action. The results come back in the order of the items.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -10,8 +12,8 @@ One evaluation in an AuthZEN batch request, setting only what differs from the r
 - [Related Classes](#related-classes)
 - [Constants](#constants)
 - [Methods](#methods)
-
-- [`getAction()`](#getaction)
+  - [Constructor](#constructor)
+  - [`getAction()`](#getaction)
   - [`getContext()`](#getcontext)
   - [`getResource()`](#getresource)
   - [`getSubject()`](#getsubject)
@@ -65,11 +67,38 @@ One evaluation in an AuthZEN batch request, setting only what differs from the r
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(
+    SubjectInterface|null $subject = null,
+    ActionInterface|null $action = null,
+    ResourceInterface|null $resource = null,
+    object|null $context = null,
+)
+```
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationItem.php#L38)
+
+
+<br />
+
+#### Parameters
+
+| Name        | Type                                                      | Description                                                                                                                                           |
+| ----------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `$subject`  | [`SubjectInterface`](API-AuthZen-Models-SubjectInterface) &#124; `null`   | The subject to ask about, or null to use the request's                                                                                                |
+| `$action`   | [`ActionInterface`](API-AuthZen-Models-ActionInterface) &#124; `null`     | The action to ask about, or null to use the request's                                                                                                 |
+| `$resource` | [`ResourceInterface`](API-AuthZen-Models-ResourceInterface) &#124; `null` | The resource to ask about, or null to use the request's                                                                                               |
+| `$context`  | `object` &#124; `null`                                    | Values for conditions, for example `(object) ['ip' => '10.0.0.1']`, or null to use the request's; sent as `json_encode()` writes it, as for `check()` |
+
+
+<br />
+
 ### getAction
 
 ```php
 public function getAction(): ?OpenFGA\AuthZen\Models\ActionInterface
-
 ```
 
 Get the action this evaluation asks about.
@@ -90,10 +119,11 @@ Get the action this evaluation asks about.
 
 ```php
 public function getContext(): ?object
-
 ```
 
-Get the context this evaluation is made with. The context supplies values that conditions in your authorization model read, such as the caller&#039;s IP address.
+Get the context this evaluation is made with.
+
+The context supplies values that conditions in your authorization model read, such as the caller's IP address.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationItem.php#L82)
 
@@ -111,7 +141,6 @@ Get the context this evaluation is made with. The context supplies values that c
 
 ```php
 public function getResource(): ?OpenFGA\AuthZen\Models\ResourceInterface
-
 ```
 
 Get the resource this evaluation asks about.
@@ -132,7 +161,6 @@ Get the resource this evaluation asks about.
 
 ```php
 public function getSubject(): ?OpenFGA\AuthZen\Models\SubjectInterface
-
 ```
 
 Get the subject this evaluation asks about.
@@ -153,10 +181,11 @@ Get the subject this evaluation asks about.
 
 ```php
 public function jsonSerialize(): stdClass|array
-
 ```
 
-Serialize the evaluation for JSON encoding. Only the fields the item sets are written, and an item that sets nothing is written as `{}`. The context is passed to `json_encode()` as it is, as `check()` sends its context.
+Serialize the evaluation for JSON encoding.
+
+Only the fields the item sets are written, and an item that sets nothing is written as `{}`. The context is passed to `json_encode()` as it is, as `check()` sends its context.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationItem.php#L115)
 
@@ -165,33 +194,35 @@ Serialize the evaluation for JSON encoding. Only the fields the item sets are wr
 
 #### Returns
 
-`stdClass` &#124; `array`
-
-```php
-The serialized evaluation, for example
-`[&#039;action&#039; =&gt; [&#039;name&#039; =&gt; &#039;can_write&#039;]]`
-
-```
+`array`&lt;`string`, `mixed`&gt; &#124; `stdClass` — The serialized evaluation, for example `['action' => ['name' => 'can_write']]`
 
 
 <br />
 
 ### schema
 
-*<small>Implements AuthZen\Models\EvaluationItemInterface</small>*
-
 ```php
-public function schema(): SchemaInterface
-
+public static function schema(): OpenFGA\Schemas\SchemaInterface
 ```
 
-Get the schema definition for this model. This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service. Each model&#039;s schema defines: - Required and optional properties - Data types and format constraints - Nested object relationships - Validation rules and business logic constraints The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
+Get the schema definition for this model.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Models/ModelInterface.php#L52)
+This method returns the schema that defines the structure, validation rules, and serialization behavior for this model class. The schema is used for data validation, transformation, and ensuring consistency across API operations with the OpenFGA service.
+
+Each model's schema defines:
+
+- Required and optional properties
+- Data types and format constraints
+- Nested object relationships
+- Validation rules and business logic constraints
+
+The schema system enables the SDK to automatically validate incoming data, transform between different representations, and ensure compliance with the OpenFGA API specification.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Models/EvaluationItem.php#L52)
 
 
 <br />
 
 #### Returns
 
-`SchemaInterface` — The schema definition containing validation rules and property specifications for this model
+[`SchemaInterface`](API-Schemas-SchemaInterface) — The schema definition containing validation rules and property specifications for this model

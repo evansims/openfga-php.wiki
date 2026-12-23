@@ -1,5 +1,7 @@
 
-The answers to a batch of AuthZEN access evaluations, decoded from the server&#039;s response. A response without evaluations reads as no results.
+The answers to a batch of AuthZEN access evaluations, decoded from the server's response.
+
+A response without evaluations reads as no results.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +11,8 @@ The answers to a batch of AuthZEN access evaluations, decoded from the server&#0
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`fromResponse()`](#fromresponse)
+  - [Constructor](#constructor)
+  - [`fromResponse()`](#fromresponse)
   - [`getEvaluations()`](#getevaluations)
   - [`schema()`](#schema)
 
@@ -51,40 +53,70 @@ The answers to a batch of AuthZEN access evaluations, decoded from the server&#0
 
 ## Methods
 
-### fromResponse
-
-*<small>Implements AuthZen\Responses\EvaluationsResponseInterface</small>*
+### Constructor
 
 ```php
-public function fromResponse(
-    HttpResponseInterface $response,
-    HttpRequestInterface $request,
-    SchemaValidatorInterface $validator,
-): static
-
+public function __construct(EvaluationResultsInterface|null $evaluations = null)
 ```
 
-Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
-
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationsResponse.php#L40)
 
 
 <br />
 
 #### Parameters
 
-| Name         | Type                       | Description                                               |
-| ------------ | -------------------------- | --------------------------------------------------------- |
-| `$response`  | `HttpResponseInterface`    | The raw HTTP response from the OpenFGA API                |
-| `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
-| `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
+| Name           | Type                                                                                                         | Description                                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| `$evaluations` | [`EvaluationResultsInterface`](API-AuthZen-Models-Collections-EvaluationResultsInterface) &#124; `null` | The results in the order the server returned them, or null for none |
+
+
+<br />
+
+### fromResponse
+
+```php
+public static function fromResponse(
+    Psr\Http\Message\ResponseInterface $response,
+    Psr\Http\Message\RequestInterface $request,
+    OpenFGA\Schemas\SchemaValidatorInterface $validator,
+): OpenFGA\AuthZen\Responses\EvaluationsResponseInterface
+```
+
+Create a response instance from an HTTP response.
+
+This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationsResponse.php#L56)
+
+
+<br />
+
+#### Parameters
+
+| Name         | Type                                                                    | Description                                               |
+| ------------ | ----------------------------------------------------------------------- | --------------------------------------------------------- |
+| `$response`  | `Psr\Http\Message\ResponseInterface`                                    | The raw HTTP response from the OpenFGA API                |
+| `$request`   | `Psr\Http\Message\RequestInterface`                                     | The original HTTP request that generated this response    |
+| `$validator` | [`SchemaValidatorInterface`](API-Schemas-SchemaValidatorInterface) | Schema validator for parsing and validating response data |
 
 
 <br />
 
 #### Returns
 
-`static` — The parsed and validated response instance containing the API response data
+[`EvaluationsResponseInterface`](API-AuthZen-Responses-EvaluationsResponseInterface) — The parsed and validated response instance containing the API response data
+
+
+<br />
+
+#### Throws
+
+- `InvalidArgumentException` — If message translation parameters are invalid
+- [`NetworkException`](API-Exceptions-NetworkException) — If the API returns an error response, such as 404 when AuthZEN is not enabled
+- `ReflectionException` — If exception location capture fails
+- [`SerializationException`](API-Exceptions-SerializationException) — If JSON parsing or schema validation fails
+- [`ClientThrowable`](API-Exceptions-ClientThrowable) — When network-related errors, client-side errors, or response parsing failures occur
 
 
 <br />
@@ -93,7 +125,6 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 ```php
 public function getEvaluations(): OpenFGA\AuthZen\Models\Collections\EvaluationResultsInterface
-
 ```
 
 Get the answer to each evaluation.
@@ -105,33 +136,24 @@ Get the answer to each evaluation.
 
 #### Returns
 
-[`EvaluationResultsInterface`](API-AuthZen-Models-Collections-EvaluationResultsInterface)
-
-```php
-The results, in the order the server returned them, which is the order of
-the evaluations
-
-```
+[`EvaluationResultsInterface`](API-AuthZen-Models-Collections-EvaluationResultsInterface) — The results, in the order the server returned them, which is the order of the evaluations
 
 
 <br />
 
 ### schema
 
-*<small>Implements AuthZen\Responses\EvaluationsResponseInterface</small>*
-
 ```php
-public function schema(): SchemaInterface
-
+public static function schema(): OpenFGA\Schemas\SchemaInterface
 ```
 
 Get the schema definition for this response.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationsResponseInterface.php#L31)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/AuthZen/Responses/EvaluationsResponse.php#L83)
 
 
 <br />
 
 #### Returns
 
-`SchemaInterface` — The schema that validates the response body
+[`SchemaInterface`](API-Schemas-SchemaInterface) — The schema that validates the response body

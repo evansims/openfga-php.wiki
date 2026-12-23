@@ -1,5 +1,7 @@
 
-JSON schema definition for validating and transforming data structures. This schema defines validation rules and transformation logic for converting raw API response data into strongly typed model objects. It specifies property types, validation constraints, and mapping rules for accurate data processing.
+JSON schema definition for validating and transforming data structures.
+
+This schema defines validation rules and transformation logic for converting raw API response data into strongly typed model objects. It specifies property types, validation constraints, and mapping rules for accurate data processing.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +11,8 @@ JSON schema definition for validating and transforming data structures. This sch
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`getClassName()`](#getclassname)
+  - [Constructor](#constructor)
+  - [`getClassName()`](#getclassname)
   - [`getProperties()`](#getproperties)
   - [`getProperty()`](#getproperty)
 
@@ -49,14 +51,38 @@ JSON schema definition for validating and transforming data structures. This sch
 
 ## Methods
 
+### Constructor
+
+```php
+public function __construct(string $className, array<SchemaProperty> $properties = [])
+```
+
+Create a new schema definition for a specific class.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/Schema.php#L31)
+
+
+<br />
+
+#### Parameters
+
+| Name          | Type                                                 | Description                                          |
+| ------------- | ---------------------------------------------------- | ---------------------------------------------------- |
+| `$className`  | `string`                                             | The fully qualified class name this schema defines   |
+| `$properties` | `array`&lt;[`SchemaProperty`](API-Schemas-SchemaProperty)&gt; | Array of schema properties to include in this schema |
+
+
+<br />
+
 ### getClassName
 
 ```php
 public function getClassName(): string
-
 ```
 
-Get the fully qualified class name this schema defines. This method returns the class name that this schema describes, which is used during validation and object instantiation to ensure the correct model class is created.
+Get the fully qualified class name this schema defines.
+
+This method returns the class name that this schema describes, which is used during validation and object instantiation to ensure the correct model class is created.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/Schema.php#L44)
 
@@ -74,10 +100,11 @@ Get the fully qualified class name this schema defines. This method returns the 
 
 ```php
 public function getProperties(): array
-
 ```
 
-Get all properties defined in this schema. This method returns a comprehensive collection of all properties that make up this schema, including their validation rules, types, and default values. Each property defines how a specific field should be validated and processed.
+Get all properties defined in this schema.
+
+This method returns a comprehensive collection of all properties that make up this schema, including their validation rules, types, and default values. Each property defines how a specific field should be validated and processed.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/Schema.php#L53)
 
@@ -86,7 +113,7 @@ Get all properties defined in this schema. This method returns a comprehensive c
 
 #### Returns
 
-`array` — An associative array of property names to their schema property definitions
+`array`&lt;`string`, [`SchemaProperty`](API-Schemas-SchemaProperty)&gt; — An associative array of property names to their schema property definitions
 
 
 <br />
@@ -95,10 +122,11 @@ Get all properties defined in this schema. This method returns a comprehensive c
 
 ```php
 public function getProperty(string $name): ?OpenFGA\Schemas\SchemaProperty
-
 ```
 
-Get a specific property definition by name. This method retrieves the schema definition for a particular property, allowing you to access its validation rules, type information, and other metadata for individual fields.
+Get a specific property definition by name.
+
+This method retrieves the schema definition for a particular property, allowing you to access its validation rules, type information, and other metadata for individual fields.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Schemas/Schema.php#L62)
 

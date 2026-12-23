@@ -1,5 +1,7 @@
 
-Response containing a list of users that have a specific relationship with an object. This response provides a collection of users (including user objects, usersets, and typed wildcards) that have the specified relationship with the target object. Use this to discover who has access to resources in your authorization system.
+Response containing a list of users that have a specific relationship with an object.
+
+This response provides a collection of users (including user objects, usersets, and typed wildcards) that have the specified relationship with the target object. Use this to discover who has access to resources in your authorization system.
 
 <details>
 <summary><strong>Table of Contents</strong></summary>
@@ -9,8 +11,8 @@ Response containing a list of users that have a specific relationship with an ob
 - [Implements](#implements)
 - [Related Classes](#related-classes)
 - [Methods](#methods)
-
-- [`fromResponse()`](#fromresponse)
+  - [Constructor](#constructor)
+  - [`fromResponse()`](#fromresponse)
   - [`getUsers()`](#getusers)
   - [`schema()`](#schema)
 
@@ -51,40 +53,72 @@ Response containing a list of users that have a specific relationship with an ob
 
 ## Methods
 
-### fromResponse
-
-*<small>Implements Responses\ListUsersResponseInterface</small>*
+### Constructor
 
 ```php
-public function fromResponse(
-    HttpResponseInterface $response,
-    HttpRequestInterface $request,
-    SchemaValidatorInterface $validator,
-): static
-
+public function __construct(UsersInterface $users)
 ```
 
-Create a response instance from an HTTP response. This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
+Create a new list users response instance.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ResponseInterface.php#L44)
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListUsersResponse.php#L36)
 
 
 <br />
 
 #### Parameters
 
-| Name         | Type                       | Description                                               |
-| ------------ | -------------------------- | --------------------------------------------------------- |
-| `$response`  | `HttpResponseInterface`    | The raw HTTP response from the OpenFGA API                |
-| `$request`   | `HttpRequestInterface`     | The original HTTP request that generated this response    |
-| `$validator` | `SchemaValidatorInterface` | Schema validator for parsing and validating response data |
+| Name     | Type                                                        | Description                                                                  |
+| -------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `$users` | [`UsersInterface`](API-Models-Collections-UsersInterface) | The collection of users that have the specified relationship with the object |
+
+
+<br />
+
+### fromResponse
+
+```php
+public static function fromResponse(
+    Psr\Http\Message\ResponseInterface $response,
+    Psr\Http\Message\RequestInterface $request,
+    OpenFGA\Schemas\SchemaValidatorInterface $validator,
+): OpenFGA\Responses\ListUsersResponseInterface
+```
+
+Create a response instance from an HTTP response.
+
+This method transforms a raw HTTP response from the OpenFGA API into a structured response object, validating and parsing the response data according to the expected schema. It handles both successful responses by parsing and validating the data, and error responses by throwing appropriate exceptions.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListUsersResponse.php#L50)
+
+
+<br />
+
+#### Parameters
+
+| Name         | Type                                                                 | Description                                               |
+| ------------ | -------------------------------------------------------------------- | --------------------------------------------------------- |
+| `$response`  | `Psr\Http\Message\ResponseInterface`                                 | The raw HTTP response from the OpenFGA API                |
+| `$request`   | `Psr\Http\Message\RequestInterface`                                  | The original HTTP request that generated this response    |
+| `$validator` | [`SchemaValidatorInterface`](API-Schemas-SchemaValidatorInterface) | Schema validator for parsing and validating response data |
 
 
 <br />
 
 #### Returns
 
-`static` — The parsed and validated response instance containing the API response data
+[`ListUsersResponseInterface`](API-Responses-ListUsersResponseInterface) — The parsed and validated response instance containing the API response data
+
+
+<br />
+
+#### Throws
+
+- `InvalidArgumentException` — If message translation parameters are invalid
+- [`NetworkException`](API-Exceptions-NetworkException) — If the API returns an error response
+- `ReflectionException` — If exception location capture fails
+- [`SerializationException`](API-Exceptions-SerializationException) — If JSON parsing or schema validation fails
+- [`ClientThrowable`](API-Exceptions-ClientThrowable) — When network-related errors, client-side errors, or response parsing failures occur
 
 
 <br />
@@ -93,10 +127,11 @@ Create a response instance from an HTTP response. This method transforms a raw H
 
 ```php
 public function getUsers(): OpenFGA\Models\Collections\UsersInterface
-
 ```
 
-Get the collection of users with the specified relationship. Returns a type-safe collection containing the user objects that have the queried relationship with the specified object. Each user represents an entity that has been granted the specified permission or relationship.
+Get the collection of users with the specified relationship.
+
+Returns a type-safe collection containing the user objects that have the queried relationship with the specified object. Each user represents an entity that has been granted the specified permission or relationship.
 
 [View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListUsersResponse.php#L97)
 
@@ -112,20 +147,19 @@ Get the collection of users with the specified relationship. Returns a type-safe
 
 ### schema
 
-*<small>Implements Responses\ListUsersResponseInterface</small>*
-
 ```php
-public function schema(): SchemaInterface
-
+public static function schema(): OpenFGA\Schemas\SchemaInterface
 ```
 
-Get the schema definition for this response. Returns the schema that defines the structure and validation rules for user listing response data, ensuring consistent parsing and validation of API responses.
+Get the schema definition for this response.
 
-[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListUsersResponseInterface.php#L35)
+Returns the schema that defines the structure and validation rules for user listing response data, ensuring consistent parsing and validation of API responses.
+
+[View source](https://github.com/evansims/openfga-php/blob/main/src/Responses/ListUsersResponse.php#L83)
 
 
 <br />
 
 #### Returns
 
-`SchemaInterface` — The schema definition for response validation
+[`SchemaInterface`](API-Schemas-SchemaInterface) — The schema definition for response validation
